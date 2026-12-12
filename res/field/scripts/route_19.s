@@ -9,7 +9,7 @@
     ScriptEntry Route19_Sign_TrainerTips
     ScriptEntry Route19_Trigger_AlderFarewell
     ScriptEntry Route19_Event_Unused
-    ScriptEntry Route19_Npc_LassSearching
+    ScriptEntry Route19_Npc_BirchsBag
     ScriptEntry Route19_Npc_YoungsterSurf
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
@@ -432,14 +432,61 @@ L_06AF:
     ActorsUnpauseAll
     VMHalt
 
-Route19_Npc_LassSearching:
+Route19_Npc_BirchsBag:
+    // Endless Emerald: Professor Birch's bag on Route 101, where the player picks a Hoenn starter (Route 19's lass
+    // searching the tall grass, whose actor became the bag). Birch's rescue from the Zigzagoon comes with the story
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    ActorSetEyeToEye
-    // "Know what? I'm searching for\nPokémon in the tall grass![f000]븁\u0000\nThat's right! If you don't want\nto meet Pokémon, avoid the tall grass!"
-    ParentActorMessage MSGFILE_SCRIPT, Route19_Text_KnowWhatImSearching, 0, 0
-    LastKeyWait
-    ActorMessageClose
+    SystemMessage Route19_Text_BirchsBag, 1
+    WorkSetConst 0x8021, 3
+    ListMenuAnchorTopRight 31, 1, 0, 1, 0x8021
+    ListMenuAdd Route19_Text_Treecko, 65535, 0
+    ListMenuAdd Route19_Text_Torchic, 65535, 1
+    ListMenuAdd Route19_Text_Mudkip, 65535, 2
+    ListMenuShow
+    // VMJumpIf CMP_STACK jumps when the comparison fails
+    VMStackPush 0x8021
+    VMStackPushConst 0
+    VMStackCmp CMP_EQ
+    VMJumpIf CMP_STACK, Route19_BirchsBag_NotTreecko
+    WorkSetConst 0x8025, SPECIES_TREECKO
+    VMJump Route19_BirchsBag_Take
+
+Route19_BirchsBag_NotTreecko:
+    VMStackPush 0x8021
+    VMStackPushConst 1
+    VMStackCmp CMP_EQ
+    VMJumpIf CMP_STACK, Route19_BirchsBag_NotTorchic
+    WorkSetConst 0x8025, SPECIES_TORCHIC
+    VMJump Route19_BirchsBag_Take
+
+Route19_BirchsBag_NotTorchic:
+    VMStackPush 0x8021
+    VMStackPushConst 2
+    VMStackCmp CMP_EQ
+    VMJumpIf CMP_STACK, Route19_BirchsBag_Cancel
+    WorkSetConst 0x8025, SPECIES_MUDKIP
+    VMJump Route19_BirchsBag_Take
+
+Route19_BirchsBag_Cancel:
+    SystemMessageClose
+    ActorsUnpauseAll
+    VMHalt
+
+Route19_BirchsBag_Take:
+    WordSetPlayerName 0
+    WordSetPokemonSpecies 1, 0x8025
+    MEPlay SEQ_ME_POKEGET
+    SystemMessage Route19_Text_ChoseStarter, 1
+    MEWait
+    MessageWaitAdvance
+    SystemMessageClose
+    PokemonPartyAdd 0x8010, 0x8025, 0, 5
+    FlagSet EVENT_FLAG_FIELD_MENU_HAS_POKEMON
+    ActorGetSpawnFlag 0x8011, 0x8010
+    FlagSet 0x8010
+    ActorDelete 0x8011
+    WorkSetConst 0x8025, 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

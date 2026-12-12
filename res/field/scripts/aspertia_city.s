@@ -1815,16 +1815,20 @@ AspertiaCity_Init_SisterPurrloin:
     VMHalt
 
 AspertiaCity_Event_NewActor:
+    // Endless Emerald: the new game's first script, before the fade in. Aspertia's opening made a stand-in of the
+    // player walk home; Littleroot has none
     ActorsPauseAll
-    ActorNew 45, 763, 3, 251, 357, 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 AspertiaCity_Event_AureaSeasons:
     // Endless Emerald: the opening scene (Aurea's call, the walk to the house) uses Aspertia's coordinates and actors;
-    // the new game starts in the town of Littleroot with the player free until the story is rewritten for Hoenn
+    // the new game starts in the town of Littleroot with the player free until the story is rewritten for Hoenn. The
+    // game hides the player for the new game's fade in, and Aspertia's opening ended with a map change into the house,
+    // which showed them again: Littleroot reloads itself at the new game's spot instead
     ActorsPauseAll
+    MapChangeCore ZONE_ASPERTIA_CITY, 48, 1, 722, DIR_DOWN
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

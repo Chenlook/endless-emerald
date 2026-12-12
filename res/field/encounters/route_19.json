@@ -2,7 +2,7 @@
     "$schema": "encounters.schema.json",
     "all_year": {
         "rates": {
-            "grass": 1,
+            "grass": 10,
             "dark_grass": 0,
             "shaking_grass": 1,
             "surf": 10,
@@ -12,33 +12,33 @@
             "flags": 0
         },
         "grass": [
-            [ "SPECIES_PATRAT", 2, 2 ],
-            [ "SPECIES_PURRLOIN", 2, 2 ],
-            [ "SPECIES_PATRAT", 3, 3 ],
-            [ "SPECIES_PURRLOIN", 3, 3 ],
-            [ "SPECIES_PATRAT", 4, 4 ],
-            [ "SPECIES_PURRLOIN", 4, 4 ],
-            [ "SPECIES_PATRAT", 4, 4 ],
-            [ "SPECIES_PURRLOIN", 4, 4 ],
-            [ "SPECIES_PATRAT", 4, 4 ],
-            [ "SPECIES_PURRLOIN", 4, 4 ],
-            [ "SPECIES_PATRAT", 4, 4 ],
-            [ "SPECIES_PURRLOIN", 4, 4 ]
+            [ "SPECIES_WURMPLE", 2, 2 ],
+            [ "SPECIES_POOCHYENA", 2, 2 ],
+            [ "SPECIES_WURMPLE", 2, 2 ],
+            [ "SPECIES_WURMPLE", 3, 3 ],
+            [ "SPECIES_POOCHYENA", 3, 3 ],
+            [ "SPECIES_POOCHYENA", 3, 3 ],
+            [ "SPECIES_WURMPLE", 3, 3 ],
+            [ "SPECIES_POOCHYENA", 3, 3 ],
+            [ "SPECIES_ZIGZAGOON", 2, 2 ],
+            [ "SPECIES_ZIGZAGOON", 2, 2 ],
+            [ "SPECIES_ZIGZAGOON", 3, 3 ],
+            [ "SPECIES_ZIGZAGOON", 3, 3 ]
         ],
         "dark_grass": [],
         "shaking_grass": [
-            [ "SPECIES_PATRAT", 2, 2 ],
-            [ "SPECIES_PATRAT", 2, 2 ],
-            [ "SPECIES_PATRAT", 3, 3 ],
-            [ "SPECIES_PATRAT", 3, 3 ],
-            [ "SPECIES_PATRAT", 4, 4 ],
-            [ "SPECIES_PATRAT", 4, 4 ],
-            [ "SPECIES_PATRAT", 4, 4 ],
-            [ "SPECIES_PATRAT", 4, 4 ],
-            [ "SPECIES_PATRAT", 4, 4 ],
-            [ "SPECIES_PATRAT", 4, 4 ],
-            [ "SPECIES_PATRAT", 4, 4 ],
-            [ "SPECIES_PATRAT", 4, 4 ]
+            [ "SPECIES_WURMPLE", 2, 2 ],
+            [ "SPECIES_POOCHYENA", 2, 2 ],
+            [ "SPECIES_WURMPLE", 2, 2 ],
+            [ "SPECIES_WURMPLE", 3, 3 ],
+            [ "SPECIES_POOCHYENA", 3, 3 ],
+            [ "SPECIES_POOCHYENA", 3, 3 ],
+            [ "SPECIES_WURMPLE", 3, 3 ],
+            [ "SPECIES_POOCHYENA", 3, 3 ],
+            [ "SPECIES_ZIGZAGOON", 2, 2 ],
+            [ "SPECIES_ZIGZAGOON", 2, 2 ],
+            [ "SPECIES_ZIGZAGOON", 3, 3 ],
+            [ "SPECIES_ZIGZAGOON", 3, 3 ]
         ],
         "surf": {
             "black2": [

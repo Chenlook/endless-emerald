@@ -6,8 +6,8 @@
             "condition": 0,
             "direction": 6,
             "grid": {
-                "x": 53,
-                "y": 694,
+                "x": 43,
+                "y": 693,
                 "z": 16
             }
         },
@@ -36,8 +36,8 @@
             "condition": 4,
             "direction": 4,
             "grid": {
-                "x": 60,
-                "y": 690,
+                "x": 33,
+                "y": 672,
                 "z": 16
             }
         },
@@ -46,8 +46,8 @@
             "condition": 4,
             "direction": 4,
             "grid": {
-                "x": 51,
-                "y": 692,
+                "x": 34,
+                "y": 672,
                 "z": 16
             }
         },
@@ -66,8 +66,8 @@
             "condition": 4,
             "direction": 4,
             "grid": {
-                "x": 62,
-                "y": 696,
+                "x": 35,
+                "y": 672,
                 "z": 16
             }
         },
@@ -201,14 +201,18 @@
             "flag": 0,
             "script": "Route19_Npc_YoungsterLedge",
             "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
             },
             "grid": {
-                "x": 81,
-                "z": 690,
+                "x": 54,
+                "z": 692,
                 "y": 65536
             }
         },
@@ -220,7 +224,11 @@
             "flag": "EVENT_FLAG_ROUTE_19_HIDE_ALDER_PASSERBY",
             "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
@@ -239,14 +247,18 @@
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_19_WATER_STONE",
             "script": "ItemBall_Route19_WaterStone",
             "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
             },
             "grid": {
-                "x": 61,
-                "z": 676,
+                "x": 36,
+                "z": 672,
                 "y": 65536
             }
         },
@@ -258,7 +270,11 @@
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_19_NEST_BALL",
             "script": "ItemBall_Route19_NestBall",
             "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
@@ -271,20 +287,24 @@
         },
         {
             "id": 4,
-            "model": "OBJ_CODE_LASS",
-            "movement": "MOVE_CODE_WALK_RANDOM_LEFT_RIGHT",
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": 0,
-            "script": "Route19_Npc_LassSearching",
-            "direction": "DIR_LEFT",
-            "params": [ 0, 0, 0 ],
+            "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_19_WATER_STONE",
+            "script": "Route19_Npc_BirchsBag",
+            "direction": "DIR_DOWN",
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
             },
             "grid": {
-                "x": 77,
-                "z": 697,
+                "x": 45,
+                "z": 698,
                 "y": 65536
             }
         },
@@ -296,14 +316,18 @@
             "flag": "EVENT_FLAG_ROUTE_19_HIDE_BIANCA_CAPTURE_SCENE",
             "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
             },
             "grid": {
-                "x": 53,
-                "z": 696,
+                "x": 32,
+                "z": 673,
                 "y": 65536
             }
         },
@@ -315,7 +339,11 @@
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_19_POTION",
             "script": "ItemBall_Route19_Potion",
             "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
@@ -334,7 +362,11 @@
             "flag": "EVENT_FLAG_ROUTE_19_HIDE_SURF_YOUNGSTER",
             "script": "Route19_Npc_YoungsterSurf",
             "direction": "DIR_UP",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
@@ -353,10 +385,10 @@
             "unk4": 1,
             "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
-                "x": 840,
+                "x": 520,
                 "y": 16,
-                "z": 11256,
-                "width": 3,
+                "z": 10760,
+                "width": 1,
                 "height": 1,
                 "unk0a": 0
             }
@@ -369,9 +401,9 @@
             "value": 0,
             "type": 0,
             "grid": {
-                "x": 51,
-                "z": 699,
-                "width": 5,
+                "x": 33,
+                "z": 673,
+                "width": 1,
                 "height": 1,
                 "y": 16
             },

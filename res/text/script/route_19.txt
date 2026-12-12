@@ -29,8 +29,13 @@ Route19_Text_ThoseOranBerriesIf = Ce sont des Baies Oran.{be01}\nDonnes-en à te
 Route19_Text_WhatsMoreCanGive = Un truc de Dresseur, aussi:\nsi tu fais tenir une Baie à un Pokémon,{be01}\nil sera capable de l'utiliser tout seul\npendant le combat, s'il est affaibli!{be01}
 Route19_Text_WellJustToldChallenge = Je t'ai dit d'aller te mesurer au\nChampion, mais fais attention!{be00}\nCelui de Pavonnay est un Dresseur pro!{be01}\nInutile de te ronger les sangs\npour autant!{be01}\nSi tu penses bien à ce que tu dois faire,\nou à ce que tes Pokémon peuvent faire,{be00}\ngagner est tout sauf impossible!{be01}
 Route19_Text_ThenShouldTakeStronger = Si tu arrives à le battre, il faudra\naffronter des Dresseurs encore plus{be00}\nforts! Oui, les autres Champions!{be01}\nC'est en unissant ses forces avec\nses Pokémon qu'on grandit en{be00}\ntant que Dresseur.{be01}\nEn devenant plus fort, il y a beaucoup\nde choses qui deviennent possibles!{be01}
-Route19_Text_Route19 = Route 19
+Route19_Text_Route19 = Route 101\nBourg-en-Vol au sud
 Route19_Text_Route19_2 = Route 19
 Route19_Text_TrainerTipsMakeEffort = Conseils aux Dresseurs!{be01}\n\nNe soyez pas timides, parlez aux gens\nque vous rencontrez!{be01}\nIls ont tous des choses utiles à\nvous apprendre!
 Route19_Text_CanUseSurfNice = Tu peux utiliser Surf, toi aussi?\nNous, on est les surfeurs pas surfaits!
+Route19_Text_BirchsBag = C'est le sac du Prof. Seko!{be01}\nIl contient trois Poké Balls.\nPrendre un Pokémon?
+Route19_Text_Treecko = Arcko
+Route19_Text_Torchic = Poussifeu
+Route19_Text_Mudkip = Gobou
+Route19_Text_ChoseStarter = {0100:0} choisit {0101:1}!
 \pad{f6}

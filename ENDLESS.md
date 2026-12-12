@@ -30,22 +30,40 @@ termine en mettant à jour « État actuel » et « Prochaine étape ».
 - [x] Les scènes d'intro de Pavonnay (appel d'Aurea, Bianca, Maman) sont neutralisées dans
   `res/field/scripts/aspertia_city.s` (`Init_Setup` met l'état à 7, `Event_AureaSeasons` est vide) : elles bloquaient
   le jeu car elles visent des coordonnées de Pavonnay. Le nouveau jeu démarre dans Bourg-en-Vol, joueur libre.
-- [ ] Non vérifié : entrer dans les maisons et le labo (portes vers les intérieurs de Pavonnay), sortie nord,
-  collisions fines (herbe haute, arbres isolés), aspect de la ville de jour.
-- [ ] Prototype : Route 101, sortie depuis Bourg-en-Vol, rencontres sauvages.
+- [x] Le joueur est visible dès le début de partie : le jeu le cache pendant le fondu d'ouverture et l'intro de
+  Pavonnay le réaffichait en entrant dans la maison ; `AspertiaCity_Event_AureaSeasons` recharge maintenant
+  Bourg-en-Vol au point de départ (`MapChangeCore`), ce qui le réaffiche. (Avant ce correctif, le personnage visible
+  à l'écran était un PNJ ; le joueur était invisible.)
+- [x] Route 101 en 3D à la place de la moitié ouest de la Route 19 (chunk `overworld_2_map01_21`, zone
+  `ZONE_ROUTE_19`), juste au nord de Bourg-en-Vol, vérifiée en jeu : `tools/endless/route101.py POKEEMERALD_DIR`
+  (layout de `Route101/map.bin` et comportements des metatiles) génère sol, chemins de terre (`michi01a`), herbe
+  haute (3 plans `kusa_ec1-3` comme Noir 2), rebords sautables, forêt, panneau, et la collision : herbe haute
+  `0x240004`, rebord `0x10075` (saut vers le sud), sol `0x80001f`, terre `0x800003`, mur `0x810001`. Jeu de textures
+  `MAP_TEXTURE_SET_SHARED_DANSA01A_183` (celui de la Route 19). La sortie nord de Bourg-en-Vol (colonnes 16-17 de la
+  grille) monte tout droit dans la route. La moitié est de la Route 19 (`map02_21`) reste celle du jeu, derrière la
+  forêt ; le nord de la Route 101 est fermé (Rosyères pas encore faite).
+- [x] Rencontres de la Route 101 d'Émeraude dans `res/field/encounters/route_19.json` (Chenipotte, Medhyèna,
+  Zigzaton niv. 2-3, taux herbe 10) : combat vérifié (Medhyèna sauvage, Arcko envoyé).
+- [x] Sac du Prof. Seko sur la Route 101 (place d'Émeraude) : choix Arcko / Poussifeu / Gobou niv. 5
+  (`Route19_Npc_BirchsBag` dans `res/field/scripts/route_19.s`, l'ancienne fillette de la Route 19 ; il disparaît
+  avec le drapeau de la Pierre Eau de la Route 19, restée dans la forêt). Pas encore la scène du Zigzaton.
+- [x] Événements de la Route 19 dans ce chunk (Bianca, portail, objets, déclencheurs) déplacés dans la forêt
+  (`route101.py` repart de la version d'origine du JSON) ; panneau « Route 101 » et un gamin aux places d'Émeraude.
+- [ ] Non vérifié : entrer dans les maisons et le labo (portes vers les intérieurs de Pavonnay), sauts de rebords,
+  aspect de jour. Le nom affiché en entrant sur la route est encore « Route 19 ».
 
-## Prochaine étape : Route 101
+Astuce de script : `VMJumpIf CMP_STACK, X` saute quand la comparaison est **fausse** (voir le choix du starter).
+Position du joueur en RAM (savestates de test) : `0x0223E4E0` (x) et `0x0223E4E4` (z), en cases, u16.
 
-1. Sortie nord de Bourg-en-Vol : le chemin existe déjà dans la grille (colonnes 16-17), il mène au chunk
-   `overworld_2_map01_21` (Route 19 de Noir 2). Y générer la Route 101 (`Route101/map.bin` de pokeemerald) avec le même
-   principe que `littleroot.py`, ou réutiliser une route de Noir 2 en attendant.
-2. Rencontres sauvages : `res/field/encounters/` (zone de la route) avec les Pokémon de `wild_encounters.json` d'Émeraude
-   (Zigzaton, Medhyèna, Chenipotte…) ; vérifier qu'un combat se lance dans l'herbe haute (tile type herbe à poser
-   dans le CSV de collision).
-3. Portes : vérifier l'entrée des 3 bâtiments, puis décider quoi faire des intérieurs (ceux de Pavonnay en attendant).
-4. Remplacer les scènes neutralisées par l'intro de Hoenn (camion, Maman, labo de Birch) quand le reste tient.
-5. **Risque principal** : les tuiles d'herbe et les rencontres (types de tile du CSV) ; si ça bloque, présenter les
-   options à Shaïn.
+## Prochaine étape : Rosyères et finitions de la Route 101
+
+1. Nom de lieu : afficher « Route 101 » et « Bourg-en-Vol » au lieu de « Route 19 » / « Pavonnay » (textes des
+   noms de lieux, pas encore trouvés dans `res/text`).
+2. Portes de Bourg-en-Vol : vérifier l'entrée des 3 bâtiments (intérieurs de Pavonnay en attendant).
+3. Rosyères (`OldaleTown`) au nord de la Route 101 : chunk `overworld_2_map01_20` (vide dans la matrice
+   `res/field/matrices/overworld.json`, à créer avec un `template`, voir `map_model.schema.json`) ou réutiliser un
+   chunk existant ; ouvrir le haut de la Route 101 (colonnes 8-11 de la route).
+4. Scène du Prof. Seko poursuivi par un Zigzaton, puis l'intro de Hoenn (camion, Maman, labo).
 
 ## Démarrer une session (espace de travail vierge)
 

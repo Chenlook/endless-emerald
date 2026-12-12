@@ -63,12 +63,9 @@ def build_grid(layout):
             metatile = value & 0x3ff
             kinds[TOWN_X + x, TOWN_Z + z] = ("tree" if metatile in TREES else
                                              "flower" if metatile in FLOWERS else "grass")
-    # The way north, to the chunk above (Route 19 for now): up from the town's exit, then west to the route's path
+    # The way north, to Route 101 in the chunk above (route101.py), straight up from the town's exit
     for z in range(0, TOWN_Z):
         for x in (TOWN_X + 10, TOWN_X + 11):
-            kinds[x, z] = "grass"
-    for z in (0, 1):
-        for x in range(8, TOWN_X + 12):
             kinds[x, z] = "grass"
     blocked = {key for key, kind in kinds.items() if kind == "tree"}
     props = []
@@ -174,7 +171,7 @@ def original_materials():
     return materials
 
 
-def write_glb(path, name, mesh, props, materials):
+def write_glb(path, name, mesh, props, materials, textures=TEXTURES):
     names = sorted(mesh.groups)
     doc = {"asset": {"version": "2.0", "generator": "Endless Emerald littleroot.py"},
            "extensionsUsed": ["KHR_materials_unlit"], "scene": 0,
@@ -210,7 +207,7 @@ def write_glb(path, name, mesh, props, materials):
         material["pbrMetallicRoughness"]["baseColorTexture"] = {"index": index}
         doc["materials"].append(material)
         doc["textures"].append({"source": index, "sampler": 0})
-        doc["images"].append({"uri": TEXTURES + image})
+        doc["images"].append({"uri": textures + image})
         positions, uvs, normals = [], [], []
         for a, b, c, normal in mesh.groups[material_name]:
             for position, uv in (a, b, c):
