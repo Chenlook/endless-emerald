@@ -49,6 +49,10 @@ python3 configure.py
 ninja build/pokeblack2_us.nds                              # ~5 min la première fois
 ```
 
+Source des données de Hoenn (maps, hauteurs, PNJ, dialogues, dresseurs, rencontres), à cloner à côté, jamais
+compilée ni copiée dans ce repo : `git clone --depth 1 https://github.com/pret/pokeemerald ../pokeemerald`. Plus tard,
+pour les données des Pokémon et attaques des Gen 4 à 9 : `https://github.com/rh-hideout/pokeemerald-expansion`.
+
 Le ninja complet (`ninja` seul) échoue volontairement : il vérifie que le jeu est identique à l'original, ce qui
 n'est plus le cas. Toujours viser `build/pokeblack2_us.nds`. La ROM FR ne sert qu'à refaire la traduction.
 
