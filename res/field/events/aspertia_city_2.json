@@ -101,7 +101,11 @@
             "flag": "EVENT_FLAG_ASPERTIA_CITY_2_HIDE_MOM_WELCOME",
             "script": "AspertiaCity2_Npc_MomWelcome",
             "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
@@ -120,7 +124,11 @@
             "flag": "EVENT_FLAG_ASPERTIA_CITY_2_HIDE_BIANCA_VISIT",
             "script": "AspertiaCity2_Npc_BiancaVisit",
             "direction": "DIR_LEFT",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
@@ -139,7 +147,11 @@
             "flag": "EVENT_FLAG_ASPERTIA_CITY_2_HIDE_TROPHY_1",
             "script": "AspertiaCity2_Npc_TrophyOne",
             "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
@@ -158,7 +170,11 @@
             "flag": "EVENT_FLAG_ASPERTIA_CITY_2_HIDE_TROPHY_2",
             "script": "AspertiaCity2_Npc_TrophyTwo",
             "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
@@ -177,7 +193,11 @@
             "flag": "EVENT_FLAG_ASPERTIA_CITY_2_HIDE_TROPHY_3",
             "script": "AspertiaCity2_Npc_TrophyThree",
             "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
@@ -196,7 +216,11 @@
             "flag": "EVENT_FLAG_ASPERTIA_CITY_2_HIDE_NATIONAL_DEX_AWARD_PASSERBY",
             "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
@@ -215,7 +239,11 @@
             "flag": "EVENT_FLAG_ASPERTIA_CITY_2_HIDE_UNOVA_DEX_AWARD_PASSERBY",
             "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
@@ -250,8 +278,8 @@
             "value": 0,
             "type": 0,
             "grid": {
-                "x": 10,
-                "z": 8,
+                "x": 0,
+                "z": 0,
                 "width": 1,
                 "height": 1,
                 "y": 0
@@ -264,8 +292,8 @@
             "value": 2,
             "type": 0,
             "grid": {
-                "x": 10,
-                "z": 8,
+                "x": 0,
+                "z": 0,
                 "width": 1,
                 "height": 1,
                 "y": 0

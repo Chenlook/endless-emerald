@@ -70,12 +70,27 @@ termine en mettant à jour « État actuel » et « Prochaine étape ».
 Astuce de script : `VMJumpIf CMP_STACK, X` saute quand la comparaison est **fausse** (voir le choix du starter).
 Position du joueur en RAM (savestates de test) : `0x0223E4E0` (x) et `0x0223E4E4` (z), en cases, u16.
 
-## Prochaine étape : scène du Prof. Seko et intro de Hoenn
+## Prochaine étape : refaire le début d'Émeraude fidèlement, avec des assets adaptés de la GBA
 
-1. Scène du Prof. Seko poursuivi par un Zigzaton sur la Route 101 (aujourd'hui, le joueur prend le sac librement).
-2. Intro de Hoenn : camion, Maman, labo ; remplacer le démarrage dans la maison de Pavonnay.
-3. Intérieurs de Hoenn (maisons, Centre Pokémon, labo) à la place de ceux de Pavonnay/Floccesy.
-4. Route 102 (à l'ouest de Rosyères) puis Pétalia.
+Retours de Shaïn après le test de v0.01 (à respecter) :
+
+- Le but est de **recréer le début de Pokémon Émeraude** et d'imiter fidèlement : camion, maison, Maman, Rosyères,
+  laboratoire du Prof. Seko (un vrai laboratoire, pas une simple maison), le sac du Prof. Seko comme dans Émeraude
+  (Seko poursuivi par un Zigzaton, le joueur choisit le Pokémon avec la scène et l'histoire), avec l'histoire.
+- **Retirer l'intro de Noir 2** (discours de la Prof. Junie, nom, sexe, scène d'Aurea : environ 9 000 images, trop long
+  pour tester). Elle est dans le code C du jeu (overlay), pas dans les scripts de `res/field/scripts` : à raccourcir
+  ou remplacer par une intro d'Émeraude (camion, choix du sexe et du nom). Les PNJ de Noir 2 n'ont plus lieu d'être,
+  le Prof. Seko remplace la Prof. Junie.
+- **Assets** : ceux de Noir 2 réutilisés (maisons, arbres, sprites) ne ressemblent pas à Émeraude. Il faut recréer des
+  assets 3D à partir des tiles et sprites GBA de pokeemerald, dans le style DS (sprites du joueur et des PNJ,
+  maisons, arbres, labo, Centre Pokémon). Les textes et dialogues restent en français (mêmes ID que Noir 2).
+- Bugs de texture au sol à corriger (chemins, jointures entre chunks), maisons et arbres plus fidèles.
+- Plus tard : intérieurs de Hoenn (maisons, Centre Pokémon, labo) à la place de ceux de Pavonnay/Floccesy, Route 102,
+  Pétalia.
+
+Convention de version de la ROM : `EndlessEmerald_vX.XX` (v0.01 = Rosyères, premier test de Shaïn ; v0.02 = correctif du
+plantage dans la maison). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
+le numéro suivant.
 
 ## Démarrer une session (espace de travail vierge)
 
