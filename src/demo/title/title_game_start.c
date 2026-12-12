@@ -250,7 +250,7 @@ static BOOL NewGame_Init(GameProc *proc, u32 *state, void *param, void *data) {
     work->preloadedSeqs = GFL_SoundBGMStack_Preload(seqs, nameEntryCount + introCount);
 
     // The intro's Pokémon
-    pokemonVoice = PokemonVoice_Load(SPECIES_CINCCINO, 0, 64, 0, 0, 0, 0, 0);
+    pokemonVoice = PokemonVoice_Load(SPECIES_LOTAD, 0, 64, 0, 0, 0, 0, 0);
     work->pokemonVoice = pokemonVoice;
     work->introParam.playerInfo = work->newPlayerInfo;
     work->introParam.config = work->newConfig;
@@ -271,6 +271,17 @@ static BOOL NewGame_Main(GameProc *proc, u32 *state, void *param, void *data) {
     procResult = GFL_ProcManagerUpdate(work->procManager);
     switch (*state) {
     case NEW_GAME_INTRO:
+        // Endless Emerald: holding R while starting a new game skips the intro (a boy named after GameStart_Text_Hugh),
+        // for quick tests
+        if (GCTX_HIDGetHeldKeys() & PAD_BUTTON_R) {
+            messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_GAME_START, HEAPID_USER);
+            name = GFL_MessageDataLoadStringBufferNew(messageData, 25);
+            NewGame_SetUpPlayer(work->newPlayerInfo, name, 0);
+            GFL_StringBufFree(name);
+            GFL_MessageDataFree(messageData);
+            *state = NEW_GAME_END;
+            break;
+        }
         QueueGameProc(work->procManager, OVERLAY_ID(294), &INTRO_PROC_FUNCTIONS, &work->introParam);
         *state = NEW_GAME_WAIT_INTRO;
         break;
@@ -307,6 +318,9 @@ static BOOL NewGame_Main(GameProc *proc, u32 *state, void *param, void *data) {
     case NEW_GAME_AFTER_PLAYER_NAMED:
         if (work->introParam.result == INTRO_RESULT_ENTER_RIVAL_NAME) {
             *state = NEW_GAME_RIVAL_NAME_ENTRY;
+        } else if (work->introParam.result == INTRO_RESULT_DONE) {
+            // Endless Emerald: the intro of Emerald names no rival
+            *state = NEW_GAME_END;
         } else {
             *state = NEW_GAME_NAME_ENTRY;
         }

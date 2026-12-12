@@ -23,7 +23,7 @@ static const IntroCommandEntry sScriptStart[] = {
 
 static const IntroCommandEntry sScriptGreeting[] = {
     { INTRO_COMMAND_ADD_SPRITE, { INTRO_SPRITE_PROFESSOR, SPECIES_NONE, 0, FX32_CONST(5.628) }, TRUE },
-    { INTRO_COMMAND_ADD_SPRITE, { INTRO_SPRITE_POKEMON, SPECIES_CINCCINO, FX32_CONST(-5), FX32_CONST(-0.5) }, TRUE },
+    { INTRO_COMMAND_ADD_SPRITE, { INTRO_SPRITE_POKEMON, SPECIES_LOTAD, FX32_CONST(-5), FX32_CONST(-0.5) }, TRUE },
     { INTRO_COMMAND_SET_SPRITE_VISIBLE, { INTRO_SPRITE_POKEMON, FALSE } },
     { INTRO_COMMAND_SAVE_START },
     { INTRO_COMMAND_CLEAR_MESSAGE },
@@ -54,7 +54,7 @@ static const IntroCommandEntry sScriptPokemon[] = {
     { INTRO_COMMAND_SET_SPRITE_VISIBLE, { INTRO_SPRITE_POKEMON, TRUE }, TRUE },
     { INTRO_COMMAND_PARTICLES, { FX32_CONST(-0.4), FX32_CONST(0.5) }, TRUE },
     { INTRO_COMMAND_FADE, { FADE_ENGINE_A_BLACK | FADE_ENGINE_B_BLACK, -16, 0, 6 } },
-    { INTRO_COMMAND_POKEMON_APPEAR, { SPECIES_CINCCINO } },
+    { INTRO_COMMAND_POKEMON_APPEAR, { SPECIES_LOTAD } },
     // That's right! This world is widely inhabited by mysterious creatures called Pokémon!
     { INTRO_COMMAND_TALK, { GameStart_Text_ThatsRightWorldWidely, INTRO_SPRITE_PROFESSOR, TRUE } },
     // Pokémon have mysterious powers. They come in many shapes and live in many different places. We humans live
@@ -118,7 +118,8 @@ static const IntroCommandEntry sScriptPlayerNamed[] = {
     { INTRO_COMMAND_WAIT, { 1 } },
     // YES / NO
     { INTRO_COMMAND_YES_NUMBER, { GameStart_Text_Yes, GameStart_Text_No, TRUE } },
-    { INTRO_COMMAND_GOTO, { INTRO_SCRIPT_ASK_RIVAL_NAME } },
+    // Endless Emerald: Emerald's intro names no rival
+    { INTRO_COMMAND_GOTO, { INTRO_SCRIPT_FAREWELL } },
     { INTRO_COMMAND_GOTO, { INTRO_SCRIPT_RENAME_PLAYER } },
 };
 
@@ -173,9 +174,6 @@ static const IntroCommandEntry sScriptRenameRival[] = {
 
 static const IntroCommandEntry sScriptFarewell[] = {
     { INTRO_COMMAND_SET_RESULT, { INTRO_RESULT_DONE } },
-    { INTRO_COMMAND_OBJ_FADE_OUT },
-    { INTRO_COMMAND_CLOSE_BAND },
-    { INTRO_COMMAND_FADE_SPRITE, { INTRO_SPRITE_PROFESSOR, TRUE } },
     { INTRO_COMMAND_SAVE_NOP },
     { INTRO_COMMAND_SAVE_WAIT },
     { INTRO_COMMAND_SET_WORD, { INTRO_WORD_PLAYER_NAME, 0 }, TRUE },

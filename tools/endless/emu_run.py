@@ -8,6 +8,8 @@ Commands, separated by ';':
     wait N             run N frames              shot NAME     save NAME.png (both screens)
     press KEY [N] [G]  press KEY N times (default 1), G frames apart (default 30)
     hold KEY N         hold KEY for N frames
+    keydown KEY        keep KEY held until keyup KEY (to press another key meanwhile)
+    peek ADDR          print the u16 at ADDR (hex)
 KEY is one of a b x y l r start select up down left right.
 """
 import sys
@@ -51,6 +53,12 @@ def main():
             emu.input.keypad_add_key(keymask(KEYS[args[0]]))
             run(int(args[1]))
             emu.input.keypad_rm_key(keymask(KEYS[args[0]]))
+        elif word == "keydown":
+            emu.input.keypad_add_key(keymask(KEYS[args[0]]))
+        elif word == "keyup":
+            emu.input.keypad_rm_key(keymask(KEYS[args[0]]))
+        elif word == "peek":
+            print(args[0], hex(emu.memory.unsigned.read_short(int(args[0], 16))))
         else:
             raise SystemExit(f"unknown command: {command}")
 

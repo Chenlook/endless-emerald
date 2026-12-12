@@ -999,7 +999,12 @@ def main():
     # needs a backup suffix after -i, which GNU sed also takes
     n.rule("rom_config", "$dsd rom config --elf $in --config $config && sed -i.bak "
            "'s|^files_dir: .*|files_dir: ../files|' $out && rm $out.bak", "Configuring ROM for $config")
-    n.rule("rom_build", "$dsd rom build --config $in --rom $out", "Building $out")
+    # Endless Emerald: once the overlays change, ARM9 main's overlay digests and compressed size change, and with them
+    # the secure area, whose DSi digests need the Blowfish key of the ARM7 BIOS. tools/endless/arm7_key.py writes
+    # orig/arm7_key.bin, a stand-in BIOS holding only that key
+    arm7_key = Path("orig/arm7_key.bin")
+    bios_flag = f" --arm7-bios {arm7_key}" if arm7_key.exists() else ""
+    n.rule("rom_build", f"$dsd rom build --config $in --rom $out{bios_flag}", "Building $out")
     n.rule("check_modules", "$dsd check modules --config-path $config --fail && touch $out", "Checking modules")
     n.rule("sha1", "sha1sum --quiet -c $in && touch $out", "Checking $rom")
     # The context stays UTF-8, for decomp.me

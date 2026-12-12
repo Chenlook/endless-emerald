@@ -65,6 +65,17 @@ termine en mettant à jour « État actuel » et « Prochaine étape ».
 - [x] Sans Pokémon, les hautes herbes de la Route 101 sont fermées : deux déclencheurs
   (`Route19_Trigger_NeedPokemon*`, générés par `route101.py`) renvoient le joueur tant qu'il n'a pas pris le starter.
 - [x] Workflow GitHub « Build » hérité du décomp supprimé (il échouait toujours : ROM privées, SHA1 d'origine).
+- [x] Intro de Noir 2 remplacée par celle d'Émeraude (v0.03) : discours du Prof. Seko (textes de
+  `res/text/system/game_start.txt`, mêmes ID), Nénupiot à la place de Pashmilla, choix garçon/fille, nom, pas de nom
+  de rival (`src/demo/intro/intro_script.c`, `NewGame_Main` de `src/demo/title/title_game_start.c`). Plus de bannière
+  de saison ni de survol d'Unys (`EventGameOpening_Callback`). Il reste les visuels de Noir 2 (sprite de Keteleeria,
+  modèles de Matis/Mei) à remplacer par Seko, Brice et Flora.
+- [x] **Raccourci de dev** : tenir **R** en validant « Nouvelle partie » saute toute l'intro (garçon nommé « Brice »)
+  et arrive dans la maison en ~8 s.
+- [x] La partie démarre directement dans la maison du joueur (`EventFieldFirst_Create` dans
+  `src/field/event/event_map_change.c`, case (5, 8) de `ZONE_ASPERTIA_CITY_2`) ; les scripts d'ouverture de Pavonnay
+  ne tournent plus. Avant (v0.02), la maison était chargée par un script pendant l'ouverture et ses objets
+  (figurine, maquette...) ne répondaient pas ou plantaient jusqu'à la première porte.
 - [ ] Non vérifié : sauts de rebords, aspect de jour, intérieurs de Rosyères (ceux de Floccesy en attendant).
 
 Astuce de script : `VMJumpIf CMP_STACK, X` saute quand la comparaison est **fausse** (voir le choix du starter).
@@ -101,6 +112,7 @@ Enhanced)`), la ROM Noir 2 FR et `mwccarm.zip`. Puis :
 git clone https://github.com/Chenlook/endless-emerald && cd endless-emerald
 mkdir -p orig && cp "<ROM US>.nds" orig/baserom_b2_us.nds   # SHA1 e51e6dfb8678a3d19dcd2a10691b96a569ca0abb
 unzip -q mwccarm.zip -d tools/                             # decomp.aetias.com est bloqué dans le sandbox
+python3 tools/endless/arm7_key.py                          # clé de la zone sécurisée (voir plus bas)
 python3 configure.py
 ninja build/pokeblack2_us.nds                              # ~5 min la première fois
 ```
@@ -108,6 +120,13 @@ ninja build/pokeblack2_us.nds                              # ~5 min la première
 Source des données de Hoenn (maps, hauteurs, PNJ, dialogues, dresseurs, rencontres), à cloner à côté, jamais
 compilée ni copiée dans ce repo : `git clone --depth 1 https://github.com/pret/pokeemerald ../pokeemerald`. Plus tard,
 pour les données des Pokémon et attaques des Gen 4 à 9 : `https://github.com/rh-hideout/pokeemerald-expansion`.
+
+Dès qu'un overlay change, ARM9 main change (il contient leurs empreintes) et dsd doit rechiffrer la zone sécurisée :
+lancer une fois `python3 tools/endless/arm7_key.py` (écrit `orig/arm7_key.bin`, la clé Blowfish prise dans les sources
+de DeSmuME) puis `python3 configure.py`. Pour les tests en émulateur, refaire les savestates après chaque build qui
+touche au code : un savestate d'un ancien build garde les anciennes empreintes en RAM et le jeu s'arrête au chargement
+du prochain overlay (écran noir, PC dans `FS_StartOverlay`). `emu_run.py` a `keydown`/`keyup` (tenir R + A) et `peek`.
+Position du joueur en RAM (cases, u16) : x en `0x02143C4E`.
 
 Le ninja complet (`ninja` seul) échoue volontairement : il vérifie que le jeu est identique à l'original, ce qui
 n'est plus le cas. Toujours viser `build/pokeblack2_us.nds`. La ROM FR ne sert qu'à refaire la traduction.

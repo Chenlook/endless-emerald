@@ -205,9 +205,8 @@ GameEventReturnCode EventGameOpening_Callback(GameEvent *event, u32 *state, void
     case OPENING_SET_SEASON:
         realSeason = Season_GetRealTime();
         Season_Set(gameData, realSeason);
-        season = GameData_GetSeason(gameData);
-        GameEvent_ChainNext(event, EventSeasonBanner_CreateStandalone(gsys, season, season));
-        (*state)++;
+        // Endless Emerald: no season banner and no flight over Unova (the 3D demo), the game starts at once
+        *state = OPENING_START_FIELD;
         break;
     case OPENING_PLAY_DEMO:
         GameEvent_ChainNext(event, Event3DDemo_Create(gsys, event, 5, 0, 1));
@@ -274,8 +273,8 @@ GameEventReturnCode EventFieldFirst_Callback(GameEvent *event, u32 *state, void 
         (*state)++;
         break;
     case FIRST_RUN_OPEN_SCRIPT:
-        SetActorFlag(FieldPlayer_GetActor(Field_GetPlayer(GSYS_GetField(gsys))), 4);
-        EventScriptCall_Start(event, 0x1d, NULL, 0, HEAPID_USER);
+        // Endless Emerald: Aspertia's opening scripts (its zone scripts 29 and 30, which hid the player and walked them
+        // home) don't run; the game starts in the house
         (*state)++;
         break;
     case FIRST_FADE_IN:
@@ -284,7 +283,6 @@ GameEventReturnCode EventFieldFirst_Callback(GameEvent *event, u32 *state, void 
         (*state)++;
         break;
     case FIRST_RUN_POST_FADE_SCRIPT:
-        EventScriptCall_Start(event, 0x1e, NULL, 0, HEAPID_USER);
         (*state)++;
         break;
     case FIRST_DONE:
@@ -300,6 +298,10 @@ GameEvent *EventFieldFirst_Create(GameSystem *gsys, GameSystemProcData *procData
     work->gsys = gsys;
     work->gameData = GSYS_GetGameData(gsys);
     LoadAspertiaCitySpawnInfo(&work->spawn);
+    // Endless Emerald: the new game starts inside the player's house in Littleroot, facing down, a step above the door.
+    // Entering it through a script's map change after the fade in left its talks and triggers off until the next door
+    CreateZoneChangeData(&work->spawn, ZONE_ASPERTIA_CITY_2, WARP_DIRECTION_DOWN, FX32_CONST(5 * 16 + 8), 0,
+                         FX32_CONST(8 * 16 + 8));
 
     GFL_OvlLoad(OVERLAY_NEW_GAME);
     InitDreamRadarFlagSave(GSYS_GetGameData(gsys), HEAPID_USER);
