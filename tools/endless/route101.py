@@ -247,6 +247,19 @@ def move_events(kinds):
             x, z = world((7, 14))
             npc.update({"model": "OBJ_CODE_ITEM_BALL", "movement": "MOVE_CODE_NONE", "direction": "DIR_DOWN",
                         "script": "Route19_Npc_BirchsBag", "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_19_WATER_STONE"})
+        elif npc["id"] == 1:
+            # Alder becomes Professor Birch, chased by a Zigzagoon at Emerald's place (Route19_Trigger_BirchRescue)
+            # Emerald's (9, 13) is on Route 101's ledge here; the chase runs on the ring (8-10, 14-16) of the grass
+            # below it instead
+            x, z = world((8, 14))
+            npc.update({"model": "OBJ_CODE_CEDRIC_JUNIPER", "movement": "MOVE_CODE_NONE", "direction": "DIR_DOWN",
+                        "script": "Route19_Npc_BirchRescue"})
+        elif npc["id"] == 5:
+            # Bianca becomes the Zigzagoon, a step behind Birch on the ring they run around. Black 2 has no Zigzagoon
+            # walking sprite: Lillipup (OBJ_CODE_306) stands in until Hoenn sprites are drawn
+            x, z = world((8, 15))
+            npc.update({"model": "OBJ_CODE_306", "movement": "MOVE_CODE_NONE", "direction": "DIR_UP",
+                        "script": "Route19_Npc_BirchRescue"})
         elif mine(npc["grid"]["x"]):
             x, z = next(hidden)
         else:
@@ -258,6 +271,15 @@ def move_events(kinds):
             trigger["grid"].update({"x": x, "z": z, "y": 16, "width": 1, "height": 1})
     # Until the player has a Pokémon, the clearing of the south entrance (where Birch's bag stands) is closed on its
     # west and north sides, toward the tall grass (Route19_Trigger_NeedPokemon* in route_19.s)
+    # Emerald's rescue: entering the route from Littleroot starts Birch's call for help, and until the player has
+    # a Pokémon the way back south turns them around (Route19_Trigger_BirchRescue and _DontLeaveSouth). Their state is
+    # EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE (Route 19's story, whose own triggers are in the hidden forest): 0 before
+    # the rescue, 10 while Birch waits for help, 11 once he is saved
+    for script, (x, z), value in (("Route19_Trigger_BirchRescue", (10, 19), 0),
+                                  ("Route19_Trigger_DontLeaveSouth", (10, 18), 10)):
+        x, z = world((x, z))
+        events["triggers"].append({"script": script, "var": "EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE", "value": value,
+                                   "type": 0, "grid": {"x": x, "z": z, "width": 2, "height": 1, "y": 16}, "unk14": 0})
     for script, (x, z), (width, height) in (("Route19_Trigger_NeedPokemonWest", (5, 14), (1, 4)),
                                             ("Route19_Trigger_NeedPokemonNorth", (4, 13), (4, 1))):
         x, z = world((x, z))

@@ -13,6 +13,9 @@
     ScriptEntry Route19_Npc_YoungsterSurf
     ScriptEntry Route19_Trigger_NeedPokemonWest
     ScriptEntry Route19_Trigger_NeedPokemonNorth
+    ScriptEntry Route19_Npc_BirchRescue
+    ScriptEntry Route19_Trigger_BirchRescue
+    ScriptEntry Route19_Trigger_DontLeaveSouth
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -489,6 +492,83 @@ Route19_BirchsBag_Take:
     FlagSet 0x8010
     ActorDelete 0x8011
     WorkSetConst 0x8025, 0
+    // Endless Emerald: Emerald's rescue goes on with the battle against the Zigzagoon, Birch's thanks and his lab
+    CallWildBattle SPECIES_ZIGZAGOON, 2, 1
+    WildBattleIsVictory 0x8010
+    VMStackPush 0x8010
+    VMStackPushConst 1
+    VMStackCmp CMP_EQ
+    VMJumpIf CMP_STACK, Route19_BirchsBag_Lost
+    FlagSet EVENT_FLAG_ROUTE_19_HIDE_BIANCA_CAPTURE_SCENE
+    ActorDelete 5
+    CallWildBattleEnd
+    ActorCommandExec 1, Route19_Movement_BirchToPlayer
+    ActorCommandWait
+    ActorMessage MSGFILE_SCRIPT, Route19_Text_BirchYouSavedMe, 1, 0, 0
+    MessageWindowCloseAll
+    FlagSet EVENT_FLAG_ROUTE_19_HIDE_ALDER_PASSERBY
+    WorkSetConst EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE, 11
+    WorkSetConst EVENT_WORK_LOCAL_10, 1
+    FadeOutBlack
+    RTReserveScript SCRIPT_ID(NuvemaTownLab_Event_BirchThanks)
+    FadeWait
+    MapChangeCore ZONE_NUVEMA_TOWN_LAB, 4, 0, 7, 0
+    FinishAllEvents
+    ActorsUnpauseAll
+    VMHalt
+
+Route19_BirchsBag_Lost:
+    CallWildLose
+    FinishAllEvents
+    ActorsUnpauseAll
+    VMHalt
+
+// Endless Emerald: Emerald's rescue on Route 101. Entering the route from Littleroot, the player hears Birch, who runs
+// around the grass with a Zigzagoon at his heels, then asks for the Poké Ball in his bag
+Route19_Trigger_BirchRescue:
+    ActorsPauseAll
+    BGMPlay SEQ_BGM_E_DOCTOR
+    SEPlay SEQ_SE_MESSAGE
+    SystemMessage Route19_Text_BirchHelpMe, 1
+    MessageWaitAdvance
+    SystemMessageClose
+    ActorCommandExec 255, Route19_Movement_RescueEnter_Player
+    ActorCommandExec 1, Route19_Movement_RescueRing_Birch
+    ActorCommandExec 5, Route19_Movement_RescueRing_Zigzagoon
+    ActorCommandWait
+    ActorCommandExec 1, Route19_Movement_RescueRing_Birch
+    ActorCommandExec 5, Route19_Movement_RescueRing_Zigzagoon
+    ActorCommandWait
+    ActorCommandExec 1, Route19_Movement_FaceDown
+    ActorCommandExec 5, Route19_Movement_FaceUp
+    ActorCommandWait
+    ActorMessage MSGFILE_SCRIPT, Route19_Text_BirchPleaseHelp, 1, 0, 0
+    MessageWindowCloseAll
+    WorkSetConst EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE, 10
+    FinishAllEvents
+    ActorsUnpauseAll
+    VMHalt
+
+Route19_Trigger_DontLeaveSouth:
+    ActorsPauseAll
+    VMCall Route19_DontLeave_Message
+    ActorCommandExec 255, Route19_Movement_FaceUpStep
+    ActorCommandWait
+    FinishAllEvents
+    ActorsUnpauseAll
+    VMHalt
+
+Route19_DontLeave_Message:
+    SEPlay SEQ_SE_MESSAGE
+    ActorMessage MSGFILE_SCRIPT, Route19_Text_BirchDontLeaveMe, 1, 0, 0
+    MessageWindowCloseAll
+    VMReturn
+
+Route19_Npc_BirchRescue:
+    ActorsPauseAll
+    SEPlay SEQ_SE_MESSAGE
+    ActorMessage MSGFILE_SCRIPT, Route19_Text_BirchPleaseHelp, 1, 0, 0
+    MessageWindowCloseAll
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -627,6 +707,14 @@ Route19_NeedPokemon_Has:
 
 Route19_NeedPokemon_Message:
     ActorsPauseAll
+    VMStackPush EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE
+    VMStackPushConst 10
+    VMStackCmp CMP_EQ
+    VMJumpIf CMP_STACK, Route19_NeedPokemon_Grass
+    VMCall Route19_DontLeave_Message
+    VMReturn
+
+Route19_NeedPokemon_Grass:
     SEPlay SEQ_SE_MESSAGE
     SystemMessage Route19_Text_NeedPokemon, 1
     MessageWaitAdvance
@@ -639,4 +727,42 @@ Route19_Movement_NeedPokemon_Right:
 
 Route19_Movement_NeedPokemon_Down:
     Move MOVEMENT_WALK_DOWN_8F, 1
+    MoveEnd
+
+    .balign 4, 0
+
+Route19_Movement_RescueEnter_Player:
+    Move MOVEMENT_WALK_UP_8F, 2
+    MoveEnd
+
+Route19_Movement_RescueRing_Birch:
+    Move MOVEMENT_WALK_RIGHT_4F, 2
+    Move MOVEMENT_WALK_DOWN_4F, 2
+    Move MOVEMENT_WALK_LEFT_4F, 2
+    Move MOVEMENT_WALK_UP_4F, 2
+    MoveEnd
+
+Route19_Movement_RescueRing_Zigzagoon:
+    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_WALK_UP_4F, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 2
+    Move MOVEMENT_WALK_DOWN_4F, 2
+    Move MOVEMENT_WALK_LEFT_4F, 2
+    Move MOVEMENT_WALK_UP_4F, 1
+    MoveEnd
+
+Route19_Movement_FaceDown:
+    Move MOVEMENT_FACE_DOWN, 1
+    MoveEnd
+
+Route19_Movement_FaceUp:
+    Move MOVEMENT_FACE_UP, 1
+    MoveEnd
+
+Route19_Movement_FaceUpStep:
+    Move MOVEMENT_WALK_UP_8F, 1
+    MoveEnd
+
+Route19_Movement_BirchToPlayer:
+    Move MOVEMENT_FACE_LEFT, 1
     MoveEnd

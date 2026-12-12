@@ -10,12 +10,16 @@ Commands, separated by ';':
     hold KEY N         hold KEY for N frames
     keydown KEY        keep KEY held until keyup KEY (to press another key meanwhile)
     peek ADDR          print the u16 at ADDR (hex)
+    pos                print the player's tile
+    goto X Z           walk toward tile (X, Z), x first then z, until there or blocked
 KEY is one of a b x y l r start select up down left right.
 """
 import sys
 
 from desmume.controls import Keys, keymask
 from desmume.emulator import DeSmuME
+
+PLAYER_X, PLAYER_Z = 0x02143C66, 0x02143C6E  # the player's tile, u16
 
 KEYS = {"a": Keys.KEY_A, "b": Keys.KEY_B, "x": Keys.KEY_X, "y": Keys.KEY_Y, "l": Keys.KEY_L, "r": Keys.KEY_R,
         "start": Keys.KEY_START, "select": Keys.KEY_SELECT, "up": Keys.KEY_UP, "down": Keys.KEY_DOWN,
@@ -57,6 +61,28 @@ def main():
             emu.input.keypad_add_key(keymask(KEYS[args[0]]))
         elif word == "keyup":
             emu.input.keypad_rm_key(keymask(KEYS[args[0]]))
+        elif word == "goto":
+            # Walks step by step toward the tile (x, z), the x axis first, then z; stops when blocked
+            target = int(args[0]), int(args[1])
+            for _ in range(200):
+                x, z = emu.memory.unsigned.read_short(PLAYER_X), emu.memory.unsigned.read_short(PLAYER_Z)
+                if (x, z) == target:
+                    break
+                if x != target[0]:
+                    key = "right" if target[0] > x else "left"
+                else:
+                    key = "down" if target[1] > z else "up"
+                emu.input.keypad_add_key(keymask(KEYS[key]))
+                run(16)
+                emu.input.keypad_rm_key(keymask(KEYS[key]))
+                run(4)
+                if (emu.memory.unsigned.read_short(PLAYER_X), emu.memory.unsigned.read_short(PLAYER_Z)) == (x, z):
+                    run(12)
+                    if (emu.memory.unsigned.read_short(PLAYER_X), emu.memory.unsigned.read_short(PLAYER_Z)) == (x, z):
+                        break
+            print("at", emu.memory.unsigned.read_short(PLAYER_X), emu.memory.unsigned.read_short(PLAYER_Z))
+        elif word == "pos":
+            print("at", emu.memory.unsigned.read_short(PLAYER_X), emu.memory.unsigned.read_short(PLAYER_Z))
         elif word == "peek":
             print(args[0], hex(emu.memory.unsigned.read_short(int(args[0], 16))))
         else:

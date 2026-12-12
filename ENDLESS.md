@@ -76,6 +76,18 @@ termine en mettant à jour « État actuel » et « Prochaine étape ».
   `src/field/event/event_map_change.c`, case (5, 8) de `ZONE_ASPERTIA_CITY_2`) ; les scripts d'ouverture de Pavonnay
   ne tournent plus. Avant (v0.02), la maison était chargée par un script pendant l'ouverture et ses objets
   (figurine, maquette...) ne répondaient pas ou plantaient jusqu'à la première porte.
+- [x] Scène du Zigzaton d'Émeraude sur la Route 101 (v0.04), vérifiée en jeu de bout en bout : en entrant sur la
+  route depuis Bourg-en-Vol (déclencheur `Route19_Trigger_BirchRescue`), « À-à l'aide ! », Seko et le Zigzaton
+  tournent dans l'herbe, Seko demande la Poké Ball de son sac ; tant que c'est en cours, revenir au sud ou aller vers
+  les hautes herbes donne « Ne me laisse pas comme ça ! ». Le sac : choix du starter, combat contre Zigzaton niv. 2
+  (`CallWildBattle`), remerciements, fondu et arrivée au labo (`RTReserveScript` + `MapChangeCore`), où Seko
+  explique qu'on est l'enfant de Norman, laisse le Pokémon et parle de Flora/Brice sur la Route 103. État dans
+  `EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE` (0 avant, 10 pendant, 11 après ; les déclencheurs d'origine de la Route 19
+  sont dans la forêt cachée). Seko = PNJ de l'ancien Alder (modèle de Cédric Keteleeria), Zigzaton = PNJ de l'ancienne
+  Bianca (Ponchiot `OBJ_CODE_306` en attendant un sprite ; un modèle doit être dans le cache PNJ de la zone,
+  `res/field/actors/npc_caches/route_19.json`, sinon il est invisible).
+- [x] Le labo de Bourg-en-Vol est maintenant le vrai labo de Keteleeria (`ZONE_NUVEMA_TOWN_LAB`) : Seko (modèle de
+  Cédric), son assistant, les Pokémon d'Unys cachés ; sa sortie ramène à la porte du labo de Bourg-en-Vol.
 - [ ] Non vérifié : sauts de rebords, aspect de jour, intérieurs de Rosyères (ceux de Floccesy en attendant).
 
 Astuce de script : `VMJumpIf CMP_STACK, X` saute quand la comparaison est **fausse** (voir le choix du starter).

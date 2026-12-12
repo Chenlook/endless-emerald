@@ -55,13 +55,17 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_CEDRIC_JUNIPER",
+            "model": "OBJ_CODE_SCIENTIST_M_52",
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
             "script": "NuvemaTownLab_Npc_CedricSuperRod",
             "direction": "DIR_LEFT",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
@@ -74,13 +78,17 @@
         },
         {
             "id": 1,
-            "model": "OBJ_CODE_JUNIPER",
+            "model": "OBJ_CODE_CEDRIC_JUNIPER",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
             "script": "NuvemaTownLab_Npc_JuniperPermit",
             "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
@@ -96,10 +104,14 @@
             "model": "OBJ_CODE_305",
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": 0,
+            "flag": "EVENT_FLAG_HIDE_IV_JUDGE",
             "script": "NuvemaTownLab_Npc_PokemonCry",
             "direction": "DIR_RIGHT",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 1,
                 "height": 1
@@ -115,10 +127,14 @@
             "model": "OBJ_CODE_376",
             "movement": "MOVE_CODE_LOOP_DOWN_RIGHT_UP_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": 0,
+            "flag": "EVENT_FLAG_HIDE_IV_JUDGE",
             "script": "NuvemaTownLab_Npc_PokemonCry_2",
             "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 2,
                 "height": 2
@@ -132,7 +148,7 @@
     ],
     "warps": [
         {
-            "zone": "ZONE_NUVEMA_TOWN",
+            "zone": "ZONE_ASPERTIA_CITY",
             "warp": 3,
             "unk4": 1,
             "transition": "WARP_TRANSITION_MAT",

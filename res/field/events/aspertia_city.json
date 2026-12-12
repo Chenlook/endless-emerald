@@ -580,7 +580,7 @@
             }
         },
         {
-            "zone": "ZONE_ASPERTIA_CITY_3",
+            "zone": "ZONE_NUVEMA_TOWN_LAB",
             "warp": 0,
             "unk4": 2,
             "transition": "WARP_TRANSITION_DOOR",

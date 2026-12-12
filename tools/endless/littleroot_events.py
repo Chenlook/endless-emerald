@@ -6,7 +6,7 @@ that littleroot.py generates, and its fly point (res/field/zones/aspertia_city.j
 
 The town grid tile (X, Z) of littleroot.py is the overworld tile (32 + X, 704 + Z). The houses lead to Aspertia's
 interiors: the player's house to ZONE_ASPERTIA_CITY_2 (the player's house of Black 2), the rival's house to
-ZONE_ASPERTIA_CITY_5 and the lab to ZONE_ASPERTIA_CITY_3, keeping each warp's index, which the interiors' exits name.
+ZONE_ASPERTIA_CITY_5 and the lab to ZONE_NUVEMA_TOWN_LAB (Juniper's lab), keeping each warp's index, which the interiors' exits name.
 The events Littleroot has no place for (the other warps, Aspertia's story NPCs and triggers, hidden items) are moved
 into the forest, where the player can't reach them; the story will be rewritten for Hoenn later.
 """
@@ -40,8 +40,11 @@ def main():
         grid[x], grid[z] = BASE_X + place[0], BASE_Z + place[1]
 
     warps = {"ZONE_ASPERTIA_CITY_2": PLAYER_DOOR, "ZONE_ASPERTIA_CITY_5": RIVAL_DOOR,
-             "ZONE_ASPERTIA_CITY_3": LAB_DOOR}
+             "ZONE_ASPERTIA_CITY_3": LAB_DOOR, "ZONE_NUVEMA_TOWN_LAB": LAB_DOOR}
     for warp in events["warps"]:
+        # Birch's lab is Juniper's lab of Nuvema Town, a real lab, instead of Aspertia's house
+        if warp["zone"] == "ZONE_ASPERTIA_CITY_3":
+            warp.update({"zone": "ZONE_NUVEMA_TOWN_LAB", "warp": 0})
         place = warps.get(warp["zone"]) or next(spots)
         warp["grid"]["x"] = (BASE_X + place[0]) * 16 + 8
         warp["grid"]["z"] = (BASE_Z + place[1]) * 16 + 8
