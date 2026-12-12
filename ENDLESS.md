@@ -20,21 +20,32 @@ termine en mettant à jour « État actuel » et « Prochaine étape ».
 
 - [x] Décomp de Noir 2 importé, build vérifié identique à l'original (SHA1 `e51e6dfb…`).
 - [x] Textes du jeu en français (repris de la ROM FR `IREF`), vérifié en jeu.
-- [x] Test automatique : émulateur headless + captures (`tools/endless/emu_shot.py`).
-- [ ] Prototype : Bourg-en-Vol en 3D à la place de Pavonnay (ville de départ de Noir 2).
+- [x] Test automatique : émulateur headless + captures (`tools/endless/emu_shot.py`, et `emu_run.py` pour piloter
+  les touches et les savestates).
+- [x] Prototype : Bourg-en-Vol en 3D à la place de Pavonnay, vérifié en jeu (le joueur marche dans la ville, la
+  forêt bloque). Générée par `tools/endless/littleroot.py POKEEMERALD_DIR` (layout de `LittlerootTown/map.bin`) dans
+  les chunks `overworld_2_map01_22` (nord) et `_23` (sud) : sol, forêt (plans d'arbres comme Noir 2), fleurs,
+  maisons/labo/panneaux = props de Pavonnay (ids 305, 306, 304, 151, 153), collision `terrain_0.csv`.
+  `littleroot_events.py` déplace portes, panneaux, PNJ et point d'envol de `res/field/events/aspertia_city.json`.
+- [x] Les scènes d'intro de Pavonnay (appel d'Aurea, Bianca, Maman) sont neutralisées dans
+  `res/field/scripts/aspertia_city.s` (`Init_Setup` met l'état à 7, `Event_AureaSeasons` est vide) : elles bloquaient
+  le jeu car elles visent des coordonnées de Pavonnay. Le nouveau jeu démarre dans Bourg-en-Vol, joueur libre.
+- [ ] Non vérifié : entrer dans les maisons et le labo (portes vers les intérieurs de Pavonnay), sortie nord,
+  collisions fines (herbe haute, arbres isolés), aspect de la ville de jour.
 - [ ] Prototype : Route 101, sortie depuis Bourg-en-Vol, rencontres sauvages.
 
-## Prochaine étape : prototype Bourg-en-Vol
+## Prochaine étape : Route 101
 
-1. Comprendre comment Pavonnay est faite : matrice de map (`res/field/matrices/`), blocs de 32×32 cases
-   (`res/field/maps/models/<modèle>/` : `model.glb` + `terrain_*.csv`), set de textures, zone et header.
-   Doc : `docs/data.md`, sections « Map model sources » et zones.
-2. Lire Bourg-en-Vol (`LittlerootTown`) dans pokeemerald : layout, metatiles et leurs comportements, hauteurs.
-   Source : `git clone --depth 1 https://github.com/pret/pokeemerald` (ou pokeemerald-expansion).
-3. Générer le `.glb` (sol, falaises, eau, chemins avec les textures de Noir 2) et placer les objets 3D (empties
-   `bw2_prop_NNNN_id_XXXXX`) ; nouveau modèle via `"written": true` / `"template"` (writer de Paper White 2).
-4. Générer la collision (`terrain_0.csv`), injecter à la place de Pavonnay, compiler, vérifier par captures.
-5. **Risque principal** : l'étape 3. Si l'injection bloque, s'arrêter et présenter les options à Shaïn.
+1. Sortie nord de Bourg-en-Vol : le chemin existe déjà dans la grille (colonnes 16-17), il mène au chunk
+   `overworld_2_map01_21` (Route 19 de Noir 2). Y générer la Route 101 (`Route101/map.bin` de pokeemerald) avec le même
+   principe que `littleroot.py`, ou réutiliser une route de Noir 2 en attendant.
+2. Rencontres sauvages : `res/field/encounters/` (zone de la route) avec les Pokémon de `wild_encounters.json` d'Émeraude
+   (Zigzaton, Medhyèna, Chenipotte…) ; vérifier qu'un combat se lance dans l'herbe haute (tile type herbe à poser
+   dans le CSV de collision).
+3. Portes : vérifier l'entrée des 3 bâtiments, puis décider quoi faire des intérieurs (ceux de Pavonnay en attendant).
+4. Remplacer les scènes neutralisées par l'intro de Hoenn (camion, Maman, labo de Birch) quand le reste tient.
+5. **Risque principal** : les tuiles d'herbe et les rencontres (types de tile du CSV) ; si ça bloque, présenter les
+   options à Shaïn.
 
 ## Démarrer une session (espace de travail vierge)
 

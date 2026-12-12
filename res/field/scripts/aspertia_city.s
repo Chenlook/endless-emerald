@@ -43,6 +43,9 @@
     WorkSetConst 0x8023, 0
 
 AspertiaCity_Init_Setup:
+    // Endless Emerald: Aspertia City's story scenes (Bianca's intro, Mom's running shoes) use Aspertia's coordinates;
+    // the town of Littleroot starts with them done until its own story is written
+    WorkSetConst EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE, 7
     VMHalt
 
 AspertiaCity_Init_PlaceActors:
@@ -1819,41 +1822,9 @@ AspertiaCity_Event_NewActor:
     VMHalt
 
 AspertiaCity_Event_AureaSeasons:
+    // Endless Emerald: the opening scene (Aurea's call, the walk to the house) uses Aspertia's coordinates and actors;
+    // the new game starts in the town of Littleroot with the player free until the story is rewritten for Hoenn
     ActorsPauseAll
-    StartAspertiaSeasonAnimations
-    ActorCommandExec 251, AspertiaCity_Movement_AureaSeasons_Npc251_1
-    ActorCommandWait
-    VMSleep 45
-    MEPlay SEQ_ME_CALL
-    MEWait
-    ActorCommandExec 251, AspertiaCity_Movement_BiancaOutlook_Npc254_1
-    ActorCommandWait
-    ActorCommandExec 251, AspertiaCity_Movement_AureaSeasons_Npc251_2
-    ActorCommandWait
-    // "Oh, hi![f000]븁\u0000\nWhy, Aurea Juniper![f000]븁\u0000\nIt's been far too long!\nWhat can I do for you?[f000]븁\u0000\n...[f000]븁\u0000\nWow! A Pokédex...\nFor my child?[f000]븁\u0000\nWhy, that's great! I think a journey\nwould be a wonderful experience![f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_OhHiWhyAurea, 251, 0, 0
-    MessageWindowCloseAll
-    VMSleep 30
-    // "What now? She's already here?[f000]븁\u0000\nOh, for Pete's sake.\nYou never change.[f000]븁\u0000\nOnce you've decided on something,\nyou just start going.[f000]븁\u0000\nOK! Bianca, right?\nA big, green hat. Got it.[f000]븁\u0000\nOK!\nNo worries![f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_WhatNowShesAlready, 251, 0, 0
-    MessageWindowCloseAll
-    VMSleep 15
-    SEPlay SEQ_SE_SYS_72
-    ActorCommandExec 251, AspertiaCity_Movement_AureaSeasons_Npc251_3
-    ActorCommandWait
-    SEWait
-    ActorWalkRoute 251, 47, 762, 1, 8, 0
-    ActorCommandWait
-    BMCreateHandleByGPosition 0x8010, 1, 47, 761
-    BMHndAudioVisualAnimPlay 0x8010, 0
-    BMHndAnimWait 0x8010
-    ActorCommandExec 251, AspertiaCity_Movement_BiancaStop1_Player
-    ActorCommandWait
-    ActorDelete 251
-    FadeOutBlack
-    RTReserveScript SCRIPT_ID(AspertiaCity2_Event_ComeHome)
-    FadeWait
-    MapChangeCore ZONE_ASPERTIA_CITY_2, 14, 0, 3, 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

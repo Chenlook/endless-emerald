@@ -26,8 +26,8 @@
     "name_icon": "NARC_FIELD_PLACE_NAME_ICON_CITY_NANR",
     "easy_level": 1,
     "fly": {
-        "x": 47,
+        "x": 48,
         "y": 0,
-        "z": 762
+        "z": 722
     }
 }
