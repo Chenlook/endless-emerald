@@ -436,6 +436,34 @@
                 "y": 16
             },
             "unk14": 0
+        },
+        {
+            "script": "Route19_Trigger_NeedPokemonWest",
+            "var": "EVENT_WORK_LOCAL_10",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 43,
+                "z": 698,
+                "width": 1,
+                "height": 4,
+                "y": 16
+            },
+            "unk14": 0
+        },
+        {
+            "script": "Route19_Trigger_NeedPokemonNorth",
+            "var": "EVENT_WORK_LOCAL_10",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 42,
+                "z": 697,
+                "width": 4,
+                "height": 1,
+                "y": 16
+            },
+            "unk14": 0
         }
     ],
     "init_scripts": []

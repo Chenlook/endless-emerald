@@ -2,7 +2,7 @@
     "$schema": "zone.schema.json",
     "map_type": 0,
     "npc_cache": "NPC_CACHE_ROUTE_19",
-    "area": "AREA_ROUTE_19",
+    "area": "AREA_ASPERTIA_CITY",
     "matrix": "MAP_MATRIX_OVERWORLD",
     "scripts": "SCRIPTS_FLOCCESY_TOWN",
     "text": "SCRIPT_TEXT_FLOCCESY_TOWN",
@@ -26,8 +26,8 @@
     "name_icon": "NARC_FIELD_PLACE_NAME_ICON_TOWN_NANR",
     "easy_level": 1,
     "fly": {
-        "x": 105,
+        "x": 44,
         "y": 0,
-        "z": 694
+        "z": 669
     }
 }

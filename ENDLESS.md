@@ -49,21 +49,33 @@ termine en mettant à jour « État actuel » et « Prochaine étape ».
   avec le drapeau de la Pierre Eau de la Route 19, restée dans la forêt). Pas encore la scène du Zigzaton.
 - [x] Événements de la Route 19 dans ce chunk (Bianca, portail, objets, déclencheurs) déplacés dans la forêt
   (`route101.py` repart de la version d'origine du JSON) ; panneau « Route 101 » et un gamin aux places d'Émeraude.
-- [ ] Non vérifié : entrer dans les maisons et le labo (portes vers les intérieurs de Pavonnay), sauts de rebords,
-  aspect de jour. Le nom affiché en entrant sur la route est encore « Route 19 ».
+- [x] Noms de lieux : « Bourg-en-Vol », « Route 101 » et « Rosyères » (`res/text/overrides/places.name.txt`, noms de
+  lignes 118, 123 et 125 du fichier).
+- [x] Portes de Bourg-en-Vol vérifiées en jeu (maison du joueur, maison de la rivale, labo → intérieurs de Pavonnay).
+- [x] Rosyères (`OldaleTown`) : `tools/endless/oldale.py POKEEMERALD_DIR` génère le nouveau chunk
+  `overworld_2_map01_20` (au-dessus de la Route 101, modèle ajouté à `generated/map_models.txt`, case de la matrice
+  `overworld.json` ligne 20, zone `ZONE_FLOCCESY_TOWN`) : sol, chemins, fleurs, forêt, Centre Pokémon (prop 0),
+  3 maisons (305/306), panneau, collision. Ses 4 portes mènent aux intérieurs de Floccesy (Centre Pokémon, 3 maisons).
+  `ZONE_FLOCCESY_TOWN` utilise maintenant l'aire `AREA_ASPERTIA_CITY` (les textures de la Route 19 n'ont pas de
+  maisons). Les événements de Floccesy sont déplacés (PNJ, panneau, point d'envol). `route101.py` ouvre la sortie nord
+  (colonnes 8-11) jusqu'à Rosyères. Vérifié : Bourg-en-Vol → Route 101 → Rosyères à pied, Centre Pokémon.
+- [x] Le nouveau jeu commence dans la maison du joueur (`AspertiaCity_Event_AureaSeasons` : `MapChangeCore` vers
+  `ZONE_ASPERTIA_CITY_2`) : revenir directement dans la ville laissait parler/déclencheurs inactifs jusqu'à la
+  première porte.
+- [x] Sans Pokémon, les hautes herbes de la Route 101 sont fermées : deux déclencheurs
+  (`Route19_Trigger_NeedPokemon*`, générés par `route101.py`) renvoient le joueur tant qu'il n'a pas pris le starter.
+- [x] Workflow GitHub « Build » hérité du décomp supprimé (il échouait toujours : ROM privées, SHA1 d'origine).
+- [ ] Non vérifié : sauts de rebords, aspect de jour, intérieurs de Rosyères (ceux de Floccesy en attendant).
 
 Astuce de script : `VMJumpIf CMP_STACK, X` saute quand la comparaison est **fausse** (voir le choix du starter).
 Position du joueur en RAM (savestates de test) : `0x0223E4E0` (x) et `0x0223E4E4` (z), en cases, u16.
 
-## Prochaine étape : Rosyères et finitions de la Route 101
+## Prochaine étape : scène du Prof. Seko et intro de Hoenn
 
-1. Nom de lieu : afficher « Route 101 » et « Bourg-en-Vol » au lieu de « Route 19 » / « Pavonnay » (textes des
-   noms de lieux, pas encore trouvés dans `res/text`).
-2. Portes de Bourg-en-Vol : vérifier l'entrée des 3 bâtiments (intérieurs de Pavonnay en attendant).
-3. Rosyères (`OldaleTown`) au nord de la Route 101 : chunk `overworld_2_map01_20` (vide dans la matrice
-   `res/field/matrices/overworld.json`, à créer avec un `template`, voir `map_model.schema.json`) ou réutiliser un
-   chunk existant ; ouvrir le haut de la Route 101 (colonnes 8-11 de la route).
-4. Scène du Prof. Seko poursuivi par un Zigzaton, puis l'intro de Hoenn (camion, Maman, labo).
+1. Scène du Prof. Seko poursuivi par un Zigzaton sur la Route 101 (aujourd'hui, le joueur prend le sac librement).
+2. Intro de Hoenn : camion, Maman, labo ; remplacer le démarrage dans la maison de Pavonnay.
+3. Intérieurs de Hoenn (maisons, Centre Pokémon, labo) à la place de ceux de Pavonnay/Floccesy.
+4. Route 102 (à l'ouest de Rosyères) puis Pétalia.
 
 ## Démarrer une session (espace de travail vierge)
 

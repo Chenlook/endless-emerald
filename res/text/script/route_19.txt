@@ -38,4 +38,5 @@ Route19_Text_Treecko = Arcko
 Route19_Text_Torchic = Poussifeu
 Route19_Text_Mudkip = Gobou
 Route19_Text_ChoseStarter = {0100:0} choisit {0101:1}!
+Route19_Text_NeedPokemon = Des Pokémon sauvages vivent dans\nles hautes herbes.{be01}\nSans Pokémon, c'est trop dangereux!
 \pad{f6}

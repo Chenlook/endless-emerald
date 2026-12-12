@@ -8,7 +8,8 @@ chunk overworld_2_map01_21 (ZONE_ROUTE_19, right above Littleroot's chunk 22): m
 terrain_0.csv (collision) and data.json. The route sits at the chunk's tiles (6, 12), so its south exit (columns 10
 and 11) lines up with Littleroot's north exit, as Emerald connects the two maps with an offset of 0. The geometry uses
 Route 19's texture set (MAP_TEXTURE_SET_SHARED_DANSA01A_183) and its GLB's materials: a grass ground, dirt paths, tall
-grass made like Black 2's (three stacked planes), ledges, forests as littleroot.py draws them and the route's sign.
+grass made like Black 2's (three stacked planes), ledges, forests as littleroot.py draws them and the route's sign. The way north (the route's
+columns 8-11) goes straight up through the forest to Oldale Town's chunk above (oldale.py).
 
 The tile types are the game's: tall grass 0x240004 (the encounter flag, TILE_CLASS_GRASS), a ledge 0x10075
 (TILE_CLASS_LEDGE_DOWN, jumped over like Emerald's MB_JUMP_SOUTH), the grass ground 0x80001f, the dirt 0x800003 and
@@ -80,10 +81,14 @@ def emerald_route(pokeemerald):
 
 
 def build_grid(route):
-    """The kinds of the chunk's tiles and of 8 tiles beyond its west and north sides (forest everywhere but the
-    route; the east side is Route 19's chunk, which draws its own)."""
-    kinds = {(x, z): "tree" for z in range(-8, 32) for x in range(-8, 32)}
+    """The kinds of the chunk's tiles and of 8 tiles beyond its west side (forest everywhere but the route and the
+    way north; the east side is Route 19's chunk and the north side Oldale Town's, oldale.py, which draw their own)."""
+    kinds = {(x, z): "tree" for z in range(0, 32) for x in range(-8, 32)}
     kinds.update(route)
+    # The way north to Oldale Town, straight up from the route's exit (the route's columns 8-11: dirt, then grass)
+    for z in range(0, ROUTE_Z):
+        for x in range(ROUTE_X + 8, ROUTE_X + 12):
+            kinds[x, z] = "path" if x < ROUTE_X + 11 else "grass"
     return kinds
 
 
@@ -91,7 +96,7 @@ def forest_cells(kinds):
     """Covers the tree tiles with 2x2 cells, greedily in row order, at any alignment (Emerald's trees on this route
     aren't all on even tiles). Returns the cells' north-west tiles."""
     covered, cells = set(), []
-    for z in range(-8, 32):
+    for z in range(0, 32):
         for x in range(-8, 32):
             block = [(x + i, z + j) for j in (0, 1) for i in (0, 1)]
             if all(kinds.get(tile) == "tree" and tile not in covered for tile in block):
@@ -151,11 +156,9 @@ def draw_forest(mesh, cells):
 
 
 def draw_ground(mesh, kinds):
-    # Beyond the chunk's west and north sides: grass under the forest
-    mesh.quad("grass01ax", [(-384, GROUND_Y, -384), (-384, GROUND_Y, 256), (-256, GROUND_Y, 256),
-                            (-256, GROUND_Y, -384)], [(-6, -6), (-6, 4), (-4, 4), (-4, -6)])
-    mesh.quad("grass01ax", [(-256, GROUND_Y, -384), (-256, GROUND_Y, -256), (256, GROUND_Y, -256),
-                            (256, GROUND_Y, -384)], [(-4, -6), (-4, -4), (4, -4), (4, -6)])
+    # Beyond the chunk's west side: grass under the forest
+    mesh.quad("grass01ax", [(-384, GROUND_Y, -256), (-384, GROUND_Y, 256), (-256, GROUND_Y, 256),
+                            (-256, GROUND_Y, -256)], [(-6, -4), (-6, 4), (-4, 4), (-4, -4)])
     # In the chunk, row by row: dirt where the route has it, grass elsewhere
     for z in range(32):
         for material, kind_set, scale in (("michi01a", {"path"}, 32), ("grass01ax", None, 64)):
@@ -253,6 +256,13 @@ def move_events(kinds):
         if mine(trigger["grid"]["x"]):
             x, z = next(hidden)
             trigger["grid"].update({"x": x, "z": z, "y": 16, "width": 1, "height": 1})
+    # Until the player has a Pokémon, the clearing of the south entrance (where Birch's bag stands) is closed on its
+    # west and north sides, toward the tall grass (Route19_Trigger_NeedPokemon* in route_19.s)
+    for script, (x, z), (width, height) in (("Route19_Trigger_NeedPokemonWest", (5, 14), (1, 4)),
+                                            ("Route19_Trigger_NeedPokemonNorth", (4, 13), (4, 1))):
+        x, z = world((x, z))
+        events["triggers"].append({"script": script, "var": "EVENT_WORK_LOCAL_10", "value": 0, "type": 0,
+                                   "grid": {"x": x, "z": z, "width": width, "height": height, "y": 16}, "unk14": 0})
     for x, z in [(e["grid"]["x"], e["grid"]["z"]) for e in events["npcs"]]:
         if mine(x):
             assert kinds[x - CHUNK_X, z - CHUNK_Z] in ("tree", "grass", "path"), (x, z)

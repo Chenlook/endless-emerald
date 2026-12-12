@@ -11,6 +11,8 @@
     ScriptEntry Route19_Event_Unused
     ScriptEntry Route19_Npc_BirchsBag
     ScriptEntry Route19_Npc_YoungsterSurf
+    ScriptEntry Route19_Trigger_NeedPokemonWest
+    ScriptEntry Route19_Trigger_NeedPokemonNorth
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
@@ -587,4 +589,54 @@ Route19_Movement_BiancaCapture_Npc5_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1
+    MoveEnd
+
+// Endless Emerald: the tall grass of Route 101 can't be entered before picking a starter from Birch's bag, which
+// stands in the clearing at the route's south entrance. The triggers on the clearing's west and north edges fire
+// while EVENT_WORK_LOCAL_10 is 0: without a Pokémon they turn the player back, with one they set it and stay quiet
+// for the rest of the visit.
+Route19_Trigger_NeedPokemonWest:
+    FlagGet EVENT_FLAG_FIELD_MENU_HAS_POKEMON, 0x8010
+    VMStackPush 0x8010
+    VMStackPushConst 0
+    VMStackCmp CMP_EQ
+    VMJumpIf CMP_STACK, Route19_NeedPokemon_Has
+    VMCall Route19_NeedPokemon_Message
+    ActorCommandExec 255, Route19_Movement_NeedPokemon_Right
+    ActorCommandWait
+    FinishAllEvents
+    ActorsUnpauseAll
+    VMHalt
+
+Route19_Trigger_NeedPokemonNorth:
+    FlagGet EVENT_FLAG_FIELD_MENU_HAS_POKEMON, 0x8010
+    VMStackPush 0x8010
+    VMStackPushConst 0
+    VMStackCmp CMP_EQ
+    VMJumpIf CMP_STACK, Route19_NeedPokemon_Has
+    VMCall Route19_NeedPokemon_Message
+    ActorCommandExec 255, Route19_Movement_NeedPokemon_Down
+    ActorCommandWait
+    FinishAllEvents
+    ActorsUnpauseAll
+    VMHalt
+
+Route19_NeedPokemon_Has:
+    WorkSetConst EVENT_WORK_LOCAL_10, 1
+    VMHalt
+
+Route19_NeedPokemon_Message:
+    ActorsPauseAll
+    SEPlay SEQ_SE_MESSAGE
+    SystemMessage Route19_Text_NeedPokemon, 1
+    MessageWaitAdvance
+    SystemMessageClose
+    VMReturn
+
+Route19_Movement_NeedPokemon_Right:
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    MoveEnd
+
+Route19_Movement_NeedPokemon_Down:
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd

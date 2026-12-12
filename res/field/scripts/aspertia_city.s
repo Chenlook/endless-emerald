@@ -1824,11 +1824,12 @@ AspertiaCity_Event_NewActor:
 
 AspertiaCity_Event_AureaSeasons:
     // Endless Emerald: the opening scene (Aurea's call, the walk to the house) uses Aspertia's coordinates and actors;
-    // the new game starts in the town of Littleroot with the player free until the story is rewritten for Hoenn. The
-    // game hides the player for the new game's fade in, and Aspertia's opening ended with a map change into the house,
-    // which showed them again: Littleroot reloads itself at the new game's spot instead
+    // the new game starts inside the player's house in Littleroot, by the door, with the
+    // player free until the story is rewritten for Hoenn. The game hides the player for the new game's fade in, and
+    // Aspertia's opening ended with this map change into the house, which shows them again; a map change back into
+    // the town itself left talking and triggers off until the next door
     ActorsPauseAll
-    MapChangeCore ZONE_ASPERTIA_CITY, 48, 1, 722, DIR_DOWN
+    MapChangeCore ZONE_ASPERTIA_CITY_2, 5, 0, 8, 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
