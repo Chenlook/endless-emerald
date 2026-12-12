@@ -1,5 +1,5 @@
-CasteliaSewers5_Text_LotsToxinsBuildUp = Lots of toxins build up in the sewer\nsystem. I think I can use them to make{be00}\nmedicines. So I'm running an experiment!{be01}\nIf this works, I might be able to use the\nvenom of Poison-type Pokémon to make{be00}\ndifferent medicines. How exciting!{be01}\nWell, well...\nThe result of today's experiment was...{be01}
-CasteliaSewers5_Text_WellTodaysExperimentCould = Well, today's experiment could have\ngone better.{be01}\nBut I did manage to make a Potion.\nHere, you can have it!{be01}
-CasteliaSewers5_Text_TodaysExperimentSuccessHere = Today's experiment was a success!{be01}\nHere! Please accept the\nSuper Potion I made.{be01}
-CasteliaSewers5_Text_WowTodaysExperimentSuper = Wow! Today's experiment\nwas super successful!{be01}\nHere! Please accept\nthe Revive I made!{be01}
-CasteliaSewers5_Text_IllKeepExperimentingEvery = I'll keep experimenting every day!\nIt's important to keep trying.{be00}\nCome back and see how it's going!
+CasteliaSewers5_Text_LotsToxinsBuildUp = Je mène des expériences pour\ntransformer le poison accumulé dans{be00}\nles égouts en substance curative.{be01}\nUne fois le protocole assuré, nous\npourrons produire des médicaments{be00}\nà partir des Pokémon Poison!{be01}\nBien, bien. Les résultats du jour sont...{be01}
+CasteliaSewers5_Text_WellTodaysExperimentCould = Hum... Les résultats du jour sont...\nordinaires.{be01}\nTiens! Pour la peine, je te donne la\nPotion que j'ai obtenue.{be01}
+CasteliaSewers5_Text_TodaysExperimentSuccessHere = Oh... Les résultats du jour sont...\nplutôt bons.{be01}\nTiens! Pour la peine, je te donne la\nSuper Potion que j'ai obtenue.{be01}
+CasteliaSewers5_Text_WowTodaysExperimentSuper = OH!!! Les résultats du jour sont...\nEXTRAORDINAIRES.{be01}\nTiens! Pour la peine, je te donne le\nRappel que j'ai obtenu.{be01}
+CasteliaSewers5_Text_IllKeepExperimentingEvery = Demain et après-demain, je continue mes\nexpériences. La régularité est la clé.{be01}\nN'hésite pas à venir voir les résultats\ntoi-même!

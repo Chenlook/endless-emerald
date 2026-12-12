@@ -1,6 +1,6 @@
-Route152_Text_ByAnyChanceHave = By any chance, have you caught a\nPokémon called Rotom?{be01}\nI would be very happy if you would trade\nmy Rotom for your Ditto.
-Route152_Text_HeartBeatingFastOk = My heart is beating so fast!\nOK, let's trade!{be01}
-Route152_Text_ThankVeryMuchPlease = Thank you very much! Please treat my\nRotom with love!{be01}\nI will also take good care of the\nDitto that you traded to me!
-Route152_Text_IdLikeTradeDitto = I'd like to trade for a Ditto...
-Route152_Text_WellIfDontWant = Well, if you don't want to, I understand.{be01}\nBut if you ever change your mind, please\ntrade Pokémon with me!
-Route152_Text_AmGratefulTradedPokemon = I am so grateful that you traded Pokémon\nwith me!{be01}\nI've traded a Rotom and a Ditto\nbefore as well...{be01}\nI guess I just like Ditto!
+Route152_Text_ByAnyChanceHave = Dis-moi... Aurais-tu d'aventure\ncapturé un Pokémon répondant{be00}\nau nom intrigant de Métamorph?{be01}\nJ'aurais aimé échanger mon Motisma\ncontre un Métamorph. Acceptes-tu?{be00}\nCela me comblerait de joie!
+Route152_Text_HeartBeatingFastOk = Mon cœur bondit dans ma poitrine!\nProcédons sans plus attendre!{be01}
+Route152_Text_ThankVeryMuchPlease = Mille mercis! Traite mon Motisma\navec l'affection qu'il mérite!{be01}\nJe donnerai à ton Métamorph tout\nmon amour!
+Route152_Text_IdLikeTradeDitto = C'est Métamorph que\nj'aimerais recevoir...
+Route152_Text_WellIfDontWant = Si tu ne veux point, tant pis.{be01}\nSi d'aventure tu changeais de\ndisposition, reviens donc me voir!
+Route152_Text_AmGratefulTradedPokemon = Je ne sais comment te remercier d'avoir\nprocédé à un échange avec moi!{be01}\nJ'ai déjà échangé un Motisma contre\nun Métamorph par le passé...{be01}\nIl semble que je ne puisse m'en passer...

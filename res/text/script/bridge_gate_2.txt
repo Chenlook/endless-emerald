@@ -1,3 +1,4 @@
-BridgeGate2_Text_HelloIfCrossSkyarrow = Hello! If you cross the Skyarrow Bridge\nfrom here, you'll reach Castelia City.
-BridgeGate2_Text_TheySaySkyarrowBridge = They say the Skyarrow Bridge was built\nas a result of the tireless pursuit{be00}\nof a safe and sturdy structure.{be01}\nI wonder what kind of Pokémon built it\nand how they felt while building it.
-BridgeGate2_Text_UseFlyYoullThere = Use Fly, and you'll be there in no time!{be01}\nBut some people prefer to cross\nthat bridge to go to Castelia City.
+BridgeGate2_Text_HelloIfCrossSkyarrow = Bienvenue! Traversez le Pont Sagiciel,\net vous arriverez à Volucité!
+BridgeGate2_Text_TheySaySkyarrowBridge = Le Pont Sagiciel a été bâti dans le\nbut de résister à tout.{be01}\nJe me demande quel était l'état d'esprit\ndes Pokémon qui l'ont construit...
+BridgeGate2_Text_UseFlyYoullThere = Avec Vol, on décolle!{be01}\nMais je pense que certaines personnes\ntraverseront ce pont à pied{be00}\npour rejoindre Volucité.
+\pad{bc}

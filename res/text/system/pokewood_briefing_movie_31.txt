@@ -1,6 +1,6 @@
-PokewoodBriefingMovie31_Text_StoryStartsCertainScientist = {bd02}This is a story that starts\n{bd02}with a certain scientist...
-PokewoodBriefingMovie31_Text_ChildHeDevelopedRobots = {bd02}As a child,\n{bd02}he developed robots\n{bd02}with a group of adults...
-PokewoodBriefingMovie31_Text_IndeedEverythingStartedNight = {bd02}Indeed...\n\n{bd02}Everything started on the\n{bd02}night before the robot was\n{bd02}to be completed...
+PokewoodBriefingMovie31_Text_StoryStartsCertainScientist = {bd02}Ceci est l'histoire\n{bd02}d'un scientifique surdoué.
+PokewoodBriefingMovie31_Text_ChildHeDevelopedRobots = {bd02}Malgré son jeune âge, il participait\n{bd02}au développement d'un robot\n{bd02}avec ses collègues.
+PokewoodBriefingMovie31_Text_IndeedEverythingStartedNight = {bd02}... C'est ainsi que tout a commencé.\n\n{bd02}Un soir, alors que le robot\n{bd02}était presque terminé...
 PokewoodBriefingMovie31_Text_Empty = なし
 PokewoodBriefingMovie31_Text_Empty_2 = なし
 PokewoodBriefingMovie31_Text_Empty_3 = なし
@@ -8,9 +8,9 @@ PokewoodBriefingMovie31_Text_Empty_4 = なし
 PokewoodBriefingMovie31_Text_Empty_5 = なし
 PokewoodBriefingMovie31_Text_Empty_6 = なし
 PokewoodBriefingMovie31_Text_Empty_7 = なし
-PokewoodBriefingMovie31_Text_StoryStartsCertainScientist_2 = {bd02}This is a story that starts\n{bd02}with a certain scientist...
-PokewoodBriefingMovie31_Text_ChildSheDevelopedRobots = {bd02}As a child,\n{bd02}she developed robots\n{bd02}with a group of adults...
-PokewoodBriefingMovie31_Text_IndeedEverythingStartedNight_2 = {bd02}Indeed...\n\n{bd02}Everything started on the\n{bd02}night before the robot was\n{bd02}to be completed...
+PokewoodBriefingMovie31_Text_StoryStartsCertainScientist_2 = {bd02}Ceci est l'histoire\n{bd02}d'une scientifique surdouée.
+PokewoodBriefingMovie31_Text_ChildSheDevelopedRobots = {bd02}Malgré son jeune âge, elle participait\n{bd02}au développement d'un robot\n{bd02}avec ses collègues.
+PokewoodBriefingMovie31_Text_IndeedEverythingStartedNight_2 = {bd02}... C'est ainsi que tout a commencé.\n\n{bd02}Un soir, alors que le robot\n{bd02}était presque terminé...
 PokewoodBriefingMovie31_Text_Empty_8 = なし
 PokewoodBriefingMovie31_Text_Empty_9 = なし
 PokewoodBriefingMovie31_Text_Empty_10 = なし
@@ -19,3 +19,4 @@ PokewoodBriefingMovie31_Text_Empty_12 = なし
 PokewoodBriefingMovie31_Text_Empty_13 = なし
 PokewoodBriefingMovie31_Text_Empty_14 = なし
 PokewoodBriefingMovie31_Text_Empty_15 = なし
+\pad{e4}

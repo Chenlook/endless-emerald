@@ -1,10 +1,11 @@
-MusicalTheater3_Text_LeavingPropCaseBehind = Leaving the Prop Case behind...\nHuh. Did {0100:0} do that{be00}\naccidentally or on purpose?{be01}\nWhatever the reason, there's no doubt\nthat {0100:0} had a great talent{be00}\nfor coordinating Pokémon Props!{be01}
-MusicalTheater3_Text_OpenPropCaseVoil = Open the Prop Case--and voilà!\nColorful Props for Pokémon!{be01}\nAw, yeah! It is time to play Dress Up!{be01}
-MusicalTheater3_Text_TopHatElegantProp = The Top Hat is an elegant Prop that\nadds class to any Pokémon's head!{be01}
-MusicalTheater3_Text_HowAboutPoppingSome = How about popping some cute\nBlue Barrettes on a Pokémon's ears?{be01}
-MusicalTheater3_Text_SquareGlassesEyeCatching = The Square Glasses are eye catching.\nThey nicely frame a Pokémon's face!{be01}
-MusicalTheater3_Text_MaracaMaracaMaracaIts = Maraca, Maraca, Maraca!\nIt's a sharp look for a Pokémon's arm.{be01}
-MusicalTheater3_Text_UmberBeltAccentuatesWaistline = The Umber Belt accentuates a waistline!\nBelts are decorative as well as useful.{be01}
-MusicalTheater3_Text_PuttingTiePokemonsBody = Putting a Tie on a Pokémon's body makes\nit look dignified or charming--or both!{be01}
-MusicalTheater3_Text_TheresNothingWorryAbout = There's nothing to worry about.{be01}\nIf {0100:0} comes back, we'll return\nthis trusty Prop Case in a trice.{be01}
-MusicalTheater3_Text_MeantimeWeSeeWorthy = In the meantime, we see in you a\nworthy successor to {0100:0}.{be01}\nYes! You'll do!\nWith your talent and this Prop Case,{be00}\nwe foresee the rising of a future star!{be01}\nProps to you!{be01}
+MusicalTheater3_Text_LeavingPropCaseBehind = Je m'interroge... cette Boîte Parure\nlaissée par {0100:0}:{be00}\ninadvertance? Cadeau d'adieu?{be01}\nHélas, à quoi bon! Personne n'a son goût,\nson sens, son talent... pour l'utiliser à{be00}\nbon escient!{be01}
+MusicalTheater3_Text_OpenPropCaseVoil = Dans cette Boîte, que de trésors pour\nles Comédies Musicales!{be01}\nQuelle débauche de coloris, de formes,\nde styles, pour transformer les Pokémon!{be01}\nSans plus tarder, c'est l'heure\ndu déguisement!{be01}
+MusicalTheater3_Text_TopHatElegantProp = Un Haut de Forme! La clé d'une tête\nau port élégant!{be01}
+MusicalTheater3_Text_HowAboutPoppingSome = Un Nœud Bleu pour les oreilles: une\ntouche mignonne.{be01}
+MusicalTheater3_Text_SquareGlassesEyeCatching = Des Lunettes Carrées, bien sûr!\nVoilà qui donne un visage élégant!{be01}
+MusicalTheater3_Text_MaracaMaracaMaracaIts = Des MaAa-raAa-caAas!\nQui font toujours un peu “spécial".{be01}
+MusicalTheater3_Text_UmberBeltAccentuatesWaistline = Sur les adorables hanches, une Ceinture\nMarron! Voilà qui fait cool, assurément!{be01}
+MusicalTheater3_Text_PuttingTiePokemonsBody = Une Cravate Rayée, pour habiller les\npetits corps! Voilà qui est aussi{be00}\ntrès “cool"!{be01}
+MusicalTheater3_Text_TheresNothingWorryAbout = Rien à redire! C'est la perfection!{be01}\nAh, si seulement {0100:0} pouvait\nrevenir, je lui rendrais ses trésors...{be01}
+MusicalTheater3_Text_MeantimeWeSeeWorthy = Mais non, notre star s'est éclipsée!{be01}\nAh, si seulement un digne successeur\npouvait faire son apparition!{be01}\nJe lui ferais don d'une Boîte Parure\ncontenant les mêmes Parures que notre{be00}\nétoile filante, {0100:0}!{be01}\nOui! Quelle idée fabuleuse! Faisons ainsi!\nIl faut assurer la relève!!!{be01}
+\pad{86}

@@ -1,1 +1,2 @@
-ReversalMountain_Text_ReversalMountainAhead = Reversal Mountain Ahead
+ReversalMountain_Text_ReversalMountainAhead = Vers: Mont Renenvers
+\pad{0c}

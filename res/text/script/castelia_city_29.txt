@@ -1,14 +1,13 @@
-CasteliaCity29_Text_WelcomeWelcomePartyPlease = Welcome!\nWelcome to my party!{be01}\nPlease enjoy conversations\nwith everyone!
-CasteliaCity29_Text_IchHabeMirNun = Ich habe mir nun ein Auto zugelegt!{be01}\nDamit ist die nächste Stadt auch\nganz ohne Orden zum Greifen nah!{be01}\nEs sei denn, ich rassele durch\nmeine Führerscheinprüfung...{be01}\nUm...\nI just bought a car!{be01}\nNow, even without the Gym Badge, it's\na quick trip to the next city!{be01}\nWell, it will be after I get my license...
-CasteliaCity29_Text_HelloHaveTriedCasteliacone = Hello. Have you tried a Casteliacone yet?
-CasteliaCity29_Text_HeyTrainerCheckOut = Hey, Trainer!\nCheck out my moves!{be01}\nHave you gone to the next city yet?\nI learned this move at the{be00}\nMusical Theater over there.{be00}\nPretty cool, isn't it?
-CasteliaCity29_Text_OhhhhPokemonCharmingWant = Ohhhh! Your Pokémon are so charming!{be01}\nI want cute Pokémon, too, so I can\nuse this!{be01}
-CasteliaCity29_Text_MoveMakesPokemonUnbearably = This move makes your Pokémon\nunbearably charming!{be01}\nAll Pokémon of the opposite gender\nwill fall in love!
-CasteliaCity29_Text_DidSeeOutfitSupermodel = Did you see the outfit that the\nsupermodel, Elesa, was wearing?{be01}
-CasteliaCity29_Text_WhateverElesaWearsBeautiful = Whatever Elesa wears is beautiful.\nA stunning ensemble!
-CasteliaCity29_Text_BoyfriendIsntGoodGetting = My boyfriend isn't good at getting out of\nbed in the morning...{be01}\nIn fact, he's so slow getting out of bed\nthat I asked his Pokémon to use{be00}\nWake-Up Slap on him!
-CasteliaCity29_Text_CiaoTiStaiDivertendo = Ciao!\nTi stai divertendo?{be01}\nNon sentirti in imbarazzo.\nParla pure con chi vuoi.{be01}\nUmm... Hi there.\nHaving a good time?{be01}\nYou don't have to be shy.\nFeel free to talk to anyone.
-CasteliaCity29_Text_ItsHardGetUp = It's hard to get up the morning after\na fun day like today.
-CasteliaCity29_Text_IveAskedPokemonUse = I've asked my Pokémon to use Sing\ninstead of setting an alarm clock.{be01}\nBut I cannot get up at all.\nI don't know why.
-CasteliaCity29_Text_EsLaPrimeraVez = ¡Es la primera vez que vengo aquí!{be01}\n¡Pero este precioso paisaje hace\nque me sienta como en casa!{be01}\n¡La próxima vez traeré a mis amigos!{be01}\nOh, excuse me.\nDo you understand me now?{be01}\nThis is the first time I've come here,\nand the scenery and the homey{be00}\nenvironment are wonderful!{be01}\nNext time, I'll bring my friends!
-\pad{96}
+CasteliaCity29_Text_WelcomeWelcomePartyPlease = Bienvenue à ma petite sauterie!{be01}\nN'hésitez pas à vous entretenir\navec tous mes invités.
+CasteliaCity29_Text_IchHabeMirNun = Ich habe mir nun ein Auto zugelegt!{be01}\nDamit ist die nächste Stadt auch\nganz ohne Orden zum Greifen nah!{be01}\nEs sei denn, ich rassele durch\nmeine Führerscheinprüfung...{be01}\nEuh... J'ai acheté voiture. Avec ça,\nje pouvoir aller prochaine ville même{be00}\nsi je pas avoir Badge.{be01}\nEnfin, seulement si je pouvoir\npasser permis!
+CasteliaCity29_Text_HelloHaveTriedCasteliacone = As-tu déjà essayé la Glace Volute?
+CasteliaCity29_Text_HeyTrainerCheckOut = Hey, Trainer!\nCheck out my moves!{be01}\nHave you gone to the next city yet?\nI learned this move at the{be00}\nMusical Theater over there.{be00}\nPretty cool, isn't it?{be01}\nSalut Dresseur! T'as vu mon move?\nT'étais à la prochaine ville?{be01}\nC'est là-bas que j'ai appris ce move,\nau Music-Hall! C'est la classe, no?
+CasteliaCity29_Text_OhhhhPokemonCharmingWant = Mais ton Pokémon est trop chaaaaarming!\nTiens, j'ai très envie qu'il utilise ça!{be01}
+CasteliaCity29_Text_MoveMakesPokemonUnbearably = Comme ça, son chaaaaarm\nsera irrésistible!{be01}\nTous les Pokémon de sexe opposé\nen tomberont in love!
+CasteliaCity29_Text_DidSeeOutfitSupermodel = Avez-vous vu cette robe extraordinaire\nque portait Inezia l'autre jour?{be01}
+CasteliaCity29_Text_WhateverElesaWearsBeautiful = Mais Inezia, tout lui va à merveille.\nElle me fait frissonner à chaque fois.
+CasteliaCity29_Text_BoyfriendIsntGoodGetting = Mon chéri a du mal à quitter le lit\nle matin...{be01}\nTellement de mal, que je demande à notre\nPokémon d'utiliser Brouhaha, Réveil Forcé{be00}\nou Torgnoles pour le faire bouger!
+CasteliaCity29_Text_CiaoTiStaiDivertendo = Hi there.\nHaving a good time?{be01}\nYou don't have to be shy.\nFeel free to talk to anyone.{be01}\nEuh... J'ai dit “n'hésite pas à parler\nà tout le monde"... ou un truc comme ça!
+CasteliaCity29_Text_ItsHardGetUp = Je sens que ça va être dur de se lever,\ndemain...
+CasteliaCity29_Text_IveAskedPokemonUse = Au lieu d'utiliser un réveil, je demande à\nmon Pokémon d'utiliser Berceuse.{be01}\nMais je ne comprends pas, ça ne me\nréveille pas. Pourquoi?
+CasteliaCity29_Text_EsLaPrimeraVez = ¡Es la primera vez que vengo aquí!{be01}\n¡Pero este precioso paisaje hace\nque me sienta como en casa!{be01}\n¡La próxima vez traeré a mis amigos!{be01}\nAttends, je la refais en français.\nC'est la première fois que je viens ici,{be01}\nmais j'ai été séduite par les paysages et\nla sensation d'être comme à la maison.{be01}\nLa prochaine fois, j'emmènerai mes amis!

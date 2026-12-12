@@ -1,5 +1,6 @@
-BridgeGateGate9_Text_HowPokemonUnderOcean = How was it?\nFor Pokémon under the ocean,{be00}\nthe world looks like that, doesn't it?
-BridgeGateGate9_Text_PathSeeRatherThan = The path is to see rather than to move.
-BridgeGateGate9_Text_ParasolFullTmsWould = My parasol is full of TMs.\nWould you like one?{be01}
-BridgeGateGate9_Text_FacadeFacadeWhenUsers = Facade! Facade!\nWhen the user's poisoned, paralyzed,{be00}\nor burned, its attack power doubles!
-BridgeGateGate9_Text_ItsSignExplainsMarine = It's a sign that explains\nthe Marine Tube.{be01}
+BridgeGateGate9_Text_HowPokemonUnderOcean = Alors, comment était-ce?\nVous comprenez maintenant comment{be00}\nles Pokémon marins voient le monde.
+BridgeGateGate9_Text_PathSeeRatherThan = En empruntant cette route, on voyage\nplus avec les yeux qu'avec les jambes.
+BridgeGateGate9_Text_ParasolFullTmsWould = J'ai plus d'une CT dans mon parasol!\nTu en veux une?{be01}
+BridgeGateGate9_Text_FacadeFacadeWhenUsers = Façade! En cas de brûlure, de paralysie\nou d'empoisonnement, sa puissance{be00}\nest doublée!
+BridgeGateGate9_Text_ItsSignExplainsMarine = C'est un panneau donnant des\nexplications sur l'Aquatube.{be01}
+\pad{ac}

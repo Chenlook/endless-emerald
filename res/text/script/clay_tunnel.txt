@@ -1,12 +1,12 @@
 ClayTunnel_Text_Empty =                                                                   \x{ffff}
-ClayTunnel_Text_OhTrainerWantRide = Oh, Trainer!\nWant to ride this mining cart?
-ClayTunnel_Text_OhLetsGoBy = Oh!\nLet's go by mining cart!{be01}
-ClayTunnel_Text_OhAnytimeYoudLike = Oh! Anytime you'd like to ride it,\ntalk to me!
+ClayTunnel_Text_OhTrainerWantRide = Oh! Toi, le Dresseur!\nTu veux prendre ce wagonnet?
+ClayTunnel_Text_OhLetsGoBy = Allez!\nC'est parti mon kiki!{be01}
+ClayTunnel_Text_OhAnytimeYoudLike = Si tu changes d'avis, reviens me voir!
 ClayTunnel_Text_Empty_2 =                                                            \x{ffff}
-ClayTunnel_Text_SighWeveBeenDigging = Sigh! We've been digging and\ndigging, but...{be01}\nWait a minute! Do you have a Pokémon\nthat's learned Rock Smash?
-ClayTunnel_Text_AllRightWeCan = All right! We can break all the rocks\nif we work together!{be01}
-ClayTunnel_Text_HoorayAllRightNow = Hooray! All right! Now, the tunnel\nis connected to Twist Mountain!{be01}\nI'll call the guy who's in charge of\nthe cart and go home!{be01}
-ClayTunnel_Text_OhLooksLikeNone = Oh... It looks like none of your\nPokémon has learned Rock Smash...
-ClayTunnel_Text_DigDigDigDig = Dig, dig! Dig, dig! Dig, dig!\nDig, dig! Dig, dig! Dig, dig!
-ClayTunnel_Text_DigDigDigDig_2 = Dig, dig! Dig, dig! Dig, dig!\nDig, dig! Dig, dig! Dig, dig!
-\pad{b6}
+ClayTunnel_Text_SighWeveBeenDigging = Creuse! Creuse! Creuse!\nÇa creuse de creuser!{be01}\nAu fait, t'aurais pas un Pokémon qui\nconnaîtrait Éclate-Roc avec toi?
+ClayTunnel_Text_AllRightWeCan = Mais si! Allez, en unissant nos forces,\nles rochers ont du souci à se faire!{be01}
+ClayTunnel_Text_HoorayAllRightNow = Hourra! Hourra! Hourra!!!\nAvec ça, on a rejoint le Mont Foré!{be01}\nBon, ben on va prévenir le responsable\ndu wagonnet et se rentrer, hein!{be01}
+ClayTunnel_Text_OhLooksLikeNone = Ah bon? T'as pas de Pokémon\navec Éclate-Roc...
+ClayTunnel_Text_DigDigDigDig = Creuse! Creuse! Creuse! Creuse!\nCreuse! Creuse! Creuse! Creuse!
+ClayTunnel_Text_DigDigDigDig_2 = Creuse! Creuse! Creuse! Creuse!\nCreuse! Creuse! Creuse! Creuse!
+\pad{d6}

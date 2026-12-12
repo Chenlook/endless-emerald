@@ -1,2 +1,3 @@
-StrangeHouse_Text_ItsImpossibleTellWhen = It's impossible to tell\nwhen this portrait was painted...
-StrangeHouse_Text_IfLookCloselyCan = If you look at it closely, you can see\nit's covered in scratches.
+StrangeHouse_Text_ItsImpossibleTellWhen = Impossible de savoir quand ce\ntableau a été peint.
+StrangeHouse_Text_IfLookCloselyCan = En regardant de près, on aperçoit\nd'innombrables éraflures.
+\pad{7a}

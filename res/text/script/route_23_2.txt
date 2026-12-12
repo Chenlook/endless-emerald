@@ -1,4 +1,5 @@
-Route232_Text_YesTeamPokemonCan = Yes! The team of you and your Pokémon\ncan go as far as you want!
-Route232_Text_PokemonNotPerfectCondition = Your Pokémon...\nNot in perfect condition.{be01}\nCome. Don't be so reserved.\nTake a rest!{be01}
-Route232_Text_Chu = Chu!
-Route232_Text_Achoo = Achoo!
+Route232_Text_YesTeamPokemonCan = Je me demande jusqu'où tu peux aller\navec ton équipe!
+Route232_Text_PokemonNotPerfectCondition = Ton équipe n'a pas l'air en forme...\nBah! Reposez-vous bien, alors.{be01}
+Route232_Text_Chu = Ouiii!
+Route232_Text_Achoo = Notte!!!
+\pad{2c}

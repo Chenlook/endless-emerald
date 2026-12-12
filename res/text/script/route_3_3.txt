@@ -1,3 +1,3 @@
-Route33_Text_PokemonLeftDayCare = Pokémon left in the Day Care\nlearn moves as they grow!{be01}\nSo if you just leave them there,\nthey might forget an important move, yo!
-Route33_Text_PokemonDontEvolveWhile = Pokémon don't evolve while\nthey're being kept at the Day Care!
-\pad{1c}
+Route33_Text_PokemonLeftDayCare = Les Pokémon confiés à la Pension peuvent\napprendre de nouvelles capacités!{be01}\nEt même en oublier certaines qu'ils\nconnaissaient si on les laisse longtemps!
+Route33_Text_PokemonDontEvolveWhile = Les Pokémon confiés à la Pension\nn'évoluent pas!
+\pad{4c}

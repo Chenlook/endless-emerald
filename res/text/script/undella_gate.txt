@@ -1,2 +1,3 @@
-UndellaGate_Text_LongestRoadUnovaHeard = The longest road in Unova...\nI heard it's Route 13.
-UndellaGate_Text_LoveClearPathBy = I love to clear my path by\nhaving Pokémon use Hidden Moves!
+UndellaGate_Text_LongestRoadUnovaHeard = La Route la plus longue d'Unys est...\nla Route 13!
+UndellaGate_Text_LoveClearPathBy = J'adore faire utiliser des capacités\nsecrètes à mes Pokémon pour ouvrir{be00}\nle chemin!
+\pad{7a}

@@ -1,2 +1,2 @@
 \from{species.pokedex.category}
-\pad{aa}
+\pad{92}

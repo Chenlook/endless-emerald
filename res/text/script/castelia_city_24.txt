@@ -1,4 +1,5 @@
-CasteliaCity24_Text_ImCurioseeKnowWhat = So, I'm a “curiosee"!\nDo you know what a “curiosee" is?{be01}\nIt's a person who is curious about\neverything, who checks places{be00}\nwith nothing there, and who talks{be00}\nto all sorts of people!
-CasteliaCity24_Text_GettingEnoughSleepIf = Are you getting enough sleep?{be01}\nIf you don't rest, you won't feel better!{be01}\nRest is important, so I'll give you this!{be01}
-CasteliaCity24_Text_HavePokemonCarryChesto = I have my Pokémon\ncarry a Chesto Berry!{be01}\nWhen I do that, they rest,\nfeel better, and wake right back up!
-CasteliaCity24_Text_Whooon = Whooon!
+CasteliaCity24_Text_ImCurioseeKnowWhat = Moi, je suis “suspicurieux".\nTu comprends ce que je veux dire?{be01}\nÇa veut dire que je suis toujours\nsur le qui-vive. Je vérifie les moindres{be00}\nrecoins, et je cause à tout le monde!
+CasteliaCity24_Text_GettingEnoughSleepIf = Tu dors suffisamment?{be01}\nFaut dormir pour être en forme.\nTiens, prends ça.{be01}
+CasteliaCity24_Text_HavePokemonCarryChesto = Je donne une Baie Maron à mon Pokémon.{be01}\nComme ça, il se repose et se réveille en\npleine forme quand il a assez dormi!
+CasteliaCity24_Text_Whooon = Pouaf!
+\pad{1c}

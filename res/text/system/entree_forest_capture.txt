@@ -1,6 +1,5 @@
-EntreeForestCapture_Text_PokemonSawDreamAppeared = The {0102:0} your Pokémon saw in the\ndream appeared!
-EntreeForestCapture_Text_ComeHere = Come here, {0102:0}!
-EntreeForestCapture_Text_YesHasJoinedParty = Yes!\n{0102:0} has joined your party!
-EntreeForestCapture_Text_WhatWill = What will {0100:0} do?
-EntreeForestCapture_Text_Left = {0100:0} left...
-\pad{18}
+EntreeForestCapture_Text_PokemonSawDreamAppeared = Le {0102:0} vu en rêve est apparu!
+EntreeForestCapture_Text_ComeHere = Viens, {0102:0}!
+EntreeForestCapture_Text_YesHasJoinedParty = Hourra!\n{0102:0} vous a rejoint!
+EntreeForestCapture_Text_WhatWill = Que doit faire {0100:0}?
+EntreeForestCapture_Text_Left = {0100:0} s'en va...

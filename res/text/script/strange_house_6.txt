@@ -1,3 +1,4 @@
-StrangeHouse6_Text_DarkDreamHeardDads = In the dark dream...\nI heard my dad's voice...{be01}\nForget about the Lunar Wing...\nPlease stay here with me...{be01}
-StrangeHouse6_Text_ThereMarkingsWallWhere = There are markings on the wall\nwhere the portrait was hung...
-StrangeHouse6_Text_CouldThereAnotherPainting = Could there be another painting\nbehind the scratches?
+StrangeHouse6_Text_DarkDreamHeardDads = Dans mes vilains rêves, j'ai entendu\nla voix de Papa.{be01}\nLa Lun'Aile... Elle était là...{be01}
+StrangeHouse6_Text_ThereMarkingsWallWhere = Là où le tableau était accroché, on peut\ndéchiffrer quelque chose...
+StrangeHouse6_Text_CouldThereAnotherPainting = On aperçoit une autre image sous\nles éraflures.
+\pad{5e}

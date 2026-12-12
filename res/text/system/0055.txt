@@ -53,7 +53,7 @@ Bank0055_Text_Empty_52 =                                     \x{ffff}
 Bank0055_Text_Empty_53 =                      \x{ffff}
 Bank0055_Text_Empty_54 =                     \x{ffff}
 Bank0055_Text_Empty_55 =                      \x{ffff}
-Bank0055_Text_FunfestMissionWillBegin = The Funfest Mission will begin soon...\nPlease wait a moment.
+Bank0055_Text_FunfestMissionWillBegin = Début de la mission fiesta...\nVeuillez patienter.
 Bank0055_Text_Empty_56 =                              \x{ffff}
 Bank0055_Text_Empty_57 =                              \x{ffff}
 Bank0055_Text_Empty_58 =                              \x{ffff}
@@ -96,4 +96,3 @@ Bank0055_Text_Empty_94 =                         \x{ffff}
 Bank0055_Text_Empty_95 =                       \x{ffff}
 Bank0055_Text_Empty_96 =                     \x{ffff}
 Bank0055_Text_Empty_97 =                                                \x{ffff}
-\pad{40}

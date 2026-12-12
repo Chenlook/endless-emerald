@@ -1,4 +1,4 @@
-Bank0431_Text_None = None
+Bank0431_Text_None = -
 Bank0431_Text_HokkaidoSapporo = Hokkaido (Sapporo)
 Bank0431_Text_HokkaidoHakodate = Hokkaido (Hakodate)
 Bank0431_Text_HokkaidoWakkanai = Hokkaido (Wakkanai)
@@ -49,3 +49,4 @@ Bank0431_Text_Oita = Oita
 Bank0431_Text_Miyazaki = Miyazaki
 Bank0431_Text_Kagoshima = Kagoshima
 Bank0431_Text_Okinawa = Okinawa
+\pad{d6}

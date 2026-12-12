@@ -1,3 +1,3 @@
-NimbasaCity11_Text_FightAgainstOpponentCan = A fight against your opponent can end in\nthe blink of an eye!{be01}\nThe important thing is how much you\nprepare before the fight.
-NimbasaCity11_Text_DontPlayBasketballJust = I don't play basketball just because\nI'm tall.{be01}\nMaybe I grew tall because I wanted to\nplay basketball so badly?!
-NimbasaCity11_Text_Aaagy = Aaagy!
+NimbasaCity11_Text_FightAgainstOpponentCan = Les combats, ça file à toute vitesse!{be01}\nAlors, c'est essentiel de bien se\npréparer avant de commencer.
+NimbasaCity11_Text_DontPlayBasketballJust = C'est pas parce que j'suis grand que\nj'me suis mis au basket.{be01}\nJe voulais tellement faire du basket que\nj'ai grandi comme ça! Eh ouais!
+NimbasaCity11_Text_Aaagy = Baaaaag!

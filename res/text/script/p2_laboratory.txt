@@ -1,2 +1,1 @@
-P2Laboratory_Text_OhItsJustNeither = Oh... It's just you...{be01}\nNeither Ghetsis nor Colress\nchanged me...{be01}\nI guess I'm the only one\nwho can change myself...
-\pad{0c}
+P2Laboratory_Text_OhItsJustNeither = ... Ah, c'est toi...{be01}\nNi Ghetis ni Nikolaï n'ont pu me changer.\nSuis-je donc le seul qui puisse me faire{be00}\nchanger et devenir meilleur...?

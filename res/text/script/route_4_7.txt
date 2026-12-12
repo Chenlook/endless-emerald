@@ -1,4 +1,4 @@
-Route47_Text_HiWelcomeWellThere = Hi!\nWelcome!{be01}\nWell...\nThere is nothing here.
-Route47_Text_KnowThursdaysSomePokemon = You know, on Thursdays,\nsome Pokémon fly here.
-Route47_Text_IfImBigPokemon = If I'm with a big Pokémon,\neven I look slim!
-\pad{d8}
+Route47_Text_HiWelcomeWellThere = Bonjour! Enchanté!{be01}\nEt je suis désolé. Il n'y a rien, ici.
+Route47_Text_KnowThursdaysSomePokemon = Le jeudi, il y a des Pokémon qui\ndébarquent en volant!
+Route47_Text_IfImBigPokemon = Quand je suis avec un Pokémon assez\ncostaud, je parais plus mince.
+\pad{04}

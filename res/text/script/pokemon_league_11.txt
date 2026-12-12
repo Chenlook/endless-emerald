@@ -1,2 +1,3 @@
-PokemonLeague11_Text_NoMatterHowMany = No matter how many times the Elite Four\ndefeat me...{be01}\nI'll keep moving forward\nwith my Pokémon!
-PokemonLeague11_Text_UnderstandWhatTypePokemon = Understand what type of Pokémon\neach of the Elite Four uses.{be00}\nThat is a shortcut for victory!
+PokemonLeague11_Text_NoMatterHowMany = Le Conseil 4 aura beau se dresser\nencore et encore devant moi...{be01}\nJe continuerai d'aller de l'avant\navec les Pokémon!
+PokemonLeague11_Text_UnderstandWhatTypePokemon = Comprendre le type des Pokémon\nqu'utilisent les membres du Conseil 4{be00}\nest la clé de la victoire!
+\pad{04}

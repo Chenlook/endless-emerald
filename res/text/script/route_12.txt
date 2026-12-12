@@ -1,3 +1,4 @@
 Route12_Text_Route12 = Route 12
 Route12_Text_Route12_2 = Route 12
-Route12_Text_TrainerTipsTryPressing = Trainer Tips!\n{be01}\nTry pressing SELECT while\norganizing your PC Box.{be01}\nIt'll let you move your Pokémon\naround more easily!{be01}\nThe more Pokémon you deposit,\nthe more Boxes you'll have.
+Route12_Text_TrainerTipsTryPressing = Conseils aux Dresseurs!{be01}\n\nLorsque vous utilisez le menu\nDÉPLACER POKÉMON dans vos Boîtes PC,{be01}\nappuyer sur SELECT vous permettra de\ndéplacer vos Pokémon plus facilement!{be01}\nLe nombre de vos Boîtes croît avec\ncelui des Pokémon que vous y déposez.
+\pad{40}

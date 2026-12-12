@@ -1,5 +1,5 @@
-FloccesyTownPokemonCenter_Text_HereLittleAdviceKeep = Here is a little advice!\nKeep a lot of Potions!{be01}\nHere is some more advice!\nKeep a lot of Poké Balls, too!
-FloccesyTownPokemonCenter_Text_MaleWonderWhatDifference = Your {0101:0} is male!{be01}\nI wonder what the difference is\nbetween male and female Pokémon.
-FloccesyTownPokemonCenter_Text_FemaleWonderWhatDifference = Your {0101:0} is female!{be01}\nI wonder what the difference is\nbetween male and female Pokémon.
-FloccesyTownPokemonCenter_Text_ItsGenderUnknownWonder = Your {0101:0}...\nIts gender is unknown.{be01}\nI wonder what the difference is between\nmale and female Pokémon.
-FloccesyTownPokemonCenter_Text_ReadHelpPcFeel = I read the Help on the PC.\nI feel I became smarter!
+FloccesyTownPokemonCenter_Text_HereLittleAdviceKeep = Conseil d'ami...\nOn n'a jamais trop de Potions sur soi!{be01}\nAutre petit conseil d'ami...\nC'est pareil avec les Poké Balls!
+FloccesyTownPokemonCenter_Text_MaleWonderWhatDifference = Ton {0101:0} est un mâle!{be01}\nMais je me demande ce qui différencie\nvraiment les mâles des femelles...
+FloccesyTownPokemonCenter_Text_FemaleWonderWhatDifference = Ton {0101:0} est une femelle!{be01}\nMais je me demande ce qui différencie\nvraiment les mâles des femelles...
+FloccesyTownPokemonCenter_Text_ItsGenderUnknownWonder = Ton {0101:0}...\nJe ne sais pas de quel sexe il est!{be01}\nMais je me demande ce qui différencie\nvraiment les mâles des femelles...
+FloccesyTownPokemonCenter_Text_ReadHelpPcFeel = En sélectionnant VOIR AIDE, sur le PC,\non apprend des choses bien utiles!

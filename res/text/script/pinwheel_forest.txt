@@ -1,7 +1,7 @@
-PinwheelForest_Text_ForestPathsWereCreated = Forest paths were created by\nthe Pokémon that often walk there.{be01}\nIf you walk the paths, sometimes\nyou can feel like a Pokémon yourself.
-PinwheelForest_Text_YoTravelingTrainerBring = Yo! Traveling Trainer!{be01}\nBring a strong Pokémon\nto smash the challenge rock!
-PinwheelForest_Text_ItsChallengeRockWould = It's a challenge rock.{be01}\nWould you like to have {0102:0}\nsmash the rock?
-PinwheelForest_Text_TriedSmashChallengeRock = {0102:0} tried to smash the\nchallenge rock.{be01}\nA piece of the rock broke away!{be01}
-PinwheelForest_Text_ItsChallengeRock = It's a challenge rock.
-PinwheelForest_Text_PinwheelForestDidRemember = Pinwheel Forest\nDid you remember to pack an Antidote?
-\pad{3a}
+PinwheelForest_Text_ForestPathsWereCreated = À force de toujours marcher au même\nendroit, les Pokémon ont fini par tracer{be00}\nce chemin forestier.{be01}\nEn l'empruntant, on peut jouer à\nse prendre pour un Pokémon!
+PinwheelForest_Text_YoTravelingTrainerBring = Oh! Un Dresseur en voyage!\nTu entraînes des Pokémon?{be01}\nEssaye de casser le rocher\nd'entraînement, alors!
+PinwheelForest_Text_ItsChallengeRockWould = Il y a un rocher d'entraînement.{be01}\nVoulez-vous que {0102:0}\nessaye de le casser?
+PinwheelForest_Text_TriedSmashChallengeRock = {0102:0} essaye de\ncasser le rocher!{be01}\nIl n'en brise qu'un fragment, qui\ntombe en poussière!{be01}
+PinwheelForest_Text_ItsChallengeRock = Il y a un rocher d'entraînement.
+PinwheelForest_Text_PinwheelForestDidRemember = Vers: Forêt d'Empoigne\nAvez-vous assez d'Antidotes?
+\pad{ea}

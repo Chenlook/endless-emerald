@@ -1,1 +1,2 @@
-StrangeHouse5_Text_OhLunarWingCant = Oh... The Lunar Wing...\nI can't take it now...{be00}\nBut it'll be OK...{be01}\nPlease return the wing\nto the Pokémon...{be01}\nI was waiting on the bridge\nso I could return it myself...{be01}
+StrangeHouse5_Text_OhLunarWingCant = Cette Lun'Aile arrive trop tard...{be01}\nMais je ne suis plus triste...\nS'il te plaît, rends cette aile{be00}\nau Pokémon.{be01}\nSur ce pont où j'ai tellement attendu...{be01}
+\pad{0c}

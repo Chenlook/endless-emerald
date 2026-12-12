@@ -1,0 +1,165 @@
+ -
+La puanteur peut\neffrayer l'adversaire.
+Le Pokémon invoque la pluie\nquand il entre au combat.
+La Vitesse du Pokémon\naugmente progressivement.
+Le Pokémon est protégé\ndes coups critiques.
+Protège des capacités\nmettant K.O. en un coup.
+Empêche les combattants\nde s'autodétruire.
+Protège le Pokémon de\nla paralysie.
+Augmente l'Esquive lors\ndes tempêtes de sable.
+Un contact avec le\nPokémon peut paralyser.
+Récupère des PV si touché\npar une capacité Électrik.
+Récupère des PV si touché\npar une capacité Eau.
+Empêche le Pokémon de\ntomber amoureux.
+Annule les effets du\nclimat.
+Augmente la Précision du\nPokémon.
+Empêche le Pokémon de\ns'endormir.
+Le Pokémon adopte le type\nde la capacité ennemie.
+Empêche le Pokémon d'être\nempoisonné.
+Booste capacités Feu si\ntouché par attaque Feu.
+Annule les effets cumulés\nd'une attaque ennemie.
+Empêche la confusion.
+Annule les cap. et obj. qui\nfont changer de Pokémon.
+Baisse l'Attaque ennemie.
+Empêche le Pokémon ennemi\nde quitter le combat.
+Le Pokémon blesse\nl'ennemi qui le touche.
+Seules les cap. “super\nefficaces" l'atteignent.
+Immunise contre toutes\nles capacités de type Sol.
+Peut paralyser, empoison-\nner, endormir au contact.
+Transmet brûlure, poison\nou paralysie à l'ennemi.
+Empêche les stats\ndu Pokémon de baisser.
+Quitter le combat soigne\nles problèmes de statut.
+Attire l'électricité et\naugmente l'Atq. Spé.
+Augmente la fréquence\ndu cumul d'effets.
+Augmente la Vitesse du\nPokémon s'il pleut.
+Augmente la Vitesse du\nPokémon s'il y a du soleil.
+Augmente les rencontres\navec Pokémon sauvages.
+Imite la capacité spéciale\nde l'ennemi.
+Augmente l'Attaque du\nPokémon.
+Peut empoisonner l'ennemi\ns'il y a contact.
+Empêche le Pokémon\nd'avoir peur.
+Protège le Pokémon\ncontre le gel.
+Protège le Pokémon\ndes brûlures.
+Empêche les Pokémon Acier\nde fuir.
+Protège de toutes les\ncapacités sonores.
+Récupère progressivement\ndes PV par temps de pluie.
+Le Pokémon invoque une\ntempête de sable.
+Force l'ennemi à\ndépenser plus de PP.
+Augmente la résistance\naux cap. Feu et Glace.
+Le Pokémon se réveille\nplus rapidement.
+Peut brûler l'ennemi s'il y\na contact.
+Permet de fuir n'importe\nquel Pokémon sauvage.
+Empêche le Pokémon de\nperdre en Précision.
+Empêche la réduction de\nl'Attaque.
+Permet parfois au Pokémon\nde ramasser des objets.
+Le Pokémon ne frappe\nqu'un tour sur deux.
+Améliore l'Attaque mais\ndiminue la Précision.
+Séduit parfois l'ennemi\nau contact.
+Augmente l'Atq. Spé. si un\nPokémon a Minus ou Plus.
+Augmente l'Atq. Spé. si un\nPokémon a Minus ou Plus.
+Morphéo change de forme\nselon le climat.
+Fait s'agripper à l'objet\npour en empêcher le vol.
+Le Pokémon soigne parfois\nses problèmes de statut.
+Augmente l'Attaque s'il y\na un problème de statut.
+Augmente la Défense s'il y\na un problème de statut.
+Blesse l'ennemi qui draine\nl'énergie du Pokémon.
+Booste les capacités\nPlante en cas de besoin.
+Booste les capacités\nFeu en cas de besoin.
+Booste les capacités\nEau en cas de besoin.
+Booste les capacités\nInsecte en cas de besoin.
+Protège le Pokémon des\ndégâts de contrecoups.
+Intensifie les rayons du\nsoleil pendant le combat.
+Empêche l'ennemi de\ns'enfuir.
+Empêche le Pokémon de\ns'endormir.
+Empêche les stats\ndu Pokémon de baisser.
+Augmente l'Attaque du\nPokémon.
+Le Pokémon est protégé\ndes coups critiques.
+Annule les effets du\nclimat.
+Augmente l'Esquive si le\nPokémon est confus.
+Augmente la Vit. si touché\npar une cap. Électrik.
+Devient plus fort si\nl'ennemi est du même sexe.
+Augmente la Vitesse quand\nle Pokémon a peur.
+Augmente l'Esquive durant\nles tempêtes de grêle.
+Encourage l'utilisation\nd'une Baie tenue.
+Monte l'Attaque au max\naprès un coup critique.
+Augmente la Vit. si l'objet\ntenu est utilisé ou perdu.
+Réduit la puissance des\ncapacités de type Feu.
+Le Pokémon est sujet à\ndes variations de stats.
+Perd des PV à la chaleur.\nL'eau les restaure.
+Ajuste la puissance selon\nl'ennemi.
+Augmente la puissance des\ncapacités coups de poing.
+Restaure des PV si le\nPokémon est empoisonné.
+Augmente la puissance des\ncapacités de même type.
+Augmente la fréquence des\nattaques multiples.
+Soigne les problèmes de\nstatut s'il pleut.
+Augmente l'Atq. Spé. mais\nbaisse les PV au soleil.
+Augmente la Vitesse en cas\nde problème de statut.
+Toutes les capacités sont\nde type Normal.
+Augmente la puissance\ndes coups critiques.
+Seule une attaque directe\npeut blesser le Pokémon.
+Capacités du Pokémon et\nde l'ennemi réussissent.
+Attaque toujours après\nl'ennemi, même plus lent.
+Augmente la puissance des\ncapacités les plus faibles.
+Empêche les problèmes\nde statut au soleil.
+Le Pokémon ne peut\nutiliser aucun objet tenu.
+Les cap. spé. adverses ne\nbloquent pas ses cap.
+Augmente la fréquence\ndes coups critiques.
+Blesse l'ennemi qui\nporte le coup de grâce.
+Prévoit les capacités\nennemies dangereuses.
+Découvre la capacité\nennemie la plus puissante.
+Ignore les changements de\nstats de l'ennemi.
+Améliore les capacités\n“pas très efficaces".
+Affaiblit les capacités\n“super efficaces".
+Divise temporairement\nVitesse et Attaque par 2.
+Les cap. Normal touchent\nles Pokémon Spectre.
+Attire l'eau et augmente\nl'Atq. Spé.
+Régénère ses PV lors des\ntempêtes de grêle.
+Affaiblit les capacités\n“super efficaces".
+Déclenche une tempête de\ngrêle pendant le combat.
+Le Pokémon peut parfois\ntrouver du Miel.
+Permet de connaître\nl'objet tenu par l'ennemi.
+Booste les cap. ayant des\ndégâts de contrecoups.
+Modifie le type en fonction\nde la Plaque tenue.
+Pokémon de l'équipe plus\npuissants au soleil.
+Réduit les PV d'un ennemi\nendormi.
+Vole l'objet de l'ennemi\nsi son attaque touche.
+Frappe plus fort mais\nannule les effets cumulés.
+Inverse les variations\nde stats.
+L'ennemi stresse et ne\npeut plus manger de Baies.
+Monte l'Attaque quand\nles stats baissent.
+Baisse les stats quand les\nPV tombent à la moitié.
+Peut empêcher l'ennemi de\nréutiliser une attaque.
+Guérit parfois le statut\ndes alliés alentour.
+Diminue les dégâts subis\npar les alliés.
+Un coup physique baisse la\nDéfense, monte la Vitesse.
+Double le poids\ndu Pokémon.
+Divise par deux le\npoids du Pokémon.
+Reçoit moins de dégâts si\nles PV sont au maximum.
+Booste les att. physiques\nsi le statut est poison.
+Booste les att. spéciales\nsi le statut est brûlure.
+Les Baies utilisées\npeuvent repousser.
+Anticipe et évite les\nattaques de ses alliés.
+Monte une stat tout en\nen baissant une autre.
+Neutralise les dégâts dus\nà la météo.
+Peut empoisonner l'ennemi\npar simple contact.
+Restaure un peu de PV\nsi le Pokémon est retiré.
+Empêche la Déf. de baisser\nà cause d'attaques.
+Augmente la Vitesse lors\ndes tempêtes de sable.
+Son corps résiste mieux\naux attaques de statut.
+Booste les capacités s'il\nattaque en dernier.
+Prend l'apparence du der-\nnier Pokémon de l'équipe.
+Adopte l'apparence du\nPokémon adverse.
+Traverse les barrières de\nl'ennemi pour attaquer.
+Momifie la cap. spé. de\nl'ennemi qui le touche.
+Monte l'Attaque quand\nil met un ennemi K.O.
+Monte l'Attaque si une\natt. Ténèbres le touche.
+Sa peur de certains types\naugmente sa Vitesse.
+Renvoie les attaques\nde statut.
+Augmente l'Attaque après\nune attaque Plante.
+Utilise les attaques de\nstatut en premier.
+Renforce des capacités en\ncas de tempête de sable.
+Blesse l'ennemi au moindre\ncontact.
+Transforme le Pokémon\ndans les moments délicats.
+Monte la Précision des\nPokémon de l'équipe.
+Les cap. spé. adverses ne\nbloquent pas ses cap.
+Les cap. spé. adverses ne\nbloquent pas ses cap.

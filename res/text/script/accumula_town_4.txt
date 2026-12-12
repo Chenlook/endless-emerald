@@ -1,3 +1,4 @@
-AccumulaTown4_Text_TripletsStriatonCityOften = The triplets in Striaton City\noften head over to Route 2.{be01}\nThey compete with Trainers and Pokémon,\nso they're really tough!
-AccumulaTown4_Text_JoinAvenueWonderWhat = Join Avenue...\nI wonder what it's like now.{be01}\nAnd Pokéstar Studios!\nWhat movies are playing?
-AccumulaTown4_Text_GuessWhatKnowPokemon = Guess what I know!{be01}\nPokémon can only know four\nmoves at one time!
+AccumulaTown4_Text_TripletsStriatonCityOften = Je vois souvent le trio d'Ogoesse\nsur la Route 2.{be01}\nS'ils vont s'entraîner là-bas, c'est que\nles Dresseurs doivent y être forts!
+AccumulaTown4_Text_JoinAvenueWonderWhat = Je me demande ce qu'il peut bien se\npasser dans la Galerie Concorde!{be01}\nEt au Pokéwood?! Il doit aussi y avoir\nun programme grandiose!
+AccumulaTown4_Text_GuessWhatKnowPokemon = Je sais!{be01}\nLe maximum de capacités qu'un Pokémon\npeut avoir en même temps, c'est QUATRE!
+\pad{2e}

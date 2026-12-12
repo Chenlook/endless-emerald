@@ -1,8 +1,9 @@
-HumilauCity5_Text_FlatPartStunfiskVery = The flat part of Stunfisk is\nvery charming, isn't it?
-HumilauCity5_Text_FlatPartStunfiskVery_2 = The flat part of Stunfisk is\nvery charming, isn't it?{be01}\nDo you know other Water-type Pokémon\nwith a slender body?
-HumilauCity5_Text_OhHeartShapedPokemon = Oh!\nThe heart-shaped Pokémon!{be01}\nWow! It's called Luvdisc!\nGreat! So slender!
-HumilauCity5_Text_OhBagFullHeart = Oh? Your Bag is full of\nHeart Scales!{be01}\nCome visit me again\nwith Luvdisc!
-HumilauCity5_Text_StunfiskLuvdiscBothHave = Stunfisk and Luvdisc both\nhave slender bodies!{be01}\nBut whether it is vertically slender\nor horizontally slender{be00}\ngives a different impression!
-HumilauCity5_Text_PokemonsNameStartsL = The Pokémon's name starts with “L"\nand it looks like a heart! I think.
-HumilauCity5_Text_IfSleepStunfiskIts = If you sleep on Stunfisk,\nits electricity relaxes the body!
-HumilauCity5_Text_Stuun = Stuun!
+HumilauCity5_Text_FlatPartStunfiskVery = J'aime bien le fait que Limonde soit\nplus plat qu'une planche à pain.
+HumilauCity5_Text_FlatPartStunfiskVery_2 = J'aime bien le fait que Limonde soit\nplus plat qu'une planche à pain.{be01}\nEst-ce que tu connais d'autres Pokémon\nde type Eau ayant un corps aussi fin?
+HumilauCity5_Text_OhHeartShapedPokemon = Oh! Ce Pokémon! Il a une forme de cœur!{be01}\nEt il s'appelle Lovdisc? Je suis sous le\ncharme! Et il est tellement fin!!!
+HumilauCity5_Text_OhBagFullHeart = Ah, tu as déjà trop d'Écaillecœurs\ndans ton Sac, on dirait.{be01}\nN'hésite pas à revenir me voir avec\nton Lovdisc une autre fois.
+HumilauCity5_Text_StunfiskLuvdiscBothHave = Hum... Limonde et Lovdisc sont aussi\nfins l'un que l'autre!{be01}\nMais l'un se tient à plat, et l'autre\nverticalement.{be00}\nEt ça, ça change tout!
+HumilauCity5_Text_PokemonsNameStartsL = Je suis sûre qu'il y a un Pokémon en forme\nde cœur dont le nom commence par Lo...
+HumilauCity5_Text_IfSleepStunfiskIts = Dormir sur un Limonde permet\nde relaxer le corps grâce à{be00}\nson électricité statique.
+HumilauCity5_Text_Stuun = Mooooonde!
+\pad{54}

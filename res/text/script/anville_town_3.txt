@@ -1,4 +1,3 @@
-AnvilleTown3_Text_AnvilleTownPackedWeekends = Anville Town is packed on the weekends.\nEveryone sure loves trains!
-AnvilleTown3_Text_WeekendManyCollectorsGather = On the weekend, many {0109:0}\ncollectors gather here.{be01}\nThey'll trade them for different items.
-AnvilleTown3_Text_OneDayImGoing = One day, I'm going to take the\nSubway Bosses Ingo and Emmet down!
-\pad{5e}
+AnvilleTown3_Text_AnvilleTownPackedWeekends = Le week-end, plein de monde\nvient pour voir les trains.{be00}\nTout le monde les adore!
+AnvilleTown3_Text_WeekendManyCollectorsGather = Le week-end, les collectionneurs\nd'objets {0109:0} viennent ici.{be01}\nIls sont prêts à faire des échanges\ncontre d'autres objets!
+AnvilleTown3_Text_OneDayImGoing = Quand j'serai grand, j'rosserai Chammal\net Chamsin, les Chefs du Métro!

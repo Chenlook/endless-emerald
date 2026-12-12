@@ -1,12 +1,11 @@
-IrRhythmCheck_Text_TapTouchScreen10 = Tap the Touch Screen 10 times\nin any rhythm you like.
-IrRhythmCheck_Text_CheckCompleteCreateInfrared = Check complete. Create an Infrared\nConnection with the other Trainer.
-IrRhythmCheck_Text_CheckingPleaseMaintainInfrared = Checking...\nPlease maintain the Infrared Connection.
-IrRhythmCheck_Text_YouveCreatedInfraredConnection = You've created an Infrared Connection!
-IrRhythmCheck_Text_ConnectionInterruptedPleaseRealign = The connection was interrupted.\nPlease realign your infrared Game Cards.
+IrRhythmCheck_Text_TapTouchScreen10 = Touchez 10 fois l'écran tactile au\nrythme qui vous convient!
+IrRhythmCheck_Text_CheckCompleteCreateInfrared = Test terminé. Veuillez rapprocher votre\nconsole de celle de votre partenaire.
+IrRhythmCheck_Text_CheckingPleaseMaintainInfrared = Test en cours. Veuillez ne pas éloigner\nvotre console de celle de votre partenaire.
+IrRhythmCheck_Text_YouveCreatedInfraredConnection = La communication infrarouge est établie!
+IrRhythmCheck_Text_ConnectionInterruptedPleaseRealign = La communication infrarouge ne fonctionne\nplus. Veuillez rapprocher les consoles.
 IrRhythmCheck_Text_Empty =     \x{ffff}
 IrRhythmCheck_Text_Empty_2 =         \x{ffff}
-IrRhythmCheck_Text_RhythmCheck = RHYTHM CHECK
+IrRhythmCheck_Text_RhythmCheck = TEST DE RYTHME
 IrRhythmCheck_Text_Empty_3 =        \x{ffff}
 IrRhythmCheck_Text_Empty_4 =        \x{ffff}
 IrRhythmCheck_Text_Empty_5 =        \x{ffff}
-\pad{fc}

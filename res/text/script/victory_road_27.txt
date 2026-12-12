@@ -1,3 +1,2 @@
-VictoryRoad27_Text_ThanksPokemonIveCollected = Thanks to my Pokémon,\nI've collected eight Gym Badges!{be01}\nBut I'm too afraid to go further.\nI'm stuck at Victory Road.
-VictoryRoad27_Text_FirstAllGoThrough = First of all, go through this long and\ndifficult Victory Road.{be01}\nThen, defeat even one of the\nElite Four.{be01}\nIncrease what you can do little by little,\nand get close to the Champion!
-\pad{02}
+VictoryRoad27_Text_ThanksPokemonIveCollected = Grâce à mes compagnons Pokémon, j'ai\npu réunir huit Badges d'Arène.{be01}\nMais ma couardise nous coupe les\nailes sur la Route Victoire...
+VictoryRoad27_Text_FirstAllGoThrough = Il faut franchir la vertigineuse\nRoute Victoire.{be01}\nEnsuite, il faut vaincre chaque membre\ndu Conseil 4, un par un.{be01}\nUne fois cela fait, le Maître est à\nportée de main!

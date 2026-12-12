@@ -1,4 +1,3 @@
-RuminationField_Text_HappenedAroundWhenHero = This happened around when the hero\nappeared in Opelucid City with the{be00}\nlegendary dragon Pokémon.{be01}
-RuminationField_Text_RightAroundHereWould = Right around here, you would\nhear a very sad cry.{be01}\nThen a bright-green Pokémon would\nrun around like the wind.{be01}
-RuminationField_Text_IveHeardItsCalled = I've heard it's called Virizion, and it\ntook up against humans to protect{be00}\nPokémon from a war between people.{be01}\nIt's apparently a legendary Pokémon.{be01}\nMaybe it was afraid that Team Plasma's\nrising to power would ruin the world and{be00}\nits friends' homes would be destroyed.
-\pad{d0}
+RuminationField_Text_HappenedAroundWhenHero = Quand le héros est arrivé à Janusia aux\ncôtés du Pokémon Dragon légendaire...{be01}
+RuminationField_Text_RightAroundHereWould = J'ai entendu par ici ce cri\npuissant et triste.{be01}\nEnsuite, j'ai vu un Pokémon d'un vert\néclatant passer comme une tornade!{be01}
+RuminationField_Text_IveHeardItsCalled = On m'a dit que c'était un Pokémon\nlégendaire qui s'appelle Viridium.{be01}\nAutrefois, il aurait combattu les Hommes\npour protéger les Pokémon.{be01}\nIl a dû avoir peur que la Team Plasma\nprenne le pouvoir et que les Pokémon{be00}\nse retrouvent sans rien.

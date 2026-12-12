@@ -1,2 +1,2 @@
 \from{abilities.description}
-\pad{4c}
+\pad{c2}

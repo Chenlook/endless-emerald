@@ -1,4 +1,3 @@
-NacreneCityPokemonCenter_Text_PokemonRightNowOnes = The Pokémon with me right now are the\nones that, out of all those I've met so{be00}\nfar, I've taken a particular shine to!
-NacreneCityPokemonCenter_Text_HearBonesMuseumWere = I hear that the bones in the museum\nwere found in Twist Mountain.{be01}\nThe word is you can find a lot of\nother Fossils there, too.
-NacreneCityPokemonCenter_Text_PhewJustReadAll = Phew! I just read all the articles\nin Help on the PC!
-\pad{0e}
+NacreneCityPokemonCenter_Text_PokemonRightNowOnes = Tu vois, les Pokémon que j'ai là, eh ben\nc'est les meilleurs de tous ceux que{be00}\nj'ai attrapés!
+NacreneCityPokemonCenter_Text_HearBonesMuseumWere = Les ossements du musée auraient tous\nété découverts au Mont Foré.{be01}\nIl paraît qu'on y trouve aussi toutes\nsortes de fossiles!
+NacreneCityPokemonCenter_Text_PhewJustReadAll = J'ai lu TOUTES les pages de la rubrique\nAIDE du PC. Pfffiou!

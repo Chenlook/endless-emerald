@@ -1,7 +1,7 @@
-SpeciesNamesWithArticle_Text_Empty =
+SpeciesNamesWithArticle_Text_Empty = 
 \from{species.name_with_article}
-SpeciesNamesWithArticle_Text_Egg = {bd01}an {ff00:255}Egg
-SpeciesNamesWithArticle_Text_Egg_2 = {bd01}an {ff00:255}Egg
+SpeciesNamesWithArticle_Text_Egg = 
+SpeciesNamesWithArticle_Text_Egg_2 = 
 SpeciesNamesWithArticle_Text_Empty_2 =     \x{ffff}
 SpeciesNamesWithArticle_Text_Empty_3 =      \x{ffff}
 SpeciesNamesWithArticle_Text_Empty_4 =     \x{ffff}
@@ -37,3 +37,4 @@ SpeciesNamesWithArticle_Text_Empty_33 =      \x{ffff}
 SpeciesNamesWithArticle_Text_Empty_34 =      \x{ffff}
 SpeciesNamesWithArticle_Text_Empty_35 =     \x{ffff}
 SpeciesNamesWithArticle_Text_Empty_36 =     \x{ffff}
+\pad{5e}

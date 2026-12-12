@@ -1,1 +1,2 @@
-RelicCastle_Text_ThereTwoThingsIve = There are two things I've learned\nabout quicksand!{be01}\nIf you try to walk through the middle,\nyou'll fall.{be01}\nAnd if you try to run through it,\nyou'll fall.
+RelicCastle_Text_ThereTwoThingsIve = J'ai compris deux choses à propos\ndes sables mouvants.{be01}\nSi tu tentes de les traverser par le\nmilieu, tu tomberas au niveau inférieur.{be01}\nEt si tu cours dedans, ils t'engloutiront\nà tous les coups!
+\pad{0c}

@@ -1,2 +1,2 @@
-NimbasaCity14_Text_BattleTestWomanMystery = The Battle Test...{be01}\nThis woman of mystery will show you\nthe ropes.{be01}\nBattle effectively, and keep your\nPokémon from fainting!
+NimbasaCity14_Text_BattleTestWomanMystery = Le Test Combat...{be01}\nVoici un truc qu'on m'a enseigné...\nAvec ton équipe, essaye de progresser{be00}\nsans te faire battre, et prends{be00}\nl'avantage au combat!
 \pad{0c}

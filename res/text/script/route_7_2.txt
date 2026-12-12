@@ -1,12 +1,11 @@
-Route72_Text_KidHaveCaughtAny = Kid! Have you caught any Emolga?{be01}\nIf you have, would you trade your\nEmolga for my Gigalith?
-Route72_Text_OkLetsStartOur = OK! Let's start our Pokémon trade!{be01}
-Route72_Text_OhOhWhatCute = Oh! Oh! What a cute Pokémon!\nPlease cherish Gigalith, too.
-Route72_Text_HeyComeNowWant = Hey! Come on, now!\nI want to trade for an Emolga...
-Route72_Text_SeeWellComeTalk = I see... Well, come talk to me again if you\nchange your mind!
-Route72_Text_TradingPokemonLetsGet = Trading Pokémon lets you get to know\nother Trainers!
-Route72_Text_WatchingPokemonPlayTogether = Watching Pokémon play together\nmakes me really happy...
-Route72_Text_Tralalala = Tralalala! ♪
-Route72_Text_PetiPeti = Peti peti!
-Route72_Text_FwooOooOoosh = Fwoo-ooo-ooosh...
-Route72_Text_Cotttooon = Cotttooon. ♪
-\pad{ec}
+Route72_Text_KidHaveCaughtAny = Dis-moi!\nAurais-tu attrapé un Emolga?{be01}\nSi oui, j'aimerais te l'échanger contre\nmon Gigalithe. Qu'en dis-tu?
+Route72_Text_OkLetsStartOur = Alors, échangeons!{be01}
+Route72_Text_OhOhWhatCute = Qu'il est MIGNON!!!{be01}\nToi aussi, prends bien soin de\nmon Gigalithe!
+Route72_Text_HeyComeNowWant = Oh là!\nC'est un Emolga que je veux!
+Route72_Text_SeeWellComeTalk = Bon. Si tu changes d'avis,\nreviens me parler!
+Route72_Text_TradingPokemonLetsGet = En pratiquant des échanges, les\nDresseurs apprennent à se connaître.
+Route72_Text_WatchingPokemonPlayTogether = C'est tellement agréable de regarder\nces petits Pokémon s'amuser ensemble!
+Route72_Text_Tralalala = Buuule...
+Route72_Text_PetiPeti = Bubu!
+Route72_Text_FwooOooOoosh = Doudou...
+Route72_Text_Cotttooon = Dou!

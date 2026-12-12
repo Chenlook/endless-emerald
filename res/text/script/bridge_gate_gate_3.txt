@@ -1,6 +1,6 @@
-BridgeGateGate3_Text_WhenYouveCrossedAll = When you've crossed\nall of the bridges in Unova,{be00}\nsomething really cool will appear!{be01}\nIf I spread this rumor, I wonder\nif it'll become an urban legend...
-BridgeGateGate3_Text_SomeTrainersTakePokemon = Some Trainers take a Pokémon\ncalled Rotom into the storeroom{be00}\nof Shopping Mall Nine.{be00}\nI wonder what they're doing...
-BridgeGateGate3_Text_HaltTubelineBridgeCurrently = Halt!{be01}\nThe Tubeline Bridge is currently\nundergoing a test to see how{be00}\nmany people it can hold!{be01}\nThat's right! I can't let any\nmore people in right now!
-BridgeGateGate3_Text_HaltTubelineBridgeCurrently_2 = Halt!{be01}\nThe Tubeline Bridge is currently\nundergoing a test to see how{be00}\nmany people it can hold!{be01}\nThat's right! I can't let any\nmore people in right now!{be01}
-BridgeGateGate3_Text_ResultsTestShowed4 = The results of the test showed that\n4,934 people can be on the{be00}\nTubeline Bridge at one time.
-\pad{d8}
+BridgeGateGate3_Text_WhenYouveCrossedAll = Il paraît qu'il fera son apparition\nsi on traverse tous les ponts d'Unys!{be01}\nTu veux savoir qui c'est, “il"?\nJ'en ai aucune idée. J'essaie juste{be00}\nde créer une légende urbaine.
+BridgeGateGate3_Text_SomeTrainersTakePokemon = Il y a des Dresseurs qui emmènent\nleur Motisma dans l'entrepôt du{be00}\nCentre Commercial.{be00}\nMais pour y faire quoi? Mystère...
+BridgeGateGate3_Text_HaltTubelineBridgeCurrently = Stop!{be01}\nNous sommes en train de calculer combien\nde personnes peuvent emprunter le{be00}\nPont Ferroviaire en même temps.{be01}\nEt nous avons atteint la limite.\nAlors, on ne passe pas!
+BridgeGateGate3_Text_HaltTubelineBridgeCurrently_2 = Stop!{be01}\nNous sommes en train de calculer combien\nde personnes peuvent emprunter le{be00}\nPont Ferroviaire en même temps.{be01}\nEt nous avons atteint la limite.\nAlors, on ne passe pas!{be01}
+BridgeGateGate3_Text_ResultsTestShowed4 = D'après les résultats de notre étude,\n4 934 personnes peuvent emprunter{be00}\nle Pont Ferroviaire en même temps.
+\pad{5e}

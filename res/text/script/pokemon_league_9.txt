@@ -1,9 +1,9 @@
-PokemonLeague9_Text_WelcomeChallenger = Welcome, challenger!{be01}
-PokemonLeague9_Text_IveBeenWaiting = I've been waiting for this!
-PokemonLeague9_Text_KnowWhatReallyLook = Know what?{be01}\nI really look forward to having\nserious battles with strong Trainers!{be01}\nI mean, come on! The Trainers who\nmake it here are Trainers who desire{be00}\nvictory with every fiber of their being!{be01}\nAnd they are battling alongside\nPokémon that have been through{be00}\ncountless difficult battles!{be01}\nIf I battle with people like that,\nnot only will I get stronger,{be00}\nmy Pokémon will, too!{be01}\nAnd we'll get to know\neach other even better!{be01}\nOK! Brace yourself!{be01}\nI'm Iris, the Pokémon League Champion,\nand I'm going to defeat you!{be01}
-PokemonLeague9_Text_TrainersWhoComeHere = The Trainers who come here\nare Trainers who desire victory{be00}\nwith every fiber of their being!{be01}\nAnd they are battling alongside\nPokémon that have been through{be00}\ncountless difficult battles!{be01}\nIf I battle with people like that,\nnot only will I get stronger,{be00}\nmy Pokémon will, too!{be01}\nAnd we'll get to know\neach other even better!{be01}\nOK! Brace yourself!{be01}\nI'm Iris, the Pokémon League Champion,\nand I'm going to defeat you!{be01}
-PokemonLeague9_Text_IrisImUpsetCouldnt = Iris: I'm upset I couldn't win!{be01}\nBut you know what?\nMore than that, I'm happy!{be01}\nI mean, come on.\nBy having a serious battle,{be00}\nyou and your Pokémon,{be00}\nand me and my Pokémon,{be00}\nwe all got to know one another{be00}\nbetter than before!{be01}\nYep, we sure did!\nOK, let's go!{be01}
-PokemonLeague9_Text_OkGoAheadHurry = OK! Go on ahead! Hurry!{be01}
-PokemonLeague9_Text_OkGoAheadHurry_2 = OK! Go on ahead! Hurry!{be01}
-PokemonLeague9_Text_WhaaWhereGoing = Whaa?!\nWhere are you going?{be01}
-\pad{d4}
+PokemonLeague9_Text_WelcomeChallenger = Bienvenue, Dresseur!{be01}
+PokemonLeague9_Text_IveBeenWaiting = Je t'attendais!
+PokemonLeague9_Text_KnowWhatReallyLook = J'adore faire des combats sérieux\ncontre de bons Dresseurs!{be01}\nBen oui, c'est vrai!{be01}\nBon. Dresseur qui aspire à la victoire\ndu plus profond de son cœur!{be01}\nÉquipe Pokémon qui a pu surmonter\ntoutes les difficultés!{be01}\nVous allez devoir nous affronter,\nmes Pokémon et moi!{be01}\nNous allons... gagner en force,\npeut-être, nous comprendre, sûrement.{be01}\nNumérote tes abattis! Moi, Iris, Maître\nd'Unys, je ferai tout pour te battre!{be01}
+PokemonLeague9_Text_TrainersWhoComeHere = Bon. Dresseur qui aspire à la victoire\ndu plus profond de son cœur!{be01}\nÉquipe Pokémon qui a pu surmonter\ntoutes les difficultés!{be01}\nVous allez devoir nous affronter,\nmes Pokémon et moi!{be01}\nNous allons... gagner en force,\npeut-être, nous comprendre, sûrement.{be01}\nNumérote tes abattis! Moi, Iris, Maître\nd'Unys, je ferai tout pour te battre!{be01}
+PokemonLeague9_Text_IrisImUpsetCouldnt = Iris: Flûte, j'ai perdu!{be01}\nMais bon, tu sais quoi?\nJe suis vraiment trop contente!{be01}\nBen oui, c'est vrai!\nEn faisant un combat Pokémon sérieux,{be01}\nnos Pokémon, et puis nous aussi,\non s'est compris plus que jamais!{be01}\nBon.\nC'est le moment que tu attendais.{be01}
+PokemonLeague9_Text_OkGoAheadHurry = Allez, Monsieur, passe devant!{be01}
+PokemonLeague9_Text_OkGoAheadHurry_2 = Allez, Madame, passe devant!{be01}
+PokemonLeague9_Text_WhaaWhereGoing = Mais où tu vas?{be01}
+\pad{2c}

@@ -1,17 +1,17 @@
-PokewoodBriefingMovie09_Text_UnovaDefenseForceUdf = {bd02}The Unova Defense Force (UDF)...\n\n{bd02}This organization strives to keep\n{bd02}the Unova region at peace...
-PokewoodBriefingMovie09_Text_StoryTheirValiantStruggle = {bd02}This is the story of\n{bd02}their valiant struggle...
-PokewoodBriefingMovie09_Text_UfoResearcherEProposed = {bd02}The UFO researcher E\n{bd02}proposed a plan using\n{bd02}a decoy UFO...\n\n{bd02}She asked {0100:1}\n{bd02}to help her...
-PokewoodBriefingMovie09_Text_ThenUfosAppearedMetropolis = {bd02}Then, UFOs appeared in\n{bd02}the metropolis once again...\n\n{bd02}The young recruit {0100:1}\n{bd02}hurried to the scene...
+PokewoodBriefingMovie09_Text_UnovaDefenseForceUdf = {bd02}La Force de Défense d'Unys...\n\n{bd02}C'est l'unité spéciale qui défend\n{bd02}la paix dans toute la région d'Unys.
+PokewoodBriefingMovie09_Text_StoryTheirValiantStruggle = {bd02}Cette chronique\n{bd02}raconte son combat.
+PokewoodBriefingMovie09_Text_UfoResearcherEProposed = {bd02}E, spécialiste des OVNI, propose\n{bd02}l'Opération Hameçon: construire un\n{bd02}faux OVNI pour attirer les autres.\n\n{bd02}Elle demande à {0100:1}\n{bd02}de l'aider à la mettre en œuvre.
+PokewoodBriefingMovie09_Text_ThenUfosAppearedMetropolis = {bd02}Au même moment,\n{bd02}les OVNI reviennent attaquer la ville.\n\n{bd02}Le jeune {0100:1}\n{bd02}se précipite à la rescousse.
 PokewoodBriefingMovie09_Text_Empty = なし
 PokewoodBriefingMovie09_Text_Empty_2 = なし
 PokewoodBriefingMovie09_Text_Empty_3 = なし
 PokewoodBriefingMovie09_Text_Empty_4 = なし
 PokewoodBriefingMovie09_Text_Empty_5 = なし
 PokewoodBriefingMovie09_Text_Empty_6 = なし
-PokewoodBriefingMovie09_Text_UnovaDefenseForceUdf_2 = {bd02}The Unova Defense Force (UDF)...\n\n{bd02}This organization strives to keep\n{bd02}the Unova region at peace...
-PokewoodBriefingMovie09_Text_StoryTheirValiantStruggle_2 = {bd02}This is the story of\n{bd02}their valiant struggle...
-PokewoodBriefingMovie09_Text_UfoResearcherEProposed_2 = {bd02}The UFO researcher E\n{bd02}proposed a plan using\n{bd02}a decoy UFO...\n\n{bd02}She asked {0100:1}\n{bd02}to help her...
-PokewoodBriefingMovie09_Text_ThenUfosAppearedMetropolis_2 = {bd02}Then, UFOs appeared in\n{bd02}the metropolis once again...\n\n{bd02}The young recruit {0100:1}\n{bd02}hurried to the scene...
+PokewoodBriefingMovie09_Text_UnovaDefenseForceUdf_2 = {bd02}La Force de Défense d'Unys...\n\n{bd02}C'est l'unité spéciale qui défend\n{bd02}la paix dans toute la région d'Unys.
+PokewoodBriefingMovie09_Text_StoryTheirValiantStruggle_2 = {bd02}Cette chronique\n{bd02}raconte son combat.
+PokewoodBriefingMovie09_Text_UfoResearcherEProposed_2 = {bd02}E, spécialiste des OVNI, propose\n{bd02}l'Opération Hameçon: construire un\n{bd02}faux OVNI pour attirer les autres.\n\n{bd02}Elle demande à {0100:1}\n{bd02}de l'aider à la mettre en œuvre.
+PokewoodBriefingMovie09_Text_ThenUfosAppearedMetropolis_2 = {bd02}Au même moment,\n{bd02}les OVNI reviennent attaquer la ville.\n\n{bd02}La jeune {0100:1}\n{bd02}se précipite à la rescousse.
 PokewoodBriefingMovie09_Text_Empty_7 = なし
 PokewoodBriefingMovie09_Text_Empty_8 = なし
 PokewoodBriefingMovie09_Text_Empty_9 = なし
@@ -19,4 +19,4 @@ PokewoodBriefingMovie09_Text_Empty_10 = なし
 PokewoodBriefingMovie09_Text_Empty_11 = なし
 PokewoodBriefingMovie09_Text_Empty_12 = なし
 PokewoodBriefingMovie09_Text_Empty_13 = なし
-\pad{d0}
+\pad{c4}

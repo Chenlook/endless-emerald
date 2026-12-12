@@ -1,17 +1,17 @@
-PokewoodBriefingMovie04_Text_NinjaEscapedWhileMecha = {bd02}The {0102:0} Ninja escaped\n{bd02}while Mecha Cop was\n{bd02}escorting him to jail!
-PokewoodBriefingMovie04_Text_SoonAfterMechaCop = {bd02}Soon after, Mecha Cop\n{bd02}received a tip...
-PokewoodBriefingMovie04_Text_NinjaBoldlyWarnedMecha = {bd02}The {0102:0} Ninja boldly warned\n{bd02}Mecha Cop of his plans to steal\n{bd02}a secret treasure--the Rainbow Pearl!
-PokewoodBriefingMovie04_Text_MechaCopHurryProtect = {bd02}Mecha Cop! Hurry and\n{bd02}protect the Rainbow Pearl!
+PokewoodBriefingMovie04_Text_NinjaEscapedWhileMecha = {bd02}Arrêté par Robokeuf,\n{bd02}Ninja {0102:0} est parvenu à s'enfuir\n{bd02}au cours de son transfert de prison.
+PokewoodBriefingMovie04_Text_SoonAfterMechaCop = {bd02}Quelques jours plus tard,\n{bd02}Robokeuf reçoit une lettre.
+PokewoodBriefingMovie04_Text_NinjaBoldlyWarnedMecha = {bd02}C'est Ninja {0102:0} qui le défie.\n{bd02}Il va tenter de dérober l'Arc-en-Ciel,\n{bd02}le trésor le plus précieux du pays.
+PokewoodBriefingMovie04_Text_MechaCopHurryProtect = {bd02}Robokeuf! Tu dois tout faire pour\n{bd02}l'empêcher de voler l'Arc-en-Ciel!
 PokewoodBriefingMovie04_Text_Empty = なし
 PokewoodBriefingMovie04_Text_Empty_2 = なし
 PokewoodBriefingMovie04_Text_Empty_3 = なし
 PokewoodBriefingMovie04_Text_Empty_4 = なし
 PokewoodBriefingMovie04_Text_Empty_5 = なし
 PokewoodBriefingMovie04_Text_Empty_6 = なし
-PokewoodBriefingMovie04_Text_NinjaEscapedWhileMecha_2 = {bd02}The {0102:0} Ninja escaped\n{bd02}while Mecha Cop was\n{bd02}escorting her to jail!
-PokewoodBriefingMovie04_Text_SoonAfterMechaCop_2 = {bd02}Soon after, Mecha Cop\n{bd02}received a tip...
-PokewoodBriefingMovie04_Text_NinjaBoldlyWarnedMecha_2 = {bd02}The {0102:0} Ninja boldly warned\n{bd02}Mecha Cop of her plans to steal\n{bd02}a secret treasure--the Rainbow Pearl!
-PokewoodBriefingMovie04_Text_MechaCopHurryProtect_2 = {bd02}Mecha Cop! Hurry and\n{bd02}protect the Rainbow Pearl!
+PokewoodBriefingMovie04_Text_NinjaEscapedWhileMecha_2 = {bd02}Arrêtée par Robokeuf,\n{bd02}Ninja {0102:0} est parvenue à s'enfuir\n{bd02}au cours de son transfert de prison.
+PokewoodBriefingMovie04_Text_SoonAfterMechaCop_2 = {bd02}Quelques jours plus tard,\n{bd02}Robokeuf reçoit une lettre.
+PokewoodBriefingMovie04_Text_NinjaBoldlyWarnedMecha_2 = {bd02}C'est Ninja {0102:0} qui le défie.\n{bd02}Elle va tenter de dérober l'Arc-en-Ciel,\n{bd02}le trésor le plus précieux du pays.
+PokewoodBriefingMovie04_Text_MechaCopHurryProtect_2 = {bd02}Robokeuf! Tu dois tout faire pour\n{bd02}l'empêcher de voler l'Arc-en-Ciel!
 PokewoodBriefingMovie04_Text_Empty_7 = なし
 PokewoodBriefingMovie04_Text_Empty_8 = なし
 PokewoodBriefingMovie04_Text_Empty_9 = なし
@@ -19,4 +19,4 @@ PokewoodBriefingMovie04_Text_Empty_10 = なし
 PokewoodBriefingMovie04_Text_Empty_11 = なし
 PokewoodBriefingMovie04_Text_Empty_12 = なし
 PokewoodBriefingMovie04_Text_Empty_13 = なし
-\pad{60}
+\pad{78}

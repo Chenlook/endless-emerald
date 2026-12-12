@@ -1,6 +1,5 @@
-StriatonCity8_Text_IveTrainedOnlyFire = I've trained only Fire-type Pokémon,\n'cause they're my favorites!{be01}\nThey don't do well against Water-, Rock-,\nor Ground-type Pokémon and moves.{be01}\nBut thinking about how to compensate\nfor that is one of the fun things{be00}\nabout being a Trainer.
-StriatonCity8_Text_SometimesLookThroughPc = Sometimes I look through my PC Box and\npick out an interesting Pokémon to raise!{be01}\nThere are so many things you never\nknow until you raise a certain Pokémon.
-StriatonCity8_Text_Skreee = Skreee!
-StriatonCity8_Text_FweeOosh = Fwee-oosh!
-StriatonCity8_Text_FweeLeeLee = Fwee lee lee... ♪
-\pad{7a}
+StriatonCity8_Text_IveTrainedOnlyFire = Mon truc, c'est les Pokémon Feu.\nJ'entraîne que ce type-là!{be01}\nMais ils peuvent pas faire grand-chose\ncontre les Pokémon Eau, Roche ou Sol...{be01}\nLa crème des Dresseurs n'oublie jamais\nde penser à sa défense!
+StriatonCity8_Text_SometimesLookThroughPc = Parfois, je jette simplement un œil à mes\nBoîtes PC et je commence à entraîner{be00}\nun Pokémon qui me tente. On n'apprend{be00}\nqu'en expérimentant de nouvelles choses!
+StriatonCity8_Text_Skreee = Fffff!
+StriatonCity8_Text_FweeOosh = Dvvvuu...
+StriatonCity8_Text_FweeLeeLee = Blbllll! ♪

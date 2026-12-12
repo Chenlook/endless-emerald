@@ -1,3 +1,2 @@
-UndellaTown2_Text_WonderWhyOnlyFather = I wonder why only the father\nfrom The Riches stayed here...
-UndellaTown2_Text_HearShopsRunBy = I hear that the shops in\n{0139:0} are run by amazing{be00}\nPokémon Trainers.{be01}\nOK! I can't lose to them!\nI'm getting excited about this!
-\pad{8c}
+UndellaTown2_Text_WonderWhyOnlyFather = Pourquoi le père Colay-Monthé est-il\nresté après le départ de sa famille?
+UndellaTown2_Text_HearShopsRunBy = Il paraît qu'il y a plein de Dresseurs\nsuper balèzes à {0139:0}!{be01}\nJ'vais y aller et j'vais leur montrer que\nj'suis fort, moi aussi!

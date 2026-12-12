@@ -1,12 +1,11 @@
-Route8_Text_HeyTherePokemonTrainer = Hey there, Pokémon Trainer!{be01}\nI'm a member of the Hip Waders!{be01}\nJust as the name suggests,\nwe're a fishing team!{be01}\nIf you want to learn more, come on\nover to my house on Village Bridge!{be01}
-Route8_Text_HeyTherePokemonTrainer_2 = Hey there, Pokémon Trainer!{be01}\nI'm a member of the Hip Waders!{be01}\nOh, you don't have a fishing rod...{be01}\nMaybe I'll go invite Professor Juniper\nin Nuvema Town instead...
-Route8_Text_ThatsRightFindRocks = That's right.{be01}\nI find rocks, and then\nI give them to people...{be00}\nThat's my simple life.{be00}\nYou rock...{be01}
-Route8_Text_HereIllGiveDamp = Here, I'll give you the Damp Rock\nI found this morning.{be01}
-Route8_Text_HereIllGiveHeat = Here, I'll give you the Heat Rock\nI found this afternoon.{be01}
-Route8_Text_HereIllGiveSmooth = Here, I'll give you the Smooth Rock\nI found this evening.{be01}
-Route8_Text_HereIllGiveIcy = Here, I'll give you the Icy Rock\nI found tonight.{be01}
-Route8_Text_YeahYeahIfLike = Yeah, yeah...{be01}\nIf you like rocks, come back tomorrow...\nRoll in at a different time, if possible.{be00}\nI'll be here, I pumice.
+Route8_Text_HeyTherePokemonTrainer = Peuchère! Un Dresseur!{be01}\nJ'me présente, j'suis un membre du\nclub “les pêcheurs ont la pêche"!{be00}\nC'est un club de pêche!{be01}\nSi tu veux plus de détails, viens m'voir\nchez moi, c'est au Pont du Hameau!{be01}
+Route8_Text_HeyTherePokemonTrainer_2 = Peuchère! Un Dresseur!{be01}\nJ'me présente, j'suis un membre du\nclub “les pêcheurs ont la pêche"!{be00}\nC'est un club de pêche!{be01}\n... Quoi?! Me dis pas que t'as pas\nde canne à pêche!!!{be01}\nPeut-être qu'y faudrait plutôt enrôler\nl'Professeur Keteleeria d'Renouet{be00}\ndans not' club...
+Route8_Text_ThatsRightFindRocks = Oui...{be01}\nJe trouve des Roches,\net j'en fais cadeau.{be01}\nOui, ma vie est aussi simple que cela.{be01}
+Route8_Text_HereIllGiveDamp = Ce matin, j'ai trouvé une\nRoche Humide. Je te la donne.{be01}
+Route8_Text_HereIllGiveHeat = Ce midi, j'ai trouvé une Roche Chaude.\nJe te la donne.{be01}
+Route8_Text_HereIllGiveSmooth = Cet après-midi, j'ai trouvé une\nRoche Lisse. Je te la donne.{be01}
+Route8_Text_HereIllGiveIcy = Ce soir, j'ai trouvé une Roche Glace.\nJe te la donne.{be01}
+Route8_Text_YeahYeahIfLike = Oui...{be01}\nSi tu aimes les Roches, reviens me voir\ndemain.{be00}\nÀ une heure différente, de préférence.
 Route8_Text_Route8 = Route 8
-Route8_Text_TrainerTipsPressSelect = Trainer Tips!\n{be01}\nPress SELECT to change the location\nof items in the Bag!{be01}\nPoink!
-Route8_Text_TubelineBridgeUnovasFamous = Tubeline Bridge\nUnova's famous railway bridge
-\pad{96}
+Route8_Text_TrainerTipsPressSelect = Conseils aux Dresseurs!{be01}\n\nPour changer la place d'un objet\nrangé dans le Sac...{be01}\nHop! Un coup de SELECT\net c'est possible!
+Route8_Text_TubelineBridgeUnovasFamous = Pont Ferroviaire\nLes trains y passent jour et nuit!

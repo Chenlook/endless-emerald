@@ -1,4 +1,3 @@
-DriftveilCity11_Text_GavePokemonNicknameAlso = I gave the Pokémon a nickname!\nI also let it hold an item!{be00}\nSo, please take good care of it!
-DriftveilCity11_Text_GreatWeCanTrade = Great! We can trade Pokémon using\nwireless communications{be00}\neven when we're apart!
-DriftveilCity11_Text_HesTradingPokemonRight = He's trading Pokémon right after\nhe came to a foreign place...{be01}\nChildren have the gift to make friends.
-\pad{82}
+DriftveilCity11_Text_GavePokemonNicknameAlso = Le Pokémon à qui j'ai donné un surnom,\nfaut y faire attention, hein!{be00}\nEn plus, je lui ai fait tenir un objet!
+DriftveilCity11_Text_GreatWeCanTrade = Génial! Avec la communication sans fil,\non peut faire des échanges de Pokémon{be00}\nà distance!
+DriftveilCity11_Text_HesTradingPokemonRight = Je suis en voyage, et je ne\nconnais personne.{be01}\nEt voilà que ces enfants me proposent\nun échange de Pokémon!{be01}\nIls ont le sens de l'hospitalité,\nvraiment.

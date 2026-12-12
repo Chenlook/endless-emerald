@@ -6,14 +6,14 @@ AbyssalRuins6_Text_Gvucyvqpvuwogpq = GVUCYVQPVUWOGPQ
 AbyssalRuins6_Text_Uwqkegtruknnc = UWQKEGTRUKNNC
 AbyssalRuins6_Text_Utcgvgvcgteutcy = UTCGVGVCGTEUTCY
 AbyssalRuins6_Text_Fggtichkgpkju = FGGTICHKGPKJU
-AbyssalRuins6_Text_LooksLikeCanClimb = It looks like you can climb up here!{be01}\nWill you proceed to the upper floor?
-AbyssalRuins6_Text_LooksLikeCanClimb_2 = It looks like you can climb down here!{be01}\nWill you return to the lower floor?
-AbyssalRuins6_Text_Fevujubshtjfgjm = FEVUJUBSHTJFGJM
-AbyssalRuins6_Text_Fgjmhojwjfdfstjhojubf = FGJMHOJWJFDFSTJHOJUBF
-AbyssalRuins6_Text_Mmbuotjmjwfspepph = MMBUOTJMJWFSPEPPH
-AbyssalRuins6_Text_Djsbcsbcfcupope = DJSBCSBCFCUPOPE
-AbyssalRuins6_Text_Futbxupoutvnfop = FUTBXUPOUTVNFOP
-AbyssalRuins6_Text_Tvpjdfsqtjmmb = TVPJDFSQTJMMB
-AbyssalRuins6_Text_Tsbfufubfsdtsbx = TSBFUFUBFSDTSBX
-AbyssalRuins6_Text_Effshbgjfojit = EFFSHBGJFOJIT
-\pad{c2}
+AbyssalRuins6_Text_LooksLikeCanClimb = Il semble possible de monter!{be01}\nVoulez-vous passer à l'étage supérieur?
+AbyssalRuins6_Text_LooksLikeCanClimb_2 = Il semble possible de descendre!{be01}\nVoulez-vous passer à l'étage inférieur?
+AbyssalRuins6_Text_Fevujubshtjfgjm = fswjwfeyvfsvfiafzpt
+AbyssalRuins6_Text_Fgjmhojwjfdfstjhojubf = fswjwutfdsfhobn
+AbyssalRuins6_Text_Mmbuotjmjwfspepph = mbnufofjcfsuoftfdobvotfefutjyfmj
+AbyssalRuins6_Text_Djsbcsbcfcupope = fjsfhbwvbtbmaftvgfs
+AbyssalRuins6_Text_Futbxupoutvnfop = fttfevsbmaftvgfs
+AbyssalRuins6_Text_Tvpjdfsqtjmmb = svfmbwbtbftpidfuvpu
+AbyssalRuins6_Text_Tsbfufubfsdtsbx = fttfutjsubmujboujmgopdve
+AbyssalRuins6_Text_Effshbgjfojit = fsfjnvmbmjdjfsfcjmjpsfmteofsqnpdvujt
+\pad{f8}

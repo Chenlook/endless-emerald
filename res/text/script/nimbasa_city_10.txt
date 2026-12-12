@@ -1,7 +1,6 @@
-NimbasaCity10_Text_PokemonTennisWonderfulPlayers = Pokémon tennis is wonderful!{be01}\nPlayers are never alone.\nTheir Pokémon are always with them!
-NimbasaCity10_Text_TennisAllAboutRackets = Tennis is all about rackets and balls.\nThere's nothing profound about it.
-NimbasaCity10_Text_AmBallBoyWho = I am a ball boy who collects\ntennis balls.{be01}\nYou are a Pokémon Trainer who\ncollects Pokémon.
-NimbasaCity10_Text_BecomeBallBoysWe = To become ball boys,\nwe gotta practice.
-NimbasaCity10_Text_Woowoof = Woowoof!
-NimbasaCity10_Text_Yap = Yap!
-\pad{a0}
+NimbasaCity10_Text_PokemonTennisWonderfulPlayers = Le tennis Pokémon, quelle idée de génie!{be01}\nOn se sent tellement seule sur le terrain\nen temps normal...{be00}\nMais pas si nos Pokémon sont là aussi!
+NimbasaCity10_Text_TennisAllAboutRackets = Au tennis, il y a des raquettes.\nEt des balles aussi.{be01}\n... Il n'y a aucun sens caché\ndans ce que je dis.
+NimbasaCity10_Text_AmBallBoyWho = Je récupère les balles de tennis!\nOn m'appelle... le ramasseur.{be01}\nToi, tu récupères des Pokémon,\ndonc tu es... un Dresseur!
+NimbasaCity10_Text_BecomeBallBoysWe = Ramasseur, ça nécessite beaucoup\nd'entraînement, faut pas croire!
+NimbasaCity10_Text_Woowoof = Pouaf!
+NimbasaCity10_Text_Yap = Chiôôô!

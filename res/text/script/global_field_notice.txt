@@ -1,17 +1,17 @@
-GlobalFieldNotice_Text_RepelsEffectWoreOff = Repel's effect wore off!
-GlobalFieldNotice_Text_RepelsEffectWoreOff_2 = Repel's effect wore off!\nUse another?
-GlobalFieldNotice_Text_Used = {0100:0} used the\n{0109:1}!
-GlobalFieldNotice_Text_ThereAppearsNothingHere = There appears to be nothing here...
-GlobalFieldNotice_Text_SweetScentFadedSome = The sweet scent faded for\nsome reason...
-GlobalFieldNotice_Text_LandedPokemon = Landed a Pokémon!{be01}
-GlobalFieldNotice_Text_NotEvenNibble = Not even a nibble...{be01}
-GlobalFieldNotice_Text_ReeledTooQuickly = Reeled it in too quickly!{be01}
-GlobalFieldNotice_Text_ReeledTooLate = Reeled it in too late!{be01}
-GlobalFieldNotice_Text_WarpedEntralink = {0100:0} warped to the Entralink!{be01}
-GlobalFieldNotice_Text_CantWarpEntralinkHere = You can't warp to the Entralink here!
-GlobalFieldNotice_Text_CantWarpBecauseThere = You can't warp because there is a\nmission going on at the Entralink.
-GlobalFieldNotice_Text_CantWarpEntralinkBecause = You can't warp to the Entralink because\nyou are connecting with someone.
-GlobalFieldNotice_Text_ParticipatingOngoingMissionEntralink = Participating in an ongoing mission\nat the Entralink!{be01}\nYou'll return here after the mission.{be01}\nYou will warp to another person's\nEntralink to participate in the mission!{be01}
-GlobalFieldNotice_Text_ConnectionHasBeenLost = The connection has been lost.
-GlobalFieldNotice_Text_CantWarpEntralinkIf = You can't warp to the Entralink\nif you have someone with you.
-\pad{d2}
+GlobalFieldNotice_Text_RepelsEffectWoreOff = L'effet du Repousse s'est dissipé.
+GlobalFieldNotice_Text_RepelsEffectWoreOff_2 = L'effet du Repousse s'est dissipé.\nVoulez-vous en utiliser un autre?
+GlobalFieldNotice_Text_Used = {0100:0} utilise 1 {0109:1}.
+GlobalFieldNotice_Text_ThereAppearsNothingHere = Apparemment, il n'y a rien ici...
+GlobalFieldNotice_Text_SweetScentFadedSome = Le doux parfum semble s'être dissipé...
+GlobalFieldNotice_Text_LandedPokemon = Un Pokémon a mordu à l'hameçon!{be01}
+GlobalFieldNotice_Text_NotEvenNibble = Rien de rien...{be01}
+GlobalFieldNotice_Text_ReeledTooQuickly = La ligne a été remontée trop vite...{be01}
+GlobalFieldNotice_Text_ReeledTooLate = La ligne a été remontée trop tard...{be01}
+GlobalFieldNotice_Text_WarpedEntralink = {0100:0} se téléporte au Heylink.{be01}
+GlobalFieldNotice_Text_CantWarpEntralinkHere = On ne peut pas se téléporter\nau Heylink d'ici.
+GlobalFieldNotice_Text_CantWarpBecauseThere = Mission en cours au Heylink,\nimpossible de se téléporter.
+GlobalFieldNotice_Text_CantWarpEntralinkBecause = Connexion en cours avec quelqu'un.\nTéléportation impossible.
+GlobalFieldNotice_Text_ParticipatingOngoingMissionEntralink = ... Vous allez participer\nà une mission fiesta du Heylink.{be00}\nVous reviendrez ici après la mission.{be01}\nVous vous téléportez dans le Heylink\nd'un autre aventurier pour participer{be00}\nà la mission!{be01}
+GlobalFieldNotice_Text_ConnectionHasBeenLost = Communication interrompue.
+GlobalFieldNotice_Text_CantWarpEntralinkIf = Vous ne pouvez pas vous téléporter au\nHeylink s'il y a quelqu'un avec vous.
+\pad{6e}

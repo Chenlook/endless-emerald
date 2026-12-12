@@ -1,3 +1,2 @@
-BattleViewCore_Text_JustHaveUsePoke = You just have to use a Poké Ball\nafter lowering its HP!
-BattleViewCore_Text_BiancaUsedPokeBall = Bianca used\na Poké Ball!
-\pad{84}
+BattleViewCore_Text_JustHaveUsePoke = Il vaut mieux faire baisser ses PV\navant de lancer une Poké Ball!
+BattleViewCore_Text_BiancaUsedPokeBall = Bianca utilise une Poké Ball!

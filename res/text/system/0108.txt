@@ -1,10 +1,9 @@
-Bank0108_Text_WillForgetSayingKnows = It will forget the saying it knows\nnow. Is that OK?
-Bank0108_Text_PressButtonThenSpeak = Press the A Button, then speak\ninto the microphone.{be01}
-Bank0108_Text_LearnedNewSaying = {0102:0} learned a new saying!{be01}
-Bank0108_Text_FailedLearnNewSaying = {0102:0} failed to learn a\nnew saying.{be01}
+Bank0108_Text_WillForgetSayingKnows = Il oubliera l'expression qu'il connaît\nactuellement. D'accord?
+Bank0108_Text_PressButtonThenSpeak = Appuyez sur le bouton A,\npuis parlez dans le micro.{be01}
+Bank0108_Text_LearnedNewSaying = {0102:0} a appris une nouvelle\nexpression!{be01}
+Bank0108_Text_FailedLearnNewSaying = {0102:0} n'a pas réussi à\napprendre une nouvelle expression.{be01}
 Bank0108_Text_Empty =          \x{ffff}
 Bank0108_Text_Empty_2 =                                 \x{ffff}
-Bank0108_Text_PreparingMicrophone = Preparing microphone...
-Bank0108_Text_Yes = YES
-Bank0108_Text_No = NO
-\pad{3c}
+Bank0108_Text_PreparingMicrophone = Réglage du micro en cours...
+Bank0108_Text_Yes = OUI
+Bank0108_Text_No = NON

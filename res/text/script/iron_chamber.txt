@@ -1,5 +1,5 @@
-IronChamber_Text_PokemonStatueExudesPower = The Pokémon statue that exudes the\npower of steel started moving!{be01}
-IronChamber_Text_JiJiZeJi = Ji-ji-ze-ji-zoh...
-IronChamber_Text_RegisteelDisappearedDeepInto = Registeel disappeared deep\ninto the ruins...
-IronChamber_Text_IronChamber = Iron Chamber
-IronChamber_Text_ProtectsPlacePowerSteel = It protects this place\nwith the power of steel.
+IronChamber_Text_PokemonStatueExudesPower = Cette statue de Pokémon dégage une\naura métallique... Elle bouge!!!{be01}
+IronChamber_Text_JiJiZeJi = Sti! Sti! Sti!
+IronChamber_Text_RegisteelDisappearedDeepInto = Registeel a disparu au cœur des ruines.
+IronChamber_Text_IronChamber = Salle Fer
+IronChamber_Text_ProtectsPlacePowerSteel = Ici repose le protecteur\nau pouvoir de fer.

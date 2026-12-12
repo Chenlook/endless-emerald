@@ -1,3 +1,3 @@
-AccumulaTown3_Text_WhenJustCantFind = When you just can't find common ground,\nit's time for a Pokémon battle!{be01}\nBut I think my husband might be\ntaking it easy on me...
-AccumulaTown3_Text_LookCarefullyYoullSee = Look carefully and you'll see that\neven if it's the same kind of Pokémon,{be00}\neach individual has its own{be00}\nNature and strengths.
-AccumulaTown3_Text_SometimesFightOthersBecause = Sometimes you fight with others\nbecause they're different from you.{be01}\nBut sometimes you like them\nbecause they're different!{be01}\nSometimes...I don't get it!
+AccumulaTown3_Text_WhenJustCantFind = Rien de mieux qu'un petit combat de\nPokémon quand on n'arrive pas à se{be00}\nmettre d'accord!{be01}\nMais mon mari me laisse toujours gagner,\nc'est frustrant!
+AccumulaTown3_Text_LookCarefullyYoullSee = Deux Pokémon de la même espèce ne\nseront pas pour autant les mêmes!{be01}\nChacun est unique, avec son caractère\nbien à lui et ses propres points forts!
+AccumulaTown3_Text_SometimesFightOthersBecause = C'est parce qu'on est différents qu'on\nse dispute... mais c'est peut-être aussi{be00}\npour ça qu'on s'aime?

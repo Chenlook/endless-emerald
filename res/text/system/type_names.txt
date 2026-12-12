@@ -1,1 +1,2 @@
 \from{types.name}
+\pad{50}

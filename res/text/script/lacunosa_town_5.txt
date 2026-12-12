@@ -1,3 +1,4 @@
-LacunosaTown5_Text_ThereLotPeopleWorld = There are a lot of people in the world,\nand there are just as many different{be00}\ncharacteristics and ideas.{be01}\nI think I'd be really happy if I could\nmeet a lot of people and see the{be00}\ndifferences for myself!
-LacunosaTown5_Text_WorkAlwaysKeepsVery = My work always keeps me very busy, so\nI'm thrilled if I can go home at night.{be01}\nI'm sorry to leave my wife lonely, but\nthat's the life of a powerful executive.{be01}\nOh, this is a souvenir from a business\ntrip. She does not seem to need it,{be00}\nso I will give it to you.{be01}
-LacunosaTown5_Text_TomorrowItsWorkAlways = Tomorrow it's work as always!{be01}\nI'm a super businessman, aren't I?
+LacunosaTown5_Text_ThereLotPeopleWorld = Il y a plein de gens dans ce monde, et\nchaque personne a son caractère{be00}\net sa manière de penser.{be01}\nQuel bonheur de pouvoir entrer en\ncontact avec eux, et juger sur pièces{be00}\nde leur personnalité!
+LacunosaTown5_Text_WorkAlwaysKeepsVery = Je suis tellement pris par le boulot que\nje rentre seulement une fois par semaine,{be00}\nmais à chaque fois, c'est la fête!{be01}\nBon, ma femme se sent un peu seule...{be01}\nJe suis désolé pour elle, mais tel est\nle destin des hommes compétents!{be01}\nJe lui avais rapporté ce cadeau d'un\nvoyage, mais elle n'en veut pas.{be00}\nTiens, je te le donne!{be01}
+LacunosaTown5_Text_TomorrowItsWorkAlways = Demain, je repars en voyage!\nC'est moi, la machine à travailler!
+\pad{50}

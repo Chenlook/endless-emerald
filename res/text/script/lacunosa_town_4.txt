@@ -1,1 +1,2 @@
-LacunosaTown4_Text_CourseItsDangerousGo = Of course it's dangerous\nto go out at night.{be01}\nMaybe you should stay inside\nduring the afternoon, too.{be00}\nThen there's no danger at all!
+LacunosaTown4_Text_CourseItsDangerousGo = Si on ne sort ni la nuit ni le jour,\non ne court aucun risque!
+\pad{0c}

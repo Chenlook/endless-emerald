@@ -1,4 +1,4 @@
-TwistMountain2_Text_WinterSnowPilesUp = In winter, snow piles up\nall over Twist Mountain.{be01}\nIt gets totally white!
-TwistMountain2_Text_WhitenessSnowHidesImpurities = Whiteness of snow hides impurities,\nand blackness of night conceals worries.
-TwistMountain2_Text_TwistTwistTwistingMountain = Twist and twist, twisting mountain. ♪\nSpiraling up like a fountain. ♪
-TwistMountain2_Text_WhenWalkSnowFeet = When you walk on snow,\nyour feet sink deeper than usual.{be01}\nThe sensation is so powerful\nand gripping!
+TwistMountain2_Text_WinterSnowPilesUp = En hiver, la montagne change de tête!{be01}\nLa neige s'accumule et tout ressemble\nà un grand duvet tout blanc!
+TwistMountain2_Text_WhitenessSnowHidesImpurities = C'est beau, la neige si blanche...\nÇa cache la laideur du monde.{be01}\nC'est beau, la nuit si noire...\nÇa dissimule nos soucis.
+TwistMountain2_Text_TwistTwistTwistingMountain = Et j'ai creusé, CREUSÉÉ, le Mont Foré! ♪\nEn chantant, tout devient plus facile. ♪
+TwistMountain2_Text_WhenWalkSnowFeet = En marchant dans la neige, on a\ntendance à s'enfoncer.{be01}\nMais c'est bien, ça fait un bon\nentraînement, je te l'dis!

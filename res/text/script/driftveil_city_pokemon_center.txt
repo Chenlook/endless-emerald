@@ -1,4 +1,3 @@
-DriftveilCityPokemonCenter_Text_HotelsNowLineDriftveil = Hotels now line Driftveil.{be01}\nI guess Driftveil's heartbreaker,\nCharles, isn't the big attraction now...
-DriftveilCityPokemonCenter_Text_HaveTriedKindPoke = Have you tried this kind of Poké Ball?{be01}
-DriftveilCityPokemonCenter_Text_PokemonVeryFriendlyReason = My Pokémon are very friendly with me,\nand the reason for this is...{be01}\nTa daa! Because I caught them with\nLuxury Balls!
-\pad{42}
+DriftveilCityPokemonCenter_Text_HotelsNowLineDriftveil = Aujourd'hui, Port Yoneuve n'est plus\nqu'un lieu de villégiature...{be01}\nMême Raphaël, le célèbre bourreau des\ncœurs, ne semble plus y avoir sa place...
+DriftveilCityPokemonCenter_Text_HaveTriedKindPoke = Dis, t'as déjà utilisé des Balls\ncomme ça?{be01}
+DriftveilCityPokemonCenter_Text_PokemonVeryFriendlyReason = Tu vois, les Pokémon, ils m'aiment tout\nde suite! Hé hé, parce que j'ai un truc!{be01}\nJe les attrape avec des Luxe Balls!

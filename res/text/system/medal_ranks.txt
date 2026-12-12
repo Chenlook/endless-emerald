@@ -1,6 +1,7 @@
-MedalRanks_Text_Trainee = Trainee
-MedalRanks_Text_Rookie = Rookie
-MedalRanks_Text_Elite = Elite
-MedalRanks_Text_Master = Master
-MedalRanks_Text_Legend = Legend
-MedalRanks_Text_Legend_2 = Legend
+MedalRanks_Text_Trainee = débutant
+MedalRanks_Text_Rookie = novice
+MedalRanks_Text_Elite = élite
+MedalRanks_Text_Master = maître
+MedalRanks_Text_Legend = légende
+MedalRanks_Text_Legend_2 = légende
+\pad{7e}

@@ -1,5 +1,5 @@
-IcirrusCity3_Text_ReshiramZekromHaveLived = Reshiram and Zekrom\nhave lived for thousands of years.{be01}\nThey have likely met many heroes\nand bestowed their knowledge on them...{be01}\nBut the truth remains a mystery,\nand the world still isn't ideal.{be01}\nYet those two still believe in people.\nEven in heroes... How foolish.
-IcirrusCity3_Text_HeyKnowWhatBrycen = Hey! Know what?\nBrycen is a popular actor again,{be00}\njust like he used to be!
-IcirrusCity3_Text_AfterBrycenLeftChallengers = After Brycen left, challengers\nstopped coming to the Gym...{be01}\nEven if you don't change,\nthe things around you sure do...
-IcirrusCity3_Text_Chooo = Chooo!
-\pad{d4}
+IcirrusCity3_Text_ReshiramZekromHaveLived = Reshiram et Zekrom sont vieux de\nplusieurs millénaires...{be01}\nIls ont dû transmettre leur sagesse à\nbien des générations de héros...{be01}\nEt pourtant, la Réalité reste une énigme\net l'Idéal demeure inatteignable.{be01}\nQuant aux héros...\nFaire confiance aux gens, quelle folie!
+IcirrusCity3_Text_HeyKnowWhatBrycen = Tu sais quoi? Monsieur Zhu, il fait\ncomme avant!{be00}\nIl joue dans plein de films!
+IcirrusCity3_Text_AfterBrycenLeftChallengers = Depuis que Zhu est parti, les Dresseurs\nvenant se mesurer à son Arène se font{be00}\nde plus en plus rares...{be01}\nLa morale de cette histoire: même si on\nne change pas, le monde autour de soi{be00}\nest en constante évolution.
+IcirrusCity3_Text_Chooo = Polaaa!
+\pad{9a}

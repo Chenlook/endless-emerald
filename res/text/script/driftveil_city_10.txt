@@ -1,4 +1,3 @@
-DriftveilCity10_Text_IllGiveIllGive = I'll give this to you!\nI'll give you the item Air Balloon!{be01}
-DriftveilCity10_Text_PokemonWhoHasAir = A Pokémon who has an Air Balloon\ncan float!{be01}\nUntil it gets hurt, it can avoid\nGround-type moves.{be01}\nYes!\nI'm a balloon man!
-DriftveilCity10_Text_BalloonBalloonBalloonXtransceiver = Balloon! Balloon! Balloon!\nXtransceiver minigames!{be01}\nMy elegant hobby is\nminigames on the Xtransceiver!
-\pad{94}
+DriftveilCity10_Text_IllGiveIllGive = Un cadeau qui ne manque pas d'air!\nVoici un beau Ballon!{be01}
+DriftveilCity10_Text_PokemonWhoHasAir = En faisant tenir ce beau Ballon à\nun Pokémon, ses petites pattes ne{be00}\ntoucheront plus terre, littéralement!{be01}\nIl deviendra même insensible aux\ncapacités de type Sol tant qu'il{be00}\nn'aura pas subi de dégâts.{be01}\nOui! Parole de pépé Ballon, le gentleman\nqui ne tourne pas rond!
+DriftveilCity10_Text_BalloonBalloonBalloonXtransceiver = Des Ballons! Des Ballons! Encore des\nBallons sur les mini-jeux du Vokit!{be01}\nJ'ai un super passe-temps, et c'est les\nmini-jeux du Vokit. T'as compris?

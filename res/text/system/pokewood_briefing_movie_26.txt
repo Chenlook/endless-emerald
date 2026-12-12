@@ -1,5 +1,5 @@
-PokewoodBriefingMovie26_Text_MysteriousManNamedRiver = {bd02}A mysterious man named River\n{bd02}stole the Poké Ball with Monica in it,\n{bd02}and he ran away...
-PokewoodBriefingMovie26_Text_WhenTookOffAfter = {bd02}When I took off after him,\n{bd02}I saw something that\n{bd02}I could not believe...
+PokewoodBriefingMovie26_Text_MysteriousManNamedRiver = {bd02}Ce type bizarre appelé Gaff\n{bd02}s'est enfui en emportant la Poké Ball\n{bd02}qui avait aspiré Monica.
+PokewoodBriefingMovie26_Text_WhenTookOffAfter = {bd02}Je me suis précipité à ses trousses,\n{bd02}et je suis tombé sur un spectacle\n{bd02}absolument incroyable...
 PokewoodBriefingMovie26_Text_Empty = なし
 PokewoodBriefingMovie26_Text_Empty_2 = なし
 PokewoodBriefingMovie26_Text_Empty_3 = なし
@@ -8,8 +8,8 @@ PokewoodBriefingMovie26_Text_Empty_5 = なし
 PokewoodBriefingMovie26_Text_Empty_6 = なし
 PokewoodBriefingMovie26_Text_Empty_7 = なし
 PokewoodBriefingMovie26_Text_Empty_8 = なし
-PokewoodBriefingMovie26_Text_MysteriousManNamedRiver_2 = {bd02}A mysterious man named River\n{bd02}stole the Poké Ball with my sister in it,\n{bd02}and he ran away...
-PokewoodBriefingMovie26_Text_WhenTookOffAfter_2 = {bd02}When I took off after him,\n{bd02}I saw something that\n{bd02}I could not believe...
+PokewoodBriefingMovie26_Text_MysteriousManNamedRiver_2 = {bd02}Ce type bizarre appelé Gaff\n{bd02}s'est enfui en emportant la Poké Ball\n{bd02}qui avait aspiré Monica.
+PokewoodBriefingMovie26_Text_WhenTookOffAfter_2 = {bd02}Je me suis précipitée à ses trousses,\n{bd02}et je suis tombée sur un spectacle\n{bd02}absolument incroyable...
 PokewoodBriefingMovie26_Text_Empty_9 = なし
 PokewoodBriefingMovie26_Text_Empty_10 = なし
 PokewoodBriefingMovie26_Text_Empty_11 = なし
@@ -19,3 +19,4 @@ PokewoodBriefingMovie26_Text_Empty_14 = なし
 PokewoodBriefingMovie26_Text_Empty_15 = なし
 PokewoodBriefingMovie26_Text_Empty_16 = なし
 PokewoodBriefingMovie26_Text_Empty_17 = なし
+\pad{44}

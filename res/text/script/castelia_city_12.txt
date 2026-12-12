@@ -1,13 +1,12 @@
-CasteliaCity12_Text_IrisCanGoInside = Iris: You can go inside\nthe sewers from here!{be01}\nWhaddaya think?\nSeems pretty suspicious, right?{be01}
-CasteliaCity12_Text_DidFindTeamPlasma = {0100:1}: {0100:0}!\nDid you find Team Plasma?!
-CasteliaCity12_Text_UhThanksButDont = Uh, thanks...{be01}\nBut you don't need to lie just\nso I won't be disappointed!{be01}
-CasteliaCity12_Text_AughThoseDirtyPokemon = Augh! Those dirty Pokémon thieves!{be01}
-CasteliaCity12_Text_MeansOnlyPlaceStill = That means the only place\nI still haven't checked is...{be01}\n{0100:0}!\nHelp me out!{be01}
-CasteliaCity12_Text_IrisYepSewersPerfect = Iris: Yep! The sewers are\na perfect place for hiding!
-CasteliaCity12_Text_IrisFriendHeSeemed = Iris: Your friend...{be01}\nHe seemed pretty mad.\nDid everything go OK in the sewers?{be01}
-CasteliaCity12_Text_WhatGoingNowRan = So what are you going to do now?{be01}\nYou ran into Gym Leader Burgh\nin the sewers, didn't you?{be01}\nMaybe you should go to the Pokémon Gym\nand see how far you've come!{be01}\nI'm sure battling will help your Pokémon\ncome to understand you better{be00}\nas a Trainer, too!
-CasteliaCity12_Text_SomeTrainersEvenToughen = Some Trainers even toughen up\ntheir Pokémon in the sewers...
-CasteliaCity12_Text_WhatWantGoInto = What?\nYou want to go into the sewers?{be01}\nWell, OK... But watch out\nfor wild Pokémon.
-CasteliaCity12_Text_BecauseTideSometimesMight = Because of the tide, you sometimes\nmight not be able to get into{be00}\nthe Castelia Sewers.{be00}\nIt depends on the season.
-CasteliaCity12_Text_StickUpThumbsCurl = Stick up your thumbs, and curl in\nyour fingers.{be01}\nThis is a thumbs-up pose. That means OK!\nIn some places, it also means well done!
-\pad{34}
+CasteliaCity12_Text_IrisCanGoInside = Iris: Par là, c'est l'entrée des égouts.{be01}\nAlors, tu trouves pas le\nQuai Skœucet louche?{be01}
+CasteliaCity12_Text_DidFindTeamPlasma = {0100:1}: {0100:0}!\nT'as vu la Team Plasma?
+CasteliaCity12_Text_UhThanksButDont = Ah?{be01}\nC'est pas la peine de me mentir pour\nme faire plaisir, hein!{be01}
+CasteliaCity12_Text_AughThoseDirtyPokemon = Ah! Y sont où, ces sales voleurs\nde Pokémon?{be01}
+CasteliaCity12_Text_MeansOnlyPlaceStill = Bah, en tous les cas, il faut essayer de\nretrouver leur trace.{be01}\n{0100:0}...\nTu vas m'filer un coup de main!{be01}
+CasteliaCity12_Text_IrisYepSewersPerfect = Iris: Les égouts, c'est vraiment idéal\npour se cacher.
+CasteliaCity12_Text_IrisFriendHeSeemed = Iris: Dis, ton ami, là...{be01}\nIl a l'air drôlement énervé.\nTu crois qu'il fera pas de bêtises?{be01}
+CasteliaCity12_Text_WhatGoingNowRan = Tu comptes faire quoi, maintenant?{be01}\nT'as rencontré Artie dans les égouts,\nnon?{be01}\nAlors, tu dois pouvoir l'affronter\nà l'Arène.{be01}\nC'est en faisant des combats avec\nton équipe que tes Pokémon te{be00}\ncomprendront mieux!
+CasteliaCity12_Text_SomeTrainersEvenToughen = Si tu veux entraîner ton équipe, y doit\ny avoir des Dresseurs dans les égouts...
+CasteliaCity12_Text_WhatWantGoInto = Tu veux rentrer dans les égouts,\nc'est cela?{be01}\nTrès bien. Mais fais bien attention aux\nPokémon sauvages, alors.
+CasteliaCity12_Text_BecauseTideSometimesMight = Les Égouts de Volucité...\nLeur accès dépend de la marée{be00}\net des saisons.
+CasteliaCity12_Text_StickUpThumbsCurl = Lever le pouce en fermant le reste de\nla main, ça permet de dire OK!{be01}\nOu de faire du stop, ça dépend...

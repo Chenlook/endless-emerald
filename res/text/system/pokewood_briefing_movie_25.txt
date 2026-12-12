@@ -1,6 +1,6 @@
-PokewoodBriefingMovie25_Text_DuringArgumentMonicaCaught = {bd02}During an argument,\n{bd02}Monica was caught\n{bd02}in a strange Poké Ball\n{bd02}I had bought and brought home...
-PokewoodBriefingMovie25_Text_StoodThereStunnedMysterious = {bd02}As I stood there stunned,\n{bd02}a mysterious man appeared.
-PokewoodBriefingMovie25_Text_OhDearReallyWasnt = {bd02}Oh dear...\n{bd02}It really wasn't a good time for that...
+PokewoodBriefingMovie25_Text_DuringArgumentMonicaCaught = {bd02}En plein milieu de la dispute,\n{bd02}Monica s'est fait aspirer\n{bd02}dans la Poké Ball bizarre\n{bd02}que j'avais achetée.
+PokewoodBriefingMovie25_Text_StoodThereStunnedMysterious = {bd02}J'étais complètement désemparé.\n{bd02}C'est là qu'un type louche est entré...
+PokewoodBriefingMovie25_Text_OhDearReallyWasnt = {bd02}Comme si j'étais en état\n{bd02}de m'occuper de lui!
 PokewoodBriefingMovie25_Text_Empty = なし
 PokewoodBriefingMovie25_Text_Empty_2 = なし
 PokewoodBriefingMovie25_Text_Empty_3 = なし
@@ -8,9 +8,9 @@ PokewoodBriefingMovie25_Text_Empty_4 = なし
 PokewoodBriefingMovie25_Text_Empty_5 = なし
 PokewoodBriefingMovie25_Text_Empty_6 = なし
 PokewoodBriefingMovie25_Text_Empty_7 = なし
-PokewoodBriefingMovie25_Text_DuringArgumentMonicaCaught_2 = {bd02}During an argument,\n{bd02}Monica was caught\n{bd02}in a strange Poké Ball\n{bd02}I had bought and brought home...
-PokewoodBriefingMovie25_Text_StoodThereStunnedMysterious_2 = {bd02}As I stood there stunned,\n{bd02}a mysterious man appeared.
-PokewoodBriefingMovie25_Text_OhDearReallyWasnt_2 = {bd02}Oh dear...\n{bd02}It really wasn't a good time for that...
+PokewoodBriefingMovie25_Text_DuringArgumentMonicaCaught_2 = {bd02}En plein milieu de la dispute,\n{bd02}Monica s'est fait aspirer\n{bd02}dans la Poké Ball bizarre\n{bd02}que j'avais achetée.
+PokewoodBriefingMovie25_Text_StoodThereStunnedMysterious_2 = {bd02}J'étais complètement désemparée.\n{bd02}C'est là qu'un type louche est entré...
+PokewoodBriefingMovie25_Text_OhDearReallyWasnt_2 = {bd02}Comme si j'étais en état\n{bd02}de m'occuper de lui!
 PokewoodBriefingMovie25_Text_Empty_8 = なし
 PokewoodBriefingMovie25_Text_Empty_9 = なし
 PokewoodBriefingMovie25_Text_Empty_10 = なし
@@ -19,4 +19,3 @@ PokewoodBriefingMovie25_Text_Empty_12 = なし
 PokewoodBriefingMovie25_Text_Empty_13 = なし
 PokewoodBriefingMovie25_Text_Empty_14 = なし
 PokewoodBriefingMovie25_Text_Empty_15 = なし
-\pad{7c}

@@ -1,4 +1,4 @@
-StriatonCity4_Text_BillLanetteBebeAmanita = Bill, Lanette, Bebe, and Amanita.{be01}\nThey're all admins of the\nPokémon Storage System.
-StriatonCity4_Text_DontReallyKnowWhat = I don't really know what it means,\nbut the current C-Gear is version 3.0.
-StriatonCity4_Text_Gwoorf = Gwoorf!
-\pad{5e}
+StriatonCity4_Text_BillLanetteBebeAmanita = Léo, Annette, Amelle et Boletta sont\nceux qui s'occupent du système de{be00}\nGestion de Stocks de Pokémon.
+StriatonCity4_Text_DontReallyKnowWhat = Je ne m'y connais pas trop en\ntechnologie, mais... ton C-Gear,{be00}\nc'est la version 3.0, c'est ça?
+StriatonCity4_Text_Gwoorf = Pouaf!
+\pad{b0}

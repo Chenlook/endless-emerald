@@ -1,5 +1,4 @@
-LentimasTown3_Text_HmmSpokeYoureQuite = Hmm! You spoke to me...\nYou're a quite good Trainer.{be01}\nOK. I like you!\nTake this TM!{be01}
-LentimasTown3_Text_ChargeBeamSometimesRaises = Charge Beam sometimes raises\nthe user's Sp. Atk.{be01}\nIf it is successful, the power will go\nup and up!
-LentimasTown3_Text_BornHereWillDie = I was born here and will die here.{be01}\nLentimas Town is a country town,\nbut I don't mind, because I don't know{be00}\nanywhere else.
-LentimasTown3_Text_ThereNothingButBeauty = There is nothing but beauty here,\nbut Skyla delivers things{be00}\nwe don't have.
-\pad{a2}
+LentimasTown3_Text_HmmSpokeYoureQuite = Oh! Si tu m'adresses la parole, c'est que\ntu es un Dresseur qui a du cran!{be01}\nÇa me plaît. Tu mérites une CT,\npour la peine!{be01}
+LentimasTown3_Text_ChargeBeamSometimesRaises = L'Attaque Spéciale du Pokémon qui utilise\nRayon Chargé augmente parfois.{be01}\nDonc, avec de la chance, cette capacité\npeut rendre ton Pokémon très très fort!
+LentimasTown3_Text_BornHereWillDie = Je suis né ici, je mourrai aussi ici.{be01}\nArpentières est une ville rurale, mais\ncomme je connais rien d'autre, ça me va.
+LentimasTown3_Text_ThereNothingButBeauty = Le seul bon point, ici, c'est le paysage.\nOn ne trouve rien d'autre. Mais ce qui{be00}\nmanque, Carolina nous l'apporte!

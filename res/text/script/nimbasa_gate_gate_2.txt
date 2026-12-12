@@ -1,5 +1,5 @@
-NimbasaGateGate2_Text_WayLeadsRoute16 = This way leads to Route 16\nand Marvelous Bridge!
-NimbasaGateGate2_Text_TwoYearsAgoPokemon = Two years ago, a Pokémon\ncalled Zoroark was hiding it's lair{be00}\nin the Lostlorn Forest on Route 16.
-NimbasaGateGate2_Text_LetsGetTrainingGive = Let's get to training!\nGive your Pokémon this,{be00}\nand get them into shape!{be01}
-NimbasaGateGate2_Text_PokemonsSpeedDecreasesWhen = A Pokémon's Speed decreases when it\nholds a Macho Brace, but it{be00}\ngrows stronger!{be01}\nIt's a tool that is a bit difficult to use,\nbut that's the way it goes!
-\pad{ea}
+NimbasaGateGate2_Text_WayLeadsRoute16 = Continuez dans cette direction pour\natteindre la Route 16...{be00}\net le Pont de l'Inconnu!
+NimbasaGateGate2_Text_TwoYearsAgoPokemon = Le Bois des Illusions, sur la Route 16...{be01}\nIl y a deux ans, un Pokémon appelé\nZoroark y a ensorcelé tout le monde{be00}\npour cacher sa demeure!
+NimbasaGateGate2_Text_LetsGetTrainingGive = Vive la muscu!{be01}\nSi tu fais tenir cet objet à un Pokémon,\nil s'endurcira!{be01}
+NimbasaGateGate2_Text_PokemonsSpeedDecreasesWhen = Avec le Bracelet Macho, la vitesse du\nPokémon qui le tient diminue, mais...{be00}\nsa force se développe plus vite!{be01}\nC'est pas facile à utiliser, comme objet,\nmais bon, c'est comme ça!
+\pad{90}

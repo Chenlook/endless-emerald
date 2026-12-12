@@ -1,3 +1,4 @@
-Route233_Text_OhWasntExpectingVisitor = Oh! I wasn't expecting a visitor\nin a place like this!{be01}\nThis is the least I can do.\nTake this.{be01}
-Route233_Text_KeptChallengingPokemonLeague = I kept challenging the Pokémon League,\nand I kept losing...{be00}\nNow it's just one Pokémon and me.{be01}\nI really can't kick the bucket and\nleave this Pokémon.
-Route233_Text_Gwwwooooo = Gwwwooooo!
+Route233_Text_OhWasntExpectingVisitor = Eh bien! Si je pensais rencontrer\nquelqu'un dans un endroit pareil!{be01}\nIl faut bien fêter une telle rencontre.\nTiens! C'est pour toi!{be01}
+Route233_Text_KeptChallengingPokemonLeague = Je ne compte plus mes tentatives à\nla Ligue Pokémon... ni mes défaites...{be01}\nIl ne me reste plus que lui, à présent.\nJe ne peux pas partir le premier et{be00}\nle laisser seul...
+Route233_Text_Gwwwooooo = Dooon...
+\pad{8c}

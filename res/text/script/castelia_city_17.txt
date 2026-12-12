@@ -1,6 +1,7 @@
-CasteliaCity17_Text_OhPokemonTrainerMet = Oh! You are the Pokémon Trainer\nI met at the entrance!{be01}\nYou've come this far. That means\nyou must be quite strong.{be01}\nAre you prepared to face the strongest\nperson in this building?{be01}\nThen, the time has come to challenge\nmy grandson, the company president!{be01}
-CasteliaCity17_Text_IllShowJustHow = I'll show you just how much\nthis Battle Company has researched{be00}\nPokémon and Trainers!{be01}
-CasteliaCity17_Text_LostBecauseWereStrong = I lost...{be01}\nBecause you were strong,\nand I was weak.{be01}\nWe must do even more research\nfor Pokémon and for Trainers!
-CasteliaCity17_Text_ThinkingWhenWinIts = Thinking that when you win\nit's because of your Pokémon{be00}\nand that when you lose{be00}\nit's because of yourself{be00}\nmight make you stronger...{be01}\nBut enjoying yourself\nis much, much more important!
-CasteliaCity17_Text_IfWantMakeWeak = If you want to make a weak\nPokémon stronger, you should{be00}\nuse that Exp. Share.{be01}\nAny Pokémon that holds it receives\nExp. Points, even when it doesn't{be00}\nparticipate in battle!
-CasteliaCity17_Text_DreamPresidentReleaseDevice = My dream as president is to\nrelease a device that lets{be00}\npeople talk to Pokémon!
+CasteliaCity17_Text_OhPokemonTrainerMet = Oh! Mais t'es le Dresseur que j'ai\nrencontré dans le hall!{be01}\nSi t'as pu arriver jusqu'ici, c'est que\nt'es une graine de champion!{be01}\nPrépare-toi à affronter le Dresseur\nle plus fort de tout le building.{be01}\nJe veux parler de mon petit-fils,\nle grand patron!{be01}
+CasteliaCity17_Text_IllShowJustHow = Je suis le patron de la Baston SARL.{be01}\nJe vais te montrer où nous en sommes\ndans nos travaux sur les Dresseurs{be00}\net les Pokémon.{be01}
+CasteliaCity17_Text_LostBecauseWereStrong = ... J'ai perdu.{be01}\nC'est parce que tu as ce qu'il faut de\npuissance et que moi, je suis trop faible.{be01}\nJe dois approfondir mes recherches,\npour les Dresseurs et les Pokémon!
+CasteliaCity17_Text_ThinkingWhenWinIts = On gagne grâce aux Pokémon et on perd\npar sa propre faute.{be01}\nC'est en pensant comme ça qu'on avance!\nEnfin, le plus important est de s'amuser!
+CasteliaCity17_Text_IfWantMakeWeak = En faisant tenir le Multi Exp\nà un Pokémon,{be01}\nmême s'il ne participe pas au combat,\nil recevra de l'expérience!{be01}\nC'est l'objet idéal pour entraîner\nles Pokémon faibles!
+CasteliaCity17_Text_DreamPresidentReleaseDevice = Un appareil qui permettrait aux\nPokémon de parler...{be01}\nC'est mon rêve en tant que patron!
+\pad{20}

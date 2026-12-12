@@ -1,5 +1,4 @@
-DriftveilCity9_Text_SometimesCanLearnAbout = Sometimes you can learn about\nPokémon moves and items{be00}\non TV programs.
-DriftveilCity9_Text_SomePokemonEvolveBy = Some Pokémon evolve by trade!{be01}\nCool, right?\nWhy do they evolve?!
-DriftveilCity9_Text_QueakQueak = Queak, queak!
-DriftveilCity9_Text_MightAbleLearnSomething = You might be able to learn something\nif you check out battles between people{be00}\nwho are stronger than you.
-\pad{58}
+DriftveilCity9_Text_SometimesCanLearnAbout = Connais-tu cette émission télévisée qui\nprésente les capacités et les objets?
+DriftveilCity9_Text_SomePokemonEvolveBy = Y'a des Pokémon qui évoluent quand\non les échange!{be01}\nC'est trop d'la balle!\nMais pourquoi y z'évoluent?
+DriftveilCity9_Text_QueakQueak = Tentif!
+DriftveilCity9_Text_MightAbleLearnSomething = En analysant comment se battent les\ngens plus forts que soi, on est assuré{be00}\nd'apprendre de nouvelles choses.

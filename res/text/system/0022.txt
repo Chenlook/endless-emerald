@@ -1,14 +1,14 @@
 Bank0022_Text_CGear = C-Gear
-Bank0022_Text_Infrared = Infrared
-Bank0022_Text_Wireless = Wireless
-Bank0022_Text_GameSync = Game Sync
-Bank0022_Text_Trade = Trade
-Bank0022_Text_Battle = Battle
-Bank0022_Text_FriendCode = Friend Code
-Bank0022_Text_TrainerCard = Trainer Card
-Bank0022_Text_CGearInfrared = C-Gear>Infrared
-Bank0022_Text_CGearInfraredBattle = C-Gear>Infrared>Battle
-Bank0022_Text_CGearInfraredTrade = C-Gear>Infrared>Trade
-Bank0022_Text_CGearGameSync = C-Gear>Game Sync
-Bank0022_Text_CGearWireless = C-Gear>Wireless
-\pad{9a}
+Bank0022_Text_Infrared = IR
+Bank0022_Text_Wireless = SANS FIL
+Bank0022_Text_GameSync = SYNCHRO-JEU
+Bank0022_Text_Trade = ÉCHANGE
+Bank0022_Text_Battle = COMBAT
+Bank0022_Text_FriendCode = CODE AMI
+Bank0022_Text_TrainerCard = Carte de Dresseur
+Bank0022_Text_CGearInfrared = C-GEAR > IR
+Bank0022_Text_CGearInfraredBattle = C-GEAR > IR > COMBAT
+Bank0022_Text_CGearInfraredTrade = C-GEAR > IR > ÉCHANGE
+Bank0022_Text_CGearGameSync = C-GEAR > SYNCHRO-JEU
+Bank0022_Text_CGearWireless = C-GEAR > SANS FIL
+\pad{96}

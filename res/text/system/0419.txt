@@ -1,6 +1,6 @@
-Bank0419_Text_None = None
+Bank0419_Text_None = -
 Bank0419_Text_BuenosAires = Buenos Aires
-Bank0419_Text_CiudadAutNomaDe = Ciudad Autónoma de Buenos Aires
+Bank0419_Text_CiudadAutNomaDe = Ville autonome de Buenos Aires
 Bank0419_Text_Catamarca = Catamarca
 Bank0419_Text_Chaco = Chaco
 Bank0419_Text_Chubut = Chubut
@@ -21,6 +21,6 @@ Bank0419_Text_SanLuis = San Luis
 Bank0419_Text_SantaCruz = Santa Cruz
 Bank0419_Text_SantaFe = Santa Fe
 Bank0419_Text_SantiagoDelEstero = Santiago del Estero
-Bank0419_Text_TierraDelFuego = Tierra del Fuego
+Bank0419_Text_TierraDelFuego = Terre de Feu
 Bank0419_Text_TucumN = Tucumán
-\pad{c2}
+\pad{b2}

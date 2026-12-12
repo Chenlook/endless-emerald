@@ -1,7 +1,7 @@
-VirbankCityGym_Text_PokemonGymItsAlso = This is a Pokémon Gym, and\nit's also a rock club!{be01}\nThe Gym Leader and the others\nare practicing inside, but please{be00}\nfeel free to challenge all of them!{be01}\nOh! You'll need to stay hydrated.\nHere you go!{be01}
-VirbankCityGym_Text_TrainersPokemonGymAll = The Trainers in this Pokémon Gym\nall use Poison-type Pokémon!{be01}\nGrass- and Bug-type attacks\ndon't work well against Poison types,{be00}\nso be careful!{be01}\nAlso, if your Pokémon are poisoned,\ntheir HP will keep decreasing. Watch out!{be01}\nAnd you should know that Poison-type\nPokémon can't be poisoned!
-VirbankCityGym_Text_ShiningGymBadgeImportant = The shining Gym Badge is important\nbecause you and your Pokémon{be00}\nwon it together!{be00}\nPlease remember that always!
-VirbankCityGym_Text_VirbankCityPokemonGym = Virbank City Pokémon Gym{be01}\nLeader: Roxie\nCertified Trainers:
-VirbankCityGym_Text_VirbankCityPokemonGym_2 = Virbank City Pokémon Gym{be01}\nLeader: Roxie\nCertified Trainers:{be00}\n{0100:0}
-VirbankCityGym_Text_VirbankCityPokemonGym_3 = Virbank City Pokémon Gym{be01}\nLeader: Roxie\nCertified Trainers:{be00}\n{0100:0}, {0100:1}
-VirbankCityGym_Text_CanSingWantedRest = I can sing!\nWanted: The rest of a band!
+VirbankCityGym_Text_PokemonGymItsAlso = Cette Arène est aussi une scène\nde concert en live!{be01}\nLe Champion et son groupe sont en train\nde répéter, alors il faudra les affronter{be00}\nles uns après les autres.{be01}\nAu fait... Tiens, la maison t'offre\nune consommation!{be01}
+VirbankCityGym_Text_TrainersPokemonGymAll = Les Dresseurs de cette Arène n'utilisent\nque des Pokémon de type Poison.{be01}\nFais attention! Les attaques Plante ou\nInsecte auront peu d'effet.{be01}\nAussi, si tes Pokémon sont empoisonnés,\nils perdront des PV petit à petit! Aïe!{be01}\nPetite astuce en passant: les Pokémon\nPoison ne peuvent pas être empoisonnés.
+VirbankCityGym_Text_ShiningGymBadgeImportant = Tu as décroché ce magnifique Badge\ngrâce à ton équipe!{be01}\nVotre collaboration est très importante.\nSurtout, ne l'oublie jamais!
+VirbankCityGym_Text_VirbankCityPokemonGym = Arène d'Ondes-sur-Mer{be01}\nChampion: Strykna\nDresseur estimé:
+VirbankCityGym_Text_VirbankCityPokemonGym_2 = Arène d'Ondes-sur-Mer{be01}\nChampion: Strykna\nDresseur estimé:{be00}\n{0100:0}
+VirbankCityGym_Text_VirbankCityPokemonGym_3 = Arène d'Ondes-sur-Mer{be01}\nChampion: Strykna\nDresseurs estimés:{be00}\n{0100:0}{be00}\n{0100:1}
+VirbankCityGym_Text_CanSingWantedRest = Urgent!!!\nCherche tout membre SAUF chanteur!

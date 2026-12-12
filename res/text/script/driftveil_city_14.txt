@@ -1,6 +1,6 @@
-DriftveilCity14_Text_HeyStunfiskPanpourDear = Hey! Stunfisk! Panpour!\nMy dear precious Pokémon!{be00}\nKick back and relax today!
-DriftveilCity14_Text_PapurPur = Papur-pur!
-DriftveilCity14_Text_Stun = Stun!
-DriftveilCity14_Text_UnexpectedGuestGiftSuch = An unexpected guest!\nThis is a gift for such a person.{be01}
-DriftveilCity14_Text_NoMatterWhatGuests = No matter what my guests order,\nI always serve them in the{be00}\nsame manner.{be01}\nThat is what I learned from my father,\nwho was a Pokémon Trainer.
-\pad{62}
+DriftveilCity14_Text_HeyStunfiskPanpourDear = Admire mes Pokémon chéris!\nLimonde et Flotajou!{be00}\nAujourd'hui, c'est repos pour eux.
+DriftveilCity14_Text_PapurPur = Jou!!!
+DriftveilCity14_Text_Stun = Mooon!
+DriftveilCity14_Text_UnexpectedGuestGiftSuch = Une visite inattendue?\nAlors, voici un cadeau inattendu.{be01}
+DriftveilCity14_Text_NoMatterWhatGuests = Quels que soient les ordres qu'on\nreçoit, il faut pouvoir y répondre{be00}\nrapidement en restant impassible.{be01}\nC'est une leçon que m'a enseignée\nmon père, qui était Dresseur.
+\pad{6c}

@@ -1,11 +1,11 @@
-GlobalFurniture_Text_ItsLinedPokemonPicture = It's lined with Pokémon picture books.
-GlobalFurniture_Text_TheseBooksPokemonRead = Are these books for Pokémon\nto read?
-GlobalFurniture_Text_ItsChockFullPokemon = It's chock full of Pokémon books and\nphoto collections.
-GlobalFurniture_Text_ThereLotsPokemonMagazines = There are lots of Pokémon magazines!{be01}\n“Pokémon Pal"\n“Pokémon Handbook"{be00}\n“Adorable Pokémon"
-GlobalFurniture_Text_TrashCanEmpty = The trash can is empty.
-GlobalFurniture_Text_ShelvesJammedVibrantPokemon = The shelves are jammed with vibrant\nPokémon goods.
-GlobalFurniture_Text_LooksLikeCabinetFull = It looks like a cabinet full of\nPokémon goods.
-GlobalFurniture_Text_GoodsArrangedShelvesVery = Goods are arranged on the shelves in a\nvery orderly fashion.
+GlobalFurniture_Text_ItsLinedPokemonPicture = C'est plein de livres d'images\nsur les Pokémon.
+GlobalFurniture_Text_TheseBooksPokemonRead = Serait-ce des livres pour\nles Pokémon?
+GlobalFurniture_Text_ItsChockFullPokemon = C'est plein à craquer de livres et\nd'albums photos sur les Pokémon.
+GlobalFurniture_Text_ThereLotsPokemonMagazines = Des magazines Pokémon!{be01}\n“L'ami des Pokémon"...\n“Manuel Pokémon"...{be00}\n“Graine de Pokémon"...
+GlobalFurniture_Text_TrashCanEmpty = C'est vide.
+GlobalFurniture_Text_ShelvesJammedVibrantPokemon = C'est plein d'objets Pokémon colorés.
+GlobalFurniture_Text_LooksLikeCabinetFull = Une commode qui doit sûrement contenir\nplein d'objets Pokémon.
+GlobalFurniture_Text_GoodsArrangedShelvesVery = Il y a plein d'objets bien rangés\nlà-dedans.
 GlobalFurniture_Text_Empty =                                \x{ffff}
 GlobalFurniture_Text_Empty_2 =                                 \x{ffff}
-\pad{ca}
+\pad{c6}

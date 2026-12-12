@@ -1,7 +1,8 @@
-Bank0426_Text_None = None
-Bank0426_Text_LandIslands = Åland Islands
-Bank0426_Text_Lapland = Lapland
-Bank0426_Text_EastFinland = East Finland
-Bank0426_Text_SouthFinland = South Finland
+Bank0426_Text_None = -
+Bank0426_Text_LandIslands = Îles Åland
+Bank0426_Text_Lapland = Laponie
+Bank0426_Text_EastFinland = Finlande orientale
+Bank0426_Text_SouthFinland = Finlande méridionale
 Bank0426_Text_Oulu = Oulu
-Bank0426_Text_WestFinland = West Finland
+Bank0426_Text_WestFinland = Finlande occidentale
+\pad{c0}

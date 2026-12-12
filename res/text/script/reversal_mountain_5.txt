@@ -1,6 +1,5 @@
-ReversalMountain5_Text_WhatPlaceFeelsVery = What is this place?\nIt feels very strange.{be01}\nCould this be the place where\nReversal Mountain started from--the{be00}\nlair of the Pokémon Heatran?{be01}
-ReversalMountain5_Text_HeatranPokemonMagmaLike = Heatran is a Pokémon with\nmagma-like blood flowing through it!{be01}
-ReversalMountain5_Text_MagmaStoneReactingSomething = The Magma Stone is reacting\nto something...{be00}\nWill you set it down here?
-ReversalMountain5_Text_GwogoboGwobobobo = Gwogobo gwobobobo!
-ReversalMountain5_Text_HeatranVanishedIntoDepths = Heatran vanished into the\ndepths of the volcano...
-\pad{90}
+ReversalMountain5_Text_WhatPlaceFeelsVery = C'est... euh... bizarre, comme endroit,\ntu trouves pas?{be01}\nEt si c'était le cœur du Mont Renenvers,\nlà où vit Heatran?{be01}
+ReversalMountain5_Text_HeatranPokemonMagmaLike = Heatran, ben c'est un Pokémon dont le\ncorps renferme une sorte de magma!{be00}\nC'est dingue, non?{be01}
+ReversalMountain5_Text_MagmaStoneReactingSomething = La Pierre Magma!\nElle réagit, on dirait!{be00}\nEt si on la posait ici?
+ReversalMountain5_Text_GwogoboGwobobobo = TRAAAaaaAAANNN!
+ReversalMountain5_Text_HeatranVanishedIntoDepths = Heatran a disparu dans les\nprofondeurs du volcan...

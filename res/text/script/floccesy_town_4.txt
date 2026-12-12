@@ -1,4 +1,4 @@
-FloccesyTown4_Text_TheyWanderedSearchPokemon = As they wandered in search of Pokémon,\npeople began making homes in more places.{be01}\nThis ranch used to be a grassy meadow.{be01}\nIt's now become a place where people\nand Pokémon have homes together!
-FloccesyTown4_Text_DontReallyKnowMuch = I don't really know much about\nPokémon types and stuff like that.{be01}\nI just focus on raising one Pokémon\nand charge ahead!{be01}\nBut it's kinda the hard way to do things.{be01}\nWhen I run into a Pokémon that mine is\nnot good against, I can't win anymore!
-FloccesyTown4_Text_OhHaveManyPokemon = Oh, you have so many Pokémon!{be01}\nSeems to me that thinking about how\nto raise each one would be a lot of fun!
-FloccesyTown4_Text_Yip = Yip!
+FloccesyTown4_Text_TheyWanderedSearchPokemon = Les gens cherchent des Pokémon, et\ndu coup, pouf! Ils s'installent un{be00}\npeu partout!{be01}\nAvant, le ranch n'était qu'un vaste\nchamp de hautes herbes.{be01}\nEt maintenant, c'est un lieu où humains\net Pokémon coexistent paisiblement.
+FloccesyTown4_Text_DontReallyKnowMuch = Je ne suis pas une grande spécialiste des\ndifférents types de Pokémon.{be01}\nJe suis du genre à en élever un à fond\npour partir à l'aventure.{be01}\nMais en y réfléchissant...{be01}\nSi on tombe sur un Pokémon avec un type\ndéfavorable, difficile de gagner.
+FloccesyTown4_Text_OhHaveManyPokemon = Oh! Tu as plein de Pokémon!{be01}\nTu dois bien t'amuser rien qu'en\nréfléchissant à la manière dont{be00}\ntu élèveras chacun d'eux.
+FloccesyTown4_Text_Yip = Pouaf!

@@ -1,7 +1,6 @@
-DriftveilCity3_Text_WelcomeGrandHotelDriftveil = Welcome to the Grand Hotel Driftveil.\nI'm sorry but we're completely full.{be01}\nBut please feel free to relax.
-DriftveilCity3_Text_HooHaHavePokedex = Hoo ha!\nYou have a Pokédex.{be01}\nHow many Pokémon have you found?{be01}\nIf you find 70 or more, I'll give you\nsomething sure to delight!
-DriftveilCity3_Text_HaHooHavePokedex = Ha hoo!\nYou have a Pokédex.{be01}\nHow many Pokémon have you found?{be01}\nHoo ha! You've found 70 or more!\nNow we're talking! This is for you!{be01}
-DriftveilCity3_Text_PokemonHoldingShellBell = A Pokémon holding a Shell Bell recovers\nits HP a little bit if it inflicts damage{be00}\nduring a battle.{be01}\nBut what's more important is this. Have\nyou shown the Pokédex to a professor?
-DriftveilCity3_Text_BattlingPokemonStrongerThan = Battling Pokémon stronger\nthan you gives you more Exp. Points!
-DriftveilCity3_Text_DidKnowItsFrom = Did you know this?\nIt's from an article in Pokémon Pal.{be01}\n“Press the L Button while selecting\na move during battle to display{be00}\ndetailed information about that move!"
-\pad{18}
+DriftveilCity3_Text_WelcomeGrandHotelDriftveil = Bienvenue au Grand Yoneuve!{be01}\nNous n'avons plus une seule chambre\ndisponible, mais vous êtes libre de{be00}\nprofiter du reste de l'hôtel!
+DriftveilCity3_Text_HooHaHavePokedex = Mais que vois-je?!\nSerait-ce un Pokédex?{be01}\nCombien de Pokémon as-tu\nrencontrés?{be01}\nSi c'est 70 ou plus, je te donnerai\nun beau cadeau!
+DriftveilCity3_Text_HaHooHavePokedex = Mais que vois-je?!\nSerait-ce un Pokédex?{be01}\nCombien de Pokémon as-tu\nrencontrés?{be01}\n70... ou encore plus? Incroyable!\nTu mérites un beau cadeau!{be01}
+DriftveilCity3_Text_PokemonHoldingShellBell = Le Grelot Coque! Ça permet au Pokémon\nqui le tient en combat de récupérer{be00}\ndes PV quand il inflige des dégâts{be00}\nà un adversaire!{be01}\nAu fait, tu as montré ton Pokédex au\nProfesseur?
+DriftveilCity3_Text_BattlingPokemonStrongerThan = Tu savais que quand tu combats un\nPokémon plus fort que le tien, tu{be00}\ngagnes plus de points d'expérience?
+DriftveilCity3_Text_DidKnowItsFrom = On en apprend tous les jours!\nUn article dans “L'ami des Pokémon" dit:{be01}\n“Pendant un combat, si vous maintenez\nle bouton L enfoncé lorsque vous{be00}\nchoisissez une capacité, vous pouvez{be00}\nobtenir tous les détails à son sujet..."

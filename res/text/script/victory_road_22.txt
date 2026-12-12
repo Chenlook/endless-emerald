@@ -1,3 +1,3 @@
-VictoryRoad22_Text_Kwaaaaan = Kwaaaaan!
-VictoryRoad22_Text_Kwaaan = Kwaaan!
-VictoryRoad22_Text_PokemonWontMoveMight = The Pokémon won't move.\nIt might be protecting something...
+VictoryRoad22_Text_Kwaaaaan = Rrrrrrrk!!!
+VictoryRoad22_Text_Kwaaan = Rrrk!
+VictoryRoad22_Text_PokemonWontMoveMight = Le Pokémon ne bouge pas.\nOn dirait qu'il protège quelque chose...

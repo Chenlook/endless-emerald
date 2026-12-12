@@ -1,18 +1,18 @@
-Geonet_Text_WelcomeGeonetHighTech = Welcome to Geonet, the high-tech\nglobe!{be01}
-Geonet_Text_WhatWouldLike = What would you like to do?
-Geonet_Text_CanRegisterLocationInformation = You can register your location.\nThat information may be provided{be00}\nto friends and strangers through{be00}\nDS Wireless Communications{be00}\nor over Nintendo Wi-Fi Connection.{be01}\nWould you like to register your\nlocation now?
-Geonet_Text_PleaseSelectLocationWhere = Please select the location\nwhere you live.
-Geonet_Text_PleaseSelectAreaWhere = Please select the area\nwhere you live.
-Geonet_Text_MayNotChangeLocation = You may not change your location data\nonce you have registered it.{be01}\nDo you wish to register this location?
+Geonet_Text_WelcomeGeonetHighTech = Bienvenue à Géonet,\nle globe high-tech!{be01}
+Geonet_Text_WhatWouldLike = Que voulez-vous faire?
+Geonet_Text_CanRegisterLocationInformation = Vous pouvez enregistrer ici\nl'endroit où vous vivez.{be01}\nCette information peut être vue par\nvos amis ou d'autres joueurs via{be00}\nla communication sans fil DS ou{be00}\nvia la connexion Wi-Fi Nintendo.{be01}\nVoulez-vous enregistrer l'endroit\noù vous vivez?
+Geonet_Text_PleaseSelectLocationWhere = Veuillez sélectionner l'endroit où\nvous vivez.
+Geonet_Text_PleaseSelectAreaWhere = Veuillez sélectionner la région dans\nlaquelle vous vivez.
+Geonet_Text_MayNotChangeLocation = Une fois l'enregistrement terminé, vous\nne pourrez plus changer ces données.{be01}\nVoulez-vous enregistrer ces données?
 Geonet_Text_Empty = {0124:0}
 Geonet_Text_Empty_2 = {0125:0}
-Geonet_Text_Yes = Yes
-Geonet_Text_No = No
-Geonet_Text_SeeList = See list
-Geonet_Text_Register = Register
-Geonet_Text_Cancel = Cancel
-Geonet_Text_View = VIEW
-Geonet_Text_RegisteredLocation = Your registered location:\n{0124:0}\n{0125:1}
-Geonet_Text_DisplayRegisteredLocationsLine = To display registered locations, line up\nthe cursor and press the X Button.
-Geonet_Text_Quit = QUIT
-\pad{88}
+Geonet_Text_Yes = OUI
+Geonet_Text_No = NON
+Geonet_Text_SeeList = VOIR LIEUX
+Geonet_Text_Register = ENREGISTRER
+Geonet_Text_Cancel = RETOUR
+Geonet_Text_View = VOIR
+Geonet_Text_RegisteredLocation = Lieu enregistré:\n{0124:0}\n{0125:1}
+Geonet_Text_DisplayRegisteredLocationsLine = Pour afficher un lieu enregistré, placez\nle curseur et appuyez sur le bouton X.
+Geonet_Text_Quit = RETOUR
+\pad{fc}

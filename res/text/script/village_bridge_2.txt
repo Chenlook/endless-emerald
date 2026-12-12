@@ -1,3 +1,3 @@
-VillageBridge2_Text_GreatGreatGreatGrandfather = My great-great-great-grandfather and\nhis Gurdurr worked together and built{be00}\nthis Village Bridge.
-VillageBridge2_Text_IllStonecutterLikeGrandpa = I'll be a stonecutter like my grandpa!\nI can get help from powerful Pokémon!
-VillageBridge2_Text_IfTeamPlasmaHad = If Team Plasma had tricked everyone\ninto releasing all their Pokémon,{be00}\nit would have been impossible{be00}\nto build a bridge like this.{be01}\nPeople and Pokémon are inseparable...{be01}\nThe relationship is not more or less\nthan that. That's what I believe.
+VillageBridge2_Text_GreatGreatGreatGrandfather = Le Pont du Hameau!{be01}\nIl a été construit du temps de mon\narrière-arrière-arrière euh...{be00}\narrière-grand-père!{be01}\nAvec l'aide des Ouvrifier!
+VillageBridge2_Text_IllStonecutterLikeGrandpa = Je veux exercer le métier de tailleur\nde pierre, comme papi!{be01}\nMême une fille peut le faire, si elle est\naidée par des Pokémon costauds!
+VillageBridge2_Text_IfTeamPlasmaHad = Si la Team Plasma avait réussi à nous\nembobiner avec ses salades sur{be00}\nla libération des Pokémon...{be01}\nconstruire un pont pareil serait\ndevenu impossible.{be01}\nIl y a des choses indispensables.{be01}\nEt l'existence des Pokémon nous le\nrappelle constamment.

@@ -1,6 +1,6 @@
-AspertiaCity6_Text_WhatKindRelationshipWant = What kind of relationship do you want\nwith the Pokémon you meet?{be01}\nI'm happy just having them by my side!
-AspertiaCity6_Text_SincePokeBallsWere = Since Poké Balls were invented,\nanyone can be with Pokémon!{be01}\nWe take it for granted now, but\nif you think about it, it's amazing!
-AspertiaCity6_Text_WantHavePokemonBattle = I want to have a Pokémon battle soon!
-AspertiaCity6_Text_HeyPokemonWhoaCool = Hey! Is that your Pokémon?\nWhoa! Cool!
-AspertiaCity6_Text_HeyPokemonWhoaCool_2 = Hey! Is that your Pokémon?\nWhoa! Cool!
-\pad{a4}
+AspertiaCity6_Text_WhatKindRelationshipWant = Quel lien veux-tu tisser avec\nles Pokémon?{be01}\nMoi, je suis heureuse de vivre avec\neux à mes côtés.
+AspertiaCity6_Text_SincePokeBallsWere = La Poké Ball est l'instrument de l'égalité\nauprès des Pokémon!{be01}\nC'est tout bête, mais quand on y pense,\nça a quelque chose de... magique!
+AspertiaCity6_Text_WantHavePokemonBattle = Je veux qu'mon Pokémon, y se batte!
+AspertiaCity6_Text_HeyPokemonWhoaCool = Dis, Monsieur! Vous avez des Pokémon?\nLa vache!
+AspertiaCity6_Text_HeyPokemonWhoaCool_2 = Dis, Madame! Vous avez des Pokémon?\nLa vache!
+\pad{b2}

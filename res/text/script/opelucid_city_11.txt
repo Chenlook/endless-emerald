@@ -1,3 +1,3 @@
-OpelucidCity11_Text_WonderIfEliteFour = I wonder if the Elite Four in the\nPokémon League like Pokémon more{be00}\nthan anyone else.{be01}\nIf you don't like Pokémon,\nyou'll never get good at battling, right?
-OpelucidCity11_Text_NeedHaveEightGym = You need to have eight Gym Badges\nto take on the pinnacle of Pokémon,{be00}\nthe Pokémon League!
-OpelucidCity11_Text_Raaah = Raaah!
+OpelucidCity11_Text_WonderIfEliteFour = Je me pose une question sur le Conseil\n4, les Dresseurs de la Ligue Pokémon...{be01}\nTu crois que c'est eux qui aiment le plus\nles Pokémon?{be01}\nBen ouais, parce que sinon y seraient\npas aussi forts, non?!
+OpelucidCity11_Text_NeedHaveEightGym = Pour se frotter à la Ligue, il faut déjà\navoir ses 8 Badges!{be01}\nLe niveau est tellement élevé que c'est\nl'objectif suprême des Dresseurs!
+OpelucidCity11_Text_Raaah = Cro!

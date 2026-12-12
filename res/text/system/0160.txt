@@ -1,3 +1,4 @@
-Bank0160_Text_Confirm = CONFIRM
-Bank0160_Text_Cancel = CANCEL
-Bank0160_Text_Exit = EXIT
+Bank0160_Text_Confirm = OK
+Bank0160_Text_Cancel = RETOUR
+Bank0160_Text_Exit = RETOUR
+\pad{30}

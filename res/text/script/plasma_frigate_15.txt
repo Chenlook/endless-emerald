@@ -1,5 +1,5 @@
-PlasmaFrigate15_Text_HelpingSomeoneEvenThough = Helping someone even though the person\ndoesn't ask for help...{be00}\nIt's like, “Who do you think you are?"{be01}\nI don't get it, because I can't tell\nwhether another person is happy or not.
-PlasmaFrigate15_Text_NobodyHasUsedBeds = Nobody has used the beds\nin this room.{be01}\nIf you think I'm lying, take a look,\nthen take a rest!
-PlasmaFrigate15_Text_BedLooksNiceComfortable = The bed looks nice and comfortable.\nWill you take a quick rest?
-PlasmaFrigate15_Text_HoppedIntoBedFell = {0100:0} hopped into bed and\nfell asleep...{be01}
-PlasmaFrigate15_Text_PokemonTookNapRegained = {0100:0} and the Pokémon\ntook a nap and regained energy!
+PlasmaFrigate15_Text_HelpingSomeoneEvenThough = Sauver quelqu'un contre sa volonté,\nc'est vraiment se mêler de ce qui{be00}\nne nous regarde pas!{be01}\nQu'est-ce que j'en sais, si untel est\ncontent ou pas? Moi, je ne suis que moi!
+PlasmaFrigate15_Text_NobodyHasUsedBeds = Tu peux dormir dans un des lits de cette\nchambre, ils n'ont jamais été utilisés!{be01}\nTu ne me crois pas? T'as qu'à en essayer\nun, tu verras qu'ils sont neufs!
+PlasmaFrigate15_Text_BedLooksNiceComfortable = C'est un lit.\nSe reposer?
+PlasmaFrigate15_Text_HoppedIntoBedFell = {0100:0} fait un bon gros dodo!{be01}
+PlasmaFrigate15_Text_PokemonTookNapRegained = {0100:0} et son équipe sont en\npleine forme!

@@ -1,5 +1,4 @@
-BeaconViewCommon_Text_Yes = YES
-BeaconViewCommon_Text_No = NO
-BeaconViewCommon_Text_Check = CHECK
-BeaconViewCommon_Text_Close = CLOSE
-\pad{3e}
+BeaconViewCommon_Text_Yes = Oui
+BeaconViewCommon_Text_No = Non
+BeaconViewCommon_Text_Check = Vérifier
+BeaconViewCommon_Text_Close = Fermer

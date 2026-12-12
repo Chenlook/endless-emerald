@@ -1,10 +1,10 @@
-NuvemaTown3_Text_ItsWiiConsoleHas = It's a Wii console!\nIt has a Wii Remote!
-NuvemaTown3_Text_ItsShinyFlatScreen = It's a shiny flat-screen television\nthat someone has been polishing...
-NuvemaTown3_Text_SheetsBedDontHave = The sheets on the bed don't have\na single wrinkle.
-NuvemaTown3_Text_PcDoesntLookLike = This PC doesn't look like it's\nbeen used in a while...
-NuvemaTown3_Text_ItsAwardCompletingUnova = It's an award for completing\nthe Unova Pokédex!
-NuvemaTown3_Text_ItsAwardCompletingNational = It's an award for completing\nthe National Mode Pokédex!
-NuvemaTown3_Text_ItsTrophyProvingDefeated = It's a trophy proving you defeated\nthe Single Master in the Battle Subway!
-NuvemaTown3_Text_ItsTrophyProvingDefeated_2 = It's a trophy proving you defeated\nthe Double Master in the Battle Subway!
-NuvemaTown3_Text_ItsTrophyDefeatingMulti = It's a trophy for defeating\nthe Multi Master in the Battle Subway!
-\pad{fc}
+NuvemaTown3_Text_ItsWiiConsoleHas = Il y a une console Wii!\nAvec des télécommandes Wii!
+NuvemaTown3_Text_ItsShinyFlatScreen = C'est une TV à écran plat.\nElle est comme neuve...
+NuvemaTown3_Text_SheetsBedDontHave = Les draps n'ont pas le moindre pli.
+NuvemaTown3_Text_PcDoesntLookLike = Un PC... On dirait qu'il n'a pas été\nutilisé depuis un bon moment.
+NuvemaTown3_Text_ItsAwardCompletingUnova = C'est un certificat de complétion\ndu Pokédex d'Unys!
+NuvemaTown3_Text_ItsAwardCompletingNational = C'est un certificat de complétion\ndu Pokédex National!
+NuvemaTown3_Text_ItsTrophyProvingDefeated = C'est un trophée attestant d'une\nvictoire Solo sur le Chef du Métro!
+NuvemaTown3_Text_ItsTrophyProvingDefeated_2 = C'est un trophée attestant d'une\nvictoire Duo sur le Chef du Métro!
+NuvemaTown3_Text_ItsTrophyDefeatingMulti = C'est un trophée attestant d'une\nvictoire Multi sur les Chefs du Métro!
+\pad{d2}

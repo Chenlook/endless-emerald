@@ -1,12 +1,13 @@
-CasteliaCity32_Text_HeyOurSecretSpot = Hey! This is our secret spot!{be01}\nYou can't come waltzin' in\nhere like you own the place!{be01}
-CasteliaCity32_Text_ArentOneUsBut = You aren't one of us...\nBut I don't mind tough Trainers.
-CasteliaCity32_Text_IfBeatAllThree = If you beat all three of us, maybe\nwe will let you be in our group.
-CasteliaCity32_Text_RecognizeToughnessWhenSee = I recognize toughness when I see it.\nSo you're one of us now!
-CasteliaCity32_Text_WornOutLotOur = This worn-out lot is our paradise!{be01}\nWe're not gonna let some stranger\ncome in and trash the place!{be01}
-CasteliaCity32_Text_WhatsAnywayFightingHas = What's with you anyway?!\nYour fighting has a tight rhythm.{be00}\nI was groovin' with it before I knew it!
-CasteliaCity32_Text_WeveAlwaysStuckTogether = We've always stuck together!\nI'm not going to trust some outsider!
-CasteliaCity32_Text_YoureOurLeaderNow = You're our leader now, and Tina's\nthe second in command!{be00}\nAll right! Let's dance!
-CasteliaCity32_Text_MadeCrewCryIm = You made my crew cry!{be01}\nI'm gonna pay you back in spades!{be01}
-CasteliaCity32_Text_PeopleLikeDeserveMedal = People like you deserve a Medal...{be01}\nOK. I've decided.\nYou're the new boss of this area!
-CasteliaCity32_Text_NewBuildingsCreateOld = New buildings create old places.{be01}\nGot it?\nEven Castelia City has an underbelly.
-CasteliaCity32_Text_IfWantBattleYoull = If you want to battle me, you'll\nhave to defeat Jean-Paul first!
+CasteliaCity32_Text_HeyOurSecretSpot = Quess'tu fais ici, la demi-portion?\nC'est not' coin secret à nous!{be01}\nLes visiteurs sont pas les bienvenus.\nÇa rentre dans ta p'tite tête?{be01}
+CasteliaCity32_Text_ArentOneUsBut = Dresseur à la noix... Mais bon, la raison\ndu plus balèze, comme on dit...
+CasteliaCity32_Text_IfBeatAllThree = Si t'arrives à nous faire mord' la\npoussière à tous les 3, on s'ra potos!
+CasteliaCity32_Text_RecognizeToughnessWhenSee = T'as de la force. J'aime!\nSoyons potos!
+CasteliaCity32_Text_WornOutLotOur = Ce trou à Rattata, c'est notre paradis!{be01}\nT'y connais rien, et tu viens ruiner\nnot' groove!{be01}
+CasteliaCity32_Text_WhatsAnywayFightingHas = Trop dingo!\nT'as le rythme dans la peau, juré!{be00}\nTu kiffes le tempo!
+CasteliaCity32_Text_WeveAlwaysStuckTogether = J'ai toujours vécu à ma façon.\nJe crois en personne!
+CasteliaCity32_Text_YoureOurLeaderNow = C'est trop toi le boss!\nEt la sister, c'est le sous-boss!{be00}\nAllez, on danse! Tous dans le groove!
+CasteliaCity32_Text_MadeCrewCryIm = Tu t'y crois, ma parole? Tu fais des\nmisères à mes potes?{be01}\nTu vas trop salement le payer cher:\nle double, le triple, le centuple!{be01}
+CasteliaCity32_Text_PeopleLikeDeserveMedal = OK, t'as vraiment trop du talent.\nTu mérites une Médaille.{be01}\nDécidé! Tu seras not' boss!
+CasteliaCity32_Text_NewBuildingsCreateOld = Tu vois, quand un nouveau bâtiment\nest construit, ça en fait disparaître{be00}\nun autre.{be01}\nÀ Volucité, t'as la façade et\nt'as la réalité.
+CasteliaCity32_Text_IfWantBattleYoull = Si tu veux que j'te botte le train, faut\nd'abord gagner cont' le Danseur! Peuh!
+\pad{46}

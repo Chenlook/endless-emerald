@@ -1,4 +1,3 @@
-ClayTunnel3_Text_OhTrainerWantRide = Oh, Trainer!\nWant to ride this mining cart?
-ClayTunnel3_Text_OhLetsGoBy = Oh!\nLet's go by mining cart!{be01}
-ClayTunnel3_Text_OhAnytimeYoudLike = Oh! Anytime you'd like to ride it,\ntalk to me!
-\pad{b4}
+ClayTunnel3_Text_OhTrainerWantRide = Oh! Toi, le Dresseur!\nTu veux prendre ce wagonnet?
+ClayTunnel3_Text_OhLetsGoBy = Allez!\nC'est parti mon kiki!{be01}
+ClayTunnel3_Text_OhAnytimeYoudLike = Si tu changes d'avis, reviens me voir!

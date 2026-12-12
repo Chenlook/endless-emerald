@@ -1,3 +1,2 @@
-NetError_Text_CommunicationError = Communication error.
-NetError_Text_CommunicationErrorPleaseTurn = Communication error.\nPlease turn off the power.
-\pad{3e}
+NetError_Text_CommunicationError = Erreur de communication.
+NetError_Text_CommunicationErrorPleaseTurn = Erreur de communication.\nVeuillez éteindre la console.

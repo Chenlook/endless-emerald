@@ -1,2 +1,2 @@
 \from{abilities.name}
-\pad{30}
+\pad{90}

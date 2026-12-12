@@ -1,6 +1,6 @@
-PlasmaFrigate9_Text_LegendaryPokemonCreatedUnova = The legendary Pokémon that\ncreated the Unova region, Reshiram.{be01}
-PlasmaFrigate9_Text_ReshiramHasBeenRegistered = Reshiram has been registered\nin the Pokédex.
-PlasmaFrigate9_Text_OtherLegendaryPokemonZekrom = And the other legendary\nPokémon, Zekrom.{be01}
-PlasmaFrigate9_Text_ZekromHasBeenRegistered = Zekrom has been registered\nin the Pokédex.
-PlasmaFrigate9_Text_IfHaveThesePokemon = If you have these Pokémon,\nit's so easy to control{be00}\nthe Unova region, right?
-\pad{b8}
+PlasmaFrigate9_Text_LegendaryPokemonCreatedUnova = Le Pokémon légendaire qui a fondé Unys,\nReshiram!{be01}
+PlasmaFrigate9_Text_ReshiramHasBeenRegistered = Les données de Reshiram ont été\nenregistrées dans le Pokédex.
+PlasmaFrigate9_Text_OtherLegendaryPokemonZekrom = Et l'autre Pokémon légendaire, Zekrom!{be01}
+PlasmaFrigate9_Text_ZekromHasBeenRegistered = Les données de Zekrom ont été\nenregistrées dans le Pokédex.
+PlasmaFrigate9_Text_IfHaveThesePokemon = Avec des Pokémon pareils, ce serait aussi\nfacile de conquérir Unys que de voler{be00}\nson goûter à une fillette Pique-Nique!
+\pad{de}

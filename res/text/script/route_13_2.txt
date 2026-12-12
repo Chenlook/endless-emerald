@@ -1,7 +1,8 @@
-Route132_Text_PokemonUsedDeliverMail = This Pokémon used to deliver\nMail to everyone!{be01}
-Route132_Text_KnowIllGivePower = I know! I'll give you the Power Lens\nthis Pokémon brought me!{be01}
-Route132_Text_KnowIllGivePower_2 = I know! I'll give you the Power Band\nthis Pokémon brought me!{be01}
-Route132_Text_DoesntMatterPokemonEven = It doesn't matter to this Pokémon even\nif it doesn't battle very well!
-Route132_Text_WreeWreek = Wree wreek!
-Route132_Text_HopeNewWinnerHas = I hope a new winner\nhas emerged in the PWT!
-Route132_Text_IdLikeGoPokestar = I'd like to go to Pokéstar Studios.\nI haven't been there in a while.{be01}\nI'm a fan of Mr. Stu Deeoh.\nI wish he would be in a movie.
+Route132_Text_PokemonUsedDeliverMail = Avant, ce Goélise distribuait le courrier\nà tout le monde!{be01}
+Route132_Text_KnowIllGivePower = Il m'a même fait cadeau d'une Lentille\nPouvoir. Oh, je te la donne!{be01}
+Route132_Text_KnowIllGivePower_2 = Il m'a même fait cadeau d'un Bandeau\nPouvoir. Oh, je te le donne!{be01}
+Route132_Text_DoesntMatterPokemonEven = Si je ne ne suis pas très douée en combat\nde Pokémon, le Goélise n'y est pour rien!
+Route132_Text_WreeWreek = Goé! Goé!
+Route132_Text_HopeNewWinnerHas = J'espère qu'un nouveau héros ou une\nnouvelle héroïne fera son apparition{be00}\nau Pokémon World Tournament!
+Route132_Text_IdLikeGoPokestar = Pépé, ça fait longtemps qu'il rêve de\nrefaire un tour au Pokéwood!{be01}\nJe suis une grande fan de Monsieur Wood.\nJ'aimerais tellement tourner dans un film.
+\pad{5e}

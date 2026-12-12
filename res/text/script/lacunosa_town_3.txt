@@ -1,18 +1,18 @@
-LacunosaTown3_Text_MustOnesWhoWant = You must be the ones who want to hear\nthat old tale about Lacunosa Town.{be01}
-LacunosaTown3_Text_ProfessorJuniperThatsRight = Professor Juniper: That's right.\nPlease tell us.{be01}
-LacunosaTown3_Text_BehindLacunosaTownTheres = Behind Lacunosa Town,\nthere's a mighty big hole.{be01}\nHave you heard of the Giant Chasm?{be01}
-LacunosaTown3_Text_BiancaOhIveHeard = Bianca: Oh, I've heard that around the\nGiant Chasm, there have been brief{be00}\ntemperature readings of -58° F!{be01}\nThat's what Cheren told me, anyway!{be01}
-LacunosaTown3_Text_ProfessorJuniperRoadBlocked = Professor Juniper: The road is blocked,\nso we can't get there right now...{be01}
-LacunosaTown3_Text_LongLongTimeAgo = A long, long time ago, the\nGiant Chasm was created when{be00}\na big meteorite fell from the sky.{be01}\nA really scary Pokémon was\nhidden inside that meteorite...{be01}
-LacunosaTown3_Text_ProfessorJuniperMeteorite = Professor Juniper: A meteorite...{be01}
-LacunosaTown3_Text_WhenDarknessFallsOver = When darkness falls over the land,\nthis Pokémon appears.{be00}\nA frigid wind follows it.{be01}\nIt freezes everything around\nand eats people and Pokémon...{be01}\nThat's why everyone was afraid.{be01}
-LacunosaTown3_Text_BiancaPokemonAteP = Bianca: The Pokémon ate p-people?{be01}
-LacunosaTown3_Text_OurAncestorsSurroundedTown = So our ancestors surrounded the town\nwith walls, to prevent the Pokémon{be00}\nfrom getting inside the town.{be01}\nAlso, a rule was made forbidding\nanyone to go outside after dark.{be01}\n...And that's the end of the old tale!{be01}
-LacunosaTown3_Text_ProfessorJuniperFascinatingStory = Professor Juniper: A fascinating story!\nI'll add it to my research records.{be01}
-LacunosaTown3_Text_EveryoneWeShouldGoing = Everyone, we should be going.{be01}
-LacunosaTown3_Text_ThatsSureScarySounding = That's sure a scary-sounding Pokémon,\neven in an old folktale.
-LacunosaTown3_Text_ZzzZzzWhWhat = Zzz... Zzz...{be01}\n...Wh-what?\nWhat do you want, now?{be01}\nDid you pick now to listen to my stories?
-LacunosaTown3_Text_MmmOkIllTell = Mmm... OK, I'll tell you...{be01}\nBehind our Lacunosa Town,\nthere's a big hole in the ground.{be01}\nThat hole, way in the past...{be01}\nAaaahhh, I'm so tired...{be01}\nThat hole, there was a...a big...\ncrashed down...inside was...{be01}\nbig, scary...really scary...{be01}\nZzz... Zzz... Zzz...
-LacunosaTown3_Text_AaaahhhOhShouldOk = Aaaahhh... Oh, I should...\nOK, I'll sleep, then...{be01}\nGoodni... Zzz...\nZzz... Zzz...
-LacunosaTown3_Text_GrandmaLovesOldStories = My grandma loves old stories!{be01}\nI'm always having to listen\nto her really long stories.{be01}\nBut sometimes if it's night, she'll\nfall asleep right in the middle of a story.{be01}\nIt's OK, though. She's not only healthy,\nshe's a free-spirited grandma, too!
-\pad{f6}
+LacunosaTown3_Text_MustOnesWhoWant = Donc, vous voulez écouter les vieilles\nhistoires d'Entrelasque?{be01}
+LacunosaTown3_Text_ProfessorJuniperThatsRight = Keteleeria: Mais tout à fait!\nFaites-nous donc rêver!{be01}
+LacunosaTown3_Text_BehindLacunosaTownTheres = Derrière la ville, y'a un énorme cratère.\nLa Grotte Cyclopéenne, qu'on l'appelle!{be01}
+LacunosaTown3_Text_BiancaOhIveHeard = Bianca: Ben, vous savez quoi? Près de\ncette grotte, on a enregistré des{be00}\ntempératures de -50 °C!{be01}\nC'est Tcheren qui l'a dit!{be01}
+LacunosaTown3_Text_ProfessorJuniperRoadBlocked = Keteleeria: Le passage est complètement\nbloqué, on ne peut pas y aller...{be01}
+LacunosaTown3_Text_LongLongTimeAgo = Faut le dire, si ça vous intéresse pas,\nmes histoires!{be01}\nBon, le cratère, il paraît qu'il a été\ncreusé par une grosse météorite{be00}\ntombée du ciel il y a trèèès longtemps.{be01}\nEt on dit qu'un MOOONSTRUEUX Pokémon\nétait caché à l'intérieur.{be01}
+LacunosaTown3_Text_ProfessorJuniperMeteorite = Keteleeria: Une météorite?{be01}
+LacunosaTown3_Text_WhenDarknessFallsOver = Le monstrueux Pokémon s'approchait\ndu village à la nuit tombée pour enlever{be00}\ndes gens et des Pokémon et les dévorer!{be01}\nEt quand il apparaissait, un vent polaire\nse levait! Il faisait un froid à glacer{be00}\nle sang, littéralement!{be01}
+LacunosaTown3_Text_BiancaPokemonAteP = Bianca: Hein?! Les Pokémon peuvent\nmanger les gens?!{be01}
+LacunosaTown3_Text_OurAncestorsSurroundedTown = Quelle question!{be01}\nC'est pour ça que les gens ont construit\ndes remparts et que la ville, elle est{be00}\nfortifiée... Pour empêcher{be00}\nle monstre d'entrer!{be01}\nEt selon la règle du village, il était\ninterdit de sortir après{be00}\nla tombée de la nuit.{be01}\nVoilà, elle était pas bien, mon histoire?{be01}
+LacunosaTown3_Text_ProfessorJuniperFascinatingStory = Keteleeria: C'était vraiment très\nintéressant! Merci pour ce conte.{be01}\nJe pense pouvoir en faire bon usage\ndans mes recherches.{be01}
+LacunosaTown3_Text_EveryoneWeShouldGoing = Sur ce, au revoir tout le monde!{be01}
+LacunosaTown3_Text_ThatsSureScarySounding = Mes vieilles histoires, c'est sur un\nPokémon monstrueux... MONSTRUEUX!!!
+LacunosaTown3_Text_ZzzZzzWhWhat = Zzz... Zzz... Zzz...{be01}\n... Gnnn... Gnya?\nQu'est-ce que c'est? T'es qui, toi?{be01}\nT'es là pour écouter mes\nvieilles histoires?
+LacunosaTown3_Text_MmmOkIllTell = Gnnn... Bon, je vais te raconter...{be01}\nDerrière cette ville, il y a...\nun grand trou.{be01}\nEt ce trou, c'était il y a longtemps...\nGzzz... J'y arrive pas... suis fatiguée...{be01}\nUne grosse... zzz... est tombée...\ndu ciel... et dedans...{be01}\nil y avait un... horrible...\nLe plus horrible...{be01}\nZzz... Zzz... Zzz...
+LacunosaTown3_Text_AaaahhhOhShouldOk = Gzzz... Ah bon...?\nBon ben je retourne au dodo...{be01}\nBonne nuit... Zzz...\nZzz... Zzz...
+LacunosaTown3_Text_GrandmaLovesOldStories = Notre mémé adore les vieilles histoires!\nQuand elle nous met le grappin dessus,{be00}\ny'en a pour des plombes!{be01}\nLa nuit, elle s'endort même en\nracontant ses vieux trucs...{be01}\nFranchement, elle radote un peu!
+\pad{78}

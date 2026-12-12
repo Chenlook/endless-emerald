@@ -1,14 +1,13 @@
-Bank0428_Text_None = None
-Bank0428_Text_EastEngland = East of England
-Bank0428_Text_EastMidlands = East Midlands
-Bank0428_Text_GreaterLondon = Greater London
-Bank0428_Text_NorthEastEngland = North East England
-Bank0428_Text_NorthWestEngland = North West England
-Bank0428_Text_NorthernIreland = Northern Ireland
-Bank0428_Text_Scotland = Scotland
-Bank0428_Text_SouthEastEngland = South East England
-Bank0428_Text_SouthWestEngland = South West England
-Bank0428_Text_Wales = Wales
-Bank0428_Text_WestMidlands = West Midlands
-Bank0428_Text_YorkshireHumber = Yorkshire and the Humber
-\pad{c4}
+Bank0428_Text_None = -
+Bank0428_Text_EastEngland = Angleterre de l'Est
+Bank0428_Text_EastMidlands = Midlands de l'Est
+Bank0428_Text_GreaterLondon = Grand Londres
+Bank0428_Text_NorthEastEngland = Angleterre du Nord-Est
+Bank0428_Text_NorthWestEngland = Angleterre du Nord-Ouest
+Bank0428_Text_NorthernIreland = Irlande du Nord
+Bank0428_Text_Scotland = Écosse
+Bank0428_Text_SouthEastEngland = Angleterre du Sud-Est
+Bank0428_Text_SouthWestEngland = Angleterre du Sud-Ouest
+Bank0428_Text_Wales = Pays de Galles
+Bank0428_Text_WestMidlands = Midlands de l'Ouest
+Bank0428_Text_YorkshireHumber = Yorkshire et Humber

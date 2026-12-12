@@ -1,3 +1,3 @@
-Route48_Text_HmmYoureTrainerQuick = Hmm? You're a Trainer with quick eyes!\nI'll give you these!{be01}
-Route48_Text_SpeakManyPeopleGood = Speak to many people, and\ngood things will happen to you.
-\pad{92}
+Route48_Text_HmmYoureTrainerQuick = Oh! Tu es un Dresseur à la vue perçante!\nTiens!{be01}
+Route48_Text_SpeakManyPeopleGood = C'est bien, de parler à\ntout plein de gens!
+\pad{7a}

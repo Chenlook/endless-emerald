@@ -1,2 +1,1 @@
-GlobalExamineFlag_Text_LookYouveFoundNarrow = Look!\nYou've found a narrow path!{be01}\nWill you follow it?
-\pad{0c}
+GlobalExamineFlag_Text_LookYouveFoundNarrow = Tiens? On dirait qu'il y a un\npassage praticable.{be01}\nVoulez-vous vous y faufiler?

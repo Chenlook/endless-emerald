@@ -239,7 +239,20 @@ def facility_lines(source: str) -> list[str] | None:
     return [to_line(line) for line in text_lines(parts[1], parts[2])]
 
 
+# Endless Emerald: a source's messages in another language, one per line, replace the JSON's when the file exists
+OVERRIDES = ROOT / "res" / "text" / "overrides"
+
+
+@cache
+def override(source: str) -> list[str] | None:
+    path = OVERRIDES / f"{source}.txt"
+    return path.read_text(encoding="utf-8").split("\n")[:-1] if path.exists() else None
+
+
 def expand(source: str) -> list[str]:
+    lines = override(source)
+    if lines is not None:
+        return lines
     if source.startswith("species.pokedex."):
         return pokedex_lines(source.split(".")[2:])
     lines = facility_lines(source)

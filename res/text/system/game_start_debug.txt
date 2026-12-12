@@ -5,8 +5,7 @@ GameStartDebug_Text_Empty_4 =      \x{ffff}
 GameStartDebug_Text_Empty_5 =                                                                                                                                       \x{ffff}
 GameStartDebug_Text_Empty_6 =        \x{ffff}
 GameStartDebug_Text_Empty_7 =      \x{ffff}
-GameStartDebug_Text_Boy = BOY
-GameStartDebug_Text_Girl = GIRL
-GameStartDebug_Text_Yes = YES
-GameStartDebug_Text_No = NO
-\pad{1c}
+GameStartDebug_Text_Boy = GARÇON
+GameStartDebug_Text_Girl = FILLE
+GameStartDebug_Text_Yes = OUI
+GameStartDebug_Text_No = NON

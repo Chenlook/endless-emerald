@@ -1,4 +1,3 @@
-GlobalEggHatch_Text_Oh = Oh?{be01}
-GlobalEggHatch_Text_HatchedFromEgg = {0101:0} hatched from the Egg!
-GlobalEggHatch_Text_WouldLikeGiveNickname = Would you like to give a nickname to the\nnewly hatched {0101:0}?
-\pad{60}
+GlobalEggHatch_Text_Oh = Hein?{be01}
+GlobalEggHatch_Text_HatchedFromEgg = Un {0101:0} vient de sortir de l'Œuf!
+GlobalEggHatch_Text_WouldLikeGiveNickname = Voulez-vous donner un surnom\nau {0101:0} nouveau-né?

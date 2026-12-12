@@ -1,5 +1,4 @@
-Route11_Text_Kikwaaaa = Kikwaaaa!
-Route11_Text_VirizionRanOffDown = Virizion ran off\ndown the road and vanished...
+Route11_Text_Kikwaaaa = Viriii!!!
+Route11_Text_VirizionRanOffDown = Viridium a disparu au bout de la route...
 Route11_Text_Route11 = Route 11
-Route11_Text_VillageBridgeAhead = Village Bridge Ahead
-\pad{a8}
+Route11_Text_VillageBridgeAhead = Vers: Pont du Hameau

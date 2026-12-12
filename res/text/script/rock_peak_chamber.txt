@@ -1,6 +1,6 @@
-RockPeakChamber_Text_PokemonStatueExudesPower = The Pokémon statue that exudes the\npower of rock started moving!{be01}
-RockPeakChamber_Text_ZazaZariZa = Zaza zari za...
-RockPeakChamber_Text_RegirockDisappearedDeepInto = Regirock disappeared deep\ninto the ruins...
-RockPeakChamber_Text_RockPeakChamber = Rock Peak Chamber
-RockPeakChamber_Text_ProtectsPlacePowerRock = It protects this place\nwith the power of rock.
-\pad{50}
+RockPeakChamber_Text_PokemonStatueExudesPower = Cette statue de Pokémon dégage une\naura rocailleuse... Elle bouge!!!{be01}
+RockPeakChamber_Text_ZazaZariZa = Rooo rooo rooo!
+RockPeakChamber_Text_RegirockDisappearedDeepInto = Regirock a disparu au cœur des ruines.
+RockPeakChamber_Text_RockPeakChamber = Salle Pic Rocheux
+RockPeakChamber_Text_ProtectsPlacePowerRock = Ici repose le protecteur\nau pouvoir de roc.
+\pad{4e}

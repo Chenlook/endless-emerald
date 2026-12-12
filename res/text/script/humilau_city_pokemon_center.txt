@@ -1,4 +1,3 @@
-HumilauCityPokemonCenter_Text_HumilauCityResortKnown = Humilau City was a resort known to\nonly a limited number of people.{be01}\nBut personally, it's more fun\nif many people come to visit the city.
-HumilauCityPokemonCenter_Text_WowSeriouslyCanUse = Wow, seriously?{be01}\nYour {0101:0} can\nuse Surf!{be01}\nCool!\nSeriously, I give mad props to you!{be01}\nYou ride and {0101:0} is ridden...\nThe vibe between you and your Pokémon{be00}\nis insanely awesome!{be01}\n...Me?{be01}\nI sink like a rock, so\nseriously, no thank you{be00}\nto the sea and waves...
-HumilauCityPokemonCenter_Text_WowSeriouslyPokemonCant = Wow, seriously?\nYour Pokémon can't use Surf{be00}\nat all!{be01}\nYou can't ride the real wave...\nor feel the vibe.{be00}\nSeriously, no thank you!
-\pad{52}
+HumilauCityPokemonCenter_Text_HumilauCityResortKnown = Papeloa était une zone balnéaire\nseulement connue de quelques privilégiés.{be01}\nMais, je préfère que tout le monde\nvienne s'y détendre!
+HumilauCityPokemonCenter_Text_WowSeriouslyCanUse = C'est trop mortel!{be01}\nTon {0101:0}, y connaît Surf!{be01}\nC'est trop gue-din. Respect!{be01}\nTon Pokémon et toi, ça doit y aller toute\nla journée, à traverser, nager, monter.{be01}\nMoi?{be01}\nOuh là, je sais pas nager! Alors, la mer\net les vagues, c'est pas mon truc.
+HumilauCityPokemonCenter_Text_WowSeriouslyPokemonCant = Sérieux! T'as pas de Pokémon qui\nconnaît Surf?!{be01}\nTu peux prendre la vague, monter,\ndescendre, nager!{be00}\nC'est trop top!

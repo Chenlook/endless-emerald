@@ -1,7 +1,8 @@
-StrangeHouse2_Text_TherePokemonCalledCresselia = There is a Pokémon called Cresselia\nin the far Sinnoh region.{be01}\nIts wings shine like the crescent moon\nand keep nightmares away.
-StrangeHouse2_Text_TherePokemonCalledDarkrai = There is a Pokémon called Darkrai\nin the far Sinnoh region.{be01}\nTo protect itself, it drives people and\nPokémon away with terrible nightmares.
-StrangeHouse2_Text_TherePokemonCalledDrowzee = There are Pokémon called Drowzee.{be01}\nThey put others to sleep and eat their\ndreams. Eating nightmares can upset{be00}\ntheir stomachs.
-StrangeHouse2_Text_TherePokemonCalledHypno = There are Pokémon called Hypno.{be01}\nEach one carries a pendulum that\nit can swing to make people drowsy.{be01}\nIt has been said that a Hypno once\nhypnotized a child and took it away...
-StrangeHouse2_Text_SomePokemonKnowMove = Some Pokémon know a move called\nDream Eater.{be01}\nWith this move, a Pokémon attacks while\nthe target is asleep and eats its dream.{be01}\nIt restores HP equal to half of\nthe damage inflicted on the target.
-StrangeHouse2_Text_SomePokemonHaveForewarn = Some Pokémon have the Forewarn Ability.{be01}\nA Pokémon with this Ability is alerted to\none of the opposing Pokémon's moves.{be01}\nHigh-power moves will be recognized first.
-StrangeHouse2_Text_LotBooksFromOther = A lot of books from other regions\nare stored on the tall shelf.
+StrangeHouse2_Text_TherePokemonCalledCresselia = “Dans la lointaine région de Sinnoh vit un\nPokémon répondant au nom de Cresselia.{be01}\nSes ailes scintillent comme le croissant\nlunaire et dissipent les cauchemars."
+StrangeHouse2_Text_TherePokemonCalledDarkrai = “Dans la lointaine région de Sinnoh vit un\nPokémon répondant au nom de Darkrai.{be01}\nIl se protège en donnant des rêves\neffroyables aux êtres autour de lui."
+StrangeHouse2_Text_TherePokemonCalledDrowzee = “Il existe un Pokémon nommé Soporifik.{be01}\nIl provoque le sommeil afin de se repaître\nde rêves, mais s'il se gorge de{be00}\ncauchemars, il peut y laisser sa santé."
+StrangeHouse2_Text_TherePokemonCalledHypno = “Il existe un Pokémon nommé Hypnomade.{be01}\nOn raconte qu'il possède une sorte de\npendule avec lequel il hypnotise les{be00}\nenfants pour les emmener on ne sait où."
+StrangeHouse2_Text_SomePokemonKnowMove = “La capacité Dévorêve.{be01}\nAttaque qui dévore les rêves de\nl'ennemi endormi.{be01}\nLe lanceur récupère en PV la moitié\ndes dégâts infligés."
+StrangeHouse2_Text_SomePokemonHaveForewarn = “La capacité spéciale Prédiction.{be01}\nElle permet de deviner l'une des\ncapacités de l'adversaire.{be01}\nCelle ayant la puissance la plus\nélevée sera dévoilée."
+StrangeHouse2_Text_LotBooksFromOther = Des livres du monde entier sont alignés\nen pagaille sur de hautes étagères.
+\pad{8a}

@@ -1,14 +1,14 @@
-NacreneCity4_Text_SomeProblemsCantSolve = Some problems you can't solve even if you\nthink about them your whole life.{be01}\nSome problems have different answers\ndepending on the person.{be01}\nStill, the reason I can't keep my\ncuriosity down is this:{be00}\nI want to figure out the truth, but I{be00}\nalso have a desire for adventure!
-NacreneCity4_Text_WhatWouldLikeWhich = So, what would you like to do?{be01}\nWhich do you like better,\nthe Cover Fossil or the Plume Fossil?
-NacreneCity4_Text_CoverFossil = Cover Fossil
-NacreneCity4_Text_PlumeFossil = Plume Fossil
-NacreneCity4_Text_Quit = Quit
-NacreneCity4_Text_ReallyWantChooseCover = Do you really want to choose\nthe Cover Fossil?
-NacreneCity4_Text_ReallyWantChoosePlume = Do you really want to choose\nthe Plume Fossil?
-NacreneCity4_Text_WhichLikeBetterCover = Which do you like better,\nthe Cover Fossil or the Plume Fossil?
-NacreneCity4_Text_OhComeNowDont = Oh, come now!{be01}\nDon't be shy!\nYou're too young to be bashful!
-NacreneCity4_Text_CoverFossilNowThats = The Cover Fossil!\nNow, that's a nice choice!{be01}\nIf you want to restore it,\ngo to our reception counter!{be01}
-NacreneCity4_Text_PlumeFossilNowThats = The Plume Fossil!\nNow, that's a nice choice!{be01}\nIf you want to restore it,\ngo to our reception counter!{be01}
-NacreneCity4_Text_LenorasResearchMaterialsStored = Lenora's research materials are stored\nin an orderly fashion.
-NacreneCity4_Text_BonesLenoraUsingResearch = The bones Lenora is using for research\nare on display.
-\pad{80}
+NacreneCity4_Text_SomeProblemsCantSolve = J'ai beau y mettre toute ma matière\ngrise, certains problèmes restent{be00}\ninsolubles.{be01}\nEt puis, il y a des questions dont la\nréponse diffère selon les personnes...{be01}\nBah, je ne peux pas résister à\nma curiosité, de toute façon.{be01}\nJ'aime éclaircir les mystères et j'adore\nl'aventure, alors tu imagines bien que le{be00}\ncontraire serait mission impossible.
+NacreneCity4_Text_WhatWouldLikeWhich = Alors, que faisons-nous?{be01}\nLequel tu préfères, entre le\nFossile Plaque et le Fossile Plume?
+NacreneCity4_Text_CoverFossil = Fossile Plaque
+NacreneCity4_Text_PlumeFossil = Fossile Plume
+NacreneCity4_Text_Quit = Retour
+NacreneCity4_Text_ReallyWantChooseCover = Hum, tu préfères le Fossile Plaque?\nVraiment?
+NacreneCity4_Text_ReallyWantChoosePlume = Hum, tu préfères le Fossile Plume?\nVraiment?
+NacreneCity4_Text_WhichLikeBetterCover = Lequel tu préfères, entre le\nFossile Plaque et le Fossile Plume?
+NacreneCity4_Text_OhComeNowDont = Mais enfin, ça suffit!{be01}\nPas de chichi, à ton âge!
+NacreneCity4_Text_CoverFossilNowThats = Le Fossile Plaque?\nBon choix! Vraiment!{be01}\nSi tu veux le recréer, va donc faire\nun saut à l'accueil.{be01}
+NacreneCity4_Text_PlumeFossilNowThats = Le Fossile Plume?\nBon choix! Vraiment!{be01}\nSi tu veux le recréer, va donc faire\nun saut à l'accueil.{be01}
+NacreneCity4_Text_LenorasResearchMaterialsStored = Les documents d'Aloé sont tous\nbien rangés.
+NacreneCity4_Text_BonesLenoraUsingResearch = Les ossements et autres objets\nqu'étudie Aloé sont exposés.
+\pad{ca}

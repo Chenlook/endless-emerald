@@ -1,0 +1,2 @@
+\x{ff16}\x{ff0e}\x{ff19}\x{ff4d}
+\x{ff10}\x{ff0e}\x{ff14}\x{ff4d}

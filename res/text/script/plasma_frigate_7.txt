@@ -1,13 +1,12 @@
-PlasmaFrigate7_Text_Again = {0100:1}: Again?!{be01}
-PlasmaFrigate7_Text_TeamPlasmaWait = Team Plasma: Wait!{be01}
-PlasmaFrigate7_Text_NoNeedSuspiciousUniform = No need to be suspicious!{be01}\nThis uniform is just a disguise.\nI'm ex-Team Plasma!{be01}\nWhat I am now is a spy, to guard against\nanything bad they might cook up.{be01}
-PlasmaFrigate7_Text_MustHardJobKeeping = {0100:1}: It must be a hard job,\nkeeping an eye on your former allies.{be01}\nSay, you don't know anything about a\nPurrloin stolen in Aspertia, do you?{be01}
-PlasmaFrigate7_Text_SSorryButDont = S-sorry, but I don't know\nanything about that...{be01}
-PlasmaFrigate7_Text_ThatsWhatFiguredWouldnt = {0100:1}: That's what I figured.{be01}\nI wouldn't expect someone from a\ngroup bent on world domination{be00}\nto be all that quick on the uptake.{be01}
-PlasmaFrigate7_Text_OhButHonestlyWanted = Oh...{be01}\nBut I honestly wanted\nto save Pokémon...
-PlasmaFrigate7_Text_ShipPlasmaFrigateMove = In this ship, the Plasma Frigate,\nyou move around by using warp panels.{be00}\nLook sharp!
-PlasmaFrigate7_Text_OrderReachHeartShip = In order to reach the heart of\nthis ship, you need a password.{be01}\nPlease get the password from\nthe members of Team Plasma.
-PlasmaFrigate7_Text_CantRememberHowUse = I can't remember how to use\nthe warp panels to get around.{be00}\nAnd they won't give me a Pokémon yet...{be01}\nBut even a guy like me has\nsomething useful to share.{be01}\nYou step on four switches\nto remove the barrier!
-PlasmaFrigate7_Text_JustJoinedTeamPlasma = I just joined Team Plasma, and\nthey won't give me a Pokémon yet.{be01}\nBut even a guy like me has\nsomething useful to share.{be01}\nYou need the Plasma Card\nto enter the password!
-PlasmaFrigate7_Text_TeamPlasmaHasDisbanded = Team Plasma has disbanded...{be01}\nAnd I finally just learned how to\nuse the warp panels to get around!{be01}\nI'm so frustrated!{be01}\nSo I'm going to stay here and use\nthe warp panels as much as I want!
-\pad{a0}
+PlasmaFrigate7_Text_Again = {0100:1}: Encore?!{be01}
+PlasmaFrigate7_Text_TeamPlasmaWait = Team Plasma: Ne vous emportez pas!{be01}
+PlasmaFrigate7_Text_NoNeedSuspiciousUniform = Je suis des vôtres!{be01}\nC'est un déguisement! Je sers\nSage Carmine!{be01}\nJe suis en mission sous-marin sur\nce bateau. Quelle galère!{be01}
+PlasmaFrigate7_Text_MustHardJobKeeping = {0100:1}: Ça doit pas être facile!{be01}\nMentir et moucharder ses anciens\ncopains...{be01}\nTu sais quelque chose sur un Chacripan\nvolé à Pavonnay?{be01}
+PlasmaFrigate7_Text_SSorryButDont = Ah non, désolé...{be01}
+PlasmaFrigate7_Text_ThatsWhatFiguredWouldnt = {0100:1}: Fallait s'y attendre!{be01}\nOn peut pas faire confiance à des types\nqu'ont voulu conquérir le monde!{be01}
+PlasmaFrigate7_Text_OhButHonestlyWanted = Euh...{be01}\nJ'étais sincère quand je disais que je\nvoulais sauver les Pokémon, tu sais!
+PlasmaFrigate7_Text_ShipPlasmaFrigateMove = Au fait... Ce bateau...{be01}\nC'est la Frégate Plasma. On s'y déplace\nà l'aide de téléporteurs. Bon courage!
+PlasmaFrigate7_Text_OrderReachHeartShip = Pour accéder au cœur du navire, il faut\nun mot de passe.{be01}\nIl faut essayer de le demander à tous\nles membres de la Team Plasma.
+PlasmaFrigate7_Text_CantRememberHowUse = Comme je n'arrive pas à me souvenir de\nl'ordre pour se déplacer correctement{be00}\navec les téléporteurs, on ne m'a pas{be00}\nconfié de Pokémon.{be01}\nPar contre, je détiens une information\ncruciale!{be01}\nIl faut déclencher quatre interrupteurs\npour faire tomber la barrière.
+PlasmaFrigate7_Text_JustJoinedTeamPlasma = Comme je suis une nouvelle recrue dans\ncette Team Plasma, je n'ai pas encore{be00}\nreçu de Pokémon.{be01}\nPar contre, je détiens une information\ncruciale!{be01}\nIl faut la Carte Plasma afin de saisir\nle mot de passe!
+PlasmaFrigate7_Text_TeamPlasmaHasDisbanded = La Team Plasma a été dissoute.{be01}\nAlors que je me souvenais enfin de la\nfaçon d'utiliser les téléporteurs!{be01}\nJe suis un peu amer, mais je reste ici\npour me téléporter à volonté!

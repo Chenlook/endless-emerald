@@ -1,4 +1,5 @@
-LibertyGarden3_Text_VictiniSeemsWantGet = Victini seems to want to get out\nof the Poké Ball...{be00}\nWill you let it out?{be01}
-LibertyGarden3_Text_TaTaTaTah = Ta-ta-ta-tah!
-LibertyGarden3_Text_VictiniHasReturnedIts = Victini has returned to its Poké Ball\nwith an air of satisfaction.
-LibertyGarden3_Text_VictiniSeemsLonelyPoke = Victini seems lonely\nin the Poké Ball...
+LibertyGarden3_Text_VictiniSeemsWantGet = Victini s'agite beaucoup dans\nsa Poké Ball.{be00}\nLe faire sortir?{be01}
+LibertyGarden3_Text_TaTaTaTah = Vivivivivi!
+LibertyGarden3_Text_VictiniHasReturnedIts = Victini est retourné dans sa Poké Ball\navec un air satisfait.
+LibertyGarden3_Text_VictiniSeemsLonelyPoke = Victini a l'air triste dans sa Poké Ball...
+\pad{3e}

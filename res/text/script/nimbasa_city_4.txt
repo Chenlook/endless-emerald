@@ -1,11 +1,12 @@
-NimbasaCity4_Text_ProfessionalAthletesLookAttractive = Professional athletes look so attractive\nduring a game!
-NimbasaCity4_Text_WeCanTellHow = We can tell how good these professionals\nare just by watching them practice.
-NimbasaCity4_Text_WantPersonWhoGood = I want to be a person who is good at\nfootball and Pokémon battles!
-NimbasaCity4_Text_WantPersonWhoGood_2 = I want to be a person who is good at\nbaseball and Pokémon battles!
-NimbasaCity4_Text_WantPersonWhoGood_3 = I want to be a person who is good at\nsoccer and Pokémon battles!
-NimbasaCity4_Text_FieldTheyPlayGames = On the field, they play games in earnest!
-NimbasaCity4_Text_JustOneBallCan = Just one ball can make people and\nPokémon smile.{be01}\nSports are wonderful things!
-NimbasaCity4_Text_EeeeeTurnWaaaaay = Eeeee! Turn this waaaaay!
-NimbasaCity4_Text_ThereThereTurnLike = There!\nThere, turn like that!
-NimbasaCity4_Text_FollowingBallRightLeft = Following a ball right and left\nmakes me feel woozy.
-NimbasaCity4_Text_Yahooooooo = Yahooooooo!
+NimbasaCity4_Text_ProfessionalAthletesLookAttractive = Oh, ces sportifs! J'adooore l'air hyper\nconcentré qu'ils ont quand ils jouent!
+NimbasaCity4_Text_WeCanTellHow = Les joueurs pro, il suffit de les voir\ns'entraîner pour comprendre qu'ils ont{be00}\nun niveau de malade! Hiii!
+NimbasaCity4_Text_WantPersonWhoGood = J'espère devenir comme eux un jour!\nBalèze en sport et balèze en Pokémon!
+NimbasaCity4_Text_WantPersonWhoGood_2 = J'espère devenir comme eux un jour!\nBalèze au baseball et balèze en Pokémon!
+NimbasaCity4_Text_WantPersonWhoGood_3 = J'espère devenir comme eux un jour!\nBalèze au foot et balèze en Pokémon!
+NimbasaCity4_Text_FieldTheyPlayGames = Sur le terrain, les matches sont\ntoujours joués avec sérieux!
+NimbasaCity4_Text_JustOneBallCan = C'est étonnant, ces sports...{be01}\nUne simple balle, et Dresseurs\ncomme Pokémon ont le sourire!
+NimbasaCity4_Text_EeeeeTurnWaaaaay = Oh! Regarde! Par là!!!
+NimbasaCity4_Text_ThereThereTurnLike = C'est là! Maintenant!\nUne bonne accélération!!!
+NimbasaCity4_Text_FollowingBallRightLeft = Suivre la balle dans tous les sens,\nça me fiche le tournis!
+NimbasaCity4_Text_Yahooooooo = YOUPI!!!
+\pad{d0}

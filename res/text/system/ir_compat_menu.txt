@@ -1,13 +1,12 @@
 IrCompatMenu_Text_Empty =                                \x{ffff}
 IrCompatMenu_Text_Empty_2 =                             \x{ffff}
-IrCompatMenu_Text_YouveCreatedInfraredConnection = You've created an Infrared Connection!
-IrCompatMenu_Text_CreateInfraredConnectionStart = Create an Infrared Connection to start\nthe Feeling Check with someone.
-IrCompatMenu_Text_CheckingPleaseMaintainInfrared = Checking...\nPlease maintain the Infrared Connection.
-IrCompatMenu_Text_TapMenuTouchScreen = Tap the menu in the Touch Screen\nto begin!
-IrCompatMenu_Text_BeginCheck = BEGIN CHECK
-IrCompatMenu_Text_Ranking = RANKING
-IrCompatMenu_Text_Cancel = CANCEL
-IrCompatMenu_Text_Back = BACK
-IrCompatMenu_Text_FeelingCheck = FEELING CHECK
+IrCompatMenu_Text_YouveCreatedInfraredConnection = La communication infrarouge est établie!
+IrCompatMenu_Text_CreateInfraredConnectionStart = Démarrez la communication infrarouge avec\nvotre partenaire de test.
+IrCompatMenu_Text_CheckingPleaseMaintainInfrared = Test de Compatibilité en cours.\nVeuillez ne pas éloigner les consoles.
+IrCompatMenu_Text_TapMenuTouchScreen = Touchez l'écran tactile pour commencer\nle test!
+IrCompatMenu_Text_BeginCheck = Début du test!
+IrCompatMenu_Text_Ranking = Classement
+IrCompatMenu_Text_Cancel = RETOUR
+IrCompatMenu_Text_Back = ANNULER
+IrCompatMenu_Text_FeelingCheck = TEST DE COMPATIBILITÉ
 IrCompatMenu_Text_Empty_3 =                     \x{ffff}
-\pad{da}

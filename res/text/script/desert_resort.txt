@@ -1,3 +1,4 @@
-DesertResort_Text_DesertResortVastPokemon = The Desert Resort is vast, and\nthe Pokémon here are strong!{be00}\nIt's an ideal place to test your skills!
-DesertResort_Text_GoThroughGateJust = Go through the gate, and just head\nstraight. That's how you get to{be00}\nthe Relic Castle.
-DesertResort_Text_DesertResortAheadIts = Desert Resort Ahead\nIt's nicer than the average desert!
+DesertResort_Text_DesertResortVastPokemon = Le Désert Délassant est immense\net rempli de Pokémon surpuissants.{be00}\nC'est l'idéal pour s'entraîner!
+DesertResort_Text_GoThroughGateJust = En passant la Porte et en continuant\ntout droit, on rejoint l'entrée{be00}\ndu Château Enfoui.
+DesertResort_Text_DesertResortAheadIts = Vers: Désert Délassant\nMieux qu'un simple désert!
+\pad{9e}

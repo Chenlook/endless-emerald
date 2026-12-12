@@ -1,9 +1,10 @@
-NimbasaCity9_Text_WeLoveSportsWatching = We love sports.\nWatching games is great, but we enjoy{be00}\nwatching practices, too!
-NimbasaCity9_Text_NewStylesBasketballTennis = New styles of basketball and tennis\ncreated by people and Pokémon...{be00}\nThese may be advanced forms of sports.
-NimbasaCity9_Text_HeyNowThereAh = Hey! Now! There!\nAh! No! No, no!{be01}\nYes! Yes, yes!\nThat's right! Ha!{be01}\nWhy don't you do it like I said?!
-NimbasaCity9_Text_WatchThemPracticeQuietly = I watch them practice quietly.\nBecause I trust the athletes!
-NimbasaCity9_Text_HmHumCanCopy = Hm-hum! I can copy that play in my\nnext game.
-NimbasaCity9_Text_DidSeeThatsGreat = Did you see it?\nThat's a great muscle move!{be01}\nGood muscle! Good hustle!
-NimbasaCity9_Text_OhCouldOnceLifetime = Oh! This could be a once-in-a-lifetime\ngame! I might witness history!
-NimbasaCity9_Text_WoooowCooooolSomedayWant = Woooow! Coooool!\nSomeday I want to be on that court!
-NimbasaCity9_Text_BelieveBigMoneyNo = I believe in big money!\n...No, I mean I will gain glory!
+NimbasaCity9_Text_WeLoveSportsWatching = On est trop fans de sport!\nOn vient voir les matches, mais{be00}\naussi l'entraînement!
+NimbasaCity9_Text_NewStylesBasketballTennis = Ces nouvelles versions du tennis et du\nbasket, avec des Pokémon...{be00}\nLe sport évolue, comme les Pokémon!
+NimbasaCity9_Text_HeyNowThereAh = Allez! Maintenant! Attention!\nNON!!! Pas ça, andouille!{be00}\nOui... OUI!!!{be01}\nVas-y, tu tiens le bon bout!\nMais... enfin!{be00}\nTu vas m'obéir, bon sang?
+NimbasaCity9_Text_WatchThemPracticeQuietly = Je suis les joueurs, en silence.\nCar je crois en eux!
+NimbasaCity9_Text_HmHumCanCopy = Hu hu... Je pense que j'essayerai de\nfaire pareil quand je serai tout seul...
+NimbasaCity9_Text_DidSeeThatsGreat = Tu as vu? Tous ces muscles en action!\nHum... Quel peps, ces biceps!
+NimbasaCity9_Text_OhCouldOnceLifetime = J'ai le sentiment que cette rencontre va\nfaire tomber des records et entrer{be00}\ndans l'Histoire!
+NimbasaCity9_Text_WoooowCooooolSomedayWant = TROP FORT! Moi aussi, un jour,\nje jouerai sur ce terrain.
+NimbasaCity9_Text_BelieveBigMoneyNo = J'y crois, j'y crois! À l'argent qui...\naheum... à la gloire, bien sûr!
+\pad{b6}

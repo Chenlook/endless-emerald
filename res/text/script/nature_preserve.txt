@@ -1,6 +1,6 @@
-NaturePreserve_Text_Gwaooooogh = Gwaooooogh!
-NaturePreserve_Text_DarkHaxorusVanishedInto = The dark Haxorus vanished\ninto the preserve...
-NaturePreserve_Text_ItsHopSkipJump = It's a hop, skip, and a jump by my plane!\nWant to go back to Mistralton City?
-NaturePreserve_Text_OkLetsHitRunway = OK! Let's hit the runway!{be01}
-NaturePreserve_Text_RogerTalkWhenYoure = Roger!\nTalk to me when you're ready!
-\pad{78}
+NaturePreserve_Text_Gwaooooogh = TRAAAAAN!
+NaturePreserve_Text_DarkHaxorusVanishedInto = Le Tranchodon noir a disparu au cœur\nde la Réserve Naturelle...
+NaturePreserve_Text_ItsHopSkipJump = Rendons-nous à destination à tire-d'aile!\nCap sur Parsemille?
+NaturePreserve_Text_OkLetsHitRunway = Alors, attention au décollage!{be01}
+NaturePreserve_Text_RogerTalkWhenYoure = Très bien. Reviens me voir quand tu\nauras fini de te préparer!
+\pad{80}

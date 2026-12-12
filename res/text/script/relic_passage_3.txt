@@ -1,2 +1,3 @@
-RelicPassage3_Text_ImHereCollectingShards = I'm here collecting Shards so that\nI can have my Pokémon be taught moves.{be01}\nThey can be found in the dust clouds,\nbut rarely you'll find a Pokémon instead.
-RelicPassage3_Text_FunfestMissionHasBeen = The Funfest Mission\n“{0140:0}"{be00}\nhas been added to the Entralink.
+RelicPassage3_Text_ImHereCollectingShards = Je cherche des Tessons pour faire\napprendre des capacités à mon équipe!{be01}\nOn en trouve souvent dans les nuages\nde poussière, mais des fois, c'est un{be00}\nPokémon qu'on y trouve...
+RelicPassage3_Text_FunfestMissionHasBeen = La mission fiesta\n“{0140:0}"{be00}\na été ajoutée au Heylink.
+\pad{7a}

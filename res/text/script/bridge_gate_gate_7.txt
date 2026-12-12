@@ -1,7 +1,6 @@
-BridgeGateGate7_Text_WhatOhNoElevator = What? Oh no!\nIs the elevator broken?
-BridgeGateGate7_Text_ElevatorWasntBrokenHeard = That elevator wasn't broken.\nI heard a Pokémon called Rotom{be00}\nwas playing a prank!{be01}\nThat's right! Rotom is a Pokémon\nthat can go inside electrical appliances!
-BridgeGateGate7_Text_NoMatterWhatTime = No matter what time or place,\nI have my umbrella at the ready!{be01}\nAn ounce of prevention\nis worth a pound of cure!
-BridgeGateGate7_Text_OhAwesomeJustMade = Oh, awesome! That just made my day!{be01}\nThis vending machine gave me\nan extra drink! For free!{be01}\nI'll share my spoils with you.\nOtherwise, I'll burst with joy!{be01}
-BridgeGateGate7_Text_IfKeepGettingExtra = If I keep getting extra drinks,\nI'll be rich!
-BridgeGateGate7_Text_AwesomeMovedWhatBags = So awesome!{be01}\nI was so moved!{be01}\nWhat?! Your bag's full!
-\pad{4a}
+BridgeGateGate7_Text_WhatOhNoElevator = Mais...? Enfin?! L'ascenseur\nest en panne, ou quoi?
+BridgeGateGate7_Text_ElevatorWasntBrokenHeard = En fait, l'ascenseur n'était pas\nen panne. Il paraît que c'est{be00}\nMotisma qui faisait des siennes!{be01}\nC'est ce fameux Pokémon qui rentre\ndans les appareils électriques!
+BridgeGateGate7_Text_NoMatterWhatTime = J'ai TOUJOURS mon parasol sur moi!\nOn n'est jamais trop prudent!
+BridgeGateGate7_Text_OhAwesomeJustMade = C'est trooop dingue!{be01}\nJ'suis trop verni!{be01}\nJ'ai ENCORE reçu une canette bonus\ndans le distributeur!!!{be01}\nJe suis tellement jouasse\nque je te la donne, tiens!{be01}
+BridgeGateGate7_Text_IfKeepGettingExtra = Si je continue à gagner comme ça,\nje vais devenir riche!
+BridgeGateGate7_Text_AwesomeMovedWhatBags = C'est... c'est trooop mortel!{be01}\nÇa me rend dingo, là!{be01}\nTon Sac... il est plein!

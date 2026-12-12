@@ -1,14 +1,15 @@
 XtransceiverCallNames_Text_Empty = {0100:0}
 XtransceiverCallNames_Text_Empty_2 = {0100:1}
-XtransceiverCallNames_Text_Cheren = Cheren
+XtransceiverCallNames_Text_Cheren = Tcheren
 XtransceiverCallNames_Text_Bianca = Bianca
-XtransceiverCallNames_Text_Professor = Professor
-XtransceiverCallNames_Text_Mom = Mom
-XtransceiverCallNames_Text_Curtis = Curtis
-XtransceiverCallNames_Text_Yancy = Yancy
+XtransceiverCallNames_Text_Professor = Professeur
+XtransceiverCallNames_Text_Mom = Maman
+XtransceiverCallNames_Text_Curtis = Julien
+XtransceiverCallNames_Text_Yancy = Brenda
 XtransceiverCallNames_Text_Empty_3 = ???
-XtransceiverCallNames_Text_Curtis_2 = Curtis
-XtransceiverCallNames_Text_Yancy_2 = Yancy
-XtransceiverCallNames_Text_Curtis_3 = Curtis
-XtransceiverCallNames_Text_Yancy_3 = Yancy
+XtransceiverCallNames_Text_Curtis_2 = Julien
+XtransceiverCallNames_Text_Yancy_2 = Brenda
+XtransceiverCallNames_Text_Curtis_3 = Julien
+XtransceiverCallNames_Text_Yancy_3 = Brenda
 XtransceiverCallNames_Text_Empty_4 = {0100:0}
+\pad{24}

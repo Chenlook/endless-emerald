@@ -1,2 +1,2 @@
 \from{items.name}
-\pad{74}
+\pad{1c}

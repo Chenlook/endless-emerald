@@ -1,22 +1,22 @@
-PokewoodBriefingMovie21_Text_FamousBeingSelfishPrince = {bd02}{0100:1} is famous for being\n{bd02}the selfish prince of a faraway land.
-PokewoodBriefingMovie21_Text_DayWellPrinceTurned = {bd02}On this day as well, the prince turned\n{bd02}his back on the king's words and was\n{bd02}walking the castle grounds late at night.
-PokewoodBriefingMovie21_Text_SuddenlyHeNoticedSuspicious = {bd02}Suddenly, he noticed\n{bd02}a suspicious white door deep in the\n{bd02}grounds that he hadn't seen before...
-PokewoodBriefingMovie21_Text_WithoutThinkingPrinceOpened = {bd02}Without thinking, Prince {0100:1}\n{bd02}opened that white door.
-PokewoodBriefingMovie21_Text_WhenHeDid = {bd02}When he did...
-PokewoodBriefingMovie21_Text_CreepySceneHedNever = {bd02}A creepy scene he'd never expected\n{bd02}spread out before his eyes...
+PokewoodBriefingMovie21_Text_FamousBeingSelfishPrince = {bd02}{0100:1} est le prince héritier\n{bd02}capricieux d'un royaume mystérieux.
+PokewoodBriefingMovie21_Text_DayWellPrinceTurned = {bd02}Ce soir encore, malgré l'interdiction,\n{bd02}il se promène tout seul dans\n{bd02}le jardin du palais.\n\n{bd02}La nuit est bien avancée...
+PokewoodBriefingMovie21_Text_SuddenlyHeNoticedSuspicious = {bd02}Soudain, au fond du gigantesque jardin,\n{bd02}il aperçoit une grande porte blanche\n{bd02}qu'il n'avait encore jamais remarquée.
+PokewoodBriefingMovie21_Text_WithoutThinkingPrinceOpened = {bd02}Sans réfléchir, le prince {0100:1}\n{bd02}pousse la porte blanche.
+PokewoodBriefingMovie21_Text_WhenHeDid = {bd02}Et soudain...
+PokewoodBriefingMovie21_Text_CreepySceneHedNever = {bd02}Voilà qu'un spectacle insolite\n{bd02}et effrayant s'offre\n{bd02}à ses yeux ébahis.
 PokewoodBriefingMovie21_Text_Empty = なし
 PokewoodBriefingMovie21_Text_Empty_2 = なし
 PokewoodBriefingMovie21_Text_Empty_3 = なし
 PokewoodBriefingMovie21_Text_Empty_4 = なし
-PokewoodBriefingMovie21_Text_FamousBeingSelfishPrincess = {bd02}{0100:1} is famous for being\n{bd02}the selfish princess of a faraway land.
-PokewoodBriefingMovie21_Text_DayWellPrincessTurned = {bd02}On this day as well, the princess turned\n{bd02}her back on the king's words and was\n{bd02}walking the castle grounds late at night.
-PokewoodBriefingMovie21_Text_SuddenlySheNoticedSuspicious = {bd02}Suddenly, she noticed\n{bd02}a suspicious white door deep in the\n{bd02}grounds that she hadn't seen before...
-PokewoodBriefingMovie21_Text_WithoutThinkingPrincessOpened = {bd02}Without thinking, Princess {0100:1}\n{bd02}opened that white door.
-PokewoodBriefingMovie21_Text_WhenSheDid = {bd02}When she did...
-PokewoodBriefingMovie21_Text_CreepySceneShedNever = {bd02}A creepy scene she'd never expected\n{bd02}spread out before her eyes...
+PokewoodBriefingMovie21_Text_FamousBeingSelfishPrincess = {bd02}{0100:1} est la princesse héritière\n{bd02}capricieuse d'un royaume mystérieux.
+PokewoodBriefingMovie21_Text_DayWellPrincessTurned = {bd02}Ce soir encore, malgré l'interdiction,\n{bd02}elle se promène seule dans\n{bd02}le jardin du palais.\n\n{bd02}La nuit est bien avancée...
+PokewoodBriefingMovie21_Text_SuddenlySheNoticedSuspicious = {bd02}Soudain, au fond du gigantesque jardin,\n{bd02}elle aperçoit une grande porte blanche\n{bd02}qu'elle n'avait encore jamais remarquée.
+PokewoodBriefingMovie21_Text_WithoutThinkingPrincessOpened = {bd02}Sans réfléchir, la princesse {0100:1}\n{bd02}pousse la porte blanche.
+PokewoodBriefingMovie21_Text_WhenSheDid = {bd02}Et soudain...
+PokewoodBriefingMovie21_Text_CreepySceneShedNever = {bd02}Voilà qu'un spectacle insolite\n{bd02}et effrayant s'offre\n{bd02}à ses yeux ébahis.
 PokewoodBriefingMovie21_Text_Empty_5 = なし
 PokewoodBriefingMovie21_Text_Empty_6 = なし
 PokewoodBriefingMovie21_Text_Empty_7 = なし
 PokewoodBriefingMovie21_Text_Empty_8 = なし
 PokewoodBriefingMovie21_Text_Empty_9 = なし
-\pad{f4}
+\pad{80}

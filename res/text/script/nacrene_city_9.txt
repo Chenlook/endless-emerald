@@ -1,3 +1,3 @@
-NacreneCity9_Text_BurghUsedWarehouseUp = Burgh used this warehouse up until\nfour years ago.{be01}\nWhen Burgh gets artist's block,\nhe comes back here to Nacrene City!
-NacreneCity9_Text_BurghArtistHesAlso = Burgh is an artist.\nHe's also the Gym Leader in Castelia City.{be01}\nWe want to be like him!{be01}\nI'll never stop admiring him!{be01}\nYup, I'm only going to keep on admiring!
-\pad{08}
+NacreneCity9_Text_BurghUsedWarehouseUp = Quatre ans déjà... Comme\nle temps passe vite!{be01}\nCet entrepôt était utilisé par Artie.{be01}\nQuand son imagination sera dans une\nimpasse, je suis certaine qu'il reviendra{be00}\nici pour se ressourcer!
+NacreneCity9_Text_BurghArtistHesAlso = Artie... Artiste et Champion de Volucité!\nIl arrive à faire les deux à la fois!{be01}\nQuel homme, c'est notre idole!\nEt pour toujours!
+\pad{9a}

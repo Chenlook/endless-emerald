@@ -1,2 +1,2 @@
-FloccesyRanch_Text_MeetLotsPokemonFloccesy = Meet lots of Pokémon!\nFloccesy Ranch, just off Floccesy Town
+FloccesyRanch_Text_MeetLotsPokemonFloccesy = Des troupeaux de Pokémon à deux pas\nd'Amaillide! Bienvenue au Ranch!
 \pad{0c}

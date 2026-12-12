@@ -1,18 +1,18 @@
-NimbasaCity2_Text_OhChallengerPerhapsIm = Oh? Are you a challenger perhaps?{be01}\nI'm very sorry,\nthe Gym Leader is out right now...{be01}\nI know where she went though.{be01}\nShe should be in the building where\nyou can ride the roller coaster.{be01}\nIt's by the entrance\nto this amusement park.
-NimbasaCity2_Text_ItsShiningSparklingBright = It's a shining, sparkling, bright\nfashion show!
-NimbasaCity2_Text_HearClownsMakeupIncludes = I hear that a Clown's makeup\nincludes a teardrop mark.
-NimbasaCity2_Text_RollerCoasterFerrisWheel = A roller coaster and a Ferris wheel!\nWhich one should I ride first?!
-NimbasaCity2_Text_XtransceiverFoundRinging = The Xtransceiver you found is ringing.
-NimbasaCity2_Text_PickedUpXtransceiver = {0100:0} picked up\nthe Xtransceiver.{be01}
-NimbasaCity2_Text_XtransceiverFoundRinging_2 = The Xtransceiver you found is ringing.
-NimbasaCity2_Text_PickedUpXtransceiver_2 = {0100:0} picked up\nthe Xtransceiver.{be01}
-NimbasaCity2_Text_NimbasaCityPokemonGym = Nimbasa City Pokémon Gym\nLeader: Elesa{be00}\nThe Shining Beauty
-NimbasaCity2_Text_AhAhAhAh = Ah ah ah ah aaah! ♪{be01}\nWh-what should I talk about\non my first date...
-NimbasaCity2_Text_OhGuyEvenAmusement = Oh, this guy! Even in the amusement\npark, he does nothing but play guitar...{be01}\nHow cool! He loves music from\nthe bottom of his heart!
-NimbasaCity2_Text_WhatsUhDunnoAudino = What's that? Uh, I dunno. Audino?
-NimbasaCity2_Text_FamousTvStarCame = A famous TV star came here\nfor a shoot recently! ♪{be01}\nIt's that one who's always on TV.{be01}\nOne thing I noticed while watching\nthe shoot is that star spends a lot{be00}\nof time on the Xtransceiver!{be01}\nThe entire break it was talk, talk,\ntalk, laugh, laugh, laugh! ♪
-NimbasaCity2_Text_Chuuu = Chuuu! ♪
-NimbasaCity2_Text_Uuugh = Uuugh!
-NimbasaCity2_Text_BestPartRidingRoller = The best part of riding a roller coaster\nis screaming your heart out!
-NimbasaCity2_Text_ShiningRollerCoasterFormer = The Shining Roller Coaster\nFormer Nimbasa City Pokémon Gym
-\pad{04}
+NimbasaCity2_Text_OhChallengerPerhapsIm = Oh! Un challenger?{be01}\nJe suis désolé, mais le Champion\nest absent, pour le moment.{be01}\nMais je sais où elle est!\nTout près de l'entrée du parc!{be01}\nElle devrait être dans le bâtiment\nabritant les montagnes russes.
+NimbasaCity2_Text_ItsShiningSparklingBright = Fièvre! Rêve! Glamour et rythme fou!\nC'est le défilé de mode!!!
+NimbasaCity2_Text_HearClownsMakeupIncludes = Le Clown a une larme dessinée\nsur son maquillage.
+NimbasaCity2_Text_RollerCoasterFerrisWheel = Avec les montagnes russes et la grande\nroue, qu'est-ce qu'on s'amuse!
+NimbasaCity2_Text_XtransceiverFoundRinging = Le Vokit ramassé sonne.
+NimbasaCity2_Text_PickedUpXtransceiver = {0100:0} décroche.{be01}
+NimbasaCity2_Text_XtransceiverFoundRinging_2 = Le Vokit ramassé sonne.
+NimbasaCity2_Text_PickedUpXtransceiver_2 = {0100:0} décroche.{be01}
+NimbasaCity2_Text_NimbasaCityPokemonGym = Arène de Méanville\nChampion: Inezia{be00}\nSa beauté est éblouissante!
+NimbasaCity2_Text_AhAhAhAh = Lalala lala lala! ♪{be01}\nQu-qu-qu'est-ce qu'on doit dire pour\nun premier rendez-vous?
+NimbasaCity2_Text_OhGuyEvenAmusement = Quel homme! Même au parc d'attractions,\nil ne lâche pas sa guitare.{be01}\nOn sent qu'il adore la musique!
+NimbasaCity2_Text_WhatsUhDunnoAudino = N... Nanméouïe!
+NimbasaCity2_Text_FamousTvStarCame = Tu viens juste de rater une super\nstar de la télé!{be01}\nIls tournaient un reportage ici!\nEt j'ai pu voir mon idole en vrai,{be00}\nen train d'utiliser son Vokit! ♪{be01}\nSon visage était rayonnant de\njoie en parlant! ♪
+NimbasaCity2_Text_Chuuu = Ouiii! ♪
+NimbasaCity2_Text_Uuugh = Guaaa!
+NimbasaCity2_Text_BestPartRidingRoller = Le meilleur avec les montagnes russes,\nc'est qu'on peut HURLER!!!
+NimbasaCity2_Text_ShiningRollerCoasterFormer = Circuit Exciting'n'Outrageous\nAncienne Arène Pokémon
+\pad{b0}

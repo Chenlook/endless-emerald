@@ -1,12 +1,13 @@
-Route73_Text_UnovaRegionSeeTheres = In the Unova region, you see,\nthere's a Pokémon called Thundurus{be00}\nthat causes thunder, and another called{be00}\nTornadus that causes heavy rain.{be01}\nThey fly around the region lettin' wild\nwinds loose while the rain pounds and{be00}\nthe lightnin' crashes.{be01}\nThey ruin the crops I work so hard\nto raise.
-Route73_Text_LongAgoSharpLookin = Long ago, I was a sharp-lookin' young\nman, and my wife was a fine-lookin' girl.{be00}\nThis is a story from way back then.{be01}\nRight around here, a certain Pokémon\ntaught Tornadus and Thundurus a lesson.{be01}\nFor about 30 years after that, those\ntwo Pokémon kept it calm and quiet.{be01}
-Route73_Text_ThoseTwoPokemonWere = Those two Pokémon were quieted\nby a Pokémon known as Landorus.{be01}\nI remember hearin' that there's a\nshrine built in honor of Landorus{be00}\nsomewhere on Route 14.
-Route73_Text_LongAgoSharpLookin_2 = Long ago, I was a sharp-lookin' young\nman, and my wife was a fine-lookin' girl.{be00}\nThis is a story from way back then.{be01}\nRight around here, a certain Pokémon\ntaught Tornadus and Thundurus a lesson.{be01}\nFor about 30 years after that, those\ntwo Pokémon kept it calm and quiet.{be01}
-Route73_Text_IllShowThemTornadus = I'll show them to you.\nThis is Tornadus.{be01}
-Route73_Text_Thundurus = And this is Thundurus!{be01}
-Route73_Text_TornadusThundurusHaveBeen = Tornadus and Thundurus have been\nregistered in the Pokédex.
-Route73_Text_PokemonWhoQuietedOthers = The Pokémon who quieted the others\nis known as Landorus.{be01}\nFeast yer eyes!{be01}
-Route73_Text_LandorusHasBeenRegistered = Landorus has been registered\nin the Pokédex.
-Route73_Text_OhDearPokemonTeam = Oh, dear. Your Pokémon team...\nIt seems a bit sluggish.{be01}\nRest for just a moment now!{be01}
-Route73_Text_WalkingRaisedWalkwaysMore = Walking on the raised walkways is\nmore tiring than you think, right?
-Route73_Text_SawThemTheirAppearances = I saw them!{be01}\nTheir appearances were totally\ndifferent, but they must be Landorus,{be00}\nTornadus, and Thundurus!
+Route73_Text_UnovaRegionSeeTheres = À Unys, y'o do Pokémon qui causent\nlo tempêtes, Fulguris et Boréas{be00}\nqu'y s'appellent!{be01}\nY voyogent partout, et y fo souffler\nlo vent! Et gronder los orages! Plus fort{be00}\nque grand-mémé quand è criait!{be01}\nEt pleuvoir do seaux aussi! Plus que\ngrand-mémé quand è plaurait!{be01}\nMes pov' logumes! Y pourrissent su' pied!\nPlus que... non, tu vo pas savouér!
+Route73_Text_LongAgoSharpLookin = À l'époque, j'étais un fringant jeune\nhomme, et mamie, une vraie pêche!{be01}\nUn Pokémon des environs a fiché sa\nraclée à Fulguris et à Boréas! Boum! Paf!{be01}\nEt pendant 30 ans, les autres affreux\nse sont tenus à carreau!{be01}
+Route73_Text_ThoseTwoPokemonWere = Le Pokémon qui a mis une\nraclée aux deux affreux...{be00}\nIl s'appelle Démétéros!{be01}\nOn lui a dédié un autel, du côté\nde la Route 14, je crois bien!
+Route73_Text_LongAgoSharpLookin_2 = À l'époque, j'étais un fringant jeune\nhomme, et mamie, une vraie pêche!{be01}\nUn Pokémon des environs a fiché sa\nraclée à Boréas et à Fulguris! Boum! Paf!{be01}\nEt pendant 30 ans, les autres affreux\nse sont tenus à carreau!{be01}
+Route73_Text_IllShowThemTornadus = Tiens, je vais te montrer!\nLui, c'est Boréas!{be01}
+Route73_Text_Thundurus = Et lui, c'est Fulguris!{be01}
+Route73_Text_TornadusThundurusHaveBeen = Les données de Boréas et de Fulguris ont\nété enregistrées dans le Pokédex.
+Route73_Text_PokemonWhoQuietedOthers = Le Pokémon qui a mis une\nraclée aux deux affreux...{be01}\nIl s'appelle Démétéros!\nRegarde!{be01}
+Route73_Text_LandorusHasBeenRegistered = Les données de Démétéros ont été\nenregistrées dans le Pokédex.
+Route73_Text_OhDearPokemonTeam = C'est terrible!{be01}\nTon équipe semble épuisée.\nPrenez un peu de repos!{be01}
+Route73_Text_WalkingRaisedWalkwaysMore = Marcher sur ces poutres est plus\nfatigant qu'on ne penserait, hein?
+Route73_Text_SawThemTheirAppearances = J'lo zo vu!{be01}\nLo têt' qu'y z'ovaient, ç'otait pas lo\nnormal', mais ç'otait eux! Démétéros,{be00}\nFulguris et Boréas!
+\pad{3c}

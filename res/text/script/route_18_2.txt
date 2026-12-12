@@ -1,3 +1,2 @@
-Route182_Text_PokemonEnergetic = Your Pokémon are so energetic!
-Route182_Text_WaitWaitArentPokemon = Wait! Wait!{be01}\nAren't your Pokémon a bit tired?\nHere, don't be shy! Let them rest!{be01}
-\pad{52}
+Route182_Text_PokemonEnergetic = Toute ton équipe déborde d'énergie!
+Route182_Text_WaitWaitArentPokemon = Mais... ton équipe a l'air épuisée!\nReposez-vous un instant!{be01}

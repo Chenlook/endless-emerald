@@ -1,5 +1,5 @@
-AccumulaTown5_Text_WowHaveGreatBag = Wow, you have that great Bag that can\nstore anything!{be00}\nPut this in there, too!{be01}
-AccumulaTown5_Text_ItemsDontMeanAnything = Items don't mean anything\nif you don't put them to use!{be01}\nBut they're also fun to collect!{be01}\nDo you use them or collect them?
-AccumulaTown5_Text_PokedexFullWeakPokemon = Your Pokédex is full of\nweak Pokémon, strong Pokémon,{be00}\ncool Pokémon, cute Pokémon...{be01}\nAt any rate, there sure are lots\nof Pokémon in there!
-AccumulaTown5_Text_MomentLillipupEvolvedInto = The moment my Lillipup evolved into\nHerdier, my eyes started watering.{be01}\nI was just so happy somehow...
-AccumulaTown5_Text_WooUff = Woo uff!
+AccumulaTown5_Text_WowHaveGreatBag = Waouh, tu as un super Sac où tu peux\nmettre plein de choses!{be01}\nRajoute donc ça!{be01}
+AccumulaTown5_Text_ItemsDontMeanAnything = Les objets ne servent à rien si on ne\nles utilise pas... mais les collectionner{be00}\nest amusant aussi!{be01}\nToi, qu'est-ce que tu préfères?
+AccumulaTown5_Text_PokedexFullWeakPokemon = Des Pokémon faibles, forts, imposants\nou juste mignons...{be01}\nIl y a vraiment de tout dans ton Pokédex!
+AccumulaTown5_Text_MomentLillipupEvolvedInto = Le jour où mon Ponchiot a évolué\nen Ponchien...{be01}\n... j'étais si heureuse que j'en avais\nles larmes aux yeux!
+AccumulaTown5_Text_WooUff = Pouaf!

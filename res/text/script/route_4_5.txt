@@ -1,9 +1,8 @@
-Route45_Text_SandstormsTerribleButRock = Sandstorms are terrible!{be01}\nBut Rock-, Ground-, and\nSteel-type Pokémon can weather{be00}\na sandstorm without damage.
-Route45_Text_Ggggggrrr = Ggggggrrr!
-Route45_Text_WantTradeCottoneePetilil = I want to trade your Cottonee\nfor my Petilil!
-Route45_Text_PokemonTradePokemonTrade = Pokémon trade!\nPokémon trade!{be01}\nPokémon come and go\nvia Infrared Connection!{be01}
-Route45_Text_TheyWereCottoneePetilil = They were your Cottonee and\nmy Petilil.{be01}\nBut now they are your Petilil and\nmy Cottonee!
-Route45_Text_PokemonWantCottonee = The Pokémon I want is Cottonee.
-Route45_Text_SeeThenNextTime = I see...{be01}\nThen, next time.
-Route45_Text_NicknameGavePokemon = {0102:0}! {0102:0}!\nThe nickname you gave to the Pokémon!
-\pad{6a}
+Route45_Text_SandstormsTerribleButRock = Les tempêtes de sable, quelle calamité!{be01}\nAu moins, les Pokémon Roche, Sol et\nAcier sont immunisés!
+Route45_Text_Ggggggrrr = Nodu!
+Route45_Text_WantTradeCottoneePetilil = Je voudrais échanger mon Chlorobule\ncontre un Doudouvet!
+Route45_Text_PokemonTradePokemonTrade = Un échange!\nUn échange!{be01}\nGrâce à la communication infrarouge,\nles Pokémon vont et viennent!{be01}
+Route45_Text_TheyWereCottoneePetilil = C'était ton Doudouvet et mon Chlorobule.{be01}\nMaintenant, c'est ton Chlorobule et\nmon Doudouvet!
+Route45_Text_PokemonWantCottonee = C'est un Doudouvet que je veux!
+Route45_Text_SeeThenNextTime = Ah?\nBon ben, à une prochaine fois?
+Route45_Text_NicknameGavePokemon = {0102:0}! C'est drôle, comme surnom!

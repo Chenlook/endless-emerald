@@ -1,4 +1,5 @@
-VictoryRoad16_Text_WaitUp = Wait up!{be01}
-VictoryRoad16_Text_IllBattleBeforeTake = {0100:1}: I'll battle with you\nbefore you take on the Pokémon League.{be01}\nThe more Pokémon battles you have,\nthe stronger you get, right?{be01}
-VictoryRoad16_Text_ThanksAccomplishedWhatSet = {0100:1}: {0100:0}!{be01}\nThanks to you, I accomplished what\nI set out to do during my journey!{be01}\nI wish I could've shown you\nmy little sister's huge smile!{be01}\nThis is my thanks!{be01}
-VictoryRoad16_Text_ThinkYoureReallyAmazing = I think you're really amazing!{be01}\nSo become the Champion!{be01}\nGet the proof that you're a Trainer\nyour Pokémon can be proud of!{be01}\nSee you!{be01}
+VictoryRoad16_Text_WaitUp = Minute!{be01}
+VictoryRoad16_Text_IllBattleBeforeTake = {0100:1}: Avant d'aller à la Ligue\nPokémon, j'aimerais te combattre.{be01}\nParce que plus on combat, plus on devient\nfort. OK?{be01}
+VictoryRoad16_Text_ThanksAccomplishedWhatSet = {0100:1}: {0100:0}!{be01}\nGrâce à toi, j'ai pu atteindre mon\nobjectif!{be01}\nT'aurais dû voir la tête de ma frangine!\nElle était folle de joie.{be01}\nTiens, c'est cadeau. Pour te r'mercier.{be01}
+VictoryRoad16_Text_ThinkYoureReallyAmazing = Je savais que t'étais quelqu'un\nd'extraordinaire!{be01}\nMaintenant, tu dois devenir Maître!{be01}\nJ'veux pouvoir crâner en disant que\nj'vous connais, toi et ton équipe, OK?{be01}\nAlors, tu dois pas te louper!{be01}\nSalut!{be01}
+\pad{90}

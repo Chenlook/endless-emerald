@@ -1,9 +1,9 @@
-VirbankComplex_Text_VirbankComplexWhereFire = Virbank Complex\nWhere Fire Meets Steel
-VirbankComplex_Text_YoGoodDealWhy = Yo! This is a good deal.{be01}\nWhy don't you trade your Poké Ball\nfor my Great Ball?
-VirbankComplex_Text_HehThanksEnjoyGreat = Heh, thanks! Enjoy the Great Ball!
-VirbankComplex_Text_OhSeriouslyMustKidding = Oh! Seriously? You must be kidding.\nDon't you have a Poké Ball?!
-VirbankComplex_Text_OhSeriouslyMustKidding_2 = Oh! Seriously? You must be kidding.\nUsually people are happy to trade!
-VirbankComplex_Text_SeeItsGoodDeal = See? It's a good deal, isn't it?\nWe can trade again tomorrow if you want!
-VirbankComplex_Text_OhSeriouslyMustKidding_3 = Oh! Seriously? You must be kidding.\nYou have way too many Great Balls!
-VirbankComplex_Text_GaveExchange = Gave the {0109:0} in exchange for\nthe {0109:2}!
-\pad{ae}
+VirbankComplex_Text_VirbankComplexWhereFire = Z.I. d'Ondes-sur-Mer\nOù le feu et l'acier se mêlent!
+VirbankComplex_Text_YoGoodDealWhy = Toi, là, écoute un peu!\nTu veux pas faire une super affaire?{be01}\nUn échange Poké Ball contre Super Ball!\nÇa le fait, non?
+VirbankComplex_Text_HehThanksEnjoyGreat = Hé hé hé! Tu m'en diras des nouvelles,\nde ma Super Ball!
+VirbankComplex_Text_OhSeriouslyMustKidding = Sérieux? C'est du délire! J'y crois pas!\nT'as PAS de Poké Ball?!
+VirbankComplex_Text_OhSeriouslyMustKidding_2 = Sérieux? J'y crois pas! D'habitude, les\ngens aiment bien faire des échanges.
+VirbankComplex_Text_SeeItsGoodDeal = Alors, c'était une super affaire, hein?\nReviens demain si ça te dit!
+VirbankComplex_Text_OhSeriouslyMustKidding_3 = Sérieux? C'est du délire! J'y crois pas!\nT'as TROP de Super Balls?!
+VirbankComplex_Text_GaveExchange = Vous avez conclu l'échange\n{0109:0} contre {0109:2}.
+\pad{40}

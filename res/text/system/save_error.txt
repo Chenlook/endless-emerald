@@ -1,3 +1,4 @@
-SaveError_Text_SaveDataCouldNot = The save data could not be\naccessed.\n\nPlease turn the power off and\nreinsert the Game Card.
-SaveError_Text_SaveDataCouldNot_2 = The save data could not be\naccessed.\n\nPlease turn the power off and\nreinsert the Game Card.
-SaveError_Text_SaveDataCouldNot_3 = The save data could not be accessed.\n\nPlease turn off the power\nand reinsert the DS Card.
+SaveError_Text_SaveDataCouldNot = La lecture a échoué.\nVeuillez éteindre la console, enlever\nla carte de jeu, puis la réinsérer.
+SaveError_Text_SaveDataCouldNot_2 = La sauvegarde a échoué.\n\nVeuillez éteindre la console, enlever\nla carte de jeu, puis la réinsérer.
+SaveError_Text_SaveDataCouldNot_3 = Erreur de sauvegarde.\n\nLa mémoire est endommagée.\nVous pouvez jouer, mais il est\nimpossible de sauvegarder.\n\nVeuillez éteindre la console.
+\pad{a0}

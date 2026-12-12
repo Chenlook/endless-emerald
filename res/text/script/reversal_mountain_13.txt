@@ -1,5 +1,5 @@
-ReversalMountain13_Text_OhUndellaTownRight = Oh! Undella Town is right through here!{be01}\nI want to keep looking around\na little bit.{be01}\nWhat do you want to do?\nShould we say bye for now?
-ReversalMountain13_Text_OkThenWantLittle = OK, then!{be01}\nI want to do a little more\nresearch about Heatran anyway!{be01}\nThank you for coming with me!\nBe careful on the rest of your journey!{be01}
-ReversalMountain13_Text_OkThenWantLittle_2 = OK, then!{be01}\nI want to do a little more research\nabout where Heatran might be!{be01}\nThank you for coming with me!\nBe careful on the rest of your journey!{be01}
-ReversalMountain13_Text_OkWellThenLets = OK! Well, then.\nLet's go look around a little more!{be01}
-ReversalMountain13_Text_ReversalMountainWonderCould = Reversal Mountain... I wonder...\nCould a Magma Stone be in there?{be01}\nHave you heard of it?\nThey say a Magma Stone was found{be00}\nin a volcano in the distant Sinnoh region.{be01}\nApparently, it had something to do\nwith Heatran!
+ReversalMountain13_Text_OhUndellaTownRight = Ah! En continuant plus loin, on\narrive à Vaguelone!{be01}\nJ'aimerais continuer un peu mes\nrecherches... Euh... Que faire?{be00}\nOn se sépare ici?
+ReversalMountain13_Text_OkThenWantLittle = Hum... Tu as raison.{be01}\nJ'ai encore pas mal de choses à\nétudier à propos d'Heatran.{be01}\nMerci de m'avoir accompagnée.\nFais attention, et euh... bon voyage!{be01}
+ReversalMountain13_Text_OkThenWantLittle_2 = Hum... Tu as raison.{be01}\nJ'aimerais en savoir plus sur l'habitat\nprobable d'Heatran.{be01}\nMerci de m'avoir accompagnée.\nFais attention, et euh... bon voyage!{be01}
+ReversalMountain13_Text_OkWellThenLets = Tu as raison! Continuons nos recherches!{be01}
+ReversalMountain13_Text_ReversalMountainWonderCould = Il devrait y avoir une Pierre Magma\ndans le Mont Renenvers.{be01}\nJ'ai entendu que, euh... à Sinnoh (c'est\nloin, tu sais), il y a un volcan avec une{be00}\nPierre Magma dedans.{be01}\nEt tu sais quoi? Elle a un rapport avec\nHeatran! Incroyable, hein?

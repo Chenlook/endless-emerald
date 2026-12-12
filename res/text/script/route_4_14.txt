@@ -1,8 +1,8 @@
-Route414_Text_ImVeryParticularAbout = I'm very particular about a\nPokémon's Speed!
-Route414_Text_ImVeryParticularAbout_2 = I'm very particular about a\nPokémon's Attack!
-Route414_Text_ThatsWhyHavePokemon = That's why... You!{be01}\nDo you have a Pokémon whose Attack\nstat is the same as or higher than {0202:1}?
-Route414_Text_LikeItsAttackStat = Your {0101:0}!\nI like its Attack stat!{be01}\nI'm so happy, so I'll give you this!{be01}
-Route414_Text_TrulyHasAttackStat = Your {0101:0}!\nIt truly has the Attack stat I like!{be01}\nI'm very happy!\nI'll give you lots of these!{be01}
-Route414_Text_VariousAttacksVariousPokemon = Various Attacks. ♪\nVarious Pokémon. ♪{be01}\nI don't know why, but I feel happy!\nCome back again tomorrow.
-Route414_Text_ThatsQuiteAllRight = That's quite all right! Good things about\nPokémon are not just Attack stats.{be01}\nBut, today I just feel like meeting\na Pokémon whose Attack stat is{be00}\nhigher than {0202:1}.
-\pad{e6}
+Route414_Text_ImVeryParticularAbout = Je suis très exigeante en ce qui\nconcerne la Vitesse de mes Pokémon!
+Route414_Text_ImVeryParticularAbout_2 = Moi, je suis très exigeant en ce qui\nconcerne l'Attaque de mes Pokémon!
+Route414_Text_ThatsWhyHavePokemon = Au fait...{be01}\nAurais-tu avec toi un Pokémon avec une\nAttaque égale ou supérieure à {0202:1}?
+Route414_Text_LikeItsAttackStat = Ton {0101:0} me plaît bien!\nJ'adore son Attaque!{be01}\nTiens, pour te remercier de m'avoir\ndonné le sourire.{be01}
+Route414_Text_TrulyHasAttackStat = Ton {0101:0}!\nIl a une Attaque incroyable!{be01}\nTiens, pour te remercier de m'avoir\ndonné le sourire. Tu le vaux vraiment!{be01}
+Route414_Text_VariousAttacksVariousPokemon = Ah, toutes ces stats d'Attaque! ♪\nEt tous ces Pokémon! ♪{be01}\nÇa me met du baume au cœur!\nReviens jouer avec moi demain!
+Route414_Text_ThatsQuiteAllRight = Ce n'est pas grave. Les Pokémon ne se\nrésument pas à leur Attaque.{be01}\nMais bon, aujourd'hui, j'aimerais\nVRAIMENT voir un Pokémon dont{be00}\nl'Attaque serait supérieure à {0202:1}.
+\pad{b8}

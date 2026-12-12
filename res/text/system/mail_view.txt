@@ -1,7 +1,6 @@
-MailView_Text_Confirm = CONFIRM
-MailView_Text_Cancel = CANCEL
-MailView_Text_PleaseEnterPhraseWord = Please enter a phrase or word.
-MailView_Text_StopGivingPokemonMail = Stop giving the Pokémon Mail?
-MailView_Text_Yes = YES
-MailView_Text_No = NO
-\pad{d4}
+MailView_Text_Confirm = OK
+MailView_Text_Cancel = RETOUR
+MailView_Text_PleaseEnterPhraseWord = Veuillez finir la Lettre.
+MailView_Text_StopGivingPokemonMail = Abandonner?
+MailView_Text_Yes = OUI
+MailView_Text_No = NON

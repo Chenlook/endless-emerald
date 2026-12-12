@@ -1,18 +1,18 @@
-Mailbox_Text_Mailbox = MAILBOX
+Mailbox_Text_Mailbox = BOÎTE AUX LETTRES
 Mailbox_Text_Empty =     \x{ffff}
 Mailbox_Text_Empty_2 =     \x{ffff}
-Mailbox_Text_Cancel = CANCEL
-Mailbox_Text_Close = CLOSE
-Mailbox_Text_Read = READ
-Mailbox_Text_Erase = ERASE
-Mailbox_Text_Give = GIVE
-Mailbox_Text_Cancel_2 = CANCEL
-Mailbox_Text_WhatWouldLikeS = What would you like to do with\n{0100:0}'s Mail?
-Mailbox_Text_MessageWillLostOk = The message will be lost.\nIs that OK?
-Mailbox_Text_MessageErased = The message was erased.
-Mailbox_Text_LetPokemonHoldMail = Let a Pokémon hold this Mail?
-Mailbox_Text_MailsMessageErasedPut = The Mail's message was erased,\nand it was put in the Bag.
-Mailbox_Text_BagFullMailDiscarded = Your Bag is full...\nThe Mail was discarded.
-Mailbox_Text_Yes = YES
-Mailbox_Text_No = NO
-\pad{e0}
+Mailbox_Text_Cancel = RETOUR
+Mailbox_Text_Close = FERMER
+Mailbox_Text_Read = LIRE
+Mailbox_Text_Erase = EFFACER
+Mailbox_Text_Give = DONNER
+Mailbox_Text_Cancel_2 = RETOUR
+Mailbox_Text_WhatWouldLikeS = Que faire avec la Lettre de\n{0100:0}?
+Mailbox_Text_MessageWillLostOk = Le message sera perdu.\nContinuer?
+Mailbox_Text_MessageErased = Le message a été effacé.
+Mailbox_Text_LetPokemonHoldMail = Faire tenir la Lettre à un Pokémon?
+Mailbox_Text_MailsMessageErasedPut = La Lettre a été mise dans le Sac\net son message a été effacé.
+Mailbox_Text_BagFullMailDiscarded = Le Sac est plein.\nLa Lettre a été jetée.
+Mailbox_Text_Yes = OUI
+Mailbox_Text_No = NON
+\pad{f2}

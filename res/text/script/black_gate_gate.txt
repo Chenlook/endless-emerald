@@ -1,6 +1,6 @@
-BlackGateGate_Text_IfPassThroughGate = If you pass through this gate...\nWhere could it be connected to?
-BlackGateGate_Text_PeopleComeGoFrom = People come and go from\nthe cities and the country while{be00}\nsearching for a place where they belong.
-BlackGateGate_Text_UnovasChallengeBlackTower = Unova's Challenge...\nBlack Tower or White Treehollow...{be00}\nWhat in the world are they like?
-BlackGateGate_Text_NoData = no data
-BlackGateGate_Text_NoData_2 = no data
-BlackGateGate_Text_NoData_3 = no data
+BlackGateGate_Text_IfPassThroughGate = Je me demande sur quoi débouche\nla Porte...
+BlackGateGate_Text_PeopleComeGoFrom = Les gens vont et viennent entre la ville\net la campagne pour trouver l'endroit{be00}\nqui leur convient le mieux.
+BlackGateGate_Text_UnovasChallengeBlackTower = Le Gratte-Ciel Noir et\nl'Arbre Creux Blanc...{be00}\nQuels endroits mystérieux!
+BlackGateGate_Text_NoData = aucune donnée
+BlackGateGate_Text_NoData_2 = aucune donnée
+BlackGateGate_Text_NoData_3 = aucune donnée

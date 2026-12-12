@@ -1,57 +1,57 @@
-PokewoodBookMovie03Boy_Text_MovieStar = Movie Star
-PokewoodBookMovie03Boy_Text_WorldPolice = World Police
-PokewoodBookMovie03Boy_Text_MechaCopCodeName = Mecha Cop: Code name, Mecha Cop!\nSéquence d'activation... Action!
-PokewoodBookMovie03Boy_Text_NinjaMechaCopHe = The {0102:0} Ninja: Mecha Cop...\nHe has been modified into a cyborg...{be00}\nIs he a secret agent for the World Police?!
-PokewoodBookMovie03Boy_Text_MechaCopWontAllow = Mecha Cop: I won't allow a villain like you\nto have the dynamatronic engine!
-PokewoodBookMovie03Boy_Text_NinjaUghhWithoutThinking = The {0102:0} Ninja: Ughh!\nWithout thinking about the surroundings...{be00}\nWhat an attack!
-PokewoodBookMovie03Boy_Text_MechaCopFoundIntruder = Mecha Cop: Found an intruder.\nVerifying its biometrics...
-PokewoodBookMovie03Boy_Text_NinjaSecurityRobot = The {0102:0} Ninja: Is that...\na security robot?
-PokewoodBookMovie03Boy_Text_MechaCopVerificationComplete = Mecha Cop: Verification complete.{be01}\nThe serial robber,\nthe {0102:0} Ninja.{be00}\nSurrender!
-PokewoodBookMovie03Boy_Text_NinjaItsHumanCop = The {0102:0} Ninja: ...!\nIt's a human cop!{be01}\nIs his entire body reinforced by\nmechanics?
-PokewoodBookMovie03Boy_Text_MechaCopShowedResistance = Mecha Cop: You showed resistance...\nI'll regard it as hostile behavior!{be01}\nThe handcuff launcher!\nApunten, ¡fuego!
-PokewoodBookMovie03Boy_Text_NinjaWhoaAllSudden = The {0102:0} Ninja: Whoa!\nAll of a sudden, what did you do?
-PokewoodBookMovie03Boy_Text_MechaCopDontTolerate = Mecha Cop: I don't tolerate crimes.\nI'll bring you under control by force!
-PokewoodBookMovie03Boy_Text_NinjaWhatOnlyUse = The {0102:0} Ninja: What?!\nI only use Pokémon for stealing,{be00}\nbut you use weapons like that!{be00}\nIt's not fair!
-PokewoodBookMovie03Boy_Text_MechaCopHmmSee = Mecha Cop: Hmm... I see.\nMy justice will be tainted{be00}\nif a villain criticizes me.{be01}\nIn this situation, I should use Pokémon\nand arrest him.
-PokewoodBookMovie03Boy_Text_NinjaSuchViolentCop = The {0102:0} Ninja: Such a...\nviolent cop...
-PokewoodBookMovie03Boy_Text_NinjaWontLose = The {0102:0} Ninja: I won't lose!
-PokewoodBookMovie03Boy_Text_MechaCopTheresNo = Mecha Cop: There's no room for negotiation\nwith the {0102:0} Ninja.{be01}\nFrontalangriff!
-PokewoodBookMovie03Boy_Text_NinjaIllSurrender = The {0102:0} Ninja: I'll surrender.
-PokewoodBookMovie03Boy_Text_MechaCopWhaatIts = Mecha Cop: Whaat?!\nIt's an unexpected response...{be01}\nUh... A system error?!
-PokewoodBookMovie03Boy_Text_NinjaPokemonMatchPokemon = The {0102:0} Ninja: Is your Pokémon\na match for my Pokémon?
-PokewoodBookMovie03Boy_Text_MechaCopStaiZitto = Mecha Cop: Stai zitto!\nJustice prevails--good over evil!
-PokewoodBookMovie03Boy_Text_NinjaHmphImNot = The {0102:0} Ninja: (...Hmph!\nI'm not such a fool to go head-to-head{be00}\nwith you...){be01}\n(...I'll wait for an opportunity\nand escape...)
-PokewoodBookMovie03Boy_Text_MechaCopNinjaIll = Mecha Cop: The {0102:0} Ninja!{be01}\nI'll make sure to put you in jail\nand make you pay for your crimes!
-PokewoodBookMovie03Boy_Text_NinjaTry = The {0102:0} Ninja: Try it!
-PokewoodBookMovie03Boy_Text_NinjaWaitIllQuit = The {0102:0} Ninja: Wait!\nI'll quit being a thief.{be00}\nSo, give me some slack!
-PokewoodBookMovie03Boy_Text_MechaCopMmmm = Mecha Cop: Mmmm...
-PokewoodBookMovie03Boy_Text_NinjaHmphChampionJustice = The {0102:0} Ninja: (...Hmph!\nChampion of justice.{be00}\nYou're letting your guard down...){be01}\n(...I'll wait for an opportunity\nand make you into scrap!...)
-PokewoodBookMovie03Boy_Text_MechaCopLoSiento = Mecha Cop: Lo siento mucho.\nThe data of your breathing and heart rate{be00}\nshows that what you said just now{be00}\nwas a lie.{be01}\nYour punishment will be severe!
-PokewoodBookMovie03Boy_Text_Ninja = The {0102:0} Ninja: !!
-PokewoodBookMovie03Boy_Text_NinjaUghhArggghhhhh = The {0102:0} Ninja: Ughh!{be01}\nArggghhhhh!
-PokewoodBookMovie03Boy_Text_MechaCopMissionAccomplie = Mecha Cop: Mission accomplie.{be01}\n{0102:0} Ninja,\nyou didn't lose to me.{be01}\nYou were defeated by law and justice!
-PokewoodBookMovie03Boy_Text_NinjaArghLostSuch = The {0102:0} Ninja: Argh!\nI lost to such a scrap cop...
-PokewoodBookMovie03Boy_Text_SelfProclaimedGreatThief = The self-proclaimed great thief,\nthe {0102:0} Ninja,{be00}\nwas sent to jail by Mecha Cop.{be01}\nAs long as there is justice in this world,\nevil won't prosper!{be01}\nTake control, Mecha Cop!\nNo mercy, World Police!
-PokewoodBookMovie03Boy_Text_MechaCopUghIm = Mecha Cop: Ugh.\nI'm disappointed in myself...
-PokewoodBookMovie03Boy_Text_NinjaHmphDontKnow = The {0102:0} Ninja: Hmph!\nI don't know if you're a secret agent{be00}\nor whatever.{be00}\nYou're nothing.{be01}\nThis dynamatronic engine is mine!\nSee ya!
-PokewoodBookMovie03Boy_Text_MechaCopHaltWarte = Mecha Cop: Halt! Warte!\n{0102:0} Ninja!{be01}\nUgh! Smoke that makes\nradar malfunction?
-PokewoodBookMovie03Boy_Text_NinjaMechaCopYoull = The {0102:0} Ninja: Mecha Cop!\nYou'll regret that you couldn't catch me{be00}\nfor the rest of your life!
-PokewoodBookMovie03Boy_Text_MechaCopNinja = Mecha Cop: The {0102:0} Ninja!
-PokewoodBookMovie03Boy_Text_SelfProclaimedThiefCentury = The self-proclaimed thief of the century,\nthe {0102:0} Ninja,{be00}\ndisappeared in the veil of darkness{be00}\nwith a daring parting remark.
-PokewoodBookMovie03Boy_Text_ThenFewYearsLater = Then, a few years later...{be01}\nThe {0102:0} Ninja abused the\ndynamatronic engine and made a fortune.{be01}\nHe became a big shot and is now untouchable,\neven by the World Police...{be01}\nYou must be frustrated, Mecha Cop!\nThe power of money is frightening!
-PokewoodBookMovie03Boy_Text_NinjaWhatWhatSound = The {0102:0} Ninja: What?!\nWhat is this sound? Is this a siren?
-PokewoodBookMovie03Boy_Text_MechaCopOhNo = Mecha Cop: Oh no. This is not good!
-PokewoodBookMovie03Boy_Text_NinjaMechaCopWhats = The {0102:0} Ninja: Mecha Cop!\nWhat's this? Answer me!
-PokewoodBookMovie03Boy_Text_MechaCopLabWhen = Mecha Cop: In this lab,\nwhen an intruder is found{be00}\nand a certain amount of time passes,{be00}\nthe Destroyer Security System{be00}\nis activated.{be00}\nIt attacks every moving thing{be00}\nwithout discrimination!
-PokewoodBookMovie03Boy_Text_NinjaWhatDestroWhat = The {0102:0} Ninja: What?!\nDestro... What?
-PokewoodBookMovie03Boy_Text_MechaCopNonNon = Mecha Cop: Non! Non!\nDestroyer Security System!
-PokewoodBookMovie03Boy_Text_NinjaWhoaWhatLaser = The {0102:0} Ninja: Is that...?\nWhoa! What is this?!{be00}\nLaser? H-hot!{be01}\nStop! Help!\nPolice!
-PokewoodBookMovie03Boy_Text_MechaCopWhoaStop = Mecha Cop: Whoa! Stop!\nDestroyer Security System!{be00}\nI'm a member of the World Police...
-PokewoodBookMovie03Boy_Text_ThusThanksDestroyerSecurity = Thus...{be01}\nThanks to the Destroyer Security System,\nthe dynamatronic engine was freed{be00}\nfrom the evil hands of the self-proclaimed{be00}\nthief of the century, the {0102:0} Ninja.{be01}\nCheers!\nKeep up the good work,{be00}\nDestroyer Security System!
-PokewoodBookMovie03Boy_Text_MechaCopAwwLost = Mecha Cop: Aww.\nI lost...{be00}\nto such a sneaky thief...
-PokewoodBookMovie03Boy_Text_NinjaHmphLawJustice = The {0102:0} Ninja: Hmph!\nLaw? Justice?{be00}\nI don't care!{be01}\nI'll do whatever\nto win and escape!{be01}\nThat's my justice!{be01}\nIf you have a problem with that,\ntry to catch me!
-PokewoodBookMovie03Boy_Text_MechaCopHaltStehen = Mecha Cop: Halt! Stehen geblieben!\n{0102:0} Ninja!{be01}\nOh! This is...a bomb?!
-PokewoodBookMovie03Boy_Text_NinjaHehHeHe = The {0102:0} Ninja: Heh he he.{be01}\nBlow up with the dynamatronic engine,\nMecha Cop!
-PokewoodBookMovie03Boy_Text_MechaCopWontForgive = Mecha Cop: You!\nI won't forgive you, {0102:0} Ninja...
-PokewoodBookMovie03Boy_Text_SelfProclaimedThiefCentury_2 = The self-proclaimed thief of the century,\nthe {0102:0} Ninja,{be00}\ndisappeared with the explosion.{be01}\nThanks to his alloy coat,\nMecha Cop was safe,{be00}\nbut he was so ashamed of{be00}\nletting the thief get away{be00}\nthat he looked up at the night sky{be00}\nand wiped his tears...{be01}\nDon't give up, Mecha Cop!\nSuch is life!
-\pad{e0}
+PokewoodBookMovie03Boy_Text_MovieStar = Star
+PokewoodBookMovie03Boy_Text_WorldPolice = Inspecteur
+PokewoodBookMovie03Boy_Text_MechaCopCodeName = Robokeuf: Nom de code Robokeuf.\nSéquence d'activation... Action!
+PokewoodBookMovie03Boy_Text_NinjaMechaCopHe = Ninja {0102:0}: Robokeuf...\nL'agent de la police secrète internationale{be00}\ndont le corps a été transformé en machine?
+PokewoodBookMovie03Boy_Text_MechaCopWontAllow = Robokeuf: Faire respecter la loi.\nNe pas laisser un criminel{be00}\nvoler le Dynamic Engine!
+PokewoodBookMovie03Boy_Text_NinjaUghhWithoutThinking = Ninja {0102:0}: Ouah, il est fou!\nIl est prêt à tirer sur tout ce qui bouge?!
+PokewoodBookMovie03Boy_Text_MechaCopFoundIntruder = Robokeuf: Intrus localisé. Acquisition\ndes données personnelles.
+PokewoodBookMovie03Boy_Text_NinjaSecurityRobot = Ninja {0102:0}: C'est quoi, ce truc...\nUn robot de surveillance?
+PokewoodBookMovie03Boy_Text_MechaCopVerificationComplete = Robokeuf: Identification terminée.{be01}\nVoleur multirécidiviste Ninja {0102:0},\ncouchez-vous, mains sur la tête.
+PokewoodBookMovie03Boy_Text_NinjaItsHumanCop = Ninja {0102:0}: T'es un simple flic?\nIls t'ont renforcé aux métaux lourds?
+PokewoodBookMovie03Boy_Text_MechaCopShowedResistance = Robokeuf: Refus d'obtempérer... Résistance\nà l'arrestation. Conduite hostile détectée.{be01}\nFulguro-menottes, feu!
+PokewoodBookMovie03Boy_Text_NinjaWhoaAllSudden = Ninja {0102:0}: Hé! C'est dangereux!\nFais un peu attention!
+PokewoodBookMovie03Boy_Text_MechaCopDontTolerate = Robokeuf: Crime = impardonnable.\nCriminel = arrêté de gré ou de force.
+PokewoodBookMovie03Boy_Text_NinjaWhatOnlyUse = Ninja {0102:0}: Quoi? Je ne fais que\nvoler des babioles avec mes Pokémon{be00}\net toi, tu répliques à l'arme lourde?{be01}\nMa parole, y'a pas de justice!
+PokewoodBookMovie03Boy_Text_MechaCopHmmSee = Robokeuf: Honneur questionné par criminel\n= inacceptable. Sens de la justice = bafoué.{be00}\nSolution au problème = duel de Pokémon.
+PokewoodBookMovie03Boy_Text_NinjaSuchViolentCop = Ninja {0102:0}: Ce flic est prêt à tout...
+PokewoodBookMovie03Boy_Text_NinjaWontLose = Ninja {0102:0}: Tu l'auras voulu!
+PokewoodBookMovie03Boy_Text_MechaCopTheresNo = Robokeuf: Possibilité de négociation\navec Ninja {0102:0} = ... zéro.{be01}\nAttaque en force immédiate!
+PokewoodBookMovie03Boy_Text_NinjaIllSurrender = Ninja {0102:0}: Je me rends!
+PokewoodBookMovie03Boy_Text_MechaCopWhaatIts = Robokeuf: Impossible de saisir l'information.\nRéponse imprévue...{be01}\n... Erreur système?
+PokewoodBookMovie03Boy_Text_NinjaPokemonMatchPokemon = Ninja {0102:0}: Tu crois pouvoir\nbattre mon Pokémon?
+PokewoodBookMovie03Boy_Text_MechaCopStaiZitto = Robokeuf: Fermer ton clapet. Te taire.\nLa justice = ne pas perdre contre le mal!
+PokewoodBookMovie03Boy_Text_NinjaHmphImNot = Ninja {0102:0}: Se battre de front,\nce n'est pas mon style.{be01}\nIl s'agit de trouver le moment propice\npour mettre les voiles!
+PokewoodBookMovie03Boy_Text_MechaCopNinjaIll = Robokeuf: Ninja {0102:0}. T'envoyer en\nprison. Te faire payer. Pour tes crimes!
+PokewoodBookMovie03Boy_Text_NinjaTry = Ninja {0102:0}: Essaie un peu, pour voir!
+PokewoodBookMovie03Boy_Text_NinjaWaitIllQuit = Ninja {0102:0}: Attends! Je me repens!\nJe ne volerai plus jamais, promis juré...{be01}\nAlors, ferme les yeux pour cette fois!
+PokewoodBookMovie03Boy_Text_MechaCopMmmm = Robokeuf: Bzzt...\nMode satisfaction enclenché!
+PokewoodBookMovie03Boy_Text_NinjaHmphChampionJustice = Ninja {0102:0}: Je t'ai bien eu!\nMaintenant que tu as baissé ta garde,{be00}\nje vais te faire sauter les plombs!
+PokewoodBookMovie03Boy_Text_MechaCopLoSiento = Robokeuf: Bonne tentative. Mais mon capteur\nélectro-cardiaque a déterminé que tes{be00}\nparoles = mensonges. Punition = décuplée!
+PokewoodBookMovie03Boy_Text_Ninja = Ninja {0102:0}: !!!
+PokewoodBookMovie03Boy_Text_NinjaUghhArggghhhhh = Ninja {0102:0}: Argh! Quelle brute!
+PokewoodBookMovie03Boy_Text_MechaCopMissionAccomplie = Robokeuf: Mission accomplie.\nNinja {0102:0} = vaincu.{be00}\nPas par moi, mais par la loi!
+PokewoodBookMovie03Boy_Text_NinjaArghLostSuch = Ninja {0102:0}: Grrr! Dire que je me suis\nfait avoir par ce tas de ferraille!
+PokewoodBookMovie03Boy_Text_SelfProclaimedGreatThief = Ninja {0102:0}, qui s'était autoproclamé\nle voleur du siècle, a été arrêté par{be00}\nRobokeuf. Direction: le pénitencier!{be01}\nTant qu'il restera un mégabit de justice\nen ce monde, le mal ne triomphera pas!{be01}\nNettoie tous ces virus, Robokeuf!\nPas de pitié chez l'inspecteur!
+PokewoodBookMovie03Boy_Text_MechaCopUghIm = Robokeuf: Fin de spirale cognitive imprévue.\nErreur... Erreur... Err01001000010110...
+PokewoodBookMovie03Boy_Text_NinjaHmphDontKnow = Ninja {0102:0}: Tu parles d'un flic de\nchoc international! Un tas de rouille, oui!{be00}\nÀ moi le Dynamic Engine!
+PokewoodBookMovie03Boy_Text_MechaCopHaltWarte = Robokeuf: Stop. Attends, Ninja {0102:0}!{be01}\nBzzt! Un écran de fumée!\nMon radar = inopérant!
+PokewoodBookMovie03Boy_Text_NinjaMechaCopYoull = Ninja {0102:0}: Robokeuf! Tu regretteras\ntoute ta vie de m'avoir laissé filer!
+PokewoodBookMovie03Boy_Text_MechaCopNinja = Robokeuf: Ninja {0102:0}!
+PokewoodBookMovie03Boy_Text_SelfProclaimedThiefCentury = Sur ce dernier sarcasme, Ninja {0102:0},\nou le voleur du siècle, comme il aime se{be00}\nprésenter, s'évanouit dans la nuit...
+PokewoodBookMovie03Boy_Text_ThenFewYearsLater = Quelques années plus tard,\nNinja {0102:0} est devenu un magnat{be00}\nde l'ombre grâce à la fortune que lui a{be00}\nrapportée le Dynamic Engine.{be01}\nIl est désormais si haut placé que même\nla police secrète internationale ne peut{be00}\nplus rien contre lui.{be01}\nLe pouvoir de l'argent est terrifiant...\nN'est-ce pas, Robokeuf?
+PokewoodBookMovie03Boy_Text_NinjaWhatWhatSound = Ninja {0102:0}: C'est quoi, ce bruit?\nUne sirène?
+PokewoodBookMovie03Boy_Text_MechaCopOhNo = Robokeuf: Problème. Gros problème!
+PokewoodBookMovie03Boy_Text_NinjaMechaCopWhats = Ninja {0102:0}: Robokeuf, qu'est-ce\nqui se passe? Réponds!
+PokewoodBookMovie03Boy_Text_MechaCopLabWhen = Robokeuf: Ce laboratoire est doté d'un\nsystème de sécurité = il est programmé{be00}\npour éliminer automatiquement tous les{be00}\nintrus détectés après un certain laps{be00}\nde temps. Mais pour le Destroy Security{be00}\nSystem, ami = ennemi. Pas de différence.
+PokewoodBookMovie03Boy_Text_NinjaWhatDestroWhat = Ninja {0102:0}: Euh... Pardon?\nDestro quoi?
+PokewoodBookMovie03Boy_Text_MechaCopNonNon = Robokeuf: Destroy. Security. System.
+PokewoodBookMovie03Boy_Text_NinjaWhoaWhatLaser = Ninja {0102:0}: C'est... euh...{be01}\nAttends, c'est quoi, ce truc?!\nC'est des lasers, que je vois, là?{be01}\nAu secours! À l'aide!\nMais que fait la police?!
+PokewoodBookMovie03Boy_Text_MechaCopWhoaStop = Robokeuf: Destroy Security System, demande\nde désactivation! Je suis de la maison!{be00}\nPolice secrète internationale, matricule...
+PokewoodBookMovie03Boy_Text_ThusThanksDestroyerSecurity = Ainsi...{be01}\nGrâce au Destroy Security System, le\nDynamic Engine a échappé aux griffes{be00}\ndu voleur du siècle autoproclamé,{be00}\nNinja {0102:0}.{be01}\nBravo, Destroy Security System!\nCourage, Destroy Security System!
+PokewoodBookMovie03Boy_Text_MechaCopAwwLost = Robokeuf: Bzzt. Lâche = victoire?\nInadmissible! Terrible déception... Bzzt.
+PokewoodBookMovie03Boy_Text_NinjaHmphLawJustice = Ninja {0102:0}: La loi? La justice?\nJe m'en moque comme de ton premier boulon!{be01}\nJe gagne, et je m'enfuis, par tous les\nmoyens! C'est ça, la justice!
+PokewoodBookMovie03Boy_Text_MechaCopHaltStehen = Robokeuf: Stop. Stop. Stop.\nNinja {0102:0}, stop!{be01}\nObjet analysé... c'est... une bombe?!
+PokewoodBookMovie03Boy_Text_NinjaHehHeHe = Ninja {0102:0}: Hé hé hé! Tu vas sauter\navec le Dynamic Engine, Robokeuf!
+PokewoodBookMovie03Boy_Text_MechaCopWontForgive = Robokeuf: Impardonnable. Inadmissible,\nNinja {0102:0}! Inadmissible!
+PokewoodBookMovie03Boy_Text_SelfProclaimedThiefCentury_2 = Ninja {0102:0}, le voleur du siècle\nautoproclamé, a disparu dans l'explosion.{be01}\nGrâce à son manteau en alliage de titane\net kevlar sulfurisé, Robokeuf s'en est{be00}\nsorti sans une rayure.{be01}\nDégoûté d'avoir laissé échapper son\nadversaire, il verse quelques larmes aux{be00}\nrelents huileux en scrutant le ciel étoilé.{be01}\nCourage, Robokeuf! La vie, ce n'est pas\ntoujours une connexion à haut débit!
+\pad{fa}

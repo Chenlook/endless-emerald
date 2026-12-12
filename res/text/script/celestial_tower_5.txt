@@ -1,2 +1,2 @@
-CelestialTower5_Text_CantBelieveThoseThree = I can't believe those\nthree down there lost...{be01}\nEven so, you're not getting past me!{be01}\nYou're fighting for that couple,\nand I'm fighting for myself!{be00}\nYou know which is stronger, right?!{be01}
-CelestialTower5_Text_SeeWeWereThinking = I see...{be01}\nWe were thinking only about ourselves.\nWe sure weren't thinking about the{be00}\nPokémon at our sides, were we?
+CelestialTower5_Text_CantBelieveThoseThree = Comment? Tu as réussi à triompher\ndes trois d'en dessous?{be01}\nMais je ne peux pas te laisser continuer!\nTu combats pour ce couple, mais moi,{be00}\nje combats pour moi-même.{be01}\nIl est facile de comprendre qui détient\nla plus forte motivation!{be01}
+CelestialTower5_Text_SeeWeWereThinking = Je vois...{be01}\nOn ne pensait qu'à nous, et pas aux\nPokémon qui nous accompagnent...

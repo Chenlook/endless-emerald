@@ -1,6 +1,6 @@
-VirbankGate_Text_HelloOh = Hello!\nOh, you...{be01}
-VirbankGate_Text_OnePokemonLoveVery = You are with one Pokémon!\nYou love {0101:0} very much, right?{be01}\nBut are you OK?\nYou'll be in trouble when you encounter{be00}\nPokémon that {0101:0} is weak against.{be01}\nHere! I'll give you these,\nso you can have more Pokémon.{be01}
-VirbankGate_Text_PokemonButIfHave = You are with {0200:1} Pokémon.{be01}\nBut if you have more Pokémon,\nyour journey should be even more fun!{be01}\nHere! I'll give you these,\nso why don't you catch more Pokémon?{be01}
-VirbankGate_Text_KnowWhatTheySay = You know what they say.\nCheerful company shortens the miles!
-VirbankGate_Text_KnowAboutAudinoPokemon = Do you know about Audino, the Pokémon\nwho hide in rustling grass?{be01}\nI wonder why Audino give other Pokémon\nso many Exp. Points.
-VirbankGate_Text_WhenWeWalkGrass = When we walk, grass rustles!\nIt's Pokémon hide-and-seek!
+VirbankGate_Text_HelloOh = Bonjour!\nMais, dites-moi...{be01}
+VirbankGate_Text_OnePokemonLoveVery = Vous avez un Pokémon avec vous!\nJ'adore les {0101:0}!{be01}\nMais juste lui, est-ce que ça suffira?\nEt si vous tombiez sur un type qui{be00}\nlui est défavorable?{be01}\nVous courez trop de risques. Prenez ça,\net tâchez d'attraper de nouveaux amis!{be01}
+VirbankGate_Text_PokemonButIfHave = Oh, vous avez {0200:1} Pokémon avec vous!\nMais plus on est de fous, plus on rit!{be01}\nTenez! Avec ce que je vais vous donner,\nfaites-vous encore plus d'amis!{be01}
+VirbankGate_Text_KnowWhatTheySay = Vous savez ce qu'on dit! Les voyages\nforment la jeunesse, et les amis sont{be00}\npour la vie!
+VirbankGate_Text_KnowAboutAudinoPokemon = Dans les hautes herbes qui remuent,\non trouve des Nanméouïe.{be01}\nMais pourquoi rapportent-ils autant\nde points d'expérience?
+VirbankGate_Text_WhenWeWalkGrass = Si on voit des hautes herbes qui\nremuent, c'est sûrement un Pokémon{be00}\nqui joue à cache-cache!

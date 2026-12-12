@@ -1,7 +1,8 @@
-Route42_Text_ImVeryParticularAbout = I'm very particular about\nthe Speed of Pokémon!
-Route42_Text_ThatsWhyImWondering = That's why I'm wondering if you\nhave any Pokémon with a Speed{be00}\nof {0202:1} or greater with you!
-Route42_Text_FastJustLikeLike = Your {0101:0} is fast!\nJust like I like them!{be01}\nThat makes me really happy,\nso I'll give you this!{be01}
-Route42_Text_DefinitelyHasSpeedLike = Your {0101:0} definitely\nhas the Speed that I like!{be01}\nI'm really really happy,\nso I'll give you these!{be01}
-Route42_Text_ThereManyDifferentPokemon = There are many different Pokémon\nwith many different Speeds! ♪{be01}\nIf you'd like, please come\nvisit me again tomorrow, OK?
-Route42_Text_DontWorryTheresMore = Don't worry! There's more to\nPokémon than Speed.{be01}\nBut, today, I'd sure like to see\na Pokémon with Speed greater than {0202:1}!
-Route42_Text_ImVeryParticularAbout_2 = I'm very particular about\nPokémon's Attack stat!
+Route42_Text_ImVeryParticularAbout = Je suis très exigeante en ce qui\nconcerne la Vitesse de mes Pokémon!
+Route42_Text_ThatsWhyImWondering = Au fait...{be01}\nAurais-tu avec toi un Pokémon dont la\nVitesse serait supérieure à {0202:1}?
+Route42_Text_FastJustLikeLike = Ton {0101:0} me plaît bien!\nJ'adore sa Vitesse!{be01}\nTiens, pour te remercier de m'avoir\ndonné le sourire.{be01}
+Route42_Text_DefinitelyHasSpeedLike = Ton {0101:0}!\nIl a une Vitesse incroyable!{be01}\nTiens, pour te remercier de m'avoir donné\nle sourire. Tu le vaux vraiment!{be01}
+Route42_Text_ThereManyDifferentPokemon = Ah, toutes ces stats de Vitesse! ♪\nEt tous ces Pokémon! ♪{be01}\nÇa me met du baume au cœur!\nReviens jouer avec moi demain!
+Route42_Text_DontWorryTheresMore = Ce n'est pas grave. Les Pokémon ne se\nrésument pas à leur Vitesse.{be01}\nMais bon, aujourd'hui, j'aimerais\nVRAIMENT voir un Pokémon dont la{be00}\nVitesse serait supérieure à {0202:1}.
+Route42_Text_ImVeryParticularAbout_2 = Moi, je suis très exigeant en ce qui\nconcerne l'Attaque de mes Pokémon!
+\pad{7e}

@@ -1,4 +1,5 @@
 BattleLoseMessage_Text_Empty =                                                                                                                                                      \x{ffff}
 BattleLoseMessage_Text_Empty_2 =                                                                                                                          \x{ffff}
-BattleLoseMessage_Text_ScurriedPokemonCenterProtecting = {0100:1} scurried to\na Pokémon Center, protecting\nthe exhausted and fainted\nPokémon from further harm...
-BattleLoseMessage_Text_ScurriedBackHomeProtecting = {0100:1} scurried back\nhome, protecting the exhausted\nand fainted Pokémon\nfrom further harm...
+BattleLoseMessage_Text_ScurriedPokemonCenterProtecting = {0100:1} se hâte vers un Centre\nPokémon pour éviter que ses pauvres\nPokémon ne souffrent davantage.
+BattleLoseMessage_Text_ScurriedBackHomeProtecting = {0100:1} se hâte vers sa maison\npour bénéficier au plus vite des\nsoins de Maman.
+\pad{08}

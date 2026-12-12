@@ -1,15 +1,16 @@
 PmsCategories_Text_Pokemon = POKÉMON
-PmsCategories_Text_Stats = STATS
-PmsCategories_Text_Move = MOVE
-PmsCategories_Text_Trainer = TRAINER
+PmsCategories_Text_Stats = STATUT
+PmsCategories_Text_Move = CAPACITÉ
+PmsCategories_Text_Trainer = DRESSEUR
 PmsCategories_Text_Union = UNION
-PmsCategories_Text_Greetings = GREETINGS
-PmsCategories_Text_People = PEOPLE
-PmsCategories_Text_Lifestyle = LIFESTYLE
-PmsCategories_Text_Feelings = FEELINGS
-PmsCategories_Text_Animated = ANIMATED
-PmsCategories_Text_Term = TERM
-PmsCategories_Text_Connection = CONNECTION
-PmsCategories_Text_Voice = VOICE
+PmsCategories_Text_Greetings = POLITESSES
+PmsCategories_Text_People = PERSONNES
+PmsCategories_Text_Lifestyle = VIE QUOTID.
+PmsCategories_Text_Feelings = ÉMOTIONS
+PmsCategories_Text_Animated = TEXTE ANIMÉ
+PmsCategories_Text_Term = TERMES
+PmsCategories_Text_Connection = CONNEXION
+PmsCategories_Text_Voice = VOIX
 PmsCategories_Text_Empty = ???
 PmsCategories_Text_Empty_2 =     \x{ffff}
+\pad{6a}

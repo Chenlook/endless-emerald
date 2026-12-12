@@ -1,1 +1,1 @@
-Route410_Text_PeopleSayTheyBrats = People say they are brats,\nbut they are just hanging out.{be00}\nNever judge a book by its cover.
+Route410_Text_PeopleSayTheyBrats = Il y a une bande de garnements qui\ntraîne dans les parages.{be01}\nMais peut-être qu'ils ne font rien de mal?\nL'habit ne fait pas forcément le moine.

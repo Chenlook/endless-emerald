@@ -1,4 +1,5 @@
-DriftveilCity8_Text_ImVerySorryPokemon = I'm very sorry.{be01}\nThe Pokémon World Tournament\nwill commence shortly,{be00}\nbut we're still preparing the area.{be01}\nOh, you don't have the Driftveil City\nGym Badge yet?{be01}\nIn that case, how about taking\non the Pokémon Gym first?
+DriftveilCity8_Text_ImVerySorryPokemon = Toutes nos excuses!{be01}\nLe Pokémon World Tournament n'est\npas encore ouvert!{be00}\nMais nous sommes presque prêts!{be01}\nAh... Vous n'avez pas encore le Badge\nd'Arène de Port Yoneuve?{be01}\nCe serait préférable, si vous voulez\nparticiper!
 DriftveilCity8_Text_Empty =                                                                                                                                    \x{ffff}
-DriftveilCity8_Text_PokemonWorldTournamentAhead = The Pokémon World Tournament\nis ahead!
-DriftveilCity8_Text_IfKeepWinningGet = If you keep winning, you get BP!\nWhich is to say, you win Battle Points!{be01}\nSo save up lots of BP, and exchange\nthem for great items!
+DriftveilCity8_Text_PokemonWorldTournamentAhead = Continuez tout droit pour le\nPokémon World Tournament!
+DriftveilCity8_Text_IfKeepWinningGet = Remportez le tournoi pour des PCo!{be01}\nOui, vous avez bien entendu: des Points\nde Combat sont offerts au vainqueur!{be01}\nIls pourront être échangés contre des\nobjets merveilleux!
+\pad{66}

@@ -1,6 +1,7 @@
-Route7_Text_XtransceiverRinging = The Xtransceiver is ringing.
-Route7_Text_PickedUpXtransceiver = {0100:0} picked up the Xtransceiver.{be01}
-Route7_Text_IfStandStillRaised = If you stand still on the raised walkway,\nyou'll fall off!
+Route7_Text_XtransceiverRinging = Le Vokit sonne.
+Route7_Text_PickedUpXtransceiver = {0100:0} décroche.{be01}
+Route7_Text_IfStandStillRaised = Attention sur ces poutres!{be01}\nSi tu restes immobile trop longtemps,\ntu risques de tomber!
 Route7_Text_Route7 = Route 7
-Route7_Text_CelestialTowerPlaceRest = Celestial Tower\nA place of rest for innocent spirits
-Route7_Text_TrainerTipsNumberExp = Trainer Tips!{be01}\n\nThe number of Exp. Points you get\nafter a battle is based on levels.{be01}\nWhen your Pokémon is weaker than\nits opponent, it will get more.{be01}\nBut if your Pokémon is stronger,\nit won't get as many.
+Route7_Text_CelestialTowerPlaceRest = Tour des Cieux\nIci reposent les justes...
+Route7_Text_TrainerTipsNumberExp = Conseils aux Dresseurs!{be01}\n\nPlus les Pokémon qui se sont\nbattus étaient faibles{be01}\ncomparés à leur adversaire,\nplus ils gagnent d'expérience!{be01}\nÀ l'inverse, plus ils sont forts,\nmoins ils en reçoivent.
+\pad{90}

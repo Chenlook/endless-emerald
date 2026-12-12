@@ -1,5 +1,6 @@
-StriatonCity3_Text_MustHaveTakenLot = It must have taken a lot of resolve\nfor Cilan, Chili, and Cress to{be00}\nresign as Gym Leaders and leave{be00}\nto go retrain themselves.
-StriatonCity3_Text_HearSomePeopleHave = I hear some people have felt\nthe presence of a mysterious Pokémon{be00}\nin the Dreamyard lately!
-StriatonCity3_Text_LatiosDreamyardMustHave = Latios?\nIt was in the Dreamyard?!{be01}\nIt must have appeared there because\nit sensed the dreams lingering there.
-StriatonCity3_Text_LatiasDreamyardMustHave = Latias?\nIt was in the Dreamyard?!{be01}\nIt must have appeared there because\nit sensed the dreams lingering there.
-StriatonCity3_Text_FennelLeftCasteliaCity = Fennel left for Castelia City.\nWhat's so great about the city, anyway?
+StriatonCity3_Text_MustHaveTakenLot = Il paraît que les trois Champions\nArmando, Rachid et Noa ont quitté{be00}\nleur Arène pour recommencer leur{be00}\nentraînement. Surprenant, non?
+StriatonCity3_Text_HearSomePeopleHave = Il paraît que dans les Vestiges du Rêve,\non ressent parfois la présence d'un{be00}\nPokémon mystérieux...
+StriatonCity3_Text_LatiosDreamyardMustHave = On a aperçu Latios dans les\nVestiges du Rêve...?!{be01}\nÇa ne peut pas être un hasard! Latios\na dû sentir l'énergie des rêves!
+StriatonCity3_Text_LatiasDreamyardMustHave = On a aperçu Latias dans les\nVestiges du Rêve...?!{be01}\nÇa ne peut pas être un hasard! Latias\na dû sentir l'énergie des rêves!
+StriatonCity3_Text_FennelLeftCasteliaCity = Pourquoi tout le monde aime tellement\nles grandes villes?{be00}\nMême Oryse est partie à Volucité!
+\pad{fc}

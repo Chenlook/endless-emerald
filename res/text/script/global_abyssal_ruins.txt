@@ -1,7 +1,6 @@
-GlobalAbyssalRuins_Text_ClickSoundReverberates = Click!{be01}\nThe sound reverberates.
-GlobalAbyssalRuins_Text_DullSoundCameFrom = A dull sound came from far away.
-GlobalAbyssalRuins_Text_DullSoundEchoed = A dull sound echoed.
-GlobalAbyssalRuins_Text_DullSoundClose = The dull sound is close!
-GlobalAbyssalRuins_Text_ItsTorrentWater = It's a torrent of water!
-GlobalAbyssalRuins_Text_WallMovedCanProceed = The wall moved, and you can proceed now!
-\pad{48}
+GlobalAbyssalRuins_Text_ClickSoundReverberates = Clic!{be01}\nOn aurait dit le bruit d'un interrupteur.
+GlobalAbyssalRuins_Text_DullSoundCameFrom = Un bruit sourd a résonné au loin.
+GlobalAbyssalRuins_Text_DullSoundEchoed = Un bruit sourd a résonné.
+GlobalAbyssalRuins_Text_DullSoundClose = Le bruit sourd est tout proche!
+GlobalAbyssalRuins_Text_ItsTorrentWater = Ce sont des courants sous-marins!
+GlobalAbyssalRuins_Text_WallMovedCanProceed = Le mur a bougé.\nLa voie est libre!

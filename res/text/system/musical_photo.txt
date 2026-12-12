@@ -1,8 +1,7 @@
-MusicalPhoto_Text_Empty = {0201:1}/{0201:2}/{0201:0}
+MusicalPhoto_Text_Empty = {0201:2}/{0201:1}/{0201:0}
 MusicalPhoto_Text_Empty_2 =               \x{ffff}
 MusicalPhoto_Text_Empty_3 =               \x{ffff}
-MusicalPhoto_Text_WantDisplayMusicalPhoto = Do you want to display your Musical Photo\nin the Musical Theater?
-MusicalPhoto_Text_Yes = YES
-MusicalPhoto_Text_No = NO
-MusicalPhoto_Text_AwaitingOthersDecisionsPlease = Awaiting others' decisions.\nPlease wait...
-\pad{2c}
+MusicalPhoto_Text_WantDisplayMusicalPhoto = Voulez-vous décorer le Music-Hall\navec un Cliché de ce numéro?
+MusicalPhoto_Text_Yes = OUI
+MusicalPhoto_Text_No = NON
+MusicalPhoto_Text_AwaitingOthersDecisionsPlease = Nous attendons la réponse des\nautres Dresseurs.

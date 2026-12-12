@@ -1,3 +1,3 @@
-AbundantShrine2_Text_GreatLandorusProtectsLand = It is the Great Landorus that protects\nthis land.{be01}\nWith its help, we are assured of rich soil\nand a prosperous harvest.
-AbundantShrine2_Text_BothPeoplePokemonHave = Both people and Pokémon have to\nwork together to protect{be00}\nabundant land.
+AbundantShrine2_Text_GreatLandorusProtectsLand = C'te terre, ol' est consôcrée à\nDémétéros!{be01}\nY pousse p'ein de fruits, et p'ein\nd'bonnes choses!
+AbundantShrine2_Text_BothPeoplePokemonHave = C'te terre, y faut qu'les Pokémon\net les humains la protègent!
 AbundantShrine2_Text_Empty =                                                \x{ffff}

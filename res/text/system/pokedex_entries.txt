@@ -1,3 +1,4 @@
 \from{species.pokedex.entry}
-PokedexEntries_Text_Empty =
+PokedexEntries_Text_Empty = 
 \from{species.pokedex.forms.entry}
+\pad{d8}

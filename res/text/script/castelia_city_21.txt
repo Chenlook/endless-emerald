@@ -1,10 +1,10 @@
-CasteliaCity21_Text_WantPokemonNewOffice = I want Pokémon to be\nin the new office...{be01}\nBut I can't say such a thing\nin front of my girlfriend.
-CasteliaCity21_Text_EvenBeforePokeBalls = Even before Poké Balls were created,\npeople and Pokémon were good friends.{be00}\nI wonder if this relationship will last{be00}\nin the future, too.
-CasteliaCity21_Text_MissingPokemonEvenIf = Missing Pokémon...{be01}\nEven if Team Plasma is responsible,\nwe don't know where they are.
-CasteliaCity21_Text_LearnedSomePokemonWant = I learned some Pokémon want to\nbe with Trainers...{be01}\nOf course, some Pokémon prefer\nto live wild.{be01}\nFor your information, I heard\nPokémon who have learned a hidden move{be00}\nmay come back, even if you try to{be00}\nrelease them.
-CasteliaCity21_Text_PokemonWhereDidGo = My Pokémon...\nWhere did it go...?
-CasteliaCity21_Text_PokemonScraggyCameBack = My Pokémon!\nScraggy came back!{be01}\nI don't know if it was held captive\nby Team Plasma...{be00}\nor it was lost and came back by itself...{be01}\nBut anyway, I'm happy!
-CasteliaCity21_Text_Gyscragg = Gyscragg!
+CasteliaCity21_Text_WantPokemonNewOffice = J'aimerais bien avoir des Pokémon dans\nle nouveau bureau.{be01}\nMais bon, je ne peux pas le dire en face\nd'elle. Elle en souffrirait trop...
+CasteliaCity21_Text_EvenBeforePokeBalls = Les humains et les Pokémon ont toujours\nvécu en bonne intelligence, même quand{be00}\nles Poké Balls n'existaient pas!{be01}\nÇa va continuer comme ça, non?
+CasteliaCity21_Text_MissingPokemonEvenIf = Ah, les Pokémon disparus.{be01}\nMême si on peut soupçonner que\nc'est à cause de la Team Plasma,{be00}\nça ne permet pas de les retrouver.
+CasteliaCity21_Text_LearnedSomePokemonWant = Certains Pokémon veulent rester\ntoujours auprès de leur Dresseur...{be01}\nD'autres n'échangeraient pour rien\nau monde la vie sauvage...{be01}\nOn raconte qu'un Pokémon connaissant\nune capacité secrète pourrait revenir{be00}\nvers son Dresseur s'il est relâché!
+CasteliaCity21_Text_PokemonWhereDidGo = (soupir)\nMon Pokémon... Où est-il passé?
+CasteliaCity21_Text_PokemonScraggyCameBack = Mon petit Baggiguane!\nIl est revenu!!!{be01}\nMon pauvre chou. Tu avais été capturé\npar la Team Plasma?{be01}\nOu bien tu t'étais perdu?{be01}\nPeu importe. L'important, c'est que\ntu sois revenu! Smack!
+CasteliaCity21_Text_Gyscragg = Guiii?!
 CasteliaCity21_Text_Empty =                                                                                              \x{ffff}
 CasteliaCity21_Text_Empty_2 =                                                                                                           \x{ffff}
 CasteliaCity21_Text_Empty_3 =                                                                    \x{ffff}

@@ -1,8 +1,8 @@
-WhiteTreehollow_Text_ArghDoingVeryWell = Argh!\nI was doing very well. I was so close!{be00}\nBut I lost.{be01}\nI shouldn't have forced myself to battle\nand should have looked for a Nurse.{be01}\nThe White Treehollow is not known as\nUnova's Challenge for nothing.
-WhiteTreehollow_Text_HeardAlreadyClearedArea = I heard you already cleared\nArea 5!{be01}\nArgh! I have to keep up!\nI'll catch up with you soon!
-WhiteTreehollow_Text_HeyHeardFinishedAll = Hey, you! I heard you finished\nall of the Areas.{be01}\nI can't believe it...\nBut anyway, congratulations!
-WhiteTreehollow_Text_WhatThereLowestLevel = What is there at the lowest level of\nUnova's Challenge,{be00}\nthe White Treehollow...?{be01}\n...Hmm. I will be the first one\nto solve the mystery!
-WhiteTreehollow_Text_HeHeHeListen = He he he! Listen!\nI finally went to Area 3!{be01}\n...What? You already cleared Area 5?\nThere's always somebody above me...
-WhiteTreehollow_Text_HeHeGoingThrough = He he! Going through fierce battles,\nI finally cleared the Area!{be00}\nThat dangerous Area 5!{be01}\n...You.\nDid you go to the lowest level?{be01}\nHaha... You're something...{be01}\n...Someday, I want to see\nthe lowest level with my own eyes, too...
-WhiteTreehollow_Text_WhatTrainerNamedBenga = What? That Trainer named Benga is\nAlder's grandson?{be01}\nI should ask Alder in Floccesy Town\nto train me, too.
-\pad{4c}
+WhiteTreehollow_Text_ArghDoingVeryWell = Oh non! J'étais arrivée loin, pourtant!\nEt patatras!{be01}\nJ'aurais peut-être dû éviter les combats\net chercher une Infirmière?{be01}\nL'Arbre Creux Blanc n'a pas volé sa\nréputation de grande Épreuve d'Unys.
+WhiteTreehollow_Text_HeardAlreadyClearedArea = Tu as réussi à atteindre la zone 5!{be01}\nJe refuse de perdre!\nJe vais te rattraper!
+WhiteTreehollow_Text_HeyHeardFinishedAll = Tu as réussi à franchir toutes les zones?{be01}\nJ'en suis sans voix...\nMais bon, félicitations.
+WhiteTreehollow_Text_WhatThereLowestLevel = L'ultime Épreuve d'Unys, tout au fond\nsous l'Arbre Creux Blanc...{be00}\nJe me demande ce que c'est...{be01}\nMais bon, je serai le premier\nà le découvrir!
+WhiteTreehollow_Text_HeHeHeListen = Ha ha! Tu ne devineras jamais!\nJ'ai atteint la zone 3!!!{be01}\n... Tu as terminé la zone 5?!\nOn trouve toujours meilleur que soi...
+WhiteTreehollow_Text_HeHeGoingThrough = Ha ha! J'ai franchi des batailles\nterribles, et conquis l'abominable{be00}\nzone 5!{be01}\n... Tu as atteint la dernière zone?\nJe ne sais pas quoi dire.{be01}\nMais bon, moi aussi, je la verrai de mes\npropres yeux, un jour...
+WhiteTreehollow_Text_WhatTrainerNamedBenga = Mince alors! Guajava, c'est le\npetit-fils de Goyah!{be01}\nJe ferais mieux d'aller m'entraîner avec\nle grand-père à Amaillide, alors.
+\pad{02}

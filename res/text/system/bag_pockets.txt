@@ -1,6 +1,6 @@
-BagPockets_Text_Items = ITEMS
-BagPockets_Text_Medicine = MEDICINE
-BagPockets_Text_TmsHms = TMs & HMs
-BagPockets_Text_Berries = BERRIES
-BagPockets_Text_KeyItems = KEY ITEMS
-BagPockets_Text_FreeSpace = FREE SPACE
+BagPockets_Text_Items = OBJETS
+BagPockets_Text_Medicine = MÉDICAMENTS
+BagPockets_Text_TmsHms = CT & CS
+BagPockets_Text_Berries = BAIES
+BagPockets_Text_KeyItems = OBJETS RARES
+BagPockets_Text_FreeSpace = FOURRE-TOUT

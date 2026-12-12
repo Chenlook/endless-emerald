@@ -1,2 +1,1 @@
-PokemonLeague3_Text_NothingHappensSeemsCant = Nothing happens!\nIt seems you can't go back until you win.
-\pad{0c}
+PokemonLeague3_Text_NothingHappensSeemsCant = Il ne répond pas! Impossible de revenir\nen arrière! Il faut que vous gagniez!

@@ -1,10 +1,11 @@
-CasteliaCity9_Text_HelloHelloWouldLike = Hello, hello!\nWould you like to go to Unity Tower?
-CasteliaCity9_Text_HelloShipUnityTower = Hello! This is the ship for Unity Tower.
-CasteliaCity9_Text_OnePersonWillBoard = One person will be on board!\nPlease get on board!{be01}
-CasteliaCity9_Text_UnityTowerPlaceWhere = Unity Tower is a place where Trainers\ngather from all over the world!{be01}\nIf you have friends who live far away,\nyou may be able to have a merry reunion!{be01}
-CasteliaCity9_Text_PleaseComeAgain = Please come again!
-CasteliaCity9_Text_Yes = Yes
-CasteliaCity9_Text_No = No
-CasteliaCity9_Text_What = What is it?
-CasteliaCity9_Text_WereAllTiedTogether = We're all tied together\nby destiny.{be01}\nBut really, we each choose\nour own red thread.{be01}\nThat's why I want you to have this!{be01}
-CasteliaCity9_Text_IfPokemonInfatuatedBy = If a Pokémon is infatuated by\nanother Pokémon, that Pokémon{be00}\nwill become infatuated as well!
+CasteliaCity9_Text_HelloHelloWouldLike = Bienvenue!\nC'est pour la Tour Union?
+CasteliaCity9_Text_HelloShipUnityTower = Bonjour! Ce bateau est à destination\nde la Tour Union.
+CasteliaCity9_Text_OnePersonWillBoard = Un passager, un!\nAllez, vous pouvez monter!{be01}
+CasteliaCity9_Text_UnityTowerPlaceWhere = La Tour Union, c'est un truc formidable\noù les Dresseurs qui viennent du monde{be00}\nentier se retrouvent.{be01}\nSi vous avez des amis qui vivent\nloin loin loin d'ici, vous pourriez{be00}\nvous y retrouver!{be01}\nC'est-y pas beau, la vie?{be01}
+CasteliaCity9_Text_PleaseComeAgain = Au plaisir de vous r'voir!
+CasteliaCity9_Text_Yes = Oui
+CasteliaCity9_Text_No = Non
+CasteliaCity9_Text_What = C'est quoi?
+CasteliaCity9_Text_WereAllTiedTogether = Le fil rouge du destin n'est pas d'un seul\ntenant. Il se sépare, se tresse et se{be00}\ncasse. À chacun de choisir quel filament{be00}\nlui convient! Tiens, prends ça!{be01}
+CasteliaCity9_Text_IfPokemonInfatuatedBy = Si tu fais tenir ce Nœud Destin à un\nPokémon et qu'il tombe amoureux d'un{be00}\nadversaire, ce sera réciproque!
+\pad{d8}

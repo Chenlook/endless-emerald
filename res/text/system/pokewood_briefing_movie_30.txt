@@ -1,5 +1,5 @@
-PokewoodBriefingMovie30_Text_ManagedFleeMonstersSave = {bd02}{0100:1} managed to flee the monsters\n{bd02}and save a girl who was asking for help\n{bd02}at the amusement park.
-PokewoodBriefingMovie30_Text_LookingCauseRedFog = {bd02}Looking for the cause\n{bd02}of the red fog,\n{bd02}{0100:1} arrived in a graveyard,\n{bd02}and there he saw...
+PokewoodBriefingMovie30_Text_ManagedFleeMonstersSave = {bd02}{0100:1} a secouru une jeune fille\n{bd02}en détresse réfugiée dans le parc\n{bd02}pour échapper aux monstres.
+PokewoodBriefingMovie30_Text_LookingCauseRedFog = {bd02}Parti à la recherche de l'origine\n{bd02}de la brume pourpre, {0100:1}\n{bd02}arrive dans un cimetière.\n\n{bd02}Comment aurait-il pu imaginer\n{bd02}ce qui l'attendait...
 PokewoodBriefingMovie30_Text_Empty = なし
 PokewoodBriefingMovie30_Text_Empty_2 = なし
 PokewoodBriefingMovie30_Text_Empty_3 = なし
@@ -8,8 +8,8 @@ PokewoodBriefingMovie30_Text_Empty_5 = なし
 PokewoodBriefingMovie30_Text_Empty_6 = なし
 PokewoodBriefingMovie30_Text_Empty_7 = なし
 PokewoodBriefingMovie30_Text_Empty_8 = なし
-PokewoodBriefingMovie30_Text_ManagedFleeMonstersSave_2 = {bd02}{0100:1} managed to flee the monsters\n{bd02}and save a boy who was asking for help\n{bd02}at the amusement park.
-PokewoodBriefingMovie30_Text_LookingCauseRedFog_2 = {bd02}Looking for the cause\n{bd02}of the red fog,\n{bd02}{0100:1} arrived in a graveyard,\n{bd02}and there she saw...
+PokewoodBriefingMovie30_Text_ManagedFleeMonstersSave_2 = {bd02}{0100:1} a secouru un jeune homme\n{bd02}en détresse réfugié dans le parc\n{bd02}pour échapper aux monstres.
+PokewoodBriefingMovie30_Text_LookingCauseRedFog_2 = {bd02}Partie à la recherche de l'origine\n{bd02}de la brume pourpre, {0100:1}\n{bd02}arrive dans un cimetière.\n\n{bd02}Comment aurait-elle pu imaginer\n{bd02}ce qui l'attendait...
 PokewoodBriefingMovie30_Text_Empty_9 = なし
 PokewoodBriefingMovie30_Text_Empty_10 = なし
 PokewoodBriefingMovie30_Text_Empty_11 = なし
@@ -19,4 +19,3 @@ PokewoodBriefingMovie30_Text_Empty_14 = なし
 PokewoodBriefingMovie30_Text_Empty_15 = なし
 PokewoodBriefingMovie30_Text_Empty_16 = なし
 PokewoodBriefingMovie30_Text_Empty_17 = なし
-\pad{40}

@@ -1,5 +1,5 @@
-NacreneCity6_Text_SeePracticingSortLike = You see, practicing is sort of like\neating food every day.{be01}\nUnless it becomes something you do\nwithout thinking about it, you'll never{be00}\nbe great at guitar or with Pokémon.
-NacreneCity6_Text_DittoEverstoneNaturesWhats = Ditto... Everstone...\nNatures... What's the connection?
-NacreneCity6_Text_AmPoetWritePoems = I am a poet...\nI write poems.{be01}\nEvery day, I stretch my imagination and\ndevote myself to my creative activity.{be01}\nPeople dream when sleeping, but if a\nPokémon dreams...{be01}\nI cannot even imagine how it would be...
-NacreneCity6_Text_AmPoetWritePoems_2 = I am a poet...\nI write poems.{be01}\nEvery day, I stretch my imagination and\ndevote myself to my creative activity.{be01}\nPeople dream when sleeping, but\nif a Pokémon dreams...{be01}\nJust thinking about it fuels\nmy imagination.{be01}\nPokémon probably enjoy sleeping, too!
-\pad{a0}
+NacreneCity6_Text_SeePracticingSortLike = L'entraînement, c'est comme les repas:\nça ne se saute pas, un point c'est tout!{be01}\nEt c'est valable aussi bien pour la\nguitare que pour les Pokémon!
+NacreneCity6_Text_DittoEverstoneNaturesWhats = Métamorph... Pierre Stase... Nature...\nJ'y comprends rien à tous ces trucs...
+NacreneCity6_Text_AmPoetWritePoems = Je suis poète... Je trousse des rimes\net tisse des vers.{be01}\nChaque jour, je laisse mon imagination\ns'envoler à tire-d'aile, et l'inspiration{be00}\nguider ma plume.{be01}\nLes humains voient des songes lorsqu'ils\nsont assoupis.{be01}\nÀ coup sûr, les Pokémon font de même...{be01}\nHélas, même ma muse ne saurait me faire\nentrevoir la nature de leurs rêves...
+NacreneCity6_Text_AmPoetWritePoems_2 = Je suis poète... Je trousse des rimes\net tisse des vers.{be01}\nChaque jour, je laisse mon imagination\ns'envoler à tire-d'aile, et l'inspiration{be00}\nguider ma plume.{be01}\nLes humains voient des songes lorsqu'ils\nsont assoupis.{be01}\nÀ coup sûr, les Pokémon font de même...\nCette simple pensée fait vibrer ma muse!{be01}\nDe quelles fabuleuses extravagances\ndoit être peuplé leur sommeil!
+\pad{9a}

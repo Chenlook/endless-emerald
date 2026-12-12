@@ -1,14 +1,13 @@
-VillageBridge4_Text_OhTrainerGotHere = Oh! A Trainer!\nYou got here without any delay!{be01}\nAs I told you on Route 8,\nI'm a member of the Hip Waders.{be01}\nAs its name suggests,\nit's a fishing club!{be01}\nWhy don't you join up and enjoy\nsome fishing?
-VillageBridge4_Text_HeyTrainerWhyDont = Hey, Trainer!{be01}\nWhy don't you join the Hip Waders\nand do some fishing?
-VillageBridge4_Text_ThatsWayTideTurns = That's the way the tide turns, huh?{be01}\nBut, I won't give up. If you change your\nmind, come see me again!
-VillageBridge4_Text_AwesomeNowSecondMember = Awesome! Now you are the second member\nof the Hip Waders!{be01}
-VillageBridge4_Text_HereWeGoIll = Here we go! I'll announce the\nOfficial Hip Waders Catch of the Day!{be01}\nThe Pokémon we're fishing for\ntoday is {0101:0}!{be00}\nIf you catch one, please show it to me!
-VillageBridge4_Text_OfficialHipWadersCatch = The Official Hip Waders Catch of the Day\nis {0101:0}!{be00}\nHave you caught one already?
-VillageBridge4_Text_ThatsGreatShow = That's great! Show it to me!{be01}
-VillageBridge4_Text_OhGreatThatsWhy = Oh! This is a great {0101:0}!{be01}\nThat's why you're the second member of\nthe Hip Waders!{be01}\nCool! Take these with you!{be01}
-VillageBridge4_Text_OhGreatButWhen = Oh! This is a great {0101:0}!{be01}\n...But when it comes to the\nOfficial Hip Waders Catch of the Day,{be00}\na Pokémon you caught before today{be00}\ndoesn't count. Sorry!
-VillageBridge4_Text_OhGreatButIts = Oh! This is a great {0101:0}!{be01}\nBut it's not the Official Hip Waders\nCatch of the Day. Sorry!
-VillageBridge4_Text_OfficialHipWadersCatch_2 = The Official Hip Waders Catch of the Day\nis {0101:0}!{be00}\nI'm counting on you, Member No. 2!
-VillageBridge4_Text_AppealFishingThatsSomething = The appeal of fishing...{be01}\nThat's something you have to discover\nthrough experience, rather than{be00}\nlistening to me explaining about it!{be01}\nRight, Member No. 2?
-VillageBridge4_Text_YoMemberNo2 = Yo! Member No. 2!\nTimes have changed...{be01}\nThat's right! Because today is a new day,\nwe've got a new Official Hip Waders{be00}\nCatch of the Day! Isn't it exciting?{be01}
-\pad{ce}
+VillageBridge4_Text_OhTrainerGotHere = Peuchère! Un Dresseur!\nTe voilà, finalement!{be01}\nComme j'te l'avais dit sur la\nRoute 8, j'suis un membre du{be00}\nclub “les pêcheurs ont la pêche"!{be00}\nC'est un club de pêche!{be01}\nDis, bout d'chou, tu voudrais pas\ny entrer?
+VillageBridge4_Text_HeyTrainerWhyDont = Peuchère! Un Dresseur!{be01}\nDis, bout d'chou, tu voudrais pas entrer\nau club “les pêcheurs ont la pêche"?
+VillageBridge4_Text_ThatsWayTideTurns = Tu me fends le cœur!\nTé! La mer, elle te fait peur?{be01}\nFaut pas avoir la pétoche!\nT'as qu'à revenir une autre fois!
+VillageBridge4_Text_AwesomeNowSecondMember = C'est parfait!{be01}\nT'es le membre numéro 2\ndes “pêcheurs ont la pêche"!{be01}
+VillageBridge4_Text_HereWeGoIll = Aujourd'hui, “les pêcheurs ont la pêche"\nont un objectif spécial!{be01}\nLe Pokémon du jour, c'est le {0101:0}!\nAllez, décarcasse-toi, pêche-m'en un!
+VillageBridge4_Text_OfficialHipWadersCatch = Le Pokémon du jour, c'est le {0101:0}!\nTu m'en as déjà chopé un ou quoi?
+VillageBridge4_Text_ThatsGreatShow = Peuchère, me fais pas languir!\nMontre-moi ton beau Pokémon!{be01}
+VillageBridge4_Text_OhGreatThatsWhy = Té! Mais ce s'rait pas un beau\n{0101:0}, ça?{be01}\nT'es pas le membre numéro 2 des\n“pêcheurs ont la pêche" pour rieng!{be01}\nAllez, prends ça!{be01}
+VillageBridge4_Text_OhGreatButWhen = Té! Mais ce s'rait pas un beau\n{0101:0}, ça?{be01}\nMisère! C'est pas frais du jour!{be01}\nAllez, esbigne-toi et va me pêcher\nce Pokémon de suite!
+VillageBridge4_Text_OhGreatButIts = Té! Mais ce s'rait pas un beau\n{0101:0}, ça?{be01}\nOh fan! C'est pas le Pokémon du jour, ça!
+VillageBridge4_Text_OfficialHipWadersCatch_2 = Le Pokémon du jour, c'est le {0101:0}!\nAllez, numéro 2!
+VillageBridge4_Text_AppealFishingThatsSomething = Ah, la pêche!\nC'est mieux de faire que de dire!{be00}\nPas vrai, numéro 2?
+VillageBridge4_Text_YoMemberNo2 = Numéro 2, t'as vu l'heure?\nTé! On a changé de jour!{be01}\nFaut être fada pour pas remarquer ça!\nLe Pokémon du jour, c'est plus l'même!{be01}

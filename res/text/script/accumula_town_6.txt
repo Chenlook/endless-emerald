@@ -1,5 +1,4 @@
-AccumulaTown6_Text_TrainersRaisePokemonPokemon = Trainers raise Pokémon.\nPokémon make Trainers strong.{be01}\nIt's always been that way\nand always will.{be01}\nIsn't that a solid thought?
-AccumulaTown6_Text_GoodTimesBadPokemon = In good times and bad,\nPokémon will stay by your side.{be00}\nYou don't need anything{be00}\nmore than that, right?
-AccumulaTown6_Text_PeopleUnovaRegionReally = The people of the Unova region really\nlook up to the hero and Pokémon{be00}\nthat founded this place.{be01}\nThat shady Team Plasma tried to use\nthose feelings to their advantage!
-AccumulaTown6_Text_RoGro = Ro gro!
-\pad{5a}
+AccumulaTown6_Text_TrainersRaisePokemonPokemon = Un Dresseur élève ses Pokémon...\net ils lui apportent aussi beaucoup!{be01}\nFinalement c'est une belle expérience,\nd'être Dresseur, quand on y pense!
+AccumulaTown6_Text_GoodTimesBadPokemon = Tes Pokémon sont toujours à tes côtés,\ndans les bons et les mauvais moments!{be00}\nEt ça, ça vaut tout l'or du monde!
+AccumulaTown6_Text_PeopleUnovaRegionReally = Les gens d'ici aiment beaucoup l'histoire\ndu Pokémon et du héros légendaire qui{be00}\nont fondé Unys!{be01}\nLa Team Plasma le savait bien, et elle\nne s'est pas gênée pour l'exploiter!
+AccumulaTown6_Text_RoGro = Lililili!

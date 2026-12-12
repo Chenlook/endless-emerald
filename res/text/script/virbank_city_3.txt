@@ -1,7 +1,8 @@
-VirbankCity3_Text_PokemonUsedWimpyBut = My Pokémon used to be wimpy,\nbut they've trained in the complex,{be00}\nand now they are very buff!
-VirbankCity3_Text_TrainerJustCasePokemon = Trainer!{be01}\nJust in case your\nPokémon gets burned,{be00}\nplease use this on the Pokémon.{be01}
-VirbankCity3_Text_CausePokemonsHpAttack = 'Cause a Pokémon's HP and Attack stat\ngo down when it's burned.{be01}\nIt'll be in a mess.
-VirbankCity3_Text_ChildrenTeachManyThings = Children teach me many things,\nso they are my teachers.{be00}\nPokémon are your teachers!
-VirbankCity3_Text_ClerksPokeMartsSell = Clerks in Poké Marts\nsell different items!
-VirbankCity3_Text_WhenUseRepelWild = When you use a Repel,\nwild Pokémon won't come out as much!{be00}\nDid you know that?
-VirbankCity3_Text_PokemonJumpsOutBattle = A Pokémon that jumps out in a battle is\nthe Pokémon on the top left in the list.{be01}\nSo have a weak Pokémon\non the top left!{be01}\nWhen a battle starts,\nswitch it to a strong Pokémon!{be00}\nSee? I know a great thing, don't I?
+VirbankCity3_Text_PokemonUsedWimpyBut = Mon équipe, avant, c'était des petites\nchoses toutes tremblantes et faiblardes.{be01}\nMais après un bon entraînement dans la\nZone Industrielle... C'est du béton!
+VirbankCity3_Text_TrainerJustCasePokemon = Dresseur!{be01}\nJuste au cas où... Vraiment...\nSi un de tes Pokémon était brûlé.{be01}
+VirbankCity3_Text_CausePokemonsHpAttack = Un Pokémon qui souffre de brûlure\nperd non seulement des PV,{be01}\nmais en plus, sa stat d'Attaque diminue!\nC'est vraiment terrible!
+VirbankCity3_Text_ChildrenTeachManyThings = Les enfants m'apprennent des choses\ntous les jours.{be01}\nJ'imagine que vos Pokémon doivent\nvous en apprendre tous les jours aussi.
+VirbankCity3_Text_ClerksPokeMartsSell = Les deux employés des Boutiques Pokémon\nvendent des objets différents!
+VirbankCity3_Text_WhenUseRepelWild = Repousse, ben ça fait que les Pokémon\nsauvages, eh ben, on les voit pas!{be00}\nVous saviez?
+VirbankCity3_Text_PokemonJumpsOutBattle = Dans les combats, le premier Pokémon qui\nsort, ben c'est celui en haut à gauche!{be01}\nC'est plus mieux de mettre un Pokémon\ntout pas fort en premier.{be01}\nEt quand le combat, ça commence,\nben on change avec un Pokémon{be00}\ntout costaud.{be01}\nJ'en sais des choses, hein!
+\pad{62}

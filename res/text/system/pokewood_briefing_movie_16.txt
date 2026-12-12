@@ -1,6 +1,6 @@
-PokewoodBriefingMovie16_Text_ProfessorRodeHisOwn = {bd02}Professor {0100:1} rode his own\n{bd02}invention, the temporal transport,\n{bd02}into the future!
-PokewoodBriefingMovie16_Text_HeCollectedSoilStones = {bd02}As he collected soil and stones\n{bd02}from the future as research samples...
-PokewoodBriefingMovie16_Text_UnimaginableResidentFutureWorld = {bd02}An unimaginable resident\n{bd02}of this future world\n{bd02}stood right behind him...
+PokewoodBriefingMovie16_Text_ProfessorRodeHisOwn = {bd02}S'engouffrant dans la machine à voyager\n{bd02}dans le temps qu'il a inventée,\n{bd02}le Professeur {0100:1} parvient\n{bd02}à se téléporter dans le futur...
+PokewoodBriefingMovie16_Text_HeCollectedSoilStones = {bd02}Alors qu'il remplit son sac\n{bd02}d'échantillons de terre\n{bd02}et de pierres du futur...
+PokewoodBriefingMovie16_Text_UnimaginableResidentFutureWorld = {bd02}Un habitant de l'avenir l'observe.\n{bd02}Qui aurait pu imaginer\n{bd02}qu'il ressemblerait à...?
 PokewoodBriefingMovie16_Text_Empty = なし
 PokewoodBriefingMovie16_Text_Empty_2 = なし
 PokewoodBriefingMovie16_Text_Empty_3 = なし
@@ -8,9 +8,9 @@ PokewoodBriefingMovie16_Text_Empty_4 = なし
 PokewoodBriefingMovie16_Text_Empty_5 = なし
 PokewoodBriefingMovie16_Text_Empty_6 = なし
 PokewoodBriefingMovie16_Text_Empty_7 = なし
-PokewoodBriefingMovie16_Text_ProfessorRodeHerOwn = {bd02}Professor {0100:1} rode her own\n{bd02}invention, the temporal transport,\n{bd02}into the future!
-PokewoodBriefingMovie16_Text_SheCollectedSoilStones = {bd02}As she collected soil and stones\n{bd02}from the future as research samples...
-PokewoodBriefingMovie16_Text_UnimaginableResidentFutureWorld_2 = {bd02}An unimaginable resident\n{bd02}of this future world\n{bd02}stood right behind her...
+PokewoodBriefingMovie16_Text_ProfessorRodeHerOwn = {bd02}S'engouffrant dans la machine à voyager\n{bd02}dans le temps qu'elle a inventée,\n{bd02}le Professeur {0100:1} parvient\n{bd02}à se téléporter dans le futur...
+PokewoodBriefingMovie16_Text_SheCollectedSoilStones = {bd02}Alors qu'elle remplit son sac\n{bd02}d'échantillons de terre\n{bd02}et de pierres du futur...
+PokewoodBriefingMovie16_Text_UnimaginableResidentFutureWorld_2 = {bd02}Un habitant de l'avenir l'observe.\n{bd02}Qui aurait pu imaginer\n{bd02}qu'il ressemblerait à...?
 PokewoodBriefingMovie16_Text_Empty_8 = なし
 PokewoodBriefingMovie16_Text_Empty_9 = なし
 PokewoodBriefingMovie16_Text_Empty_10 = なし
@@ -19,3 +19,4 @@ PokewoodBriefingMovie16_Text_Empty_12 = なし
 PokewoodBriefingMovie16_Text_Empty_13 = なし
 PokewoodBriefingMovie16_Text_Empty_14 = なし
 PokewoodBriefingMovie16_Text_Empty_15 = なし
+\pad{1c}

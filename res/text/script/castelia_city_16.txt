@@ -1,9 +1,8 @@
-CasteliaCity16_Text_AmChargeDevelopmentIm = I am in charge of development!{be01}\nI'm going to give you this, because you\ncame here for a company tour!{be01}
-CasteliaCity16_Text_IfPokemonHoldsScope = If a Pokémon holds a Scope Lens, it has\na better chance to make a critical hit!
-CasteliaCity16_Text_OhCompanyTourAnyway = Oh! A company tour?\nAnyway, let's have a battle!{be01}
-CasteliaCity16_Text_WhatPowerImMoved = What power! I'm moved,\nso I'll give you this present!
-CasteliaCity16_Text_QuickBallMakesEasier = A Quick Ball makes it easier to catch a\nPokémon if you use it at the very{be00}\nbeginning of a battle.
-CasteliaCity16_Text_DidComePokemonPractice = Did you come for Pokémon practice?\nI'll be happy to help you out!{be01}
-CasteliaCity16_Text_SkillsLikeCanGet = With skills like that,\nyou can get the most out of these!
-CasteliaCity16_Text_TimerBallMakesEasier = A Timer Ball makes it easier to catch\na Pokémon you've been battling{be00}\nfor a long time!
-\pad{54}
+CasteliaCity16_Text_AmChargeDevelopmentIm = Je suis le responsable du développement.{be01}\nMerci de ta visite.\nTu as bien mérité ce cadeau!{be01}
+CasteliaCity16_Text_IfPokemonHoldsScope = Le Lentilscope permet au Pokémon qui\nle tient d'améliorer le taux de critiques{be00}\nde ses capacités!
+CasteliaCity16_Text_OhCompanyTourAnyway = Oh! Tu es en visite d'entreprise?\nDans ce cas, un petit combat!{be01}
+CasteliaCity16_Text_WhatPowerImMoved = Quelle puissance! Tu m'as ému, alors\ntu mérites bien ce petit cadeau!
+CasteliaCity16_Text_QuickBallMakesEasier = La Rapide Ball est bien plus efficace si\ntu l'utilises rapidement dans un combat.
+CasteliaCity16_Text_DidComePokemonPractice = Tu es là pour entraîner ton équipe?\nCe sera avec plaisir!{be01}
+CasteliaCity16_Text_SkillsLikeCanGet = Avec tes compétences, tu devrais\npouvoir utiliser ça sans problème!
+CasteliaCity16_Text_TimerBallMakesEasier = La Chrono Ball est plus efficace\nsi le combat s'éternise.

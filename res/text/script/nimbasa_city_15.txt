@@ -1,4 +1,4 @@
-NimbasaCity15_Text_ShinyKrokorokWowThose = Shiny Krokorok...\nWow. Those colors blew my mind!
-NimbasaCity15_Text_HearPokemonLookLike = I hear the Pokémon that\nlook like they're gleaming when{be00}\nthey come out of the grass{be00}\nare called Shiny Pokémon!
-NimbasaCity15_Text_NuhaNuhaNuhaha = Nuha nuha nuhaha!
-\pad{66}
+NimbasaCity15_Text_ShinyKrokorokWowThose = Les Escroco chromatiques...\nJ'en reste baba!
+NimbasaCity15_Text_HearPokemonLookLike = Ce sont les Pokémon chromatiques qui\ngénèrent ces lueurs dans les hautes{be00}\nherbes quand ils s'apprêtent à en jaillir!
+NimbasaCity15_Text_NuhaNuhaNuhaha = Cr cr crooo!
+\pad{64}

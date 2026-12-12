@@ -1,8 +1,7 @@
-BlackTower_Text_SoaringBlackTowerIts = The soaring Black Tower...\nIt's piercing through the end of the sky.{be01}\nIt's also known as Unova's Challenge.\nIt's an interesting building...
-BlackTower_Text_TheySayArea6 = They say Area 6 is located so high\nthat you cannot see it from{be00}\nthe ground...{be01}\nI wonder how high it is.{be01}\nAs a researcher, I'm very interested.
-BlackTower_Text_HeardClearedAreaTop = I heard that you cleared the\nArea at the top, too...{be01}\nGreat! Literally, you're a person\nabove the clouds!
-BlackTower_Text_SenseStrongPowerIve = I sense strong power\nthat I've never felt before...{be01}\nI can't stop...trembling...{be01}\nI wonder what is hidden\nin this Unova's Challenge?
-BlackTower_Text_WhatPowerItsGetting = What is this power?\nIt's getting stronger and stronger!{be01}\nUh... I'm all tingly inside...{be01}\nUnova's Challenge, the Black Tower...\nWhat kind of secret does it have...?
-BlackTower_Text_WhenHeardClearedAll = When I heard that you cleared all of\nthe Areas, all became clear to me.{be01}\nThe power that I've felt... The power\nthat made me tremble...{be01}\nIt was the potential\nyou possess!
-BlackTower_Text_WhatTrainerNamedBenga = What? That Trainer named Benga is\nAlder's grandson?{be01}\nI should ask Alder in Floccesy Town\nto train me, too.
-\pad{18}
+BlackTower_Text_SoaringBlackTowerIts = Le titanesque Gratte-Ciel Noir\ncrève les nuages!{be01}\nC'est vraiment intrigant,\nl'Épreuve d'Unys...
+BlackTower_Text_TheySayArea6 = La zone 6 est située si haut qu'on ne\npeut pas la voir depuis le sol.{be01}\nJusqu'à quelle hauteur ce building\nse dresse-t-il?{be01}\nEn tant que Scientifique, c'est une\nquestion qui m'intéresse hautement!
+BlackTower_Text_HeardClearedAreaTop = Oh, tu as atteint la zone du sommet?{be01}\nIl y a des gens qui sont littéralement\nau-dessus du commun des mortels.
+BlackTower_Text_SenseStrongPowerIve = Je ressens une terrible force que\nje n'avais jamais détectée...{be00}\nJe ne peux pas m'empêcher de trembler!{be01}\nBon sang, qu'est-ce que l'Épreuve\nd'Unys peut bien cacher?
+BlackTower_Text_WhatPowerItsGetting = Mais qu'est-ce que c'est que ce pouvoir?\nIl devient de plus en plus intense!{be01}\nJ'en ai la chair de poule...\nQuel est le secret du Gratte-Ciel Noir?
+BlackTower_Text_WhenHeardClearedAll = J'ai ouï dire que tu avais franchi\ntoutes les zones!{be00}\nEt moi, j'ai enfin tout compris.{be01}\nCette puissance que je ressentais, et\nqui me faisait trembler...{be01}\nC'était la tienne...\nC'était ton potentiel caché!
+BlackTower_Text_WhatTrainerNamedBenga = Mince alors! Guajava, c'est le\npetit-fils de Goyah!{be01}\nJe ferais mieux d'aller m'entraîner\navec le grand-père à Amaillide, alors.

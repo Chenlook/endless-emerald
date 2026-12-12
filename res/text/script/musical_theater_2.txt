@@ -1,18 +1,18 @@
-MusicalTheater2_Text_WelcomeMusicalImVery = Welcome to the musical!\nI'm very pleased with your participation!{be01}\nParticipants for this musical are:{be01}
-MusicalTheater2_Text_WillParticipate = {0100:3} will participate\nwith {0101:2}!{be01}
-MusicalTheater2_Text_ShowYoullPerformingPopular = And the show you'll be performing\nis {0122:0}.{be01}\nThat is a popular show\namong {0133:1}.{be01}\nWell, without further ado...\nLet's play Dress Up!{be01}
-MusicalTheater2_Text_GuessEveryoneReadyLets = I guess everyone is ready.\nLet's go up on stage!{be01}
-MusicalTheater2_Text_GoodJobPokemonWere = Good job!\nThe Pokémon were in total sync!{be01}\nIt was the best musical ever! I am the\nowner, but even I was greatly moved.{be01}\nSince it's the best musical ever seen,\nwe have received many comments from{be00}\nthe audience!{be01}\nThere are comments for everyone,\nso let me give them to you in order!{be01}
-MusicalTheater2_Text_HmmmGoodJobGreat = Hmmm... Good job!\nIt was a great musical!{be01}\nIn fact, I've received comments for you\nfrom the audience!{be01}\nI am really pleased.\nI will give them to you in order!{be01}
-MusicalTheater2_Text_GoodJobQuiteInteresting = Good job!\nIt was quite an interesting musical!{be01}\nI've received comments for you\nfrom the audience!{be01}\nWell, I am so pleased.\nI will give them to you in order!{be01}
-MusicalTheater2_Text_GoodJobMusicalSome = Good job!{be01}\nIt was a musical with some very\nexciting moments!{be01}\nBy the way, I received comments for you\nfrom the audience.{be01}\nI am quite pleased.\nI will give them to you in order.{be01}
-MusicalTheater2_Text_SDressUpPerformance = {0100:0}'s Dress Up performance\nwas very {0123:1}!{be01}
-MusicalTheater2_Text_SDressUpPerformance_2 = {0100:0}'s Dress Up performance\nwas very distinctive!{be01}
-MusicalTheater2_Text_MusicalItsNotOverstatement = In this musical, it's not an\noverstatement to say that {0100:0}'s{be00}\nPokémon was the lead role.{be01}
-MusicalTheater2_Text_PokemonUsedPropsConvey = The Pokémon used Props to convey such\nabundant expression, just as if they{be00}\nwere actors!{be01}
-MusicalTheater2_Text_WatchingPokemonsSharpMoves = Watching your Pokémon's sharp moves,\nI also felt {0123:1}!{be01}
-MusicalTheater2_Text_PokemonPlayedItsRole = Your Pokémon played its role very well.{be01}
-MusicalTheater2_Text_LookedLikePokemonMaking = It looked like your Pokémon was making an\neffort to live up to your expectations.{be01}\nI will support your Pokémon on the side!{be01}
-MusicalTheater2_Text_NotHighlyNoticeableBut = It was not highly noticeable...\nBut I liked it! Keep it up!{be01}
-MusicalTheater2_Text_ThankVeryMuchParticipating = Thank you very much for participating in\nthe musical today!{be01}\nPlease join another musical again!\nHave a great day!{be01}
-\pad{f8}
+MusicalTheater2_Text_WelcomeMusicalImVery = Bienvenue au Music-Hall!{be01}\nJe suis très heureux de voir\nautant de participants!{be01}\nFaisons les présentations!{be01}
+MusicalTheater2_Text_WillParticipate = {0100:3}, qui nous présente\nson ami {0101:2}!{be01}
+MusicalTheater2_Text_ShowYoullPerformingPopular = Vous participez au spectacle\n“{0122:0}".{be01}\nCelui-ci est très prisé par les\n{0133:1} de l'assistance.{be01}\nEh bien alors, sans plus attendre,\npassons au déguisement!{be01}
+MusicalTheater2_Text_GuessEveryoneReadyLets = Ah, les préparatifs sont terminés? Bien!\nIl est temps de monter sur scène!{be01}
+MusicalTheater2_Text_GoodJobPokemonWere = Bravo, bien joué!{be01}\nLes Pokémon étaient synchronisés\nà la perfection!{be01}\nC'était un numéro fabuleux. Même moi,\nqui pourtant suis le propriétaire,{be00}\nje n'arrive pas à réprimer ma joie!{be01}\nBien évidemment, nous avons reçu\nbeaucoup de messages de fans!{be01}\nJ'en ai aussi reçu pour vous, je vais\nvous les distribuer!{be01}
+MusicalTheater2_Text_HmmmGoodJobGreat = Bravo, c'était bien joué!{be01}\nC'était un numéro vraiment magnifique.{be01}\nLa preuve, les spectateurs m'ont donné\ndes messages à vous remettre!{be01}\nÇa fait plaisir, non? Allez, je vais\nvous les distribuer!{be01}
+MusicalTheater2_Text_GoodJobQuiteInteresting = C'était bien joué!{be01}\nJe dois dire que j'ai trouvé à ce numéro\nune saveur bien particulière.{be01}\nLes spectateurs m'ont donné des\nmessages à vous remettre!{be01}\nÇa fait plaisir, non? Allez, je vais\nvous les distribuer!{be01}
+MusicalTheater2_Text_GoodJobMusicalSome = C'était très bien joué!{be01}\nIl y avait des moments vraiment\nformidables dans ce numéro!{be01}\nAu fait, les spectateurs m'ont donné\ndes messages à vous remettre!{be01}\nÇa fait plaisir, non? Allez, je vais\nvous les distribuer!{be01}
+MusicalTheater2_Text_SDressUpPerformance = {0100:0}, votre déguisement\nétait très {0123:1}!{be01}
+MusicalTheater2_Text_SDressUpPerformance_2 = {0100:0}, votre déguisement\nétait très particulier!{be01}
+MusicalTheater2_Text_MusicalItsNotOverstatement = Cette fois-ci, {0100:0}, on peut dire\nsans exagérer que votre Pokémon{be01}\na tenu le rôle principal! J'aimerais\nbeaucoup vous revoir participer!{be01}
+MusicalTheater2_Text_PokemonUsedPropsConvey = Nous avons pu sentir une richesse dans\nl'expression de votre Pokémon, il était{be00}\naussi bon qu'un acteur humain!{be01}\nJ'aimerais vous revoir participer!{be01}
+MusicalTheater2_Text_WatchingPokemonsSharpMoves = Votre Pokémon était si gracieux!\nJe me sens {0123:1}!{be00}\nJ'aimerais vous revoir participer!{be01}
+MusicalTheater2_Text_PokemonPlayedItsRole = Votre Pokémon a bien réussi à incarner\nle rôle qui lui était attribué!{be00}\nRevenez participer une autre fois!{be01}
+MusicalTheater2_Text_LookedLikePokemonMaking = J'ai senti que votre Pokémon essayait\nde répondre à vos attentes!{be01}\nJe suis de tout cœur avec vous!\nRevenez une autre fois!{be01}
+MusicalTheater2_Text_NotHighlyNoticeableBut = Je ne sais pas pourquoi, mais vous n'avez\npas réussi à sortir du lot, cette fois.{be01}\nCe n'est pas grave! Moi, j'ai bien aimé\nla prestation! Courage! Tenez bon!{be01}
+MusicalTheater2_Text_ThankVeryMuchParticipating = Je vous remercie d'avoir participé\nau numéro d'aujourd'hui!{be01}\nJ'espère que vous reviendrez bientôt\npour participer à nouveau à une{be00}\nComédie Musicale Pokémon!{be01}\nJe vous souhaite une agréable\njournée!{be01}
+\pad{06}

@@ -1,10 +1,10 @@
-HumilauCity4_Text_SomehowCustomersDontCome = Somehow, customers don't come\nto this place.{be01}\nOh! I have an idea!\nYou're a Trainer, aren't you?{be01}\nDo your best and become\nthe Champion!{be01}\nThen, I can advertise this place\nas a room that the Champion visited!
-HumilauCity4_Text_ChoosePlaceOurHoneymoon = To choose this place for our honeymoon.\nThat's the man I chose!
-HumilauCity4_Text_YoureWonderfulPersonCan = You're a wonderful person.\nYou can do things for others.{be01}\nIf such a person rings the bell,\nthe sound should reach here...
-HumilauCity4_Text_IfSoundBellCelestial = If the sound of the bell at the\nCelestial Tower on Route 7 reaches{be00}\nthis room, we can be happy!{be01}\nI heard such a rumor.\nCan I ask you a favor?{be00}\nWill you ring the bell for my wife?
-HumilauCity4_Text_YoureNiceWouldGreat = You're so nice!{be01}\nIt would be great if this world\nwas full of people like you!
-HumilauCity4_Text_OhComePleaseRing = Oh, come on. Please ring the bell\nto make us happy!
-HumilauCity4_Text_WonderIfSoundBell = I wonder if the sound of the bell on\nRoute 7 will reach here.
-HumilauCity4_Text_OhSoundBellDont = Oh, you! As for the sound of the bell,\nI don't think I've heard it yet...{be01}\n...{be01}\nWhat? Did they say such things\nat the Celestial Tower...?{be00}\nWell, putting that aside...{be01}\nHere! This is a thank-you gift!
-HumilauCity4_Text_WishTheirHappiness = I wish for their happiness...
-\pad{02}
+HumilauCity4_Text_SomehowCustomersDontCome = Je ne comprends pas pourquoi je n'ai\npas de clients...{be01}\nMais... tu es un Dresseur?{be01}\nJe sais! J'ai confiance en toi, tu vas\ndevenir Maître!{be01}\nComme ça, je pourrais faire de la pub en\ndisant que le Maître est venu ici!!!
+HumilauCity4_Text_ChoosePlaceOurHoneymoon = Pour choisir une lune de miel pareille,\nil fallait bien l'homme que J'AI choisi.
+HumilauCity4_Text_YoureWonderfulPersonCan = Merveilleux Dresseur...\nTalentueux Dresseur!{be01}\nJe suis certaine que nous entendrions\nla cloche si tu la faisais sonner...
+HumilauCity4_Text_IfSoundBellCelestial = Lorsque le son de la cloche au sommet de\nla Tour des Cieux, sur la Route 7,{be01}\nretentit dans cette chambre, on dit\nque le bonheur est assuré.{be01}\nDis-moi, je peux te demander d'aller\nsonner cette cloche, pour mon aimée?
+HumilauCity4_Text_YoureNiceWouldGreat = Merci de tout cœur!{be01}\nSi seulement tout le monde était\naussi prévenant que toi!
+HumilauCity4_Text_OhComePleaseRing = Ne dis pas cela, voyons! Ne veux-tu\npas nous apporter la chance?
+HumilauCity4_Text_WonderIfSoundBell = Je me demande si on entend la cloche\nd'ici... La Route 7 est si loin...
+HumilauCity4_Text_OhSoundBellDont = Ah! C'est terrible. Je n'ai toujours pas\nentendu sonner la cloche!{be01}\n...{be01}\nComment? Tu as fait le chemin jusqu'à\nla Tour des Cieux? Pour mon aimée?{be00}\nJe te crois! Merci encore!{be01}\nVoilà l'expression de ma gratitude.
+HumilauCity4_Text_WishTheirHappiness = Si elle était un Pokémon, je pourrais\nen avoir 6 avec moi en permanence...
+\pad{c4}

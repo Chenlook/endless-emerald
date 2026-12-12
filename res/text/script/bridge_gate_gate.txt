@@ -1,15 +1,15 @@
-BridgeGateGate_Text_HelloIfCrossSkyarrow = Hello! If you cross the Skyarrow Bridge\nfrom this side, you will reach{be00}\nPinwheel Forest and Nacrene City.
-BridgeGateGate_Text_SkyarrowBridgeHasBeen = The Skyarrow Bridge has\nbeen around for a long time.
-BridgeGateGate_Text_WalkedFarLegsSore = I walked so far! My legs are sore!\n...Um, you don't have to look.
-BridgeGateGate_Text_WereInspectingSkyarrowBridge = We're inspecting the Skyarrow Bridge\nto make sure it's strong enough.{be01}\nThis is the first inspection in a few\nyears, so it may take a while.{be00}\nPlease wait. Thank you.
-BridgeGateGate_Text_PleaseWaitCrossWere = Please wait to cross.{be01}\nWe're inspecting the Skyarrow Bridge\nto make sure it's strong enough.{be01}\nThis is the first inspection in a few\nyears, so it may take a while.{be00}\nThank you for your patience.{be01}
-BridgeGateGate_Text_QuickTake = Quick! Take this!{be01}
-BridgeGateGate_Text_IfLetPokemonHold = If you let your Pokémon hold this\nQuick Claw, it can sometimes{be00}\nmove first in battle!
-BridgeGateGate_Text_FreeAllItsCastelia = Free-for-all! It's the Castelia\nHarlequin Hunt! You haven't visited...{be01}
-BridgeGateGate_Text_MedalOffice = The Medal Office!{be01}
-BridgeGateGate_Text_PasserbyAnalyticsHq = Passerby Analytics HQ!{be01}
-BridgeGateGate_Text_BattleCompany = The Battle Company!{be01}
-BridgeGateGate_Text_StillNeedVisitMany = You still need to visit\nthis many places: {0200:0}!{be01}\nSo explore Castelia City, and enjoy\nthe Castelia Harlequin Hunt!
-BridgeGateGate_Text_StillNeedVisitMany_2 = You still need to visit\nthis many places: Wow! Zero!{be01}\nThat means you've completed\nthe Castelia Harlequin Hunt!{be01}\nCongratulations!\nThis is a small commemorative gift!{be01}
-BridgeGateGate_Text_CasteliaHarlequinHuntWay = The Castelia Harlequin Hunt is a way\nto make more people love Castelia City!{be01}\nThat's why we generously gave you a\nBicycle at the beginning. It's the best{be00}\nway to get around Castelia City!{be01}\nKeep loving Castelia City!{be01}\nCastelia City, Castelia City,\nCastelia City! ♪ Here we go! ♪
-\pad{5a}
+BridgeGateGate_Text_HelloIfCrossSkyarrow = Bienvenue! Passez le Pont Sagiciel,\net vous déboucherez sur la{be00}\nForêt d'Empoigne et Maillard.
+BridgeGateGate_Text_SkyarrowBridgeHasBeen = Le Pont Sagiciel a une longue histoire!
+BridgeGateGate_Text_WalkedFarLegsSore = J'ai tellement marché...\nJ'ai les jambes en compote!{be01}\n...\n...{be01}\nEh! Ne les regarde pas!
+BridgeGateGate_Text_WereInspectingSkyarrowBridge = Nous sommes en train d'inspecter la\nstructure du Pont Sagiciel.{be01}\nNous faisons cela à intervalle régulier,\nmais cela prend du temps. Patience!
+BridgeGateGate_Text_PleaseWaitCrossWere = On ne passe pas!{be01}\nNous sommes en train d'inspecter la\nstructure du Pont Sagiciel.{be01}\nNous faisons cela à intervalle régulier,\nmais cela prend du temps. Patience!{be01}
+BridgeGateGate_Text_QuickTake = Preum's!{be01}\nPour donner cet objet à ce Dresseur!{be01}
+BridgeGateGate_Text_IfLetPokemonHold = Si tu fais tenir Vive Griffe à un Pokémon,\nil pourra parfois utiliser ses capacités{be00}\nplus vite que l'adversaire!
+BridgeGateGate_Text_FreeAllItsCastelia = On peut le faire, ou ne pas le faire!\nLe rallye-découverte de Volucité!{be00}\nDis-moi, tu n'as pas encore visité...{be01}
+BridgeGateGate_Text_MedalOffice = Le Bureau des Médailles!{be01}
+BridgeGateGate_Text_PasserbyAnalyticsHq = Le Bureau d'Enquêtes Rencontres!{be01}
+BridgeGateGate_Text_BattleCompany = La Baston SARL!{be01}
+BridgeGateGate_Text_StillNeedVisitMany = Sur les 3 endroits de la liste,\nil t'en reste {0200:0} à découvrir!{be01}\nEn route pour le rallye-découverte\nde Volucité!
+BridgeGateGate_Text_StillNeedVisitMany_2 = Mais tu as tout visité, en fait!\nCe qui veut dire...{be01}\nque tu as complété toutes les étapes\ndu rallye-découverte. Bravo!{be01}\nEt voici un beau cadeau pour célébrer\ncet événement!{be01}
+BridgeGateGate_Text_CasteliaHarlequinHuntWay = Le rallye-découverte, qui fait croître\nchaque jour le nombre des amoureux{be00}\nde notre belle Volucité!{be01}\nC'est pour cela que nous commençons\npar offrir généreusement{be00}\nune Bicyclette en cadeau.{be01}\nAllez, aime Volucité, toi aussi!{be01}\nVolu-Volu-Volucité! ♪\nC'est toi, ma cité adorée! ♪
+\pad{d4}

@@ -1,12 +1,12 @@
 MoorOfIcirrus_Text_Empty =        \x{ffff}
 MoorOfIcirrus_Text_Empty_2 =        \x{ffff}
 MoorOfIcirrus_Text_Empty_3 =        \x{ffff}
-MoorOfIcirrus_Text_ThereOldLegendAbout = There is an old legend about this place.{be01}\nLong ago, when a war between people\nstarted an intense fire in this forest,{be00}\na single young Pokémon was separated{be00}\nfrom its parents.{be01}\nCobalion, Terrakion, and Virizion\nteamed up to take care of this Pokémon.{be01}\nI wonder what that young Pokémon\ngrew up to be like...
-MoorOfIcirrus_Text_OohPokemonCouldntBright = Ooh! That Pokémon! It couldn't be...{be01}\nA bright red mane...and a lush tail...and\na single, noble horn!{be01}\nIt's exactly like the old legend!{be01}
-MoorOfIcirrus_Text_OohPokemonCouldntBright_2 = Ooh! That Pokémon! It couldn't be...{be01}\nA bright red mane...and a lush tail...\nAnd it even has a horn more magnificent{be00}\nthan in the old legend!{be01}
-MoorOfIcirrus_Text_LongAgoWhenWar = Long ago, when a war between people\nstarted an intense fire in this forest,{be00}\na single young Pokémon was separated{be00}\nfrom its parents.{be01}\nCobalion, Terrakion, and Virizion\nteamed up to take care of this Pokémon.{be01}
-MoorOfIcirrus_Text_ThreeActedItsParents = The three acted as its parents and\ntaught it the knowledge and the moves{be00}\nit needed to survive...{be01}
-MoorOfIcirrus_Text_YoungPokemonGrewRapidly = The young Pokémon grew rapidly and\ndeveloped a power that surpassed its{be00}\nthree caretakers.{be01}\nHowever... One day, that Pokémon\ndisappeared from the forest.{be01}\nNo one knows why.\nBut when I think about it...{be01}\nYoung ones are always reckless and\ndrawn to adventure...
+MoorOfIcirrus_Text_ThereOldLegendAbout = Je vais te raconter une vieille histoire.{be01}\nC'est dans cette forêt que la guerre\njadis se déclara.{be01}\nUn jeune Pokémon perdit la trace\nde ses parents.{be01}\nSans eux, il ne pourrait pas survivre,\nont dû penser les 3 Pokémon...{be01}\nCobaltium, Terrakium et Viridium ont\nalors décidé d'assurer sa protection.{be01}\nJe me demande ce qu'est devenu\nce Pokémon, aujourd'hui...
+MoorOfIcirrus_Text_OohPokemonCouldntBright = Oh! Ce Pokémon!\nCette crinière écarlate...{be01}\nCette queue bleue comme la mer...{be01}\nEt sur son front, une unique corne...{be01}\nComme dans la légende!{be01}
+MoorOfIcirrus_Text_OohPokemonCouldntBright_2 = Oh! Ce Pokémon!\nCette crinière écarlate...{be01}\nCette queue bleue comme la mer...{be01}\nEt sur son front, une unique corne...{be01}\nEncore plus imposante que\ndans la légende!{be01}
+MoorOfIcirrus_Text_LongAgoWhenWar = C'est dans cette forêt que la guerre\njadis se déclara.{be01}\nUn jeune Pokémon perdit la trace\nde ses parents.{be01}\nSans eux, il ne pourrait pas survivre,\nont dû penser les 3 Pokémon...{be01}\nCobaltium, Terrakium et Viridium ont\nalors décidé d'assurer sa protection.{be01}
+MoorOfIcirrus_Text_ThreeActedItsParents = Tous 3, devenus parents de substitution,\nont transmis leur savoir et leurs{be00}\ncapacités au jeune Keldeo.{be01}
+MoorOfIcirrus_Text_YoungPokemonGrewRapidly = Le bébé grandit bien vite.{be01}\nAu point de surpasser en force ses\nparents d'adoption.{be01}\nMais un jour, il disparut de la forêt.{be01}\nPersonne n'en a jamais compris\nla raison.{be01}\nCe n'est que ma théorie, mais je pense\nque les jeunes finissent toujours{be00}\npar partir sans crier gare...
 MoorOfIcirrus_Text_Empty_4 =        \x{ffff}
 MoorOfIcirrus_Text_Empty_5 =        \x{ffff}
 MoorOfIcirrus_Text_Empty_6 =        \x{ffff}
@@ -19,3 +19,4 @@ MoorOfIcirrus_Text_Empty_12 =        \x{ffff}
 MoorOfIcirrus_Text_Empty_13 =        \x{ffff}
 MoorOfIcirrus_Text_Empty_14 =        \x{ffff}
 MoorOfIcirrus_Text_Empty_15 =        \x{ffff}
+\pad{14}

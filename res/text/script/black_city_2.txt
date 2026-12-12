@@ -1,3 +1,2 @@
-BlackCity2_Text_ListenUpTheresNothing = Listen up!\nThere's nothing wrong with making money!{be01}\nBut there are wrong ways to do it...\nYou have to make money the good way!
-BlackCity2_Text_HowSeriousWillingGet = How serious are you willing to get\nin order to get what you want?
-\pad{16}
+BlackCity2_Text_ListenUpTheresNothing = Écoute bien! Gagner de l'argent,\nil n'y a rien de mal à ça!{be01}\nL'important, c'est de le gagner\nhonnêtement!
+BlackCity2_Text_HowSeriousWillingGet = Jusqu'où irais-tu pour obtenir ce que\ntu désires... c'est ça la question!

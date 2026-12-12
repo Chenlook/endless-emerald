@@ -1,5 +1,4 @@
-DriftveilCity12_Text_WeCanLiveUnchanged = We can live unchanged,\nbecause we keep changing.{be01}\nI mean, Pokémon also evolve,\nbut their Natures stay the same.
-DriftveilCity12_Text_DriftveilCityRememberedHad = The Driftveil City that I remembered\nhad sort of a dowdy, you know,{be00}\nshabby look...
-DriftveilCity12_Text_OhPokemonHasSomething = Oh! The Pokémon has something\nin its mouth.{be01}
-DriftveilCity12_Text_Roooooar = Roooooar!
-\pad{12}
+DriftveilCity12_Text_WeCanLiveUnchanged = C'est parce que tout change que\nnous restons pareils!{be01}\nPar exemple, les Pokémon, ils évoluent,\nmais au fond, ils restent les mêmes!
+DriftveilCity12_Text_DriftveilCityRememberedHad = Dans mes souvenirs, Port Yoneuve,\nc'était assez... rural, pour dire ça{be00}\ngentiment.
+DriftveilCity12_Text_OhPokemonHasSomething = Ce Pokémon a quelque chose\ndans la bouche!{be01}
+DriftveilCity12_Text_Roooooar = Coupe!

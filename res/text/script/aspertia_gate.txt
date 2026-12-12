@@ -1,8 +1,8 @@
-AspertiaGate_Text_HeyCantGoWithout = Hey! {0100:0}!\nYou can't go without...{be01}\n...Oh?{be01}
-AspertiaGate_Text_YoureOkGoingAway = You're with {0101:1}!{be01}\nOK. This is a going-away gift!\nDon't be shy. Take it.{be01}
-AspertiaGate_Text_WhenPokemonGetHurt = When Pokémon get hurt, take it easy\nand go to a Pokémon Center.
-AspertiaGate_Text_HowJourney = {0100:0},\nhow is your journey?
-AspertiaGate_Text_HmmSeeSee = Hmm...\nI see. I see!{be01}
-AspertiaGate_Text_LoveReadNewsInformation = I love to read news and information\nabout the city displayed{be00}\non the electric bulletin board{be00}\non the wall!
-AspertiaGate_Text_RememberDayPassedGate = Remember that?{be01}\nThe day you passed this gate\nwith your Pokémon for the first time.
-\pad{fc}
+AspertiaGate_Text_HeyCantGoWithout = Oh! Voyons, {0100:0}, sans\nPokémon, tu ne peux pas...{be01}\nDe quoi?{be01}
+AspertiaGate_Text_YoureOkGoingAway = Pardon! Tu as un {0101:1} avec toi!{be01}\nDans ce cas, voilà un cadeau pour\nte souhaiter bon voyage!{be01}
+AspertiaGate_Text_WhenPokemonGetHurt = Si tu as un Pokémon mal en point,\nil faut aller au Centre Pokémon!
+AspertiaGate_Text_HowJourney = Dis-moi, {0100:0}, comment\navance ton aventure?
+AspertiaGate_Text_HmmSeeSee = Oh...\nJe vois, je vois...{be01}
+AspertiaGate_Text_LoveReadNewsInformation = Le tableau digital sur le mur affiche les\ndernières informations ou des éléments{be00}\nrelatifs aux villes!
+AspertiaGate_Text_RememberDayPassedGate = T'en souviens-tu, de ce jour où tu as\nfranchi cette Porte avec un Pokémon{be00}\npour la première fois?
+\pad{6a}

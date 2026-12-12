@@ -1,17 +1,17 @@
-PokewoodBriefingMovie12_Text_UnovaDefenseForceUdf = {bd02}The Unova Defense Force (UDF)...\n\n{bd02}This organization strives to keep\n{bd02}the Unova region at peace...
-PokewoodBriefingMovie12_Text_StoryTheirValiantStruggle = {bd02}This is the story of\n{bd02}their valiant struggle...
-PokewoodBriefingMovie12_Text_DailyPatrolOneUdf = {bd02}The daily patrol...\n{bd02}This is one of a UDF officer's\n{bd02}most important duties...
-PokewoodBriefingMovie12_Text_DuringHisPatrolShore = {bd02}During his patrol of the shore,\n{bd02}a scream echoed from the docks...\n\n{bd02}The young recruit {0100:1}\n{bd02}hurried to the scene.
+PokewoodBriefingMovie12_Text_UnovaDefenseForceUdf = {bd02}La Force de Défense d'Unys...\n\n{bd02}C'est l'unité spéciale qui défend\n{bd02}la paix dans toute la région d'Unys.
+PokewoodBriefingMovie12_Text_StoryTheirValiantStruggle = {bd02}Cette chronique\n{bd02}raconte son combat.
+PokewoodBriefingMovie12_Text_DailyPatrolOneUdf = {bd02}Les patrouilles quotidiennes\n{bd02}font partie des missions essentielles\n{bd02}de la Force de Défense d'Unys.
+PokewoodBriefingMovie12_Text_DuringHisPatrolShore = {bd02}Au cours d'une patrouille en bord de mer,\n{bd02}un cri terrible retentit du quai.\n\n{bd02}{0100:1} se précipite sur place\n{bd02}pour voir de quoi il retourne.
 PokewoodBriefingMovie12_Text_Empty = なし
 PokewoodBriefingMovie12_Text_Empty_2 = なし
 PokewoodBriefingMovie12_Text_Empty_3 = なし
 PokewoodBriefingMovie12_Text_Empty_4 = なし
 PokewoodBriefingMovie12_Text_Empty_5 = なし
 PokewoodBriefingMovie12_Text_Empty_6 = なし
-PokewoodBriefingMovie12_Text_UnovaDefenseForceUdf_2 = {bd02}The Unova Defense Force (UDF)...\n\n{bd02}This organization strives to keep\n{bd02}the Unova region at peace...
-PokewoodBriefingMovie12_Text_StoryTheirValiantStruggle_2 = {bd02}This is the story of\n{bd02}their valiant struggle...
-PokewoodBriefingMovie12_Text_DailyPatrolOneUdf_2 = {bd02}The daily patrol...\n{bd02}This is one of a UDF officer's\n{bd02}most important duties...
-PokewoodBriefingMovie12_Text_DuringHerPatrolShore = {bd02}During her patrol of the shore,\n{bd02}a scream echoed from the docks...\n\n{bd02}The young recruit {0100:1}\n{bd02}hurried to the scene.
+PokewoodBriefingMovie12_Text_UnovaDefenseForceUdf_2 = {bd02}La Force de Défense d'Unys...\n\n{bd02}C'est l'unité spéciale qui défend\n{bd02}la paix dans toute la région d'Unys.
+PokewoodBriefingMovie12_Text_StoryTheirValiantStruggle_2 = {bd02}Cette chronique\n{bd02}raconte son combat.
+PokewoodBriefingMovie12_Text_DailyPatrolOneUdf_2 = {bd02}Les patrouilles quotidiennes\n{bd02}font partie des missions essentielles\n{bd02}de la Force de Défense d'Unys.
+PokewoodBriefingMovie12_Text_DuringHerPatrolShore = {bd02}Au cours d'une patrouille en bord de mer,\n{bd02}un cri terrible retentit du quai.\n\n{bd02}{0100:1} se précipite sur place\n{bd02}pour voir de quoi il retourne.
 PokewoodBriefingMovie12_Text_Empty_7 = なし
 PokewoodBriefingMovie12_Text_Empty_8 = なし
 PokewoodBriefingMovie12_Text_Empty_9 = なし
@@ -19,4 +19,4 @@ PokewoodBriefingMovie12_Text_Empty_10 = なし
 PokewoodBriefingMovie12_Text_Empty_11 = なし
 PokewoodBriefingMovie12_Text_Empty_12 = なし
 PokewoodBriefingMovie12_Text_Empty_13 = なし
-\pad{b4}
+\pad{54}

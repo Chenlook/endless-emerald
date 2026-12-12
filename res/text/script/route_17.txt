@@ -1,1 +1,2 @@
-Route17_Text_Route17BewareRapidly = Route 17\nBeware of rapidly flowing water!
+Route17_Text_Route17BewareRapidly = Chenal 17\nAttention aux courants violents!
+\pad{0c}

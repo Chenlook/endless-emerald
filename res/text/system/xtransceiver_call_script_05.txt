@@ -1,5 +1,6 @@
-XtransceiverCallScript05_Text_StrangeShipFlyingToward = {0100:0}!{be01}\nA strange ship was flying toward\nOpelucid City, right?!{be01}
-XtransceiverCallScript05_Text_SawTooImEn = I saw it, too!\nI'm en route!{be01}
-XtransceiverCallScript05_Text_CherenThatsTeamPlasmas = Cheren! That's Team Plasma's\nship, isn't it?{be01}
-XtransceiverCallScript05_Text_YesNoDoubtAbout = Yes. No doubt about it...{be01}\nAnyway, I'll be arriving\nin just a moment!{be01}
-XtransceiverCallScript05_Text_OkIllLeaveThings = OK, I'll leave things to you!{be01}\n{0100:0}!\nIf you run into any trouble,{be00}\ncall me!{be01}
+XtransceiverCallScript05_Text_StrangeShipFlyingToward = {0100:0}!{be01}\nY'a un bateau louche à Janusia.\nEt... IL VOLE!!!{be01}
+XtransceiverCallScript05_Text_SawTooImEn = Oui, j'ai vu!\nJe me dirige vers la ville!{be01}
+XtransceiverCallScript05_Text_CherenThatsTeamPlasmas = Tcheren, tu crois que c'est le\nbateau des escrocs?{be01}
+XtransceiverCallScript05_Text_YesNoDoubtAbout = Aucun doute!{be01}\nNous en aurons rapidement le cœur net,\nje suis presque arrivé.{be01}
+XtransceiverCallScript05_Text_OkIllLeaveThings = Oh, j'te fais confiance!{be01}\n{0100:0}!\nSi y'a un souci, tu m'appelles, OK?{be01}
+\pad{10}

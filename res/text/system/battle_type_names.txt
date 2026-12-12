@@ -1,8 +1,7 @@
-BattleTypeNames_Text_SingleBattle = SINGLE BATTLE
-BattleTypeNames_Text_DoubleBattle = DOUBLE BATTLE
-BattleTypeNames_Text_TripleBattle = TRIPLE BATTLE
-BattleTypeNames_Text_RotationBattle = ROTATION BATTLE
-BattleTypeNames_Text_MultiBattle = MULTI BATTLE
-BattleTypeNames_Text_LauncherBattle = LAUNCHER BATTLE
+BattleTypeNames_Text_SingleBattle = COMBAT SOLO
+BattleTypeNames_Text_DoubleBattle = COMBAT DUO
+BattleTypeNames_Text_TripleBattle = COMBAT TRIO
+BattleTypeNames_Text_RotationBattle = COMBAT ROTATIF
+BattleTypeNames_Text_MultiBattle = COMBAT MULTI
+BattleTypeNames_Text_LauncherBattle = COMBAT SHOOTER
 BattleTypeNames_Text_Empty = デバッグバトル
-\pad{ea}

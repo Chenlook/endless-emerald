@@ -1,2 +1,1 @@
-UnionRoomColosseum2_Text_PleaseTakeDesignatedPosition = Please take your designated position\nand start the battle.
-\pad{0c}
+UnionRoomColosseum2_Text_PleaseTakeDesignatedPosition = Veuillez vous mettre en position et\ndémarrer le combat.

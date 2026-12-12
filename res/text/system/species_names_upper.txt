@@ -1,6 +1,6 @@
 \from{species.name_upper}
-SpeciesNamesUpper_Text_Egg = EGG
-SpeciesNamesUpper_Text_BadEgg = BAD EGG
+SpeciesNamesUpper_Text_Egg = ŒUF
+SpeciesNamesUpper_Text_BadEgg = MAUVAIS ŒUF
 SpeciesNamesUpper_Text_Empty =     \x{ffff}
 SpeciesNamesUpper_Text_Empty_2 =      \x{ffff}
 SpeciesNamesUpper_Text_Empty_3 =     \x{ffff}
@@ -36,3 +36,4 @@ SpeciesNamesUpper_Text_Empty_32 =      \x{ffff}
 SpeciesNamesUpper_Text_Empty_33 =      \x{ffff}
 SpeciesNamesUpper_Text_Empty_34 =     \x{ffff}
 SpeciesNamesUpper_Text_Empty_35 =     \x{ffff}
+\pad{9e}

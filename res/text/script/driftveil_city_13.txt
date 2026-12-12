@@ -1,4 +1,4 @@
-DriftveilCity13_Text_GettingKnowSomeoneCreates = Getting to know someone\ncreates both joy and sorrow.{be01}\nPuns that were funny when you first met\nget old when you hear them all the time.
-DriftveilCity13_Text_GymLeaderNimbasaCity = As the Gym Leader of Nimbasa City,\nElesa has a shockingly packed schedule.{be01}\nThat's what you'd expect\nfrom an electrifying model!
-DriftveilCity13_Text_ThreeYearsAgoTeam = Three years ago, Team Plasma talked me\ninto letting my dear Pokémon go.{be01}\nEver since, I've been staying\nin hotels as I please.{be01}\n...To be honest, I feel lonely,\nbut it's a good thing not to have Pokémon{be00}\nwho'll be left behind and feel sad{be00}\nafter I pass away...
-\pad{34}
+DriftveilCity13_Text_GettingKnowSomeoneCreates = Connaître les gens, c'est s'exposer\naux joies comme aux peines.{be01}\nMême les blagues si drôles au début, à la\nlongue... Oublie ce que je viens de dire.
+DriftveilCity13_Text_GymLeaderNimbasaCity = Inezia, le Champion d'Arène de Méanville,\na un planning vraiment serré.{be01}\nElle n'a pas le temps de se perdre dans\nles méandres de la ville, ha, ha!
+DriftveilCity13_Text_ThreeYearsAgoTeam = Suite aux sermons de la Team Plasma,\nil y a 3 ans, je me suis séparé de{be00}\nmon Pokémon adoré.{be01}\nDepuis, je continue de vivre à l'hôtel.{be01}\nÀ vrai dire, je me sens seul, mais je\nme dis que je ne laisserai pas de{be00}\nPokémon derrière moi quand je...{be01}\nEt cette pensée me console.
+\pad{74}
