@@ -1,0 +1,840 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [
+        {
+            "script": "CasteliaCity_Sign_CasteliaCityCentral",
+            "condition": 0,
+            "direction": 0,
+            "rail": {
+                "component": 2,
+                "front": 7,
+                "side": 3
+            }
+        },
+        {
+            "script": "CasteliaCity_Sign_CasteliaCityCentral",
+            "condition": 0,
+            "direction": 0,
+            "rail": {
+                "component": 2,
+                "front": 4,
+                "side": 3
+            }
+        },
+        {
+            "script": "CasteliaCity_Sign_CasteliaCityCentral",
+            "condition": 0,
+            "direction": 0,
+            "rail": {
+                "component": 2,
+                "front": 6,
+                "side": 3
+            }
+        },
+        {
+            "script": "CasteliaCity_Sign_CasteliaCityCentral",
+            "condition": 0,
+            "direction": 0,
+            "rail": {
+                "component": 2,
+                "front": 5,
+                "side": 3
+            }
+        },
+        {
+            "script": "CasteliaCity_Sign_StreetOcean",
+            "condition": 0,
+            "direction": 6,
+            "rail": {
+                "component": 2,
+                "front": 25,
+                "side": 3
+            }
+        },
+        {
+            "script": "CasteliaCity_Sign_ModeStreetOcean",
+            "condition": 0,
+            "direction": 6,
+            "rail": {
+                "component": 3,
+                "front": 25,
+                "side": 3
+            }
+        },
+        {
+            "script": "CasteliaCity_Sign_NarrowStreetOcean",
+            "condition": 0,
+            "direction": 6,
+            "rail": {
+                "component": 5,
+                "front": 25,
+                "side": 3
+            }
+        },
+        {
+            "script": "CasteliaCity_Sign_AnalyticsHq",
+            "condition": 0,
+            "direction": 0,
+            "rail": {
+                "component": 4,
+                "front": 15,
+                "side": 3
+            }
+        },
+        {
+            "script": "CasteliaCity_Sign_PokemonGym",
+            "condition": 0,
+            "direction": 6,
+            "rail": {
+                "component": 4,
+                "front": 24,
+                "side": 3
+            }
+        },
+        {
+            "script": "CasteliaCity_Sign_CasteliaCityCentral",
+            "condition": 0,
+            "direction": 0,
+            "rail": {
+                "component": 2,
+                "front": 3,
+                "side": 3
+            }
+        },
+        {
+            "script": "CasteliaCity_Sign_CasteliaCityCentral",
+            "condition": 0,
+            "direction": 0,
+            "rail": {
+                "component": 2,
+                "front": 2,
+                "side": 3
+            }
+        },
+        {
+            "script": "CasteliaCity_Sign_BattleCompany",
+            "condition": 0,
+            "direction": 0,
+            "rail": {
+                "component": 5,
+                "front": 7,
+                "side": 3
+            }
+        },
+        {
+            "script": "CasteliaCity_Sign_BattleCompany",
+            "condition": 0,
+            "direction": 0,
+            "rail": {
+                "component": 5,
+                "front": 6,
+                "side": 3
+            }
+        },
+        {
+            "script": "CasteliaCity_Sign_CasteliaCityCentral",
+            "condition": 0,
+            "direction": 0,
+            "rail": {
+                "component": 2,
+                "front": 1,
+                "side": 3
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "rail": {
+                "component": 3,
+                "front": 12,
+                "side": 1
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "rail": {
+                "component": 3,
+                "front": 19,
+                "side": 1
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "rail": {
+                "component": 5,
+                "front": 3,
+                "side": 1
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "rail": {
+                "component": 5,
+                "front": 11,
+                "side": 1
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "rail": {
+                "component": 5,
+                "front": 23,
+                "side": 1
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "rail": {
+                "component": 4,
+                "front": 8,
+                "side": 1
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "rail": {
+                "component": 4,
+                "front": 17,
+                "side": 1
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "rail": {
+                "component": 3,
+                "front": 2,
+                "side": 1
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "rail": {
+                "component": 2,
+                "front": 17,
+                "side": 1
+            }
+        }
+    ],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_355",
+            "movement": "MOVE_CODE_RAIL_STAY",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CASTELIA_CITY_HIDE_IRIS_PASSERBY",
+            "script": "System_Global_Passerby",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "rail": {
+                "component": 3,
+                "front": 0,
+                "side": -1
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_CLERK_F",
+            "movement": "MOVE_CODE_RAIL_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "CasteliaCity_Npc_ClerkFLiveAmongPeople",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 1,
+                "height": 1
+            },
+            "rail": {
+                "component": 2,
+                "front": 9,
+                "side": -2
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_CLERK_M_67",
+            "movement": "MOVE_CODE_RAIL_TURN_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "CasteliaCity_Npc_ClerkMFaces",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "rail": {
+                "component": 2,
+                "front": 20,
+                "side": 3
+            }
+        },
+        {
+            "id": 3,
+            "model": "OBJ_CODE_CLERK_M_67",
+            "movement": "MOVE_CODE_RAIL_TURN_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "CasteliaCity_Npc_ClerkMBattling",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "rail": {
+                "component": 3,
+                "front": 6,
+                "side": -2
+            }
+        },
+        {
+            "id": 4,
+            "model": "OBJ_CODE_CLERK_M_67",
+            "movement": "MOVE_CODE_RAIL_TURN_RANDOM_UP_DOWN",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "CasteliaCity_Npc_ClerkMChangeMoves",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "rail": {
+                "component": 3,
+                "front": 17,
+                "side": -2
+            }
+        },
+        {
+            "id": 5,
+            "model": "OBJ_CODE_CLERK_F",
+            "movement": "MOVE_CODE_RAIL_TURN_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "CasteliaCity_Npc_ClerkFWonderAboutCastelia",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "rail": {
+                "component": 3,
+                "front": 18,
+                "side": 3
+            }
+        },
+        {
+            "id": 6,
+            "model": "OBJ_CODE_CLERK_F",
+            "movement": "MOVE_CODE_RAIL_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "CasteliaCity_Npc_ClerkFWonderful",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 1,
+                "height": 1
+            },
+            "rail": {
+                "component": 5,
+                "front": 15,
+                "side": -2
+            }
+        },
+        {
+            "id": 7,
+            "model": "OBJ_CODE_CLERK_F",
+            "movement": "MOVE_CODE_RAIL_TURN_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "CasteliaCity_Npc_ClerkFBattleCompany",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "rail": {
+                "component": 5,
+                "front": 18,
+                "side": 3
+            }
+        },
+        {
+            "id": 8,
+            "model": "OBJ_CODE_CLERK_M_67",
+            "movement": "MOVE_CODE_RAIL_TURN_RANDOM_UP_DOWN_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "CasteliaCity_Npc_ClerkMRest",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "rail": {
+                "component": 4,
+                "front": 4,
+                "side": -2
+            }
+        },
+        {
+            "id": 9,
+            "model": "OBJ_CODE_CLERK_F",
+            "movement": "MOVE_CODE_RAIL_TURN_RANDOM_DOWN_LEFT",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "CasteliaCity_Npc_ClerkFSeasonTrends",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "rail": {
+                "component": 4,
+                "front": 10,
+                "side": 3
+            }
+        },
+        {
+            "id": 10,
+            "model": "OBJ_CODE_CLERK_M_67",
+            "movement": "MOVE_CODE_RAIL_TURN_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "CasteliaCity_Npc_ClerkMSleep",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "rail": {
+                "component": 4,
+                "front": 20,
+                "side": -2
+            }
+        },
+        {
+            "id": 11,
+            "model": "OBJ_CODE_HARLEQUIN_233",
+            "movement": "MOVE_CODE_RAIL_STAY",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "CasteliaCity_Npc_HarlequinHunt",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "rail": {
+                "component": 3,
+                "front": 28,
+                "side": -1
+            }
+        },
+        {
+            "id": 12,
+            "model": "OBJ_CODE_355",
+            "movement": "MOVE_CODE_RAIL_STAY",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CASTELIA_CITY_HIDE_IRIS_CALL_ACTOR",
+            "script": "System_Global_Passerby",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "rail": {
+                "component": 2,
+                "front": 3,
+                "side": 0
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_CASTELIA_CITY_6",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "rail": {
+                "component": 3,
+                "front": 0,
+                "side": 7,
+                "front_span": 4,
+                "side_span": 1,
+                "param": 2
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_12",
+            "warp": 1,
+            "unk4": 1,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY_12",
+            "rail": {
+                "component": 2,
+                "front": 0,
+                "side": -6,
+                "front_span": 5,
+                "side_span": 1,
+                "param": 2
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_5",
+            "warp": 3,
+            "unk4": 2,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "rail": {
+                "component": 3,
+                "front": 25,
+                "side": 7,
+                "front_span": 4,
+                "side_span": 1,
+                "param": 2
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_11",
+            "warp": 1,
+            "unk4": 1,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "rail": {
+                "component": 2,
+                "front": 28,
+                "side": -6,
+                "front_span": 2,
+                "side_span": 1,
+                "param": 2
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_10",
+            "warp": 1,
+            "unk4": 1,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "rail": {
+                "component": 3,
+                "front": 25,
+                "side": -5,
+                "front_span": 4,
+                "side_span": 1,
+                "param": 2
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_7",
+            "warp": 3,
+            "unk4": 2,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "rail": {
+                "component": 5,
+                "front": 26,
+                "side": 7,
+                "front_span": 3,
+                "side_span": 1,
+                "param": 2
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_9",
+            "warp": 1,
+            "unk4": 1,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "rail": {
+                "component": 5,
+                "front": 20,
+                "side": -6,
+                "front_span": 9,
+                "side_span": 1,
+                "param": 2
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_3",
+            "warp": 1,
+            "unk4": 2,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "rail": {
+                "component": 4,
+                "front": 25,
+                "side": 7,
+                "front_span": 6,
+                "side_span": 1,
+                "param": 2
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_8",
+            "warp": 0,
+            "unk4": 1,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "rail": {
+                "component": 4,
+                "front": 25,
+                "side": -8,
+                "front_span": 6,
+                "side_span": 1,
+                "param": 2
+            }
+        },
+        {
+            "zone": "ZONE_BRIDGE_GATE_GATE",
+            "warp": 1,
+            "unk4": 3,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "rail": {
+                "component": 1,
+                "front": 2,
+                "side": -1,
+                "front_span": 1,
+                "side_span": 4,
+                "param": 2
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_POKEMON_CENTER",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "rail": {
+                "component": 3,
+                "front": 8,
+                "side": 3,
+                "front_span": 1,
+                "side_span": 1,
+                "param": 2
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_15",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "rail": {
+                "component": 5,
+                "front": 9,
+                "side": 4,
+                "front_span": 1,
+                "side_span": 1,
+                "param": 2
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_13",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "rail": {
+                "component": 4,
+                "front": 17,
+                "side": 6,
+                "front_span": 1,
+                "side_span": 1,
+                "param": 2
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_6",
+            "warp": 4,
+            "unk4": 2,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "rail": {
+                "component": 2,
+                "front": 25,
+                "side": 7,
+                "front_span": 5,
+                "side_span": 1,
+                "param": 2
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_12",
+            "warp": 0,
+            "unk4": 1,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY_12",
+            "rail": {
+                "component": 1,
+                "front": 4,
+                "side": -6,
+                "front_span": 1,
+                "side_span": 1,
+                "param": 2
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_5",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "rail": {
+                "component": 5,
+                "front": 0,
+                "side": 7,
+                "front_span": 3,
+                "side_span": 1,
+                "param": 2
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_11",
+            "warp": 0,
+            "unk4": 1,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "rail": {
+                "component": 3,
+                "front": 0,
+                "side": -6,
+                "front_span": 4,
+                "side_span": 1,
+                "param": 2
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_10",
+            "warp": 0,
+            "unk4": 1,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "rail": {
+                "component": 5,
+                "front": 0,
+                "side": -5,
+                "front_span": 5,
+                "side_span": 1,
+                "param": 2
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_7",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "rail": {
+                "component": 4,
+                "front": 0,
+                "side": 7,
+                "front_span": 4,
+                "side_span": 1,
+                "param": 2
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_9",
+            "warp": 0,
+            "unk4": 1,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "rail": {
+                "component": 4,
+                "front": 0,
+                "side": -6,
+                "front_span": 1,
+                "side_span": 1,
+                "param": 2
+            }
+        }
+    ],
+    "triggers": [
+        {
+            "script": "CasteliaCity_Trigger_IrisHurry",
+            "var": "EVENT_WORK_CASTELIA_CITY_IRIS_HURRY_STATE",
+            "value": 2,
+            "type": 0,
+            "rail": {
+                "component": 2,
+                "front": 6,
+                "side": -3,
+                "front_span": 1,
+                "side_span": 6
+            },
+            "unk14": 0
+        },
+        {
+            "script": "CasteliaCity_Trigger_IrisCall",
+            "var": "EVENT_WORK_CASTELIA_CITY_IRIS_HURRY_STATE",
+            "value": 1,
+            "type": 0,
+            "rail": {
+                "component": 2,
+                "front": 27,
+                "side": 3,
+                "front_span": 3,
+                "side_span": 1
+            },
+            "unk14": 0
+        },
+        {
+            "script": "CasteliaCity_Trigger_IrisCall",
+            "var": "EVENT_WORK_CASTELIA_CITY_IRIS_HURRY_STATE",
+            "value": 1,
+            "type": 0,
+            "rail": {
+                "component": 3,
+                "front": 4,
+                "side": -3,
+                "front_span": 1,
+                "side_span": 6
+            },
+            "unk14": 0
+        },
+        {
+            "script": "CasteliaCity_Trigger_IrisCall",
+            "var": "EVENT_WORK_CASTELIA_CITY_IRIS_HURRY_STATE",
+            "value": 1,
+            "type": 0,
+            "rail": {
+                "component": 3,
+                "front": 0,
+                "side": 3,
+                "front_span": 5,
+                "side_span": 1
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": [
+        {
+            "type": 1,
+            "conditions": [
+                {
+                    "var": "EVENT_WORK_CASTELIA_CITY_WELCOME_STATE",
+                    "value": 1,
+                    "script": "CasteliaCity_Init_WelcomeToCastelia"
+                }
+            ]
+        },
+        {
+            "type": 4,
+            "script": "CasteliaCity_Init_Load"
+        }
+    ]
+}

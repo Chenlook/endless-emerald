@@ -1,0 +1,665 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 19,
+                "y": 21,
+                "z": 16
+            }
+        },
+        {
+            "script": "HiddenItem_ChargestoneCave2_HyperPotion",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 43,
+                "y": 21,
+                "z": 16
+            }
+        },
+        {
+            "script": "HiddenItem_ChargestoneCave2_Carbos",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 25,
+                "y": 54,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 8,
+                "y": 47,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 12,
+                "y": 11,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 8,
+                "y": 37,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 20,
+                "y": 42,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 25,
+                "y": 39,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 15,
+                "y": 38,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 21,
+                "y": 27,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 40,
+                "y": 24,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 38,
+                "y": 15,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 58,
+                "y": 49,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 50,
+                "y": 16,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 76,
+                "y": 10,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 63,
+                "y": 24,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 64,
+                "y": 26,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 66,
+                "y": 25,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 62,
+                "y": 45,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 55,
+                "y": 50,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 27,
+                "y": 13,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 13,
+                "y": 47,
+                "z": 0
+            }
+        },
+        {
+            "script": "HiddenItem_ChargestoneCave2_YellowShard",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 12,
+                "y": 11,
+                "z": 16
+            }
+        }
+    ],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_2_HYPER_POTION",
+            "script": "ItemBall_ChargestoneCave2_HyperPotion",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 28,
+                "z": 10,
+                "y": 65536
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_2_MAX_REPEL",
+            "script": "ItemBall_ChargestoneCave2_MaxRepel",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 21,
+                "z": 29,
+                "y": 65536
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_2_FULL_HEAL",
+            "script": "ItemBall_ChargestoneCave2_FullHeal",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 9,
+                "z": 42,
+                "y": 0
+            }
+        },
+        {
+            "id": 3,
+            "model": "OBJ_CODE_SCIENTIST_M_52",
+            "movement": "MOVE_CODE_LOOP_DOWN_RIGHT_UP_LEFT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_COUNTERCLOCKWISE",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_SCIENTIST_RONALD"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 1, 6, 0 ],
+            "area": {
+                "width": 5,
+                "height": 2
+            },
+            "grid": {
+                "x": 16,
+                "z": 20,
+                "y": 65536
+            }
+        },
+        {
+            "id": 4,
+            "model": "OBJ_CODE_GUITARIST",
+            "movement": "MOVE_CODE_TURN_RANDOM_UP_LEFT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_GUITARIST_ANNA"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 4, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 12,
+                "z": 18,
+                "y": 65536
+            }
+        },
+        {
+            "id": 5,
+            "model": "OBJ_CODE_ACE_TRAINER_M",
+            "movement": "MOVE_CODE_FACE_LEFT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_CORKY"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 4, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 69,
+                "z": 48,
+                "y": 0
+            }
+        },
+        {
+            "id": 6,
+            "model": "OBJ_CODE_ACE_TRAINER_F",
+            "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_MARY"
+            },
+            "direction": "DIR_RIGHT",
+            "params": [ 1, 3, 0 ],
+            "area": {
+                "width": 15,
+                "height": 0
+            },
+            "grid": {
+                "x": 52,
+                "z": 13,
+                "y": 65536
+            }
+        },
+        {
+            "id": 7,
+            "model": "OBJ_CODE_PKMN_RANGER_M",
+            "movement": "MOVE_CODE_TURN_RANDOM_UP_DOWN_LEFT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_LOUIS"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 4, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 26,
+                "z": 47,
+                "y": 0
+            }
+        },
+        {
+            "id": 8,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_2_CARBOS",
+            "script": "ItemBall_ChargestoneCave2_Carbos",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 67,
+                "z": 25,
+                "y": 0
+            }
+        },
+        {
+            "id": 9,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_2_MAGNET",
+            "script": "ItemBall_ChargestoneCave2_Magnet",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 51,
+                "z": 51,
+                "y": 0
+            }
+        },
+        {
+            "id": 10,
+            "model": "OBJ_CODE_HIKER",
+            "movement": "MOVE_CODE_TURN_RANDOM_UP_DOWN_LEFT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_HIKER_OTTO"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 4, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 65,
+                "z": 25,
+                "y": 0
+            }
+        },
+        {
+            "id": 11,
+            "model": "OBJ_CODE_N",
+            "movement": "MOVE_CODE_FACE_UP",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CHARGESTONE_CAVE_2_HIDE_PASSERBY",
+            "script": "System_Global_Passerby",
+            "direction": "DIR_UP",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 55,
+                "z": 41,
+                "y": 0
+            }
+        },
+        {
+            "id": 12,
+            "model": "OBJ_CODE_WORKER_26",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CHARGESTONE_CAVE_2_HIDE_WORKER",
+            "script": "ChargestoneCave2_Npc_Worker",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 38,
+                "z": 37,
+                "y": 0
+            }
+        },
+        {
+            "id": 13,
+            "model": "OBJ_CODE_BIANCA",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CHARGESTONE_CAVE_2_HIDE_BIANCA",
+            "script": "ChargestoneCave2_Npc_BiancaBridge",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 37,
+                "z": 37,
+                "y": 0
+            }
+        },
+        {
+            "id": 14,
+            "model": "OBJ_CODE_WORKER_26",
+            "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CHARGESTONE_CAVE_2_HIDE_WORKER",
+            "script": "System_Global_Passerby",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 4
+            },
+            "grid": {
+                "x": 38,
+                "z": 41,
+                "y": 0
+            }
+        },
+        {
+            "id": 15,
+            "model": "OBJ_CODE_LADY",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "ChargestoneCave2_Npc_LadyFunfestMission",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 1,
+                "height": 1
+            },
+            "grid": {
+                "x": 23,
+                "z": 39,
+                "y": 0
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_CHARGESTONE_CAVE",
+            "warp": 0,
+            "unk4": 1,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 120,
+                "y": 0,
+                "z": 968,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_MISTRALTON_CITY",
+            "warp": 5,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 1208,
+                "y": 0,
+                "z": 88,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_CHARGESTONE_CAVE_3",
+            "warp": 1,
+            "unk4": 4,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
+            "grid": {
+                "x": 1064,
+                "y": 0,
+                "z": 808,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_CHARGESTONE_CAVE_3",
+            "warp": 0,
+            "unk4": 3,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
+            "grid": {
+                "x": 360,
+                "y": 0,
+                "z": 680,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_CHARGESTONE_CAVE_3",
+            "warp": 2,
+            "unk4": 4,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
+            "grid": {
+                "x": 888,
+                "y": 0,
+                "z": 88,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        }
+    ],
+    "triggers": [
+        {
+            "script": "ChargestoneCave2_Trigger_BiancaMeet",
+            "var": "EVENT_WORK_CHARGESTONE_CAVE_2_BIANCA_MEET_STATE",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 8,
+                "z": 50,
+                "width": 4,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        },
+        {
+            "script": "ChargestoneCave2_Trigger_BiancaLeave",
+            "var": "EVENT_WORK_CHARGESTONE_CAVE_2_BIANCA_LEAVE_STATE",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 47,
+                "z": 41,
+                "width": 1,
+                "height": 2,
+                "y": 0
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": [
+        {
+            "type": 2,
+            "script": "ChargestoneCave2_Init_SetFlag"
+        },
+        {
+            "type": 4,
+            "script": "ChargestoneCave2_Init_SetPosition"
+        }
+    ]
+}

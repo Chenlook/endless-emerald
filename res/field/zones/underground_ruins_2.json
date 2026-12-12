@@ -1,0 +1,33 @@
+{
+    "$schema": "zone.schema.json",
+    "map_type": 0,
+    "npc_cache": "NPC_CACHE_NONE",
+    "area": "AREA_GIANT_CHASM_2",
+    "matrix": "MAP_MATRIX_UNDERGROUND_RUINS_2",
+    "scripts": "SCRIPTS_UNDERGROUND_RUINS_2",
+    "text": "SCRIPT_TEXT_UNDERGROUND_RUINS_2",
+    "bgm": "SEQ_BGM_SW_D_REGI",
+    "encounters": "ENCOUNTERS_UNDERGROUND_RUINS_2",
+    "enc_slot": 6,
+    "parent": "ZONE_CLAY_TUNNEL",
+    "place": "PLACE_UNDERGROUND_RUINS",
+    "place_display": 0,
+    "weather": "WEATHER_SUNNY",
+    "projection": 0,
+    "camera": "CAMERA_SETUP_DEFAULT",
+    "transition": 3,
+    "battle_bg": "BATTLE_BG_CAVE",
+    "cycling": true,
+    "escape_rope": true,
+    "fly_from": false,
+    "cycle_surf_bgm": true,
+    "entralink_warp": false,
+    "cam_bound": null,
+    "name_icon": "NARC_FIELD_PLACE_NAME_ICON_NONE_NANR",
+    "easy_level": 5,
+    "fly": {
+        "x": 5,
+        "y": 0,
+        "z": 4
+    }
+}

@@ -1,0 +1,28 @@
+// MOVE_FIRE_FANG's animation: member 424 of a/0/6/5
+
+#include "asm/btlv_effvm.inc"
+
+    ScriptHeader 1
+    ScriptVariant FireFang
+
+FireFang:
+    CameraMovePreset 1, 11, 16, 0, 12
+    MultiCellSpriteSetVanish EFFECT_VM_ATTACKER, TRUE
+    SetYield FALSE
+    PlaySE SEQ_SE_W044_02, 1, EFFECT_VM_DEFENDER, 20, -200, 127, 0, 0, 0
+    PlaySE SEQ_SE_W307_02, 2, EFFECT_VM_DEFENDER, 25, 0, 127, 0, 0, 0
+    SetYield TRUE
+    ParticleLoad 603
+    EmitterAdd 603, 0, EFFECT_VM_EMIT_DEFENDER, 8, 0x2000, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
+    EmitterAdd 603, 1, EFFECT_VM_EMIT_DEFENDER, 8, 0x2000, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
+    EmitterAdd 603, 2, EFFECT_VM_EMIT_DEFENDER, 8, 0x2000, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
+    EmitterAdd 603, 3, EFFECT_VM_EMIT_DEFENDER, 8, 0x2000, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
+    EmitterAdd 603, 4, EFFECT_VM_EMIT_DEFENDER, 8, 0x2000, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
+    EmitterAdd 603, 5, EFFECT_VM_EMIT_DEFENDER, 8, 0x2000, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
+    WaitFrames 10
+    MultiCellSpriteMoveXY EFFECT_VM_DEFENDER, 2, 0x4cd, 0, 1, 2, 3
+    Wait EFFECT_VM_WAIT_ALL
+    MultiCellSpriteSetVanish EFFECT_VM_ATTACKER, FALSE
+    CameraMovePreset 1, 8, 16, 0, 12
+    Wait EFFECT_VM_WAIT_ALL
+    End

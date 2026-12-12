@@ -1,0 +1,721 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [
+        {
+            "script": "HiddenItem_DesertResort2_GroundGem",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 56,
+                "y": 35,
+                "z": 24
+            }
+        },
+        {
+            "script": "HiddenItem_DesertResort2_RedShard",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 44,
+                "y": 38,
+                "z": 24
+            }
+        },
+        {
+            "script": "HiddenItem_DesertResort2_BlueShard",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 55,
+                "y": 56,
+                "z": 24
+            }
+        },
+        {
+            "script": "HiddenItem_DesertResort2_StarPiece",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 65,
+                "y": 65,
+                "z": 0
+            }
+        },
+        {
+            "script": "HiddenItem_DesertResort2_FireStone",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 24,
+                "y": 82,
+                "z": 0
+            }
+        },
+        {
+            "script": "HiddenItem_DesertResort2_SuperRepel",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 76,
+                "y": 24,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 14,
+                "y": 84,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 8,
+                "y": 72,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 22,
+                "y": 72,
+                "z": -10
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 12,
+                "y": 79,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 42,
+                "y": 84,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 39,
+                "y": 83,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 29,
+                "y": 79,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 72,
+                "y": 72,
+                "z": 24
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 52,
+                "y": 76,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 36,
+                "y": 58,
+                "z": 24
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 29,
+                "y": 67,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 26,
+                "y": 56,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 29,
+                "y": 41,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 27,
+                "y": 48,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 24,
+                "y": 43,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 38,
+                "y": 72,
+                "z": -24
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 44,
+                "y": 72,
+                "z": -24
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 44,
+                "y": 39,
+                "z": 24
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 60,
+                "y": 44,
+                "z": -16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 49,
+                "y": 51,
+                "z": 0
+            }
+        }
+    ],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_83",
+            "movement": "MOVE_CODE_TURN_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "DesertResort2_Npc_SandHoldingTips",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 75,
+                "z": 48,
+                "y": -98304
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_PSYCHIC_M",
+            "movement": "MOVE_CODE_TURN_RANDOM_UP_LEFT_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PSYCHIC_TOMMY"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 5, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 64,
+                "z": 36,
+                "y": 98304
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_BACKPACKER_F",
+            "movement": "MOVE_CODE_FACE_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_TAMI"
+            },
+            "direction": "DIR_RIGHT",
+            "params": [ 3, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 16,
+                "z": 63,
+                "y": 0
+            }
+        },
+        {
+            "id": 3,
+            "model": "OBJ_CODE_PKMN_RANGER_F",
+            "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_ANJA"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 4, 5, 0 ],
+            "area": {
+                "width": 0,
+                "height": 10
+            },
+            "grid": {
+                "x": 77,
+                "z": 53,
+                "y": 0
+            }
+        },
+        {
+            "id": 4,
+            "model": "OBJ_CODE_PKMN_RANGER_M",
+            "movement": "MOVE_CODE_TURN_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_JADEN"
+            },
+            "direction": "DIR_RIGHT",
+            "params": [ 5, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 63,
+                "z": 75,
+                "y": 0
+            }
+        },
+        {
+            "id": 5,
+            "model": "OBJ_CODE_NURSE",
+            "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_NURSE_MARIAH"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 81,
+                "z": 74,
+                "y": 0
+            }
+        },
+        {
+            "id": 6,
+            "model": "OBJ_CODE_PSYCHIC_F",
+            "movement": "MOVE_CODE_LOOP_RIGHT_UP_LEFT_DOWN",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_CLOCKWISE",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PSYCHIC_FUTURE"
+            },
+            "direction": "DIR_RIGHT",
+            "params": [ 4, 5, 0 ],
+            "area": {
+                "width": 8,
+                "height": 7
+            },
+            "grid": {
+                "x": 23,
+                "z": 32,
+                "y": 0
+            }
+        },
+        {
+            "id": 7,
+            "model": "OBJ_CODE_BACKPACKER_M",
+            "movement": "MOVE_CODE_LOOP_LEFT_DOWN_RIGHT_UP",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_WALT"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 3, 0, 0 ],
+            "area": {
+                "width": 2,
+                "height": 6
+            },
+            "grid": {
+                "x": 45,
+                "z": 35,
+                "y": 98304
+            }
+        },
+        {
+            "id": 8,
+            "model": "OBJ_CODE_BACKPACKER_M",
+            "movement": "MOVE_CODE_TURN_RANDOM_DOWN_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_SAM"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 5, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 28,
+                "z": 58,
+                "y": 0
+            }
+        },
+        {
+            "id": 9,
+            "model": "OBJ_CODE_BACKPACKER_F",
+            "movement": "MOVE_CODE_LOOP_LEFT_UP_RIGHT_DOWN",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_CLARA"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 2, 2, 0 ],
+            "area": {
+                "width": 2,
+                "height": 2
+            },
+            "grid": {
+                "x": 56,
+                "z": 57,
+                "y": 98304
+            }
+        },
+        {
+            "id": 10,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_DESERT_RESORT_2_RED_SHARD",
+            "script": "ItemBall_DesertResort2_RedShard",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 24,
+                "z": 56,
+                "y": 0
+            }
+        },
+        {
+            "id": 11,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_DESERT_RESORT_2_BLUE_SHARD",
+            "script": "ItemBall_DesertResort2_BlueShard",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 44,
+                "z": 55,
+                "y": -98304
+            }
+        },
+        {
+            "id": 12,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_DESERT_RESORT_2_YELLOW_SHARD",
+            "script": "ItemBall_DesertResort2_YellowShard",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 85,
+                "z": 51,
+                "y": 0
+            }
+        },
+        {
+            "id": 13,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_DESERT_RESORT_2_MAX_ETHER",
+            "script": "ItemBall_DesertResort2_MaxEther",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 9,
+                "z": 82,
+                "y": 0
+            }
+        },
+        {
+            "id": 14,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_DESERT_RESORT_2_GREEN_SHARD",
+            "script": "ItemBall_DesertResort2_GreenShard",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 44,
+                "z": 86,
+                "y": 0
+            }
+        },
+        {
+            "id": 15,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_DESERT_RESORT_2_STARDUST",
+            "script": "ItemBall_DesertResort2_Stardust",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 57,
+                "z": 77,
+                "y": -98304
+            }
+        },
+        {
+            "id": 16,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_DESERT_RESORT_2_HEART_SCALE",
+            "script": "ItemBall_DesertResort2_HeartScale",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 59,
+                "z": 21,
+                "y": 0
+            }
+        },
+        {
+            "id": 17,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_DESERT_RESORT_2_NUGGET",
+            "script": "ItemBall_DesertResort2_Nugget",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 22,
+                "z": 24,
+                "y": 49152
+            }
+        },
+        {
+            "id": 18,
+            "model": "OBJ_CODE_BLACK_BELT",
+            "movement": "MOVE_CODE_TURN_RANDOM_UP_LEFT",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "DesertResort2_Npc_BlackBelt",
+            "direction": "DIR_UP",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 77,
+                "z": 79,
+                "y": 0
+            }
+        },
+        {
+            "id": 19,
+            "model": "OBJ_CODE_BACKPACKER_M",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "DesertResort2_Npc_Backpacker",
+            "direction": "DIR_UP",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 1,
+                "height": 1
+            },
+            "grid": {
+                "x": 33,
+                "z": 47,
+                "y": 0
+            }
+        },
+        {
+            "id": 20,
+            "model": "OBJ_CODE_PKMN_RANGER_M",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "DesertResort2_Npc_RangerFunfestMission",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 3,
+                "height": 3
+            },
+            "grid": {
+                "x": 37,
+                "z": 28,
+                "y": 0
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_ROUTE_GATE",
+            "warp": 1,
+            "unk4": 1,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 1320,
+                "y": 0,
+                "z": 1336,
+                "width": 3,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_RELIC_CASTLE",
+            "warp": 2,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 984,
+                "y": 32,
+                "z": 472,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        }
+    ],
+    "triggers": [],
+    "init_scripts": [
+        {
+            "type": 2,
+            "script": "DesertResort2_Init_Setup"
+        }
+    ]
+}

@@ -1,0 +1,42 @@
+// MOVE_PIN_MISSILE's animation: member 42 of a/0/6/5
+
+#include "asm/btlv_effvm.inc"
+
+    ScriptHeader 1
+    ScriptVariant PinMissile
+
+PinMissile:
+    SetYield FALSE
+    PlaySE SEQ_SE_W042_01, 1, EFFECT_VM_ATTACKER, 0, 0, 115, 0, 0, 0
+    PanSE 1, 0, EFFECT_VM_ATTACKER, EFFECT_VM_DEFENDER, 5, 25, 0, 0
+    SetYield TRUE
+    SetYield FALSE
+    PlaySE SEQ_SE_W042_01, 2, EFFECT_VM_ATTACKER, 20, 0, 115, 0, 0, 0
+    PanSE 2, 0, EFFECT_VM_ATTACKER, EFFECT_VM_DEFENDER, 25, 25, 0, 0
+    SetYield TRUE
+    SetYield FALSE
+    PlaySE SEQ_SE_W042_01, 1, EFFECT_VM_ATTACKER, 40, 0, 115, 0, 0, 0
+    PanSE 1, 0, EFFECT_VM_ATTACKER, EFFECT_VM_DEFENDER, 45, 25, 0, 0
+    SetYield TRUE
+    SetYield FALSE
+    PlaySE SEQ_SE_W121_01, 2, EFFECT_VM_DEFENDER, 50, 0, 115, 0, 0, 0
+    SetYield TRUE
+    ParticleLoad 207
+    EmitterAdd 207, 0, EFFECT_VM_EMIT_DEFENDER, 8, 0x2000, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
+    EmitterAdd 207, 1, EFFECT_VM_EMIT_DEFENDER, 8, 0x2000, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
+    EmitterMove 207, 2, 2, EFFECT_VM_EMIT_ATTACKER, EFFECT_VM_EMIT_DEFENDER, 0x2000, 0x14000, 0x1800, 0x1000, 0x1000, 0
+    WaitFrames 12
+    MultiCellSpriteMoveXY EFFECT_VM_DEFENDER, 2, 0x4cd, 0, 1, 2, 3
+    EmitterAdd 207, 1, EFFECT_VM_EMIT_DEFENDER, 8, 0x2000, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
+    EmitterAdd 207, 0, EFFECT_VM_EMIT_DEFENDER, 8, 0x2000, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
+    EmitterMove 207, 2, 2, EFFECT_VM_EMIT_ATTACKER, EFFECT_VM_EMIT_DEFENDER, 0x2000, 0x14000, 0x1800, 0x1000, 0x1000, 0
+    WaitFrames 12
+    MultiCellSpriteMoveXY EFFECT_VM_DEFENDER, 2, 0x4cd, 0, 1, 2, 3
+    EmitterMove 207, 2, 2, EFFECT_VM_EMIT_ATTACKER, EFFECT_VM_EMIT_DEFENDER, 0x2000, 0x14000, 0x1800, 0x1000, 0x1000, 0
+    EmitterAdd 207, 0, EFFECT_VM_EMIT_DEFENDER, 8, 0x2000, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
+    EmitterAdd 207, 1, EFFECT_VM_EMIT_DEFENDER, 8, 0x2000, 0, 0, 0x1000, 0x1000, 0x1000, 0x1000
+    WaitFrames 20
+    MultiCellSpriteMoveXY EFFECT_VM_DEFENDER, 2, 0x4cd, 0, 1, 2, 3
+    Wait EFFECT_VM_WAIT_ALL
+    Wait EFFECT_VM_WAIT_SE
+    End

@@ -1,0 +1,1082 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [
+        {
+            "script": "PinwheelForest2_Bg_MossySurface",
+            "condition": 0,
+            "direction": 4,
+            "grid": {
+                "x": 49,
+                "y": 66,
+                "z": 0
+            }
+        },
+        {
+            "script": "PinwheelForest2_Sign_TrainerTips",
+            "condition": 0,
+            "direction": 0,
+            "grid": {
+                "x": 67,
+                "y": 67,
+                "z": 0
+            }
+        },
+        {
+            "script": "PinwheelForest2_Bg_MossySurface",
+            "condition": 0,
+            "direction": 4,
+            "grid": {
+                "x": 49,
+                "y": 67,
+                "z": 0
+            }
+        },
+        {
+            "script": "PinwheelForest2_Bg_MossySurface",
+            "condition": 0,
+            "direction": 4,
+            "grid": {
+                "x": 49,
+                "y": 68,
+                "z": 0
+            }
+        },
+        {
+            "script": "PinwheelForest2_Bg_MossySurface",
+            "condition": 0,
+            "direction": 4,
+            "grid": {
+                "x": 50,
+                "y": 68,
+                "z": 0
+            }
+        },
+        {
+            "script": "PinwheelForest2_Bg_MossySurface",
+            "condition": 0,
+            "direction": 4,
+            "grid": {
+                "x": 51,
+                "y": 68,
+                "z": 0
+            }
+        },
+        {
+            "script": "PinwheelForest2_Bg_MossySurface",
+            "condition": 0,
+            "direction": 4,
+            "grid": {
+                "x": 51,
+                "y": 67,
+                "z": 0
+            }
+        },
+        {
+            "script": "PinwheelForest2_Bg_MossySurface",
+            "condition": 0,
+            "direction": 4,
+            "grid": {
+                "x": 51,
+                "y": 66,
+                "z": 0
+            }
+        },
+        {
+            "script": "ExamineFlag_Global_PinwheelForest2",
+            "condition": 0,
+            "direction": 4,
+            "grid": {
+                "x": 58,
+                "y": 51,
+                "z": -32
+            }
+        },
+        {
+            "script": "HiddenItem_PinwheelForest2_BugGem",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 119,
+                "y": 36,
+                "z": 0
+            }
+        },
+        {
+            "script": "HiddenItem_PinwheelForest2_BalmMushroom",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 49,
+                "y": 44,
+                "z": -16
+            }
+        },
+        {
+            "script": "HiddenItem_PinwheelForest2_RareCandy",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 83,
+                "y": 55,
+                "z": -32
+            }
+        },
+        {
+            "script": "HiddenItem_PinwheelForest2_GreenShard",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 81,
+                "y": 48,
+                "z": -16
+            }
+        },
+        {
+            "script": "HiddenItem_PinwheelForest2_UltraBall",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 19,
+                "y": 73,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 77,
+                "y": 74,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 71,
+                "y": 51,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 75,
+                "y": 28,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 59,
+                "y": 69,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 47,
+                "y": 81,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 34,
+                "y": 77,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 21,
+                "y": 69,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 19,
+                "y": 53,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 14,
+                "y": 56,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 27,
+                "y": 43,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 48,
+                "y": 46,
+                "z": -32
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 49,
+                "y": 41,
+                "z": -16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 50,
+                "y": 42,
+                "z": -16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 62,
+                "y": 37,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 62,
+                "y": 34,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 55,
+                "y": 56,
+                "z": -16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 81,
+                "y": 54,
+                "z": -32
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 82,
+                "y": 54,
+                "z": -32
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 101,
+                "y": 57,
+                "z": -16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 115,
+                "y": 35,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 119,
+                "y": 34,
+                "z": 0
+            }
+        }
+    ],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_PINWHEEL_FOREST_2_NET_BALL",
+            "script": "ItemBall_PinwheelForest2_NetBall",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 37,
+                "z": 38,
+                "y": 0
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_PINWHEEL_FOREST_2_MAX_REVIVE",
+            "script": "ItemBall_PinwheelForest2_MaxRevive",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 17,
+                "z": 65,
+                "y": 0
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_210",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_PINWHEEL_FOREST_2_ULTRA_BALL",
+            "script": "ItemBall_PinwheelForest2_UltraBall",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 34,
+                "z": 81,
+                "y": 0
+            }
+        },
+        {
+            "id": 3,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_PINWHEEL_FOREST_2_TM86",
+            "script": "ItemBall_PinwheelForest2_TM86",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 46,
+                "z": 25,
+                "y": 0
+            }
+        },
+        {
+            "id": 4,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_PINWHEEL_FOREST_2_SUN_STONE",
+            "script": "ItemBall_PinwheelForest2_SunStone",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 100,
+                "z": 35,
+                "y": 0
+            }
+        },
+        {
+            "id": 5,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_PINWHEEL_FOREST_2_TM22",
+            "script": "ItemBall_PinwheelForest2_TM22",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 117,
+                "z": 60,
+                "y": -131072
+            }
+        },
+        {
+            "id": 6,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_PINWHEEL_FOREST_2_MAX_REPEL",
+            "script": "ItemBall_PinwheelForest2_MaxRepel",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 55,
+                "z": 86,
+                "y": 0
+            }
+        },
+        {
+            "id": 7,
+            "model": "OBJ_CODE_TWINS",
+            "movement": "MOVE_CODE_FACE_DOWN",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_TWINS_ALLY_AMY"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 5, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 80,
+                "z": 73,
+                "y": 0
+            }
+        },
+        {
+            "id": 8,
+            "model": "OBJ_CODE_TWINS",
+            "movement": "MOVE_CODE_FACE_DOWN",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_TWINS_ALLY_AMY",
+                "second": true
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 5, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 81,
+                "z": 73,
+                "y": 0
+            }
+        },
+        {
+            "id": 9,
+            "model": "OBJ_CODE_PRESCHOOLER_M",
+            "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PRESCHOOLER_JOJO"
+            },
+            "direction": "DIR_RIGHT",
+            "params": [ 1, 7, 0 ],
+            "area": {
+                "width": 5,
+                "height": 0
+            },
+            "grid": {
+                "x": 71,
+                "z": 31,
+                "y": 0
+            }
+        },
+        {
+            "id": 10,
+            "model": "OBJ_CODE_NURSERY_AIDE",
+            "movement": "MOVE_CODE_WALK_RANDOM_LEFT_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_NURSERY_AIDE_ETHEL"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 3, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 74,
+                "z": 47,
+                "y": 0
+            }
+        },
+        {
+            "id": 11,
+            "model": "OBJ_CODE_PRESCHOOLER_F",
+            "movement": "MOVE_CODE_TURN_RANDOM_UP_DOWN_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PRESCHOOLER_SAMANTHA"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 4, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 71,
+                "z": 58,
+                "y": 0
+            }
+        },
+        {
+            "id": 12,
+            "model": "OBJ_CODE_PRESCHOOLER_M",
+            "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_CLOCKWISE",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PRESCHOOLER_JOSE"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 1, 7, 0 ],
+            "area": {
+                "width": 0,
+                "height": 10
+            },
+            "grid": {
+                "x": 76,
+                "z": 57,
+                "y": 0
+            }
+        },
+        {
+            "id": 13,
+            "model": "OBJ_CODE_YOUNGSTER",
+            "movement": "MOVE_CODE_TURN_RANDOM_DOWN_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_YOUNGSTER_KEITA_2"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 5, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 24,
+                "z": 70,
+                "y": 0
+            }
+        },
+        {
+            "id": 14,
+            "model": "OBJ_CODE_PKMN_RANGER_F",
+            "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_HILLARY"
+            },
+            "direction": "DIR_UP",
+            "params": [ 1, 6, 0 ],
+            "area": {
+                "width": 0,
+                "height": 8
+            },
+            "grid": {
+                "x": 51,
+                "z": 87,
+                "y": 0
+            }
+        },
+        {
+            "id": 15,
+            "model": "OBJ_CODE_PKMN_RANGER_M",
+            "movement": "MOVE_CODE_HIDE_36",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_ALL_DIRS",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_DWAYNE"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 1, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 44,
+                "z": 71,
+                "y": 0
+            }
+        },
+        {
+            "id": 16,
+            "model": "OBJ_CODE_VETERAN_M",
+            "movement": "MOVE_CODE_FACE_LEFT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_VETERAN_SINAN"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 6, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 31,
+                "z": 43,
+                "y": 0
+            }
+        },
+        {
+            "id": 17,
+            "model": "OBJ_CODE_PKMN_RANGER_M",
+            "movement": "MOVE_CODE_LOOP_UP_LEFT_DOWN_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_COUNTERCLOCKWISE",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_RALPH"
+            },
+            "direction": "DIR_UP",
+            "params": [ 1, 7, 0 ],
+            "area": {
+                "width": 9,
+                "height": 3
+            },
+            "grid": {
+                "x": 20,
+                "z": 47,
+                "y": 0
+            }
+        },
+        {
+            "id": 18,
+            "model": "OBJ_CODE_VETERAN_F",
+            "movement": "MOVE_CODE_FACE_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_VETERAN_ROSALINE"
+            },
+            "direction": "DIR_RIGHT",
+            "params": [ 1, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 24,
+                "z": 43,
+                "y": 0
+            }
+        },
+        {
+            "id": 19,
+            "model": "OBJ_CODE_YOUNGSTER",
+            "movement": "MOVE_CODE_FACE_UP",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_YOUNGSTER_NICHOLAS"
+            },
+            "direction": "DIR_UP",
+            "params": [ 2, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 99,
+                "z": 49,
+                "y": -65536
+            }
+        },
+        {
+            "id": 20,
+            "model": "OBJ_CODE_PKMN_RANGER_F",
+            "movement": "MOVE_CODE_HIDE_36",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_ALL_DIRS",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_MELITA"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 1, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 46,
+                "z": 26,
+                "y": 0
+            }
+        },
+        {
+            "id": 21,
+            "model": "OBJ_CODE_CHEREN",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_PINWHEEL_FOREST_2_HIDE_CHEREN_SCENE",
+            "script": "System_Global_Passerby",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 67,
+                "z": 69,
+                "y": 0
+            }
+        },
+        {
+            "id": 22,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_PINWHEEL_FOREST_2_PP_MAX",
+            "script": "ItemBall_PinwheelForest2_PPMax",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 49,
+                "z": 55,
+                "y": -65536
+            }
+        },
+        {
+            "id": 23,
+            "model": "OBJ_CODE_SCIENTIST_F_46",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "PinwheelForest2_Npc_ScientistHabitat",
+            "direction": "DIR_UP",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 1,
+                "height": 1
+            },
+            "grid": {
+                "x": 72,
+                "z": 75,
+                "y": 0
+            }
+        },
+        {
+            "id": 24,
+            "model": "OBJ_CODE_19",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_PINWHEEL_FOREST_2_HIDE_LEGENDARY_POKEMON",
+            "script": "PinwheelForest2_Npc_LegendaryPokemon",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 77,
+                "z": 44,
+                "y": 0
+            }
+        },
+        {
+            "id": 25,
+            "model": "OBJ_CODE_NURSERY_AIDE",
+            "movement": "MOVE_CODE_FACE_DOWN",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_NURSERY_AIDE_ROSALYN"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 4, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 56,
+                "z": 74,
+                "y": 0
+            }
+        },
+        {
+            "id": 26,
+            "model": "OBJ_CODE_PRESCHOOLER_M",
+            "movement": "MOVE_CODE_FACE_UP",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PRESCHOOLER_IKE"
+            },
+            "direction": "DIR_UP",
+            "params": [ 4, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 56,
+                "z": 79,
+                "y": 0
+            }
+        },
+        {
+            "id": 27,
+            "model": "OBJ_CODE_LASS",
+            "movement": "MOVE_CODE_FACE_LEFT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_LASS_HELIA"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 3, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 59,
+                "z": 46,
+                "y": -131072
+            }
+        },
+        {
+            "id": 28,
+            "model": "OBJ_CODE_YOUNGSTER",
+            "movement": "MOVE_CODE_FACE_UP",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_YOUNGSTER_HENLEY"
+            },
+            "direction": "DIR_UP",
+            "params": [ 1, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 56,
+                "z": 47,
+                "y": -131072
+            }
+        },
+        {
+            "id": 29,
+            "model": "OBJ_CODE_18",
+            "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "PinwheelForest2_Npc_LapAround",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 3
+            },
+            "grid": {
+                "x": 72,
+                "z": 41,
+                "y": 0
+            }
+        },
+        {
+            "id": 30,
+            "model": "OBJ_CODE_HIKER",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "PinwheelForest2_Npc_HikerTrees",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 1,
+                "height": 2
+            },
+            "grid": {
+                "x": 75,
+                "z": 36,
+                "y": 0
+            }
+        },
+        {
+            "id": 31,
+            "model": "OBJ_CODE_SCIENTIST_F_46",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "PinwheelForest2_Npc_ScientistWouldntItBeNice",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 2
+            },
+            "grid": {
+                "x": 75,
+                "z": 54,
+                "y": 0
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_PINWHEEL_FOREST",
+            "warp": 0,
+            "unk4": 3,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 1384,
+                "y": 0,
+                "z": 1176,
+                "width": 1,
+                "height": 5,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_BRIDGE_GATE",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 1160,
+                "y": 0,
+                "z": 376,
+                "width": 4,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_RUMINATION_FIELD",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 1720,
+                "y": 0,
+                "z": 440,
+                "width": 2,
+                "height": 1,
+                "unk0a": 0
+            }
+        }
+    ],
+    "triggers": [
+        {
+            "script": "PinwheelForest2_Trigger_Empty",
+            "var": "EVENT_WORK_PINWHEEL_FOREST_2_GORM_CHEREN_STATE",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 70,
+                "z": 68,
+                "width": 1,
+                "height": 3,
+                "y": 0
+            },
+            "unk14": 0
+        },
+        {
+            "script": "PinwheelForest2_Trigger_GormCheren",
+            "var": "EVENT_WORK_PINWHEEL_FOREST_2_GORM_CHEREN_STATE",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 43,
+                "z": 33,
+                "width": 7,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": [
+        {
+            "type": 2,
+            "script": "PinwheelForest2_Init_SetRivalValue"
+        }
+    ]
+}

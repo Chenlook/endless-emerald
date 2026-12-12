@@ -1,0 +1,45 @@
+#ifndef POKEBW2_FIELD_GIMMICK_GIMMICK_POKEMON_LEAGUE_GIMMICKS_H
+#define POKEBW2_FIELD_GIMMICK_GIMMICK_POKEMON_LEAGUE_GIMMICKS_H
+
+#include "types.h"
+#include "field/gimmick/gimmick_league_caitlin.h"
+#include "field/gimmick/gimmick_league_champion.h"
+#include "field/gimmick/gimmick_league_grimsley.h"
+#include "field/gimmick/gimmick_league_marshal.h"
+#include "field/gimmick/gimmick_league_shauntal.h"
+#include "nitro/fx.h"
+#include "struct_decls.h"
+
+// The gimmicks of the Pokémon League's rooms, which the League's script plugin (overlay 52) drives. Their sounds use
+// the Elite Four's Japanese names, as SEQ_SE_SW_CATTLEYA_* for Caitlin
+
+// Shauntal's room, zone 140 (overlay 122), is in field/gimmick_league_shauntal.h
+
+// Grimsley's room, zone 141 (overlay 123), is in field/gimmick_league_grimsley.h
+
+// Marshal's room, zone 142 (overlay 124), is in field/gimmick_league_marshal.h
+
+// Caitlin's room, zone 143 (overlay 125), is in field/gimmick_league_caitlin.h
+
+// The Champion's room, zone 144 (overlay 120), is in field/gimmick_league_champion.h
+
+// A shake of the camera's target up and down
+typedef struct {
+    s16 amplitude;
+    u8 count;
+    u32 period;
+    u32 frame;
+    // Frames to wait before it starts
+    s16 delay;
+} CameraShake;
+
+typedef struct {
+    Field *field;
+    FieldCamera *camera;
+    u32 state;
+    CameraShake shake;
+    const VecFx32 *bind;
+    const VecFx32 *refBind;
+} CameraShakeTaskWork;
+
+#endif // POKEBW2_FIELD_GIMMICK_GIMMICK_POKEMON_LEAGUE_GIMMICKS_H

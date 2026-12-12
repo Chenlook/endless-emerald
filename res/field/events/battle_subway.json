@@ -1,0 +1,28 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [],
+    "npcs": [],
+    "warps": [],
+    "triggers": [],
+    "init_scripts": [
+        {
+            "type": 4,
+            "script": "BattleSubway_Init_Load"
+        },
+        {
+            "type": 1,
+            "conditions": [
+                {
+                    "var": "EVENT_WORK_BATTLE_SUBWAY_CHALLENGE_STATE",
+                    "value": 1,
+                    "script": "BattleSubway_Init_Challenge1"
+                },
+                {
+                    "var": "EVENT_WORK_BATTLE_SUBWAY_CHALLENGE_STATE",
+                    "value": 2,
+                    "script": "BattleSubway_Init_Challenge2"
+                }
+            ]
+        }
+    ]
+}

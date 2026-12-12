@@ -1,0 +1,102 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [
+        {
+            "script": "Elevator_Global_CasteliaTable1",
+            "condition": 0,
+            "direction": 0,
+            "grid": {
+                "x": 6,
+                "y": 1,
+                "z": 0
+            }
+        },
+        {
+            "script": "Elevator_Global_CasteliaMenu1",
+            "condition": 0,
+            "direction": 0,
+            "grid": {
+                "x": 7,
+                "y": 1,
+                "z": 0
+            }
+        }
+    ],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_CITY_17_ETHER",
+            "script": "ItemBall_CasteliaCity17_Ether",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 2,
+                "z": 4,
+                "y": 0
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_SCHOOL_KID_M",
+            "movement": "MOVE_CODE_FACE_DOWN",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "CasteliaCity17_Npc_SchoolKidPresident",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 12,
+                "z": 2,
+                "y": 0
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_JANITOR",
+            "movement": "MOVE_CODE_FACE_UP",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "CasteliaCity17_Npc_JanitorWeak",
+            "direction": "DIR_UP",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 11,
+                "z": 5,
+                "y": 0
+            }
+        }
+    ],
+    "warps": [],
+    "triggers": [
+        {
+            "script": "CasteliaCity17_Trigger_SchoolKidNeilBattle",
+            "var": "EVENT_WORK_CASTELIA_CITY_17_SCHOOL_KID_NEIL_BATTLE_STATE",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 10,
+                "z": 8,
+                "width": 2,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": []
+}

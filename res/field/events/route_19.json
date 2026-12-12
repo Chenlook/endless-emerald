@@ -1,0 +1,410 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [
+        {
+            "script": "Route19_Sign_Route19",
+            "condition": 0,
+            "direction": 6,
+            "grid": {
+                "x": 53,
+                "y": 694,
+                "z": 16
+            }
+        },
+        {
+            "script": "Route19_Sign_TrainerTips",
+            "condition": 0,
+            "direction": 6,
+            "grid": {
+                "x": 73,
+                "y": 687,
+                "z": 16
+            }
+        },
+        {
+            "script": "Route19_Sign_Route19Second",
+            "condition": 0,
+            "direction": 6,
+            "grid": {
+                "x": 87,
+                "y": 694,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 60,
+                "y": 690,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 51,
+                "y": 692,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 73,
+                "y": 686,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 62,
+                "y": 696,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 64,
+                "y": 692,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 74,
+                "y": 694,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 82,
+                "y": 692,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 87,
+                "y": 687,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 72,
+                "y": 690,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 91,
+                "y": 685,
+                "z": 96
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 91,
+                "y": 689,
+                "z": 96
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 91,
+                "y": 691,
+                "z": 96
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 91,
+                "y": 674,
+                "z": 96
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 91,
+                "y": 687,
+                "z": 96
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 81,
+                "y": 697,
+                "z": 16
+            }
+        },
+        {
+            "script": "HiddenItem_Route19_ExpertBelt",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 93,
+                "y": 691,
+                "z": 96
+            }
+        }
+    ],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_YOUNGSTER",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "Route19_Npc_YoungsterLedge",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 81,
+                "z": 690,
+                "y": 65536
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_ALDER",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ROUTE_19_HIDE_ALDER_PASSERBY",
+            "script": "System_Global_Passerby",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 93,
+                "z": 691,
+                "y": 393216
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_19_WATER_STONE",
+            "script": "ItemBall_Route19_WaterStone",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 61,
+                "z": 676,
+                "y": 65536
+            }
+        },
+        {
+            "id": 3,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_19_NEST_BALL",
+            "script": "ItemBall_Route19_NestBall",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 79,
+                "z": 674,
+                "y": 393216
+            }
+        },
+        {
+            "id": 4,
+            "model": "OBJ_CODE_LASS",
+            "movement": "MOVE_CODE_WALK_RANDOM_LEFT_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "Route19_Npc_LassSearching",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 77,
+                "z": 697,
+                "y": 65536
+            }
+        },
+        {
+            "id": 5,
+            "model": "OBJ_CODE_BIANCA",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ROUTE_19_HIDE_BIANCA_CAPTURE_SCENE",
+            "script": "System_Global_Passerby",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 53,
+                "z": 696,
+                "y": 65536
+            }
+        },
+        {
+            "id": 6,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_19_POTION",
+            "script": "ItemBall_Route19_Potion",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 85,
+                "z": 687,
+                "y": 65536
+            }
+        },
+        {
+            "id": 7,
+            "model": "OBJ_CODE_YOUNGSTER",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ROUTE_19_HIDE_SURF_YOUNGSTER",
+            "script": "Route19_Npc_YoungsterSurf",
+            "direction": "DIR_UP",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 91,
+                "z": 679,
+                "y": 393216
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_ASPERTIA_GATE",
+            "warp": 1,
+            "unk4": 1,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 840,
+                "y": 16,
+                "z": 11256,
+                "width": 3,
+                "height": 1,
+                "unk0a": 0
+            }
+        }
+    ],
+    "triggers": [
+        {
+            "script": "Route19_Trigger_BiancaCapture",
+            "var": "EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 51,
+                "z": 699,
+                "width": 5,
+                "height": 1,
+                "y": 16
+            },
+            "unk14": 0
+        },
+        {
+            "script": "Route19_Trigger_AlderMeeting",
+            "var": "EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE",
+            "value": 1,
+            "type": 0,
+            "grid": {
+                "x": 91,
+                "z": 693,
+                "width": 1,
+                "height": 6,
+                "y": 16
+            },
+            "unk14": 0
+        },
+        {
+            "script": "Route19_Trigger_AlderFarewell",
+            "var": "EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE",
+            "value": 3,
+            "type": 0,
+            "grid": {
+                "x": 90,
+                "z": 693,
+                "width": 1,
+                "height": 6,
+                "y": 16
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": []
+}

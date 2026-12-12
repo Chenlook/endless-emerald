@@ -1,0 +1,51 @@
+#ifndef POKEBW2_APP_BOX_BOX_H
+#define POKEBW2_APP_BOX_BOX_H
+
+#include "types.h"
+#include "gfl/task/task_gf_overlay.h"
+#include "gfl/task/task_proc_system.h"
+#include "struct_decls.h"
+
+// The PC Box
+#define OVERLAY_BOX OVERLAY_ID(255)
+
+// No tray or position
+#define BOX_GET_NONE 0xff
+
+// What the box is opened for, which picks its title: the messages from BoxWindows_Text_DepositPokemon on are in this
+// order
+enum {
+    BOX_MODE_DEPOSIT,
+    BOX_MODE_WITHDRAW,
+    BOX_MODE_MOVE_POKEMON,
+    BOX_MODE_MOVE_ITEMS,
+    BOX_MODE_BATTLE_BOX,
+    // Picking the Pokémon to send to the Dream World
+    BOX_MODE_DREAM_WORLD,
+};
+
+typedef struct {
+    GameData *gameData;
+    BoxSaveAccessor *boxes;
+    PokemonParty *party;
+    BagSave *bag;
+    PlayerInfo *playerInfo;
+    // The Battle Box's team is locked: its Pokémon can't be moved and their markings can't change
+    u32 battleBoxLocked;
+    TrainerDataSave *trainerData;
+    // Passed on to the summary
+    u32 isNationalDex;
+    // The Game Sync's flags of the species that can be sent to the Dream World, which Box2Main_IsSpeciesSendable reads
+    u8 *sendableSpecies;
+    // A BOX2_MODE_*
+    u32 mode;
+    // Set when the player left with the close button, cleared when he backed out
+    u16 closed;
+    // Where the chosen Pokemon is, 0xff for both if none was chosen
+    u8 tray;
+    u8 position;
+} Box2Param;
+
+extern const GameProcFunctions BOX_PROC_FUNCTIONS;
+
+#endif // POKEBW2_APP_BOX_BOX_H

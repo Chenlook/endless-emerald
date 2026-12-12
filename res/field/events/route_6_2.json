@@ -1,0 +1,290 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [
+        {
+            "script": "Route6_2_Bg_SeasonGlass",
+            "condition": 1,
+            "direction": 0,
+            "grid": {
+                "x": 3,
+                "y": 0,
+                "z": 0
+            }
+        },
+        {
+            "script": "Route6_2_Bg_SeasonGlass",
+            "condition": 1,
+            "direction": 0,
+            "grid": {
+                "x": 4,
+                "y": 0,
+                "z": 0
+            }
+        },
+        {
+            "script": "Route6_2_Bg_SeasonGlass",
+            "condition": 1,
+            "direction": 0,
+            "grid": {
+                "x": 5,
+                "y": 0,
+                "z": 0
+            }
+        },
+        {
+            "script": "Route6_2_Bg_TemperatureDisplay",
+            "condition": 1,
+            "direction": 0,
+            "grid": {
+                "x": 10,
+                "y": 4,
+                "z": 0
+            }
+        },
+        {
+            "script": "Route6_2_Bg_SeasonGlass",
+            "condition": 1,
+            "direction": 0,
+            "grid": {
+                "x": 1,
+                "y": 0,
+                "z": 0
+            }
+        },
+        {
+            "script": "Route6_2_Bg_SeasonGlass",
+            "condition": 1,
+            "direction": 0,
+            "grid": {
+                "x": 2,
+                "y": 0,
+                "z": 0
+            }
+        },
+        {
+            "script": "Route6_2_Bg_SeasonGlass",
+            "condition": 1,
+            "direction": 0,
+            "grid": {
+                "x": 6,
+                "y": 0,
+                "z": 0
+            }
+        }
+    ],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_CHEREN",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ROUTE_6_2_HIDE_CHEREN",
+            "script": "Route6_2_Npc_Cheren",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 6,
+                "z": 5,
+                "y": 0
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_SCIENTIST_M_52",
+            "movement": "MOVE_CODE_FACE_LEFT",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "Route6_2_Npc_SeasonScientist",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 2,
+                "z": 6,
+                "y": 0
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_DEERLING_AUTUMN",
+            "movement": "MOVE_CODE_LOOP_LEFT_UP_RIGHT_DOWN",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "Route6_2_Npc_DeerlingAutumn",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 1,
+                "height": 2
+            },
+            "grid": {
+                "x": 4,
+                "z": 8,
+                "y": 0
+            }
+        },
+        {
+            "id": 3,
+            "model": "OBJ_CODE_SCIENTIST_M_52",
+            "movement": "MOVE_CODE_FACE_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "Route6_2_Npc_ChangeScientist",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 10,
+                "z": 6,
+                "y": 0
+            }
+        },
+        {
+            "id": 4,
+            "model": "OBJ_CODE_SCIENTIST_F_46",
+            "movement": "MOVE_CODE_FACE_UP",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "Route6_2_Npc_CaseScientist",
+            "direction": "DIR_UP",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 7,
+                "z": 3,
+                "y": 0
+            }
+        },
+        {
+            "id": 5,
+            "model": "OBJ_CODE_DEERLING_SPRING",
+            "movement": "MOVE_CODE_LOOP_RIGHT_DOWN_LEFT_UP",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "Route6_2_Npc_DeerlingSpring",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 1,
+                "height": 2
+            },
+            "grid": {
+                "x": 3,
+                "z": 6,
+                "y": 0
+            }
+        },
+        {
+            "id": 6,
+            "model": "OBJ_CODE_DEERLING_WINTER",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "Route6_2_Npc_DeerlingWinter",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 6,
+                "z": 1,
+                "y": 0
+            }
+        },
+        {
+            "id": 7,
+            "model": "OBJ_CODE_DEERLING_SUMMER",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "Route6_2_Npc_DeerlingSummer",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 1,
+                "height": 1
+            },
+            "grid": {
+                "x": 9,
+                "z": 7,
+                "y": 0
+            }
+        },
+        {
+            "id": 8,
+            "model": "OBJ_CODE_SCIENTIST_M_52",
+            "movement": "MOVE_CODE_FACE_UP",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "Route6_2_Npc_DeerlingGift",
+            "direction": "DIR_UP",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 5,
+                "z": 1,
+                "y": 0
+            }
+        },
+        {
+            "id": 9,
+            "model": "OBJ_CODE_PARASOL_LADY",
+            "movement": "MOVE_CODE_FACE_DOWN",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "Route6_2_Npc_WeatherMoveTutor",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 1,
+                "z": 1,
+                "y": 0
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_ROUTE_6",
+            "warp": 0,
+            "unk4": 1,
+            "transition": "WARP_TRANSITION_MAT",
+            "grid": {
+                "x": 88,
+                "y": 0,
+                "z": 152,
+                "width": 3,
+                "height": 1,
+                "unk0a": 0
+            }
+        }
+    ],
+    "triggers": [],
+    "init_scripts": [
+        {
+            "type": 4,
+            "script": "Route6_2_Init_Season"
+        }
+    ]
+}

@@ -1,0 +1,47 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [],
+    "npcs": [],
+    "warps": [
+        {
+            "zone": "ZONE_ABYSSAL_RUINS_5",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "rail": {
+                "component": 3,
+                "front": 4,
+                "side": -1,
+                "front_span": 1,
+                "side_span": 3,
+                "param": 0
+            }
+        }
+    ],
+    "triggers": [
+        {
+            "script": "AbyssalRuins_Trigger_Dive",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 0,
+            "rail": {
+                "component": 5,
+                "front": 2,
+                "side": -1,
+                "front_span": 1,
+                "side_span": 3
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": [
+        {
+            "type": 4,
+            "script": "AbyssalRuins_Init_UnderwaterTownMap"
+        },
+        {
+            "type": 3,
+            "script": "AbyssalRuins_Init_UnderwaterEffect"
+        }
+    ]
+}

@@ -1,0 +1,248 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [
+        {
+            "script": "CasteliaCity5_Sign_StudioCastelia",
+            "condition": 0,
+            "direction": 5,
+            "grid": {
+                "x": 20,
+                "y": 43,
+                "z": 0
+            }
+        },
+        {
+            "script": "CasteliaCity5_Sign_Casteliacone",
+            "condition": 0,
+            "direction": 6,
+            "grid": {
+                "x": 11,
+                "y": 38,
+                "z": 0
+            }
+        }
+    ],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_WAITRESS",
+            "movement": "MOVE_CODE_FACE_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "CasteliaCity5_Npc_WaitressCasteliacone",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 10,
+                "z": 35,
+                "y": 0
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_CLERK_M_67",
+            "movement": "MOVE_CODE_FACE_UP",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CASTELIA_CITY_5_HIDE_CLERK_PASSERBY",
+            "script": "System_Global_Passerby",
+            "direction": "DIR_UP",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 14,
+                "z": 43,
+                "y": 0
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_POKEFAN_M",
+            "movement": "MOVE_CODE_FACE_LEFT",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CASTELIA_CITY_5_HIDE_TRAIN_NPCS",
+            "script": "CasteliaCity5_Npc_PokefanMTrain",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 12,
+                "z": 35,
+                "y": 0
+            }
+        },
+        {
+            "id": 3,
+            "model": "OBJ_CODE_CLERK_F",
+            "movement": "MOVE_CODE_FACE_UP",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CASTELIA_CITY_5_HIDE_TRAIN_NPCS",
+            "script": "CasteliaCity5_Npc_ClerkF",
+            "direction": "DIR_UP",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 12,
+                "z": 36,
+                "y": 0
+            }
+        },
+        {
+            "id": 4,
+            "model": "OBJ_CODE_ACE_TRAINER_F",
+            "movement": "MOVE_CODE_FACE_UP",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CASTELIA_CITY_5_HIDE_TRAIN_NPCS",
+            "script": "CasteliaCity5_Npc_AceTrainerF",
+            "direction": "DIR_UP",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 12,
+                "z": 37,
+                "y": 0
+            }
+        },
+        {
+            "id": 5,
+            "model": "OBJ_CODE_HIKER",
+            "movement": "MOVE_CODE_FACE_UP",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CASTELIA_CITY_5_HIDE_TRAIN_NPCS",
+            "script": "CasteliaCity5_Npc_Hiker",
+            "direction": "DIR_UP",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 12,
+                "z": 38,
+                "y": 0
+            }
+        },
+        {
+            "id": 6,
+            "model": "OBJ_CODE_CLERK_M_67",
+            "movement": "MOVE_CODE_FACE_UP",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CASTELIA_CITY_5_HIDE_TRAIN_NPCS",
+            "script": "CasteliaCity5_Npc_ClerkLine",
+            "direction": "DIR_UP",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 12,
+                "z": 39,
+                "y": 0
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_CASTELIA_CITY",
+            "warp": 15,
+            "unk4": 1,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "grid": {
+                "x": 200,
+                "y": 0,
+                "z": 1016,
+                "width": 4,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_14",
+            "warp": 0,
+            "unk4": 3,
+            "transition": "WARP_TRANSITION_DOOR",
+            "grid": {
+                "x": 360,
+                "y": 0,
+                "z": 648,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_2",
+            "warp": 3,
+            "unk4": 2,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "grid": {
+                "x": 200,
+                "y": 0,
+                "z": 264,
+                "width": 8,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY",
+            "warp": 2,
+            "unk4": 1,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "grid": {
+                "x": 264,
+                "y": 0,
+                "z": 1016,
+                "width": 4,
+                "height": 1,
+                "unk0a": 0
+            }
+        }
+    ],
+    "triggers": [
+        {
+            "script": "CasteliaCity5_Trigger_ClerkLine",
+            "var": "EVENT_WORK_CASTELIA_CITY_5_CLERK_LINE_STATE",
+            "value": 1,
+            "type": 0,
+            "grid": {
+                "x": 12,
+                "z": 40,
+                "width": 1,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": [
+        {
+            "type": 2,
+            "script": "CasteliaCity5_Init_Setup"
+        },
+        {
+            "type": 4,
+            "script": "CasteliaCity5_Init_RushLoad"
+        },
+        {
+            "type": 3,
+            "script": "CasteliaCity5_Init_RushEnter"
+        }
+    ]
+}

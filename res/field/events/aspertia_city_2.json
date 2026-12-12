@@ -1,0 +1,291 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [
+        {
+            "script": "AspertiaCity2_Bg_Pc",
+            "condition": 0,
+            "direction": 4,
+            "grid": {
+                "x": 16,
+                "y": 3,
+                "z": 0
+            }
+        },
+        {
+            "script": "AspertiaCity2_Bg_Bed",
+            "condition": 0,
+            "direction": 4,
+            "grid": {
+                "x": 11,
+                "y": 3,
+                "z": 0
+            }
+        },
+        {
+            "script": "AspertiaCity2_Bg_Bed",
+            "condition": 0,
+            "direction": 4,
+            "grid": {
+                "x": 12,
+                "y": 3,
+                "z": 0
+            }
+        },
+        {
+            "script": "AspertiaCity2_Bg_WiiConsole",
+            "condition": 0,
+            "direction": 4,
+            "grid": {
+                "x": 7,
+                "y": 2,
+                "z": 0
+            }
+        },
+        {
+            "script": "AspertiaCity2_Bg_Bed",
+            "condition": 0,
+            "direction": 4,
+            "grid": {
+                "x": 12,
+                "y": 4,
+                "z": 0
+            }
+        },
+        {
+            "script": "AspertiaCity2_Bg_FerrisWheelModel",
+            "condition": 0,
+            "direction": 2,
+            "grid": {
+                "x": 0,
+                "y": 8,
+                "z": 0
+            }
+        },
+        {
+            "script": "AspertiaCity2_Bg_DarumakaDoll",
+            "condition": 0,
+            "direction": 2,
+            "grid": {
+                "x": 0,
+                "y": 9,
+                "z": 0
+            }
+        },
+        {
+            "script": "AspertiaCity2_Bg_DiplomaUnova",
+            "condition": 0,
+            "direction": 4,
+            "grid": {
+                "x": 15,
+                "y": 13,
+                "z": 0
+            }
+        },
+        {
+            "script": "AspertiaCity2_Bg_DiplomaNational",
+            "condition": 0,
+            "direction": 4,
+            "grid": {
+                "x": 16,
+                "y": 13,
+                "z": 0
+            }
+        }
+    ],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_MOM",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ASPERTIA_CITY_2_HIDE_MOM_WELCOME",
+            "script": "AspertiaCity2_Npc_MomWelcome",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 4,
+                "z": 5,
+                "y": 0
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_BIANCA",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ASPERTIA_CITY_2_HIDE_BIANCA_VISIT",
+            "script": "AspertiaCity2_Npc_BiancaVisit",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 6,
+                "z": 5,
+                "y": 0
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_197",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ASPERTIA_CITY_2_HIDE_TROPHY_1",
+            "script": "AspertiaCity2_Npc_TrophyOne",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 13,
+                "z": 1,
+                "y": 0
+            }
+        },
+        {
+            "id": 3,
+            "model": "OBJ_CODE_198",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ASPERTIA_CITY_2_HIDE_TROPHY_2",
+            "script": "AspertiaCity2_Npc_TrophyTwo",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 14,
+                "z": 1,
+                "y": 0
+            }
+        },
+        {
+            "id": 4,
+            "model": "OBJ_CODE_199",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ASPERTIA_CITY_2_HIDE_TROPHY_3",
+            "script": "AspertiaCity2_Npc_TrophyThree",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 15,
+                "z": 1,
+                "y": 0
+            }
+        },
+        {
+            "id": 5,
+            "model": "OBJ_CODE_201",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ASPERTIA_CITY_2_HIDE_NATIONAL_DEX_AWARD_PASSERBY",
+            "script": "System_Global_Passerby",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 12,
+                "z": 1,
+                "y": 65536
+            }
+        },
+        {
+            "id": 6,
+            "model": "OBJ_CODE_200",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ASPERTIA_CITY_2_HIDE_UNOVA_DEX_AWARD_PASSERBY",
+            "script": "System_Global_Passerby",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 11,
+                "z": 1,
+                "y": 65536
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_ASPERTIA_CITY",
+            "warp": 1,
+            "unk4": 1,
+            "transition": "WARP_TRANSITION_MAT",
+            "grid": {
+                "x": 72,
+                "y": 0,
+                "z": 168,
+                "width": 3,
+                "height": 1,
+                "unk0a": 0
+            }
+        }
+    ],
+    "triggers": [
+        {
+            "script": "AspertiaCity2_Trigger_BiancaJuniperVisit",
+            "var": "EVENT_WORK_ASPERTIA_CITY_2_BIANCA_JUNIPER_VISIT_STATE",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 10,
+                "z": 8,
+                "width": 1,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AspertiaCity2_Trigger_HallOfFameReturn",
+            "var": "EVENT_WORK_ASPERTIA_CITY_2_BIANCA_JUNIPER_VISIT_STATE",
+            "value": 2,
+            "type": 0,
+            "grid": {
+                "x": 10,
+                "z": 8,
+                "width": 1,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": [
+        {
+            "type": 2,
+            "script": "AspertiaCity2_Init_Setup"
+        },
+        {
+            "type": 4,
+            "script": "AspertiaCity2_Init_PlaceActors"
+        },
+        {
+            "type": 3,
+            "script": "AspertiaCity2_Init_Enter"
+        }
+    ],
+    "extra_padding": 4
+}

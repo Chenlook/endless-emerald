@@ -1,0 +1,50 @@
+#include "types.h"
+#include "field/script/script.h"
+#include "field/script_facility/script_facility_script_command_join_avenue.h"
+
+// The Join Avenue's script plugin (plugin 8), commands from 1000. The table is in its own overlay, 58, as overlay
+// 60's shop command takes overlay 59's place at the first command's address
+
+const FieldScriptCommand JOIN_AVENUE_SCRIPT_COMMANDS[] = {
+    ScriptCommand_JoinAvenue_StartTalk,
+    ScriptCommand_JoinAvenue_EndTalk,
+    ScriptCommand_JoinAvenue_GetValue,
+    ScriptCommand_JoinAvenue_GetScriptValue,
+    ScriptCommand_JoinAvenue_ShowRecords,
+    ScriptCommand_JoinAvenue_MakeData,
+    ScriptCommand_JoinAvenue_RecreatePeople,
+    ScriptCommand_JoinAvenue_SetWord,
+    ScriptCommand_JoinAvenue_RemovePerson,
+    ScriptCommand_JoinAvenue_AddShopExperience,
+    ScriptCommand_JoinAvenue_AddPopularity,
+    ScriptCommand_JoinAvenue_StartTalk,
+    ScriptCommand_JoinAvenue_SaveShopId,
+    ScriptCommand_JoinAvenue_SetOccupantsLocked,
+    ScriptCommand_JoinAvenue_HideActors,
+    ScriptCommand_JoinAvenue_RaffleShopItem,
+    ScriptCommand_JoinAvenue_SetFriendship,
+    ScriptCommand_JoinAvenue_RaiseLevel,
+    ScriptCommand_JoinAvenue_ChangeEffortValue,
+    ScriptCommand_JoinAvenue_ShortenEggSteps,
+    ScriptCommand_JoinAvenue_SetShopFlag,
+    ScriptCommand_JoinAvenue_PayAndSetShopFlag,
+    ScriptCommand_JoinAvenue_GetPersonVisit,
+    ScriptCommand_JoinAvenue_NameEntry,
+    ScriptCommand_JoinAvenue_Visit,
+    ScriptCommand_JoinAvenue_CheckRank100Unlock,
+    ScriptCommand_JoinAvenue_MarkRaffled,
+    ScriptCommand_JoinAvenue_AddRecordPerson,
+    ScriptCommand_JoinAvenue_AddEntryOrRecord,
+    ScriptCommand_JoinAvenue_GetNPCValue,
+    ScriptCommand_JoinAvenue_SetOwnValue,
+    ScriptCommand_JoinAvenue_GetOwnValue,
+    ScriptCommand_JoinAvenue_SetOccupantWords,
+    ScriptCommand_JoinAvenue_SetNPCWord,
+    ScriptCommand_JoinAvenue_GetGoodsValue,
+    ScriptCommand_JoinAvenue_DescribeOccupant,
+    ScriptCommand_Medalinfo_ShowMedalInfo,
+    ScriptCommand_JoinAvenue_StartSceneAnim,
+    ScriptCommand_JoinAvenue_IsSceneAnimDone,
+    ScriptCommand_JoinAvenue_EndSceneAnim,
+    (FieldScriptCommand)0xFFFFFFFF,
+};

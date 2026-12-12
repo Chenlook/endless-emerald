@@ -1,0 +1,796 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [
+        {
+            "script": "Route5_Sign_PerformerStreet",
+            "condition": 1,
+            "direction": 6,
+            "grid": {
+                "x": 374,
+                "y": 436,
+                "z": 0
+            }
+        },
+        {
+            "script": "Route5_Sign_TrainerTips",
+            "condition": 1,
+            "direction": 6,
+            "grid": {
+                "x": 356,
+                "y": 430,
+                "z": 0
+            }
+        },
+        {
+            "script": "Route5_Sign_Drawbridge",
+            "condition": 1,
+            "direction": 0,
+            "grid": {
+                "x": 335,
+                "y": 430,
+                "z": 0
+            }
+        },
+        {
+            "script": "ExamineFlag_Global_Route5",
+            "condition": 0,
+            "direction": 0,
+            "grid": {
+                "x": 373,
+                "y": 424,
+                "z": 0
+            }
+        },
+        {
+            "script": "ExamineFlag_Global_Route5",
+            "condition": 0,
+            "direction": 0,
+            "grid": {
+                "x": 374,
+                "y": 424,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 373,
+                "y": 432,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 357,
+                "y": 438,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 336,
+                "y": 440,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 361,
+                "y": 430,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 356,
+                "y": 429,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 368,
+                "y": 428,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 362,
+                "y": 423,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 356,
+                "y": 423,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 344,
+                "y": 428,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 338,
+                "y": 426,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 334,
+                "y": 425,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 331,
+                "y": 427,
+                "z": 0
+            }
+        },
+        {
+            "script": "HiddenItem_Route5_HyperPotion",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 356,
+                "y": 435,
+                "z": 0
+            }
+        }
+    ],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_PKMN_BREEDER_F",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "Route5_Npc_BerrySeller",
+            "direction": "DIR_UP",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 1
+            },
+            "grid": {
+                "x": 372,
+                "z": 433,
+                "y": 0
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_BAKER",
+            "movement": "MOVE_CODE_FACE_DOWN",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_BAKER_JENN"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 1, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 363,
+                "z": 435,
+                "y": 0
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_56",
+            "movement": "MOVE_CODE_TURN_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "Route5_Npc_Musician",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 350,
+                "z": 432,
+                "y": 0
+            }
+        },
+        {
+            "id": 3,
+            "model": "OBJ_CODE_DANCER",
+            "movement": "MOVE_CODE_LOOP_RIGHT_DOWN_LEFT_UP",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_CLOCKWISE",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_DANCER_BRIAN"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 1, 4, 0 ],
+            "area": {
+                "width": 4,
+                "height": 3
+            },
+            "grid": {
+                "x": 350,
+                "z": 436,
+                "y": 0
+            }
+        },
+        {
+            "id": 4,
+            "model": "OBJ_CODE_BACKERS_F",
+            "movement": "MOVE_CODE_FACE_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_BACKERS_AVA_AYA"
+            },
+            "direction": "DIR_RIGHT",
+            "params": [ 3, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 339,
+                "z": 438,
+                "y": 0
+            }
+        },
+        {
+            "id": 5,
+            "model": "OBJ_CODE_BACKERS_F",
+            "movement": "MOVE_CODE_FACE_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_BACKERS_AVA_AYA",
+                "second": true
+            },
+            "direction": "DIR_RIGHT",
+            "params": [ 3, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 339,
+                "z": 439,
+                "y": 0
+            }
+        },
+        {
+            "id": 6,
+            "model": "OBJ_CODE_ARTIST",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_ARTIST_HORTON"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 2, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 356,
+                "z": 425,
+                "y": 0
+            }
+        },
+        {
+            "id": 7,
+            "model": "OBJ_CODE_PKMN_RANGER_F",
+            "movement": "MOVE_CODE_TURN_RANDOM_UP_DOWN_LEFT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_LOIS"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 3, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 338,
+                "z": 424,
+                "y": 0
+            }
+        },
+        {
+            "id": 8,
+            "model": "OBJ_CODE_BIKER",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ROUTE_5_HIDE_TRAINERS",
+            "script": "Route5_Npc_BikerCharles",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 340,
+                "z": 433,
+                "y": 0
+            }
+        },
+        {
+            "id": 9,
+            "model": "OBJ_CODE_ACE_TRAINER_M",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ROUTE_5_HIDE_TRAINERS",
+            "script": "Route5_Npc_AceTrainer",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 342,
+                "z": 433,
+                "y": 0
+            }
+        },
+        {
+            "id": 10,
+            "model": "OBJ_CODE_BACKERS_F",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ROUTE_5_HIDE_TRAINERS",
+            "script": "Route5_Npc_Backer",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 343,
+                "z": 434,
+                "y": 0
+            }
+        },
+        {
+            "id": 11,
+            "model": "OBJ_CODE_BACKPACKER_F",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ROUTE_5_HIDE_TRAINERS",
+            "script": "Route5_Npc_Backpacker",
+            "direction": "DIR_UP",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 340,
+                "z": 436,
+                "y": 0
+            }
+        },
+        {
+            "id": 12,
+            "model": "OBJ_CODE_BACKPACKER_M",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ROUTE_5_HIDE_TRAINERS",
+            "script": "Route5_Npc_Backpacker_2",
+            "direction": "DIR_UP",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 341,
+                "z": 436,
+                "y": 0
+            }
+        },
+        {
+            "id": 13,
+            "model": "OBJ_CODE_BACKPACKER_M",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ROUTE_5_HIDE_TRAINERS",
+            "script": "Route5_Npc_Backpacker_3",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 337,
+                "z": 431,
+                "y": 0
+            }
+        },
+        {
+            "id": 14,
+            "model": "OBJ_CODE_HIKER",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ROUTE_5_HIDE_TRAINERS",
+            "script": "Route5_Npc_Hiker",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 336,
+                "z": 432,
+                "y": 0
+            }
+        },
+        {
+            "id": 15,
+            "model": "OBJ_CODE_BACKERS_F",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ROUTE_5_HIDE_TRAINERS",
+            "script": "Route5_Npc_Backer_2",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 336,
+                "z": 433,
+                "y": 0
+            }
+        },
+        {
+            "id": 16,
+            "model": "OBJ_CODE_PKMN_BREEDER_F",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ROUTE_5_HIDE_TRAINERS",
+            "script": "Route5_Npc_Breeder",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 337,
+                "z": 434,
+                "y": 0
+            }
+        },
+        {
+            "id": 17,
+            "model": "OBJ_CODE_BACKPACKER_M",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ROUTE_5_HIDE_TRAINERS",
+            "script": "Route5_Npc_Backpacker_4",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 338,
+                "z": 435,
+                "y": 0
+            }
+        },
+        {
+            "id": 18,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_5_SUPER_REPEL",
+            "script": "ItemBall_Route5_SuperRepel",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 343,
+                "z": 429,
+                "y": 0
+            }
+        },
+        {
+            "id": 19,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_5_HYPER_POTION",
+            "script": "ItemBall_Route5_HyperPotion",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 334,
+                "z": 440,
+                "y": 0
+            }
+        },
+        {
+            "id": 20,
+            "model": "OBJ_CODE_19",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "Route5_Npc_DrawbridgeWoman",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 1,
+                "height": 1
+            },
+            "grid": {
+                "x": 348,
+                "z": 438,
+                "y": 0
+            }
+        },
+        {
+            "id": 21,
+            "model": "OBJ_CODE_CHEREN",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ROUTE_5_HIDE_CHEREN_BATTLE",
+            "script": "Route5_Npc_CherenBattle",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 359,
+                "z": 439,
+                "y": 0
+            }
+        },
+        {
+            "id": 22,
+            "model": "OBJ_CODE_21",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "Route5_Npc_SummerKid",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 1,
+                "height": 1
+            },
+            "grid": {
+                "x": 359,
+                "z": 430,
+                "y": 0
+            }
+        },
+        {
+            "id": 23,
+            "model": "OBJ_CODE_14",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "Route5_Npc_Woman",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 1
+            },
+            "grid": {
+                "x": 366,
+                "z": 435,
+                "y": 0
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_NIMBASA_GATE_GATE",
+            "warp": 1,
+            "unk4": 3,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 6040,
+                "y": 0,
+                "z": 7000,
+                "width": 1,
+                "height": 3,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_DRIFTVEIL_DRAWBRIDGE",
+            "warp": 1,
+            "unk4": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 5272,
+                "y": 0,
+                "z": 6904,
+                "width": 1,
+                "height": 3,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_ROUTE_5_2",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 5848,
+                "y": 0,
+                "z": 6952,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        }
+    ],
+    "triggers": [
+        {
+            "script": 0,
+            "var": 0,
+            "value": 0,
+            "type": 7,
+            "grid": {
+                "x": 344,
+                "z": 427,
+                "width": 1,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        },
+        {
+            "script": 0,
+            "var": 0,
+            "value": 0,
+            "type": 7,
+            "grid": {
+                "x": 334,
+                "z": 424,
+                "width": 1,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        },
+        {
+            "script": 0,
+            "var": 0,
+            "value": 0,
+            "type": 7,
+            "grid": {
+                "x": 338,
+                "z": 425,
+                "width": 1,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        },
+        {
+            "script": 0,
+            "var": 0,
+            "value": 0,
+            "type": 7,
+            "grid": {
+                "x": 331,
+                "z": 426,
+                "width": 1,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        },
+        {
+            "script": "XTransceiver_Global_Ringing",
+            "var": "EVENT_WORK_XTRANSCEIVER_CALL_07",
+            "value": 1,
+            "type": 0,
+            "grid": {
+                "x": 354,
+                "z": 441,
+                "width": 1,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        },
+        {
+            "script": "Route5_Trigger_BiancaHiddenGrotto",
+            "var": "EVENT_WORK_ROUTE_5_BIANCA_HIDDEN_GROTTO_STATE",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 372,
+                "z": 437,
+                "width": 1,
+                "height": 5,
+                "y": 0
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": [
+        {
+            "type": 2,
+            "script": "Route5_Init_Cheren"
+        },
+        {
+            "type": 3,
+            "script": "Route5_Init_Setup"
+        }
+    ]
+}

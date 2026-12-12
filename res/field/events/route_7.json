@@ -1,0 +1,701 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [
+        {
+            "script": "Route7_Sign_TrainerTips",
+            "condition": 0,
+            "direction": 6,
+            "grid": {
+                "x": 118,
+                "y": 252,
+                "z": 0
+            }
+        },
+        {
+            "script": "Route7_Sign_CelestialTower",
+            "condition": 0,
+            "direction": 0,
+            "grid": {
+                "x": 105,
+                "y": 235,
+                "z": 0
+            }
+        },
+        {
+            "script": "Route7_Sign_Route7",
+            "condition": 0,
+            "direction": 6,
+            "grid": {
+                "x": 120,
+                "y": 280,
+                "z": 0
+            }
+        },
+        {
+            "script": "ExamineFlag_Global_Route7",
+            "condition": 0,
+            "direction": 0,
+            "grid": {
+                "x": 105,
+                "y": 257,
+                "z": 0
+            }
+        },
+        {
+            "script": "ExamineFlag_Global_Route7",
+            "condition": 0,
+            "direction": 0,
+            "grid": {
+                "x": 106,
+                "y": 257,
+                "z": 0
+            }
+        },
+        {
+            "script": "HiddenItem_Route7_TinyMushroom",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 110,
+                "y": 226,
+                "z": 0
+            }
+        },
+        {
+            "script": "HiddenItem_Route7_Revive",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 128,
+                "y": 243,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 102,
+                "y": 282,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 140,
+                "y": 232,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 136,
+                "y": 231,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 144,
+                "y": 244,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 152,
+                "y": 245,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 124,
+                "y": 247,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 116,
+                "y": 249,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 106,
+                "y": 247,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 105,
+                "y": 250,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 105,
+                "y": 243,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 113,
+                "y": 262,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 112,
+                "y": 259,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 107,
+                "y": 267,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 105,
+                "y": 275,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 114,
+                "y": 271,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 112,
+                "y": 269,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 110,
+                "y": 269,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 114,
+                "y": 274,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 122,
+                "y": 241,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 123,
+                "y": 241,
+                "z": 0
+            }
+        }
+    ],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_LASS",
+            "movement": "MOVE_CODE_FACE_LEFT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_LASS_FLO"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 5, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 119,
+                "z": 258,
+                "y": 0
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_PKMN_BREEDER_M",
+            "movement": "MOVE_CODE_FACE_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PKMN_BREEDER_MARCUS"
+            },
+            "direction": "DIR_RIGHT",
+            "params": [ 2, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 100,
+                "z": 273,
+                "y": 65536
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_PRESCHOOLER_M",
+            "movement": "MOVE_CODE_LOOP_RIGHT_UP_LEFT_DOWN",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PRESCHOOLER_GREG"
+            },
+            "direction": "DIR_RIGHT",
+            "params": [ 2, 0, 0 ],
+            "area": {
+                "width": 4,
+                "height": 4
+            },
+            "grid": {
+                "x": 106,
+                "z": 246,
+                "y": 0
+            }
+        },
+        {
+            "id": 3,
+            "model": "OBJ_CODE_PRESCHOOLER_F",
+            "movement": "MOVE_CODE_FACE_UP",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PRESCHOOLER_CHRISSY"
+            },
+            "direction": "DIR_UP",
+            "params": [ 3, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 119,
+                "z": 240,
+                "y": 0
+            }
+        },
+        {
+            "id": 4,
+            "model": "OBJ_CODE_TWINS",
+            "movement": "MOVE_CODE_FACE_LEFT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_TWINS_SOLA_ANA"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 4, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 140,
+                "z": 241,
+                "y": 65536
+            }
+        },
+        {
+            "id": 5,
+            "model": "OBJ_CODE_TWINS",
+            "movement": "MOVE_CODE_FACE_LEFT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_TWINS_SOLA_ANA",
+                "second": true
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 4, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 140,
+                "z": 242,
+                "y": 65536
+            }
+        },
+        {
+            "id": 6,
+            "model": "OBJ_CODE_HARLEQUIN_233",
+            "movement": "MOVE_CODE_LOOP_LEFT_DOWN_RIGHT_UP",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_WALK_SPIN_COUNTERCLOCKWISE",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_HARLEQUIN_PAT"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 1, 0, 0 ],
+            "area": {
+                "width": 7,
+                "height": 4
+            },
+            "grid": {
+                "x": 150,
+                "z": 244,
+                "y": 131072
+            }
+        },
+        {
+            "id": 7,
+            "model": "OBJ_CODE_HARLEQUIN_233",
+            "movement": "MOVE_CODE_ROUTE_LEFT_DOWN_UP_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_HARLEQUIN_IAN"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 1, 0, 0 ],
+            "area": {
+                "width": 11,
+                "height": 3
+            },
+            "grid": {
+                "x": 148,
+                "z": 232,
+                "y": 131072
+            }
+        },
+        {
+            "id": 8,
+            "model": "OBJ_CODE_NURSERY_AIDE",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_NURSERY_AIDE_HOLLIE"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 3, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 112,
+                "z": 250,
+                "y": 0
+            }
+        },
+        {
+            "id": 9,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_7_ZINC",
+            "script": "ItemBall_Route7_Zinc",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 116,
+                "z": 269,
+                "y": 0
+            }
+        },
+        {
+            "id": 10,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_7_TM81",
+            "script": "ItemBall_Route7_TM81",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 155,
+                "z": 244,
+                "y": 0
+            }
+        },
+        {
+            "id": 11,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_7_LEAF_STONE",
+            "script": "ItemBall_Route7_LeafStone",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 105,
+                "z": 246,
+                "y": 0
+            }
+        },
+        {
+            "id": 12,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_7_ELIXIR",
+            "script": "ItemBall_Route7_Elixir",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 122,
+                "z": 239,
+                "y": 0
+            }
+        },
+        {
+            "id": 13,
+            "model": "OBJ_CODE_YOUNGSTER",
+            "movement": "MOVE_CODE_LOOP_LEFT_UP_RIGHT_DOWN",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_COUNTERCLOCKWISE",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_YOUNGSTER_CODY"
+            },
+            "direction": "DIR_UP",
+            "params": [ 1, 3, 0 ],
+            "area": {
+                "width": 3,
+                "height": 4
+            },
+            "grid": {
+                "x": 113,
+                "z": 271,
+                "y": 0
+            }
+        },
+        {
+            "id": 14,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_0x03a4",
+            "script": "NpcWildBattle_Global_WildBattle",
+            "direction": "DIR_DOWN",
+            "params": [ 36, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 117,
+                "z": 268,
+                "y": 0
+            }
+        },
+        {
+            "id": 15,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_0x03a5",
+            "script": "NpcWildBattle_Global_WildBattle",
+            "direction": "DIR_DOWN",
+            "params": [ 36, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 103,
+                "z": 238,
+                "y": 0
+            }
+        },
+        {
+            "id": 16,
+            "model": "OBJ_CODE_BATTLE_GIRL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "Route7_Npc_BattleGirl",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 106,
+                "z": 277,
+                "y": 65536
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_CELESTIAL_TOWER_2",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "ENTRANCE_CAMERA_CELESTIAL_TOWER_2",
+            "grid": {
+                "x": 1720,
+                "y": 0,
+                "z": 3720,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_ROUTE_7_2",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_DOOR",
+            "grid": {
+                "x": 1640,
+                "y": 0,
+                "z": 4168,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_ROUTE_7_3",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_DOOR",
+            "grid": {
+                "x": 2088,
+                "y": 0,
+                "z": 3880,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        }
+    ],
+    "triggers": [
+        {
+            "script": "Route7_Trigger_Xtransceiver",
+            "var": "EVENT_WORK_ROUTE_7_XTRANSCEIVER_SCENE_STATE",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 136,
+                "z": 243,
+                "width": 1,
+                "height": 3,
+                "y": 16
+            },
+            "unk14": 0
+        },
+        {
+            "script": "XTransceiver_Global_Ringing",
+            "var": "EVENT_WORK_XTRANSCEIVER_CALL_09",
+            "value": 1,
+            "type": 0,
+            "grid": {
+                "x": 105,
+                "z": 268,
+                "width": 1,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": [
+        {
+            "type": 2,
+            "script": "Route7_Init_Reset"
+        }
+    ]
+}

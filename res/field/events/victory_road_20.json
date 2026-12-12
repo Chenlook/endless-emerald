@@ -1,0 +1,543 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 58,
+                "y": 21,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 52,
+                "y": 25,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 19,
+                "y": 26,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 9,
+                "y": 20,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 57,
+                "y": 3,
+                "z": 48
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 3,
+                "y": 5,
+                "z": 48
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 43,
+                "y": 2,
+                "z": 48
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 16,
+                "y": 2,
+                "z": 48
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 28,
+                "y": 5,
+                "z": 48
+            }
+        },
+        {
+            "script": "HiddenItem_VictoryRoad20_FullRestore",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 15,
+                "y": 26,
+                "z": 0
+            }
+        },
+        {
+            "script": "HiddenItem_VictoryRoad20_MaxRevive",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 58,
+                "y": 20,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 31,
+                "y": 26,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 30,
+                "y": 17,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 39,
+                "y": 7,
+                "z": 48
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 51,
+                "y": 3,
+                "z": 48
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 7,
+                "y": 2,
+                "z": 48
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 21,
+                "y": 5,
+                "z": 48
+            }
+        }
+    ],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_MODEL_3",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_A",
+            "script": "FieldMove_Global_StrengthBoulder",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 31,
+                "z": 9,
+                "y": 196608
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_MODEL_3",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_A",
+            "script": "FieldMove_Global_StrengthBoulder",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 25,
+                "z": 8,
+                "y": 196608
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_MODEL_3",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_B",
+            "script": "FieldMove_Global_StrengthBoulder",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 27,
+                "z": 10,
+                "y": 196608
+            }
+        },
+        {
+            "id": 3,
+            "model": "OBJ_CODE_MODEL_3",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_B",
+            "script": "FieldMove_Global_StrengthBoulder",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 33,
+                "z": 7,
+                "y": 196608
+            }
+        },
+        {
+            "id": 4,
+            "model": "OBJ_CODE_ACE_TRAINER_M",
+            "movement": "MOVE_CODE_FACE_DOWN",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": "EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_A",
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_WEBSTER"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 4, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 42,
+                "z": 20,
+                "y": 0
+            }
+        },
+        {
+            "id": 5,
+            "model": "OBJ_CODE_ACE_TRAINER_F",
+            "movement": "MOVE_CODE_TURN_RANDOM_UP_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": "EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_A",
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_SHANTA"
+            },
+            "direction": "DIR_UP",
+            "params": [ 4, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 42,
+                "z": 25,
+                "y": 0
+            }
+        },
+        {
+            "id": 6,
+            "model": "OBJ_CODE_VETERAN_M",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_VETERAN_ABRAHAM"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 4, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 7,
+                "z": 24,
+                "y": 0
+            }
+        },
+        {
+            "id": 7,
+            "model": "OBJ_CODE_PKMN_RANGER_F",
+            "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_ELLE"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 1, 7, 0 ],
+            "area": {
+                "width": 12,
+                "height": 0
+            },
+            "grid": {
+                "x": 18,
+                "z": 4,
+                "y": 196608
+            }
+        },
+        {
+            "id": 8,
+            "model": "OBJ_CODE_PKMN_RANGER_M",
+            "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_EDDIE"
+            },
+            "direction": "DIR_RIGHT",
+            "params": [ 1, 7, 0 ],
+            "area": {
+                "width": 12,
+                "height": 0
+            },
+            "grid": {
+                "x": 43,
+                "z": 4,
+                "y": 196608
+            }
+        },
+        {
+            "id": 9,
+            "model": "OBJ_CODE_ACE_TRAINER_F",
+            "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": "EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_B",
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_SHANTA"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 4, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 21,
+                "z": 20,
+                "y": 0
+            }
+        },
+        {
+            "id": 10,
+            "model": "OBJ_CODE_ACE_TRAINER_M",
+            "movement": "MOVE_CODE_FACE_UP",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": "EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_B",
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_WEBSTER"
+            },
+            "direction": "DIR_UP",
+            "params": [ 4, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 21,
+                "z": 23,
+                "y": 0
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_VICTORY_ROAD_21",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 488,
+                "y": 48,
+                "z": 24,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_VICTORY_ROAD_22",
+            "warp": 0,
+            "unk4": 1,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 88,
+                "y": 48,
+                "z": 104,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_VICTORY_ROAD_22",
+            "warp": 1,
+            "unk4": 1,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 904,
+                "y": 48,
+                "z": 104,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_VICTORY_ROAD_19",
+            "warp": 0,
+            "unk4": 1,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 104,
+                "y": 0,
+                "z": 440,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_VICTORY_ROAD_19",
+            "warp": 1,
+            "unk4": 1,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 488,
+                "y": 16,
+                "z": 440,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_VICTORY_ROAD_19",
+            "warp": 2,
+            "unk4": 1,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 920,
+                "y": 0,
+                "z": 440,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_VICTORY_ROAD_25",
+            "warp": 3,
+            "unk4": 1,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 104,
+                "y": 0,
+                "z": 440,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_VICTORY_ROAD_25",
+            "warp": 4,
+            "unk4": 1,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 488,
+                "y": 16,
+                "z": 440,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_VICTORY_ROAD_25",
+            "warp": 5,
+            "unk4": 1,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 920,
+                "y": 0,
+                "z": 440,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        }
+    ],
+    "triggers": [],
+    "init_scripts": [
+        {
+            "type": 2,
+            "script": "VictoryRoad20_Init_Setup"
+        },
+        {
+            "type": 4,
+            "script": "VictoryRoad20_Init_Position"
+        },
+        {
+            "type": 3,
+            "script": "VictoryRoad20_Init_Load"
+        }
+    ]
+}

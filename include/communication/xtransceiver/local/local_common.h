@@ -1,0 +1,44 @@
+#ifndef POKEBW2_COMMUNICATION_XTRANSCEIVER_LOCAL_LOCAL_COMMON_H
+#define POKEBW2_COMMUNICATION_XTRANSCEIVER_LOCAL_LOCAL_COMMON_H
+
+#include "types.h"
+
+// Shared constants of the character-call Xtransceiver. Names are descriptive.
+
+#define HEAPID_LOCAL_XTRANSCEIVER 85
+
+// At most this many faces are on the upper screen
+#define LOCAL_XTRANSCEIVER_FACES 4
+
+// The persons of a call. The player is LOCAL_XTRANSCEIVER_PERSON_PLAYER_FEMALE when female
+#define LOCAL_XTRANSCEIVER_PERSON_PLAYER 0
+#define LOCAL_XTRANSCEIVER_PERSON_RIVAL 1
+#define LOCAL_XTRANSCEIVER_PERSON_PLAYER_FEMALE 13
+#define LOCAL_XTRANSCEIVER_PERSON_COUNT 14
+#define LOCAL_XTRANSCEIVER_PERSON_NONE 0xff
+
+// A face has no object beside it
+#define LOCAL_XTRANSCEIVER_OBJECT_NONE 3
+// The name of a face is the person's own
+#define LOCAL_XTRANSCEIVER_NAME_DEFAULT 0xff
+
+// The part of the day, which picks the backgrounds of the faces
+enum {
+    LOCAL_XTRANSCEIVER_TIME_DAY,
+    LOCAL_XTRANSCEIVER_TIME_EVENING,
+    LOCAL_XTRANSCEIVER_TIME_NIGHT,
+    LOCAL_XTRANSCEIVER_TIME_COUNT,
+};
+
+// The persons the player can call, which the save data of the calls counts
+enum {
+    LOCAL_XTRANSCEIVER_CALL_DOCTOR,
+    LOCAL_XTRANSCEIVER_CALL_RIVAL,
+    LOCAL_XTRANSCEIVER_CALL_CHEREN,
+    LOCAL_XTRANSCEIVER_CALL_SUPPORT,
+    LOCAL_XTRANSCEIVER_CALL_MOTHER,
+    LOCAL_XTRANSCEIVER_CALL_SECRET,
+    LOCAL_XTRANSCEIVER_CALL_COUNT,
+};
+
+#endif // POKEBW2_COMMUNICATION_XTRANSCEIVER_LOCAL_LOCAL_COMMON_H

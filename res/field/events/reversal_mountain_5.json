@@ -1,0 +1,77 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_HEATRAN",
+            "movement": "MOVE_CODE_FACE_DOWN",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_REVERSAL_MOUNTAIN_HIDE_HEATRAN",
+            "script": "ReversalMountain5_Npc_HeatranBattle",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 10,
+                "z": 12,
+                "y": -327680
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_REVERSAL_MOUNTAIN_4",
+            "warp": 3,
+            "unk4": 1,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
+            "grid": {
+                "x": 168,
+                "y": 65504,
+                "z": 408,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        }
+    ],
+    "triggers": [
+        {
+            "script": "ReversalMountain5_Trigger_HeatranAppears",
+            "var": "EVENT_WORK_REVERSAL_MOUNTAIN_HEATRAN_STATE",
+            "value": 1,
+            "type": 0,
+            "grid": {
+                "x": 9,
+                "z": 16,
+                "width": 3,
+                "height": 1,
+                "y": -64
+            },
+            "unk14": 0
+        },
+        {
+            "script": "ReversalMountain5_Trigger_HeatranPlace",
+            "var": "EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_HEATRAN_STATE",
+            "value": 2,
+            "type": 0,
+            "grid": {
+                "x": 9,
+                "z": 18,
+                "width": 3,
+                "height": 1,
+                "y": -64
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": [
+        {
+            "type": 2,
+            "script": "ReversalMountain5_Init_SetFlag"
+        }
+    ]
+}

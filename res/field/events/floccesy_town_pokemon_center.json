@@ -1,0 +1,308 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [
+        {
+            "script": "PokemonCenter_Global_Geonet",
+            "condition": 0,
+            "direction": 4,
+            "grid": {
+                "x": 12,
+                "y": 5,
+                "z": 48
+            }
+        },
+        {
+            "script": "PokemonCenter_Global_Geonet",
+            "condition": 0,
+            "direction": 4,
+            "grid": {
+                "x": 12,
+                "y": 6,
+                "z": 48
+            }
+        },
+        {
+            "script": "PokemonCenter_Global_Geonet",
+            "condition": 0,
+            "direction": 4,
+            "grid": {
+                "x": 13,
+                "y": 6,
+                "z": 48
+            }
+        }
+    ],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_MR_MEDAL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_MEDAL_BOX_HIDE_MR_MEDAL",
+            "script": "MedalBox_Global_MrMedal",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 5,
+                "z": 12,
+                "y": 0
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_DELIVERY_MAN",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_HIDE_MYSTERY_GIFT_DELIVERY_NPC",
+            "script": "MysteryGift_Global_DeliveryNpc",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 5,
+                "z": 18,
+                "y": 0
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_77",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "FloccesyTownPokemonCenter_Npc_Nurse",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 11,
+                "z": 16,
+                "y": 0
+            }
+        },
+        {
+            "id": 3,
+            "model": "OBJ_CODE_77",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "FloccesyTownPokemonCenter_Npc_Clerk",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 11,
+                "z": 18,
+                "y": 0
+            }
+        },
+        {
+            "id": 4,
+            "model": "OBJ_CODE_POKEMON_CENTER_NURSE",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "PokemonCenter_Global_Nurse",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 7,
+                "z": 10,
+                "y": 0
+            }
+        },
+        {
+            "id": 5,
+            "model": "OBJ_CODE_79",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "PokemonCenter_Global_WirelessClubClerk",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 4,
+                "z": 4,
+                "y": 196608
+            }
+        },
+        {
+            "id": 6,
+            "model": "OBJ_CODE_WIFI_CLUB_RECEPTIONIST",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "WifiClub_Global_Receptionist",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 7,
+                "z": 4,
+                "y": 196608
+            }
+        },
+        {
+            "id": 7,
+            "model": "OBJ_CODE_GLOBAL_TERMINAL_RECEPTIONIST",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "GlobalTerminal_Global_Receptionist",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 10,
+                "z": 4,
+                "y": 196608
+            }
+        },
+        {
+            "id": 8,
+            "model": "OBJ_CODE_19",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "FloccesyTownPokemonCenter_Npc_Advice",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 1,
+                "height": 1
+            },
+            "grid": {
+                "x": 4,
+                "z": 15,
+                "y": 0
+            }
+        },
+        {
+            "id": 9,
+            "model": "OBJ_CODE_SCHOOL_KID_F",
+            "movement": "MOVE_CODE_FACE_DOWN",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "FloccesyTownPokemonCenter_Npc_SchoolKidGender",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 9,
+                "z": 12,
+                "y": 0
+            }
+        },
+        {
+            "id": 10,
+            "model": "OBJ_CODE_BACKERS_M",
+            "movement": "MOVE_CODE_FACE_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "FloccesyTownPokemonCenter_Npc_BackersM",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 1,
+                "z": 13,
+                "y": 0
+            }
+        },
+        {
+            "id": 11,
+            "model": "OBJ_CODE_PKMN_BREEDER_M",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_POKEMON_CENTER_HIDE_BREEDER",
+            "script": "PokemonCenter_Global_Breeder",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 3,
+                "z": 12,
+                "y": 0
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_FLOCCESY_TOWN",
+            "warp": 0,
+            "unk4": 1,
+            "transition": "WARP_TRANSITION_MAT",
+            "grid": {
+                "x": 104,
+                "y": 0,
+                "z": 312,
+                "width": 3,
+                "height": 1,
+                "unk0a": 0
+            }
+        }
+    ],
+    "triggers": [],
+    "init_scripts": [
+        {
+            "type": 4,
+            "script": "MedalBox_Global_InitCenterA"
+        },
+        {
+            "type": 4,
+            "script": "MysteryGift_Global_InitSetPosition"
+        },
+        {
+            "type": 3,
+            "script": "MedalBox_Global_InitCenterB"
+        },
+        {
+            "type": 3,
+            "script": "MysteryGift_Global_InitSetup"
+        },
+        {
+            "type": 2,
+            "script": "PokemonCenter_Global_InitMemoryLink"
+        },
+        {
+            "type": 3,
+            "script": "PokemonCenter_Global_InitMemoryLinkActor"
+        }
+    ]
+}

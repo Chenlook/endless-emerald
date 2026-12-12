@@ -1,0 +1,176 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_WORKER_44",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "CasteliaCity12_Npc_WorkerSewers",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 12,
+                "z": 19,
+                "y": 0
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_355",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CASTELIA_CITY_12_HIDE_IRIS_SEWERS",
+            "script": "CasteliaCity12_Npc_IrisSewers",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 10,
+                "z": 14,
+                "y": 0
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_RIVAL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CASTELIA_CITY_12_HIDE_RIVAL_PASSERBY",
+            "script": "System_Global_Passerby",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 2,
+                "z": 14,
+                "y": 16384
+            }
+        },
+        {
+            "id": 3,
+            "model": "OBJ_CODE_ROUGHNECK",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "CasteliaCity12_Npc_RoughneckThumbs",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 15,
+                "z": 14,
+                "y": 0
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_CASTELIA_CITY",
+            "warp": 14,
+            "unk4": 4,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "grid": {
+                "x": 24,
+                "y": 4,
+                "z": 152,
+                "width": 1,
+                "height": 3,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY",
+            "warp": 1,
+            "unk4": 4,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
+            "grid": {
+                "x": 24,
+                "y": 4,
+                "z": 200,
+                "width": 1,
+                "height": 8,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_SEWERS",
+            "warp": 0,
+            "unk4": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 296,
+                "y": 65520,
+                "z": 280,
+                "width": 1,
+                "height": 2,
+                "unk0a": 0
+            }
+        }
+    ],
+    "triggers": [
+        {
+            "script": "CasteliaCity12_Trigger_IrisFriend",
+            "var": "EVENT_WORK_CASTELIA_CITY_12_IRIS_SEWERS_STATE",
+            "value": 3,
+            "type": 0,
+            "grid": {
+                "x": 9,
+                "z": 19,
+                "width": 3,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        },
+        {
+            "script": "CasteliaCity12_Trigger_IrisFriend2",
+            "var": "EVENT_WORK_CASTELIA_CITY_12_IRIS_SEWERS_STATE",
+            "value": 3,
+            "type": 0,
+            "grid": {
+                "x": 4,
+                "z": 9,
+                "width": 1,
+                "height": 10,
+                "y": 0
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": [
+        {
+            "type": 2,
+            "script": "CasteliaCity12_Init_Setup"
+        },
+        {
+            "type": 4,
+            "script": "CasteliaCity12_Init_PlaceActors"
+        },
+        {
+            "type": 1,
+            "conditions": [
+                {
+                    "var": "EVENT_WORK_CASTELIA_CITY_12_IRIS_SEWERS_STATE",
+                    "value": 1,
+                    "script": "CasteliaCity12_Init_IrisSewers"
+                }
+            ]
+        }
+    ]
+}

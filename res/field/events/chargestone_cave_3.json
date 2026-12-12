@@ -1,0 +1,395 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [
+        {
+            "script": "HiddenItem_ChargestoneCave3_UltraBall",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 42,
+                "y": 40,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 28,
+                "y": 43,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 54,
+                "y": 47,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 50,
+                "y": 26,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 36,
+                "y": 17,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 37,
+                "y": 22,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 35,
+                "y": 20,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 54,
+                "y": 51,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 31,
+                "y": 47,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 46,
+                "y": 41,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 52,
+                "y": 43,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 61,
+                "y": 43,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 47,
+                "y": 36,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 54,
+                "y": 14,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 41,
+                "y": 17,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 52,
+                "y": 10,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 46,
+                "y": 5,
+                "z": 0
+            }
+        }
+    ],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_BIANCA",
+            "movement": "MOVE_CODE_FACE_DOWN",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CHARGESTONE_CAVE_3_HIDE_BIANCA",
+            "script": "ChargestoneCave3_Npc_Bianca",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 49,
+                "z": 4,
+                "y": 0
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_YOUNGSTER",
+            "movement": "MOVE_CODE_FACE_DOWN",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "ChargestoneCave3_Npc_YoungsterNugget",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 40,
+                "z": 52,
+                "y": 0
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_POKEFAN_M",
+            "movement": "MOVE_CODE_FACE_DOWN",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "ChargestoneCave3_Npc_PokefanNugget",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 41,
+                "z": 52,
+                "y": 0
+            }
+        },
+        {
+            "id": 3,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_3_REVIVE",
+            "script": "ItemBall_ChargestoneCave3_Revive",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 36,
+                "z": 21,
+                "y": 0
+            }
+        },
+        {
+            "id": 4,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_3_IRON",
+            "script": "ItemBall_ChargestoneCave3_Iron",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 61,
+                "z": 34,
+                "y": 65536
+            }
+        },
+        {
+            "id": 5,
+            "model": "OBJ_CODE_PKMN_RANGER_F",
+            "movement": "MOVE_CODE_FACE_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_BRIANA"
+            },
+            "direction": "DIR_RIGHT",
+            "params": [ 1, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 60,
+                "z": 38,
+                "y": 65536
+            }
+        },
+        {
+            "id": 6,
+            "model": "OBJ_CODE_SCIENTIST_F_46",
+            "movement": "MOVE_CODE_LOOP_LEFT_UP_RIGHT_DOWN",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_SPIN_CLOCKWISE",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_SCIENTIST_LUMI"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 1, 5, 0 ],
+            "area": {
+                "width": 3,
+                "height": 3
+            },
+            "grid": {
+                "x": 55,
+                "z": 15,
+                "y": 65536
+            }
+        },
+        {
+            "id": 7,
+            "model": "OBJ_CODE_DOCTOR",
+            "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_DOCTOR_KIT"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 52,
+                "z": 32,
+                "y": 65536
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_CHARGESTONE_CAVE_2",
+            "warp": 3,
+            "unk4": 4,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
+            "grid": {
+                "x": 376,
+                "y": 0,
+                "z": 680,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_CHARGESTONE_CAVE_2",
+            "warp": 2,
+            "unk4": 3,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
+            "grid": {
+                "x": 984,
+                "y": 0,
+                "z": 808,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_CHARGESTONE_CAVE_2",
+            "warp": 4,
+            "unk4": 3,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
+            "grid": {
+                "x": 856,
+                "y": 0,
+                "z": 88,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_CHARGESTONE_CAVE_4",
+            "warp": 0,
+            "unk4": 4,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
+            "grid": {
+                "x": 664,
+                "y": 0,
+                "z": 136,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        }
+    ],
+    "triggers": [],
+    "init_scripts": []
+}

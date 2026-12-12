@@ -1,0 +1,948 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_185",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "System_Global_Passerby",
+            "direction": "DIR_DOWN",
+            "params": [ 3, 1, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 80,
+                "z": 79,
+                "y": 196608
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_MODEL_CUBE",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "System_Global_Passerby",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 80,
+                "z": 77,
+                "y": 196608
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_FLAME_PLATE",
+            "script": "ItemBall_AbyssalRuins5_FlamePlate",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 60,
+                "z": 83,
+                "y": 196608
+            }
+        },
+        {
+            "id": 3,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_ZAP_PLATE",
+            "script": "ItemBall_AbyssalRuins5_ZapPlate",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 36,
+                "z": 101,
+                "y": 196608
+            }
+        },
+        {
+            "id": 4,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_MEADOW_PLATE",
+            "script": "ItemBall_AbyssalRuins5_MeadowPlate",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 48,
+                "z": 101,
+                "y": 196608
+            }
+        },
+        {
+            "id": 5,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_SILVER",
+            "script": "ItemBall_AbyssalRuins5_RelicSilver",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 90,
+                "z": 92,
+                "y": 196608
+            }
+        },
+        {
+            "id": 6,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_GOLD",
+            "script": "ItemBall_AbyssalRuins5_RelicGold",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 36,
+                "z": 38,
+                "y": 196608
+            }
+        },
+        {
+            "id": 7,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_COPPER",
+            "script": "ItemBall_AbyssalRuins5_RelicCopper",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 72,
+                "z": 35,
+                "y": 196608
+            }
+        },
+        {
+            "id": 8,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_INSECT_PLATE",
+            "script": "ItemBall_AbyssalRuins5_InsectPlate",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 111,
+                "z": 35,
+                "y": 196608
+            }
+        },
+        {
+            "id": 9,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_DREAD_PLATE",
+            "script": "ItemBall_AbyssalRuins5_DreadPlate",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 42,
+                "z": 50,
+                "y": 196608
+            }
+        },
+        {
+            "id": 10,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_SILVER_2",
+            "script": "ItemBall_AbyssalRuins5_RelicSilver2",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 48,
+                "z": 47,
+                "y": 196608
+            }
+        },
+        {
+            "id": 11,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_IRON_PLATE",
+            "script": "ItemBall_AbyssalRuins5_IronPlate",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 66,
+                "z": 65,
+                "y": 196608
+            }
+        },
+        {
+            "id": 12,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_MIND_PLATE",
+            "script": "ItemBall_AbyssalRuins5_MindPlate",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 78,
+                "z": 56,
+                "y": 196608
+            }
+        },
+        {
+            "id": 13,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_SILVER_3",
+            "script": "ItemBall_AbyssalRuins5_RelicSilver3",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 117,
+                "z": 50,
+                "y": 196608
+            }
+        },
+        {
+            "id": 14,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_SKY_PLATE",
+            "script": "ItemBall_AbyssalRuins5_SkyPlate",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 123,
+                "z": 47,
+                "y": 196608
+            }
+        },
+        {
+            "id": 15,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_COPPER_3",
+            "script": "ItemBall_AbyssalRuins5_RelicCopper3",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 54,
+                "z": 89,
+                "y": 196608
+            }
+        },
+        {
+            "id": 16,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_STATUE",
+            "script": "ItemBall_AbyssalRuins5_RelicStatue",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 81,
+                "z": 68,
+                "y": 196608
+            }
+        },
+        {
+            "id": 17,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_VASE",
+            "script": "ItemBall_AbyssalRuins5_RelicVase",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 99,
+                "z": 86,
+                "y": 196608
+            }
+        },
+        {
+            "id": 18,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_GOLD_2",
+            "script": "ItemBall_AbyssalRuins5_RelicGold2",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 96,
+                "z": 80,
+                "y": 196608
+            }
+        },
+        {
+            "id": 19,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_COPPER_2",
+            "script": "ItemBall_AbyssalRuins5_RelicCopper2",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 102,
+                "z": 74,
+                "y": 196608
+            }
+        },
+        {
+            "id": 20,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_FIST_PLATE",
+            "script": "ItemBall_AbyssalRuins5_FistPlate",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 36,
+                "z": 122,
+                "y": 196608
+            }
+        },
+        {
+            "id": 21,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_GOLD_3",
+            "script": "ItemBall_AbyssalRuins5_RelicGold3",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 60,
+                "z": 107,
+                "y": 196608
+            }
+        },
+        {
+            "id": 22,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_ICICLE_PLATE",
+            "script": "ItemBall_AbyssalRuins5_IciclePlate",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 78,
+                "z": 92,
+                "y": 196608
+            }
+        },
+        {
+            "id": 23,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_SPOOKY_PLATE",
+            "script": "ItemBall_AbyssalRuins5_SpookyPlate",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 99,
+                "z": 116,
+                "y": 196608
+            }
+        },
+        {
+            "id": 24,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_COPPER_4",
+            "script": "ItemBall_AbyssalRuins5_RelicCopper4",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 84,
+                "z": 122,
+                "y": 196608
+            }
+        },
+        {
+            "id": 25,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_TOXIC_PLATE",
+            "script": "ItemBall_AbyssalRuins5_ToxicPlate",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 120,
+                "z": 122,
+                "y": 196608
+            }
+        },
+        {
+            "id": 26,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_EARTH_PLATE",
+            "script": "ItemBall_AbyssalRuins5_EarthPlate",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 114,
+                "z": 104,
+                "y": 196608
+            }
+        },
+        {
+            "id": 27,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_STONE_PLATE",
+            "script": "ItemBall_AbyssalRuins5_StonePlate",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 84,
+                "z": 44,
+                "y": 196608
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_ABYSSAL_RUINS",
+            "warp": 0,
+            "unk4": 1,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 1384,
+                "y": 48,
+                "z": 376,
+                "width": 3,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_ABYSSAL_RUINS_4",
+            "warp": 0,
+            "unk4": 1,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 1096,
+                "y": 48,
+                "z": 2504,
+                "width": 3,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_ABYSSAL_RUINS_2",
+            "warp": 0,
+            "unk4": 1,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 88,
+                "y": 48,
+                "z": 1496,
+                "width": 3,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_ABYSSAL_RUINS_3",
+            "warp": 0,
+            "unk4": 1,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 2248,
+                "y": 48,
+                "z": 1448,
+                "width": 3,
+                "height": 1,
+                "unk0a": 0
+            }
+        }
+    ],
+    "triggers": [
+        {
+            "script": "AbyssalRuins5_Trigger_ClimbToAbyssalRuins6",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 80,
+                "z": 76,
+                "width": 3,
+                "height": 1,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step1",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 5,
+                "z": 67,
+                "width": 3,
+                "height": 1,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step1",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 77,
+                "z": 16,
+                "width": 3,
+                "height": 1,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step1",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 140,
+                "z": 70,
+                "width": 3,
+                "height": 1,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step1",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 68,
+                "z": 145,
+                "width": 3,
+                "height": 1,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step11",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 86,
+                "z": 115,
+                "width": 3,
+                "height": 4,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step14",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 38,
+                "z": 88,
+                "width": 3,
+                "height": 4,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step2",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 71,
+                "z": 34,
+                "width": 3,
+                "height": 1,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step6",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 104,
+                "z": 76,
+                "width": 3,
+                "height": 4,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step10",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 86,
+                "z": 97,
+                "width": 3,
+                "height": 4,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step15",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 56,
+                "z": 73,
+                "width": 3,
+                "height": 4,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step17",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 41,
+                "z": 37,
+                "width": 3,
+                "height": 4,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step3",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 77,
+                "z": 52,
+                "width": 3,
+                "height": 4,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step4",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 119,
+                "z": 37,
+                "width": 3,
+                "height": 4,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step5",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 119,
+                "z": 52,
+                "width": 3,
+                "height": 4,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step7",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 119,
+                "z": 88,
+                "width": 3,
+                "height": 4,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step8",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 122,
+                "z": 100,
+                "width": 3,
+                "height": 4,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step9",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 104,
+                "z": 106,
+                "width": 3,
+                "height": 4,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step12",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 56,
+                "z": 112,
+                "width": 3,
+                "height": 1,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step13",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 41,
+                "z": 109,
+                "width": 3,
+                "height": 4,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step16",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 38,
+                "z": 55,
+                "width": 3,
+                "height": 4,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_WallPuzzleSign",
+            "var": "EVENT_WORK_ABYSSAL_RUINS_5_WALL_PUZZLE_STATE",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 80,
+                "z": 79,
+                "width": 3,
+                "height": 1,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_WallPuzzleSign",
+            "var": "EVENT_WORK_ABYSSAL_RUINS_5_WALL_PUZZLE_STATE",
+            "value": 1,
+            "type": 6,
+            "grid": {
+                "x": 79,
+                "z": 76,
+                "width": 1,
+                "height": 4,
+                "y": 48
+            },
+            "unk14": 0
+        },
+        {
+            "script": "AbyssalRuins5_Trigger_Step18",
+            "var": "EVENT_WORK_LOCAL_0A",
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 92,
+                "z": 67,
+                "width": 3,
+                "height": 4,
+                "y": 48
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": [
+        {
+            "type": 2,
+            "script": "AbyssalRuins5_Init_Setup"
+        },
+        {
+            "type": 4,
+            "script": "AbyssalRuins5_Init_PlaceActors"
+        },
+        {
+            "type": 3,
+            "script": "AbyssalRuins5_Init_EnterPlaceSign"
+        }
+    ]
+}

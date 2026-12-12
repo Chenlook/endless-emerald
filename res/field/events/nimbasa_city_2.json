@@ -1,0 +1,474 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [
+        {
+            "script": "NimbasaCity2_Sign_Gym",
+            "condition": 0,
+            "direction": 0,
+            "grid": {
+                "x": 69,
+                "y": 10,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 36,
+                "y": 10,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 29,
+                "y": 24,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 43,
+                "y": 11,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 51,
+                "y": 25,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 64,
+                "y": 12,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 86,
+                "y": 18,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 83,
+                "y": 23,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 75,
+                "y": 28,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 69,
+                "y": 25,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 35,
+                "y": 20,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 24,
+                "y": 9,
+                "z": 16
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 20,
+                "y": 15,
+                "z": 16
+            }
+        },
+        {
+            "script": "HiddenItem_NimbasaCity2_Revive",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 44,
+                "y": 11,
+                "z": 16
+            }
+        },
+        {
+            "script": "NimbasaCity2_Sign_RollerCoaster",
+            "condition": 0,
+            "direction": 0,
+            "grid": {
+                "x": 37,
+                "y": 10,
+                "z": 16
+            }
+        }
+    ],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_NIMBASA_CITY_2_PARLYZ_HEAL",
+            "script": "ItemBall_NimbasaCity2_ParlyzHeal",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 87,
+                "z": 18,
+                "y": 65536
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_WORK_00",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "DroppedItem_Global_ReturnLostItem",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 54,
+                "z": 15,
+                "y": 65536
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_HARLEQUIN_233",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "NimbasaCity2_Npc_Harlequin",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 1,
+                "height": 1
+            },
+            "grid": {
+                "x": 67,
+                "z": 13,
+                "y": 65536
+            }
+        },
+        {
+            "id": 3,
+            "model": "OBJ_CODE_14",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "NimbasaCity2_Npc_AmusementVisitor",
+            "direction": "DIR_UP",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 1,
+                "height": 1
+            },
+            "grid": {
+                "x": 43,
+                "z": 17,
+                "y": 65536
+            }
+        },
+        {
+            "id": 4,
+            "model": "OBJ_CODE_27",
+            "movement": "MOVE_CODE_TURN_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "NimbasaCity2_Npc_ClownFan",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 76,
+                "z": 13,
+                "y": 65536
+            }
+        },
+        {
+            "id": 5,
+            "model": "OBJ_CODE_56",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "NimbasaCity2_Npc_Performer",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 28,
+                "z": 10,
+                "y": 65536
+            }
+        },
+        {
+            "id": 6,
+            "model": "OBJ_CODE_BACKERS_F",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "NimbasaCity2_Npc_BackersF",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 29,
+                "z": 10,
+                "y": 65536
+            }
+        },
+        {
+            "id": 7,
+            "model": "OBJ_CODE_8",
+            "movement": "MOVE_CODE_TURN_RANDOM_UP_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "NimbasaCity2_Npc_Audino",
+            "direction": "DIR_UP",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 83,
+                "z": 25,
+                "y": 65536
+            }
+        },
+        {
+            "id": 8,
+            "model": "OBJ_CODE_SMASHER",
+            "movement": "MOVE_CODE_TURN_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "NimbasaCity2_Npc_Smasher",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 85,
+                "z": 25,
+                "y": 65536
+            }
+        },
+        {
+            "id": 9,
+            "model": "OBJ_CODE_312",
+            "movement": "MOVE_CODE_LOOP_DOWN_RIGHT_UP_LEFT",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "NimbasaCity2_Npc_PokemonCry",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 2,
+                "height": 2
+            },
+            "grid": {
+                "x": 84,
+                "z": 24,
+                "y": 65536
+            }
+        },
+        {
+            "id": 10,
+            "model": "OBJ_CODE_314",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "NimbasaCity2_Npc_PokemonCry_2",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 1,
+                "height": 1
+            },
+            "grid": {
+                "x": 38,
+                "z": 18,
+                "y": 65536
+            }
+        },
+        {
+            "id": 11,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_NIMBASA_CITY_2_HIDE_X_TRANSCEIVER_NPC",
+            "script": "NimbasaCity2_Npc_XTransceiver",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 23,
+                "z": 23,
+                "y": 65536
+            }
+        },
+        {
+            "id": 12,
+            "model": "OBJ_CODE_GYM_GUIDE",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_NIMBASA_CITY_2_HIDE_CHALLENGER",
+            "script": "NimbasaCity2_Npc_Challenger",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 71,
+                "z": 11,
+                "y": 65536
+            }
+        },
+        {
+            "id": 13,
+            "model": "OBJ_CODE_LADY",
+            "movement": "MOVE_CODE_TURN_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "NimbasaCity2_Npc_Lady",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 34,
+                "z": 11,
+                "y": 65536
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_NIMBASA_CITY",
+            "warp": 4,
+            "unk4": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 152,
+                "y": 16,
+                "z": 200,
+                "width": 1,
+                "height": 4,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_NIMBASA_CITY_GYM",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 1144,
+                "y": 16,
+                "z": 168,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_NIMBASA_CITY_17",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 632,
+                "y": 16,
+                "z": 168,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        }
+    ],
+    "triggers": [],
+    "init_scripts": [
+        {
+            "type": 2,
+            "script": "NimbasaCity2_Init_Setup"
+        }
+    ]
+}

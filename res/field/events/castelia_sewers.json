@@ -1,0 +1,840 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [
+        {
+            "script": "HiddenItem_CasteliaSewers_UltraBall",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 1,
+                "y": 48,
+                "z": 0
+            }
+        },
+        {
+            "script": "HiddenItem_CasteliaSewers_PoisonGem",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 28,
+                "y": 73,
+                "z": 0
+            }
+        },
+        {
+            "script": "HiddenItem_CasteliaSewers_Nugget",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 50,
+                "y": 44,
+                "z": 0
+            }
+        },
+        {
+            "script": "HiddenItem_CasteliaSewers_MaxRepel",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 52,
+                "y": 69,
+                "z": 0
+            }
+        },
+        {
+            "script": "HiddenItem_CasteliaSewers_HPUp",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 19,
+                "y": 84,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 94,
+                "y": 10,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 78,
+                "y": 20,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 66,
+                "y": 11,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 46,
+                "y": 12,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 50,
+                "y": 1,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 59,
+                "y": 42,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 52,
+                "y": 14,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 44,
+                "y": 44,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 36,
+                "y": 34,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 52,
+                "y": 28,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 16,
+                "y": 32,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 59,
+                "y": 13,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 68,
+                "y": 23,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 60,
+                "y": 28,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 42,
+                "y": 32,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 53,
+                "y": 34,
+                "z": 0
+            }
+        }
+    ],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_RIVAL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CASTELIA_SEWERS_HIDE_RIVAL_PASSERBY",
+            "script": "System_Global_Passerby",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 81,
+                "z": 20,
+                "y": 0
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_TEAM_PLASMA_GRUNT_M",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CASTELIA_SEWERS_HIDE_TEAM_PLASMA_PASSERBYS",
+            "script": "System_Global_Passerby",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 50,
+                "z": 6,
+                "y": 0
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_TEAM_PLASMA_GRUNT_M",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CASTELIA_SEWERS_HIDE_TEAM_PLASMA_PASSERBYS",
+            "script": "System_Global_Passerby",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 52,
+                "z": 6,
+                "y": 0
+            }
+        },
+        {
+            "id": 3,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_SEWERS_LEFTOVERS",
+            "script": "ItemBall_CasteliaSewers_Leftovers",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 36,
+                "z": 32,
+                "y": 0
+            }
+        },
+        {
+            "id": 4,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_SEWERS_TWISTED_SPOON",
+            "script": "ItemBall_CasteliaSewers_TwistedSpoon",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 47,
+                "z": 11,
+                "y": 0
+            }
+        },
+        {
+            "id": 5,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_SEWERS_RARE_BONE",
+            "script": "ItemBall_CasteliaSewers_RareBone",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 10,
+                "z": 45,
+                "y": 0
+            }
+        },
+        {
+            "id": 6,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_SEWERS_X_SPECIAL",
+            "script": "ItemBall_CasteliaSewers_XSpecial",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 49,
+                "z": 58,
+                "y": 0
+            }
+        },
+        {
+            "id": 7,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_SEWERS_X_SP_DEF",
+            "script": "ItemBall_CasteliaSewers_XSpDef",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 44,
+                "z": 45,
+                "y": 0
+            }
+        },
+        {
+            "id": 8,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_SEWERS_PEARL",
+            "script": "ItemBall_CasteliaSewers_Pearl",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 12,
+                "z": 58,
+                "y": 0
+            }
+        },
+        {
+            "id": 9,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_SEWERS_HEART_SCALE",
+            "script": "ItemBall_CasteliaSewers_HeartScale",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 33,
+                "z": 4,
+                "y": 0
+            }
+        },
+        {
+            "id": 10,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_SEWERS_BLACK_SLUDGE",
+            "script": "ItemBall_CasteliaSewers_BlackSludge",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 34,
+                "z": 71,
+                "y": 0
+            }
+        },
+        {
+            "id": 11,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_SEWERS_TM41",
+            "script": "ItemBall_CasteliaSewers_TM41",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 44,
+                "z": 73,
+                "y": 0
+            }
+        },
+        {
+            "id": 12,
+            "model": "OBJ_CODE_DOCTOR",
+            "movement": "MOVE_CODE_FACE_DOWN",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_DOCTOR_HEATH"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 25,
+                "z": 32,
+                "y": 0
+            }
+        },
+        {
+            "id": 13,
+            "model": "OBJ_CODE_JANITOR",
+            "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_JANITOR_FELIX"
+            },
+            "direction": "DIR_UP",
+            "params": [ 3, 3, 0 ],
+            "area": {
+                "width": 0,
+                "height": 6
+            },
+            "grid": {
+                "x": 59,
+                "z": 51,
+                "y": 0
+            }
+        },
+        {
+            "id": 14,
+            "model": "OBJ_CODE_WORKER_26",
+            "movement": "MOVE_CODE_TURN_RANDOM_DOWN_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_WORKER_ZACK"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 3, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 34,
+                "z": 41,
+                "y": 0
+            }
+        },
+        {
+            "id": 15,
+            "model": "OBJ_CODE_SCIENTIST_F_46",
+            "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_SCIENTIST_CAROLINE"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 2, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 47,
+                "z": 32,
+                "y": 0
+            }
+        },
+        {
+            "id": 16,
+            "model": "OBJ_CODE_WORKER_26",
+            "movement": "MOVE_CODE_FACE_DOWN",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_WORKER_SCOTT"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 2, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 9,
+                "z": 56,
+                "y": 0
+            }
+        },
+        {
+            "id": 17,
+            "model": "OBJ_CODE_SCIENTIST_M_52",
+            "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_SCIENTIST_CLARKE"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 2, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 8
+            },
+            "grid": {
+                "x": 59,
+                "z": 70,
+                "y": 0
+            }
+        },
+        {
+            "id": 18,
+            "model": "OBJ_CODE_JANITOR",
+            "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_JANITOR_BRADY"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 4, 0, 0 ],
+            "area": {
+                "width": 10,
+                "height": 0
+            },
+            "grid": {
+                "x": 38,
+                "z": 20,
+                "y": 0
+            }
+        },
+        {
+            "id": 19,
+            "model": "OBJ_CODE_COLRESS",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CASTELIA_SEWERS_HIDE_TEAM_PLASMA_PASSERBYS",
+            "script": "System_Global_Passerby",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 41,
+                "z": 7,
+                "y": 0
+            }
+        },
+        {
+            "id": 20,
+            "model": "OBJ_CODE_BURGH",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CASTELIA_SEWERS_HIDE_TEAM_PLASMA_PASSERBYS",
+            "script": "System_Global_Passerby",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 41,
+                "z": 7,
+                "y": 0
+            }
+        },
+        {
+            "id": 21,
+            "model": "OBJ_CODE_19",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_CASTELIA_SEWERS_HIDE_PERSON_DROPPED_SOMETHING",
+            "script": "CasteliaSewers_Npc_PersonDroppedSomething",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 55,
+                "z": 19,
+                "y": 0
+            }
+        },
+        {
+            "id": 22,
+            "model": "OBJ_CODE_CLERK_M_67",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "CasteliaSewers_Npc_ClerkReturned",
+            "direction": "DIR_UP",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 42,
+                "z": 56,
+                "y": 0
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_CASTELIA_CITY_12",
+            "warp": 2,
+            "unk4": 3,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
+            "grid": {
+                "x": 1432,
+                "y": 72,
+                "z": 328,
+                "width": 1,
+                "height": 2,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_31",
+            "warp": 0,
+            "unk4": 4,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
+            "grid": {
+                "x": 728,
+                "y": 72,
+                "z": 312,
+                "width": 1,
+                "height": 2,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_RELIC_PASSAGE",
+            "warp": 2,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 824,
+                "y": 0,
+                "z": 8,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_SEWERS_2",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_DOOR",
+            "grid": {
+                "x": 184,
+                "y": 0,
+                "z": 504,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_SEWERS_4",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_DOOR",
+            "grid": {
+                "x": 296,
+                "y": 0,
+                "z": 296,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_SEWERS_5",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_DOOR",
+            "grid": {
+                "x": 488,
+                "y": 0,
+                "z": 504,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_SEWERS_3",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_DOOR",
+            "grid": {
+                "x": 792,
+                "y": 0,
+                "z": 504,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_CASTELIA_CITY_32",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
+            "grid": {
+                "x": 408,
+                "y": 55,
+                "z": 24,
+                "width": 2,
+                "height": 1,
+                "unk0a": 0
+            }
+        }
+    ],
+    "triggers": [
+        {
+            "script": "CasteliaSewers_Trigger_TeamPlasmaBattle",
+            "var": "EVENT_WORK_CASTELIA_SEWERS_TEAM_PLASMA_BATTLE_STATE",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 49,
+                "z": 9,
+                "width": 4,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        },
+        {
+            "script": "CasteliaSewers_Trigger_RivalHurry",
+            "var": "EVENT_WORK_CASTELIA_SEWERS_TEAM_PLASMA_BATTLE_STATE",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 83,
+                "z": 20,
+                "width": 1,
+                "height": 2,
+                "y": 0
+            },
+            "unk14": 0
+        },
+        {
+            "script": "CasteliaSewers_Trigger_DroppedSomething",
+            "var": "EVENT_WORK_CASTELIA_SEWERS_TEAM_PLASMA_BATTLE_STATE",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 55,
+                "z": 20,
+                "width": 1,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": [
+        {
+            "type": 2,
+            "script": "CasteliaSewers_Init_Setup"
+        },
+        {
+            "type": 4,
+            "script": "CasteliaSewers_Init_Load"
+        },
+        {
+            "type": 1,
+            "conditions": []
+        }
+    ]
+}

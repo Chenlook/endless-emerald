@@ -1,0 +1,115 @@
+#include "asm/field_script.inc"
+#include "text/script/route_4_5.h"
+
+    ScriptEntry Route4_5_Npc_Worker
+    ScriptEntry Route4_5_Npc_PokemonCry
+    ScriptEntry Route4_5_Npc_CottoneeTrade
+    ScriptEntriesEnd
+
+Route4_5_Npc_Worker:
+    ActorsPauseAll
+    SEPlay SEQ_SE_MESSAGE
+    ActorSetEyeToEye
+    // "Sandstorms are terrible![f000]븁\u0000\nBut Rock-, Ground-, and\nSteel-type Pokémon can weather[f000]븀\u0000\na sandstorm without damage."
+    ParentActorMessage MSGFILE_SCRIPT, Route45_Text_SandstormsTerribleButRock, 0, 0
+    LastKeyWait
+    ActorMessageClose
+    FinishAllEvents
+    ActorsUnpauseAll
+    VMHalt
+
+Route4_5_Npc_PokemonCry:
+    ActorsPauseAll
+    SEPlay SEQ_SE_MESSAGE
+    ActorSetEyeToEye
+    PVPlay 524, 0
+    // "Ggggggrrr!"
+    ParentActorMessage MSGFILE_SCRIPT, Route45_Text_Ggggggrrr, 0, 0
+    PVWait
+    LastKeyWait
+    ActorMessageClose
+    FinishAllEvents
+    ActorsUnpauseAll
+    VMHalt
+
+Route4_5_Npc_CottoneeTrade:
+    ActorsPauseAll
+    SEPlay SEQ_SE_MESSAGE
+    ActorSetEyeToEye
+    VMStackPushFlag EVENT_FLAG_ROUTE_4_PETILIL_COTTONEE_TRADE_DONE
+    VMStackPushConst 1
+    VMStackCmp CMP_EQ
+    VMJumpIf CMP_STACK, L_0083
+    WordSetLoadPastTradePkmName 0, 0
+    // "[f000]Ă\u0001\u0000! [f000]Ă\u0001\u0000!\nThe nickname you gave to the Pokémon!"
+    ParentActorMessage MSGFILE_SCRIPT, Route45_Text_NicknameGavePokemon, 0, 0
+    LastKeyWait
+    MessageWindowCloseAll
+    VMJump L_0156
+
+L_0083:
+    // "I want to trade your Cottonee\nfor my Petilil!"
+    ParentActorMessage MSGFILE_SCRIPT, Route45_Text_WantTradeCottoneePetilil, 0, 0
+    YesNoWindow 0x8010
+    VMStackPush 0x8010
+    VMStackPushConst 0
+    VMStackCmp CMP_EQ
+    VMJumpIf CMP_STACK, L_0148
+    MessageWindowCloseAll
+    WorkSetConst 0x8020, 0
+    WorkSetConst 0x8021, 0
+    CallPokemonSelect 0, 0x8021, 0x8020, 0
+    VMStackPush 0x8021
+    VMStackPushConst 1
+    VMStackCmp CMP_EQ
+    VMJumpIf CMP_STACK, L_0134
+    WorkSetConst 0x8022, 0
+    FieldTradeCheck 0x8022, TRADE_PETILIL, 0x8020
+    VMStackPush 0x8022
+    VMStackPushConst 0
+    VMStackCmp CMP_EQ
+    VMJumpIf CMP_STACK, L_0120
+    FieldTradeSavePokemon 0x8020, 0
+    // "Pokémon trade!\nPokémon trade![f000]븁\u0000\nPokémon come and go\nvia Infrared Connection![f000]븁\u0000"
+    ParentActorMessage MSGFILE_SCRIPT, Route45_Text_PokemonTradePokemonTrade, 0, 0
+    MessageWindowCloseAll
+    FieldTradeStart 24, 0x8020
+    // "They were your Cottonee and\nmy Petilil.[f000]븁\u0000\nBut now they are your Petilil and\nmy Cottonee!"
+    ParentActorMessage MSGFILE_SCRIPT, Route45_Text_TheyWereCottoneePetilil, 0, 0
+    LastKeyWait
+    MessageWindowCloseAll
+    FlagSet EVENT_FLAG_ROUTE_4_PETILIL_COTTONEE_TRADE_DONE
+    VMJump L_012E
+
+L_0120:
+    // "The Pokémon I want is Cottonee."
+    ParentActorMessage MSGFILE_SCRIPT, Route45_Text_PokemonWantCottonee, 0, 0
+    LastKeyWait
+    MessageWindowCloseAll
+
+L_012E:
+    VMJump L_0142
+
+L_0134:
+    // "I see...[f000]븁\u0000\nThen, next time."
+    ParentActorMessage MSGFILE_SCRIPT, Route45_Text_SeeThenNextTime, 0, 0
+    LastKeyWait
+    MessageWindowCloseAll
+
+L_0142:
+    VMJump L_0156
+
+L_0148:
+    // "I see...[f000]븁\u0000\nThen, next time."
+    ParentActorMessage MSGFILE_SCRIPT, Route45_Text_SeeThenNextTime, 0, 0
+    LastKeyWait
+    MessageWindowCloseAll
+
+L_0156:
+    WorkSetConst 0x8022, 0
+    WorkSetConst 0x8021, 0
+    WorkSetConst 0x8020, 0
+    FinishAllEvents
+    ActorsUnpauseAll
+    VMHalt
+    .balign 4, 0

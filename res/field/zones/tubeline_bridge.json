@@ -1,0 +1,33 @@
+{
+    "$schema": "zone.schema.json",
+    "map_type": 13,
+    "npc_cache": "NPC_CACHE_NONE",
+    "area": "AREA_TUBELINE_BRIDGE",
+    "matrix": "MAP_MATRIX_TUBELINE_BRIDGE",
+    "scripts": "SCRIPTS_TUBELINE_BRIDGE",
+    "text": "SCRIPT_TEXT_TUBELINE_BRIDGE",
+    "bgm": "SEQ_BGM_H_03",
+    "encounters": null,
+    "enc_slot": 6,
+    "parent": "ZONE_TUBELINE_BRIDGE",
+    "place": "PLACE_TUBELINE_BRIDGE",
+    "place_display": 1,
+    "weather": "WEATHER_SUNNY",
+    "projection": 1,
+    "camera": "CAMERA_SETUP_TUBELINE_BRIDGE",
+    "transition": 4,
+    "battle_bg": "BATTLE_BG_CITY",
+    "cycling": true,
+    "escape_rope": false,
+    "fly_from": false,
+    "cycle_surf_bgm": false,
+    "entralink_warp": true,
+    "cam_bound": "CAMERA_BOUNDARY_TUBELINE_BRIDGE",
+    "name_icon": "NARC_FIELD_PLACE_NAME_ICON_BRIDGE_NANR",
+    "easy_level": 5,
+    "fly": {
+        "x": 5,
+        "y": 0,
+        "z": 4
+    }
+}

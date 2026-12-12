@@ -1,0 +1,851 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [
+        {
+            "script": "VillageBridge_Sign_Restaurant",
+            "condition": 1,
+            "direction": 0,
+            "grid": {
+                "x": 85,
+                "y": 45,
+                "z": 0
+            }
+        },
+        {
+            "script": "VillageBridge_Sign_Bridge",
+            "condition": 1,
+            "direction": 6,
+            "grid": {
+                "x": 8,
+                "y": 11,
+                "z": 0
+            }
+        },
+        {
+            "script": "HiddenItem_VillageBridge_PPUp",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 4,
+                "y": 11,
+                "z": 0
+            }
+        },
+        {
+            "script": "VillageBridge_Sign_Bridge_2",
+            "condition": 1,
+            "direction": 6,
+            "grid": {
+                "x": 90,
+                "y": 26,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 39,
+                "y": 11,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 42,
+                "y": 13,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 40,
+                "y": 13,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 58,
+                "y": 34,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 60,
+                "y": 32,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 44,
+                "y": 39,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 48,
+                "y": 40,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 46,
+                "y": 41,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 44,
+                "y": 42,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 27,
+                "y": 53,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 33,
+                "y": 18,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 25,
+                "y": 43,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 4,
+                "y": 49,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 20,
+                "y": 12,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 77,
+                "y": 56,
+                "z": 0
+            }
+        },
+        {
+            "script": "HiddenItem_VillageBridge_MaxEther",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 6,
+                "y": 47,
+                "z": 0
+            }
+        },
+        {
+            "script": "HiddenItem_VillageBridge_BigMushroom",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 72,
+                "y": 8,
+                "z": 0
+            }
+        }
+    ],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_POKEFAN_M",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "VillageBridge_Npc_Koontz",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 32,
+                "z": 43,
+                "y": 0
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_150",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "VillageBridge_Npc_Derleth",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 78,
+                "z": 10,
+                "y": 0
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_152",
+            "movement": "MOVE_CODE_TURN_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "VillageBridge_Npc_Aickman",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 7,
+                "z": 12,
+                "y": 0
+            }
+        },
+        {
+            "id": 3,
+            "model": "OBJ_CODE_25",
+            "movement": "MOVE_CODE_RAIL_STAY",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "VillageBridge_Npc_Russo",
+            "direction": "DIR_UP",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "rail": {
+                "component": 14,
+                "front": 9,
+                "side": -3
+            }
+        },
+        {
+            "id": 4,
+            "model": "OBJ_CODE_SMASHER",
+            "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_DASH",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_SMASHER_LIZZY"
+            },
+            "direction": "DIR_UP",
+            "params": [ 1, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 6
+            },
+            "grid": {
+                "x": 82,
+                "z": 54,
+                "y": 0
+            }
+        },
+        {
+            "id": 5,
+            "model": "OBJ_CODE_YOUNGSTER",
+            "movement": "MOVE_CODE_LOOP_UP_LEFT_DOWN_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_YOUNGSTER_KARL"
+            },
+            "direction": "DIR_UP",
+            "params": [ 1, 0, 0 ],
+            "area": {
+                "width": 8,
+                "height": 5
+            },
+            "grid": {
+                "x": 21,
+                "z": 49,
+                "y": 0
+            }
+        },
+        {
+            "id": 6,
+            "model": "OBJ_CODE_FISHERMAN",
+            "movement": "MOVE_CODE_FACE_DOWN",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_FISHERMAN_DEAN"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 46,
+                "z": 43,
+                "y": 0
+            }
+        },
+        {
+            "id": 7,
+            "model": "OBJ_CODE_ARTIST",
+            "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_ARTIST_GOUGH"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 4, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 62,
+                "z": 17,
+                "y": 0
+            }
+        },
+        {
+            "id": 8,
+            "model": "OBJ_CODE_GENTLEMAN",
+            "movement": "MOVE_CODE_RAIL_STAY",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "VillageBridge_Npc_Stonewall",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "rail": {
+                "component": 8,
+                "front": 3,
+                "side": -1
+            }
+        },
+        {
+            "id": 9,
+            "model": "OBJ_CODE_ARTIST",
+            "movement": "MOVE_CODE_FACE_LEFT",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "VillageBridge_Npc_Artist",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 24,
+                "z": 13,
+                "y": 0
+            }
+        },
+        {
+            "id": 10,
+            "model": "OBJ_CODE_10",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "VillageBridge_Npc_Man",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 2,
+                "height": 1
+            },
+            "grid": {
+                "x": 68,
+                "z": 43,
+                "y": 0
+            }
+        },
+        {
+            "id": 11,
+            "model": "OBJ_CODE_BACKPACKER_F",
+            "movement": "MOVE_CODE_RAIL_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "VillageBridge_Npc_Backpacker",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 1,
+                "height": 2
+            },
+            "rail": {
+                "component": 10,
+                "front": 3,
+                "side": -2
+            }
+        },
+        {
+            "id": 12,
+            "model": "OBJ_CODE_210",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_VILLAGE_BRIDGE_ULTRA_BALL",
+            "script": "ItemBall_VillageBridge_UltraBall",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 23,
+                "z": 45,
+                "y": 0
+            }
+        },
+        {
+            "id": 13,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_VILLAGE_BRIDGE_HEART_SCALE",
+            "script": "ItemBall_VillageBridge_HeartScale",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 43,
+                "z": 44,
+                "y": 0
+            }
+        },
+        {
+            "id": 14,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_VILLAGE_BRIDGE_BIG_PEARL",
+            "script": "ItemBall_VillageBridge_BigPearl",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 40,
+                "z": 12,
+                "y": 0
+            }
+        },
+        {
+            "id": 15,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_VILLAGE_BRIDGE_CARBOS",
+            "script": "ItemBall_VillageBridge_Carbos",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 73,
+                "z": 43,
+                "y": 0
+            }
+        },
+        {
+            "id": 16,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_VILLAGE_BRIDGE_RARE_CANDY",
+            "script": "ItemBall_VillageBridge_RareCandy",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 84,
+                "z": 8,
+                "y": 0
+            }
+        },
+        {
+            "id": 17,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_VILLAGE_BRIDGE_BLUE_SHARD",
+            "script": "ItemBall_VillageBridge_BlueShard",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 28,
+                "z": 11,
+                "y": 0
+            }
+        },
+        {
+            "id": 18,
+            "model": "OBJ_CODE_BACKERS_M",
+            "movement": "MOVE_CODE_RAIL_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_VILLAGE_BRIDGE_HIDE_THIRSTY_RUNNER",
+            "script": "VillageBridge_Npc_ThirstyRunner",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "rail": {
+                "component": 5,
+                "front": 4,
+                "side": 1
+            }
+        },
+        {
+            "id": 19,
+            "model": "OBJ_CODE_HOOPSTER",
+            "movement": "MOVE_CODE_LOOP_UP_LEFT_DOWN_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_DASH",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_HOOPSTER_DERRICK"
+            },
+            "direction": "DIR_UP",
+            "params": [ 1, 0, 0 ],
+            "area": {
+                "width": 5,
+                "height": 2
+            },
+            "grid": {
+                "x": 21,
+                "z": 13,
+                "y": 0
+            }
+        },
+        {
+            "id": 20,
+            "model": "OBJ_CODE_HOOPSTER",
+            "movement": "MOVE_CODE_LOOP_LEFT_DOWN_RIGHT_UP",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_DASH",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_HOOPSTER_NICOLAS"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 1, 0, 0 ],
+            "area": {
+                "width": 7,
+                "height": 4
+            },
+            "grid": {
+                "x": 22,
+                "z": 10,
+                "y": 0
+            }
+        },
+        {
+            "id": 21,
+            "model": "OBJ_CODE_SMASHER",
+            "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_DASH",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_SMASHER_AMY"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 1, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 6
+            },
+            "grid": {
+                "x": 72,
+                "z": 48,
+                "y": 0
+            }
+        },
+        {
+            "id": 22,
+            "model": "OBJ_CODE_LASS",
+            "movement": "MOVE_CODE_RAIL_STAY",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "VillageBridge_Npc_Lass",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "rail": {
+                "component": 14,
+                "front": 7,
+                "side": 3
+            }
+        },
+        {
+            "id": 23,
+            "model": "OBJ_CODE_GENTLEMAN",
+            "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "VillageBridge_Npc_Gentleman",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 90,
+                "z": 28,
+                "y": 0
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_BRIDGE_GATE_GATE_4",
+            "warp": 1,
+            "unk4": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 40,
+                "y": 0,
+                "z": 504,
+                "width": 1,
+                "height": 3,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_BRIDGE_GATE_GATE_5",
+            "warp": 0,
+            "unk4": 3,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 1496,
+                "y": 0,
+                "z": 504,
+                "width": 1,
+                "height": 3,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_VILLAGE_BRIDGE_2",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_DOOR",
+            "rail": {
+                "component": 3,
+                "front": 3,
+                "side": -6,
+                "front_span": 1,
+                "side_span": 1,
+                "param": 3
+            }
+        },
+        {
+            "zone": "ZONE_VILLAGE_BRIDGE_4",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_DOOR",
+            "rail": {
+                "component": 8,
+                "front": 13,
+                "side": -6,
+                "front_span": 1,
+                "side_span": 1,
+                "param": 3
+            }
+        },
+        {
+            "zone": "ZONE_VILLAGE_BRIDGE_5",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_DOOR",
+            "rail": {
+                "component": 14,
+                "front": 3,
+                "side": -6,
+                "front_span": 1,
+                "side_span": 1,
+                "param": 3
+            }
+        },
+        {
+            "zone": "ZONE_VILLAGE_BRIDGE_7",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_DOOR",
+            "rail": {
+                "component": 12,
+                "front": 2,
+                "side": -6,
+                "front_span": 1,
+                "side_span": 1,
+                "param": 3
+            }
+        },
+        {
+            "zone": "ZONE_VILLAGE_BRIDGE_6",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_DOOR",
+            "rail": {
+                "component": 10,
+                "front": 2,
+                "side": -6,
+                "front_span": 1,
+                "side_span": 1,
+                "param": 3
+            }
+        },
+        {
+            "zone": "ZONE_VILLAGE_BRIDGE_3",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_DOOR",
+            "rail": {
+                "component": 5,
+                "front": 3,
+                "side": -6,
+                "front_span": 1,
+                "side_span": 1,
+                "param": 3
+            }
+        },
+        {
+            "zone": "ZONE_VILLAGE_BRIDGE_9",
+            "warp": 0,
+            "unk4": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 488,
+                "y": 0,
+                "z": 632,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        }
+    ],
+    "triggers": [
+        {
+            "script": "VillageBridge_Trigger_StonewallBattle",
+            "var": "EVENT_WORK_VILLAGE_BRIDGE_STONEWALL_BATTLE_STATE",
+            "value": 0,
+            "type": 0,
+            "rail": {
+                "component": 8,
+                "front": 5,
+                "side": -4,
+                "front_span": 1,
+                "side_span": 9
+            },
+            "unk14": 0
+        },
+        {
+            "script": "VillageBridge_Trigger_StonewallBattle",
+            "var": "EVENT_WORK_VILLAGE_BRIDGE_STONEWALL_BATTLE_STATE",
+            "value": 0,
+            "type": 0,
+            "rail": {
+                "component": 8,
+                "front": 1,
+                "side": -4,
+                "front_span": 1,
+                "side_span": 9
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": [
+        {
+            "type": 4,
+            "script": "VillageBridge_Init_Position"
+        }
+    ]
+}

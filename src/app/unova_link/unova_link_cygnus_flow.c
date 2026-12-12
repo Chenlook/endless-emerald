@@ -1,0 +1,1724 @@
+// The ROM names this file cygnus_flow.c.
+#include "types.h"
+#include "app/unova_link/unova_link.h"
+#include "constants/arc.h"
+#include "constants/pokemon.h"
+#include "constants/sound.h"
+#include "field/event/event_one_time_gifts.h"
+#include "gfl/archive/archive_arc_tool.h"
+#include "gfl/archive/archive_arc_util.h"
+#include "gfl/gfl_gf_standard.h"
+#include "gfl/gfl_graphics.h"
+#include "gfl/gfl_random.h"
+#include "gfl/graphics/graphics_bg_system.h"
+#include "gfl/graphics/graphics_cell_actor.h"
+#include "gfl/heap/heap.h"
+#include "gfl/input/input_ui.h"
+#include "gfl/save/save_backup_system.h"
+#include "gfl/text/text_string_buffer.h"
+#include "nitro/gx.h"
+#include "nitro/hw.h"
+#include "nitro/math.h"
+#include "nitro/os.h"
+#include "nnsys/gfd.h"
+#include "pml/pml_item.h"
+#include "pml/pml_met_data.h"
+#include "pml/pml_pokemon_graphic.h"
+#include "pml/pml_pokemon_icon.h"
+#include "pml/pml_pokemon_party.h"
+#include "pml/pml_pokemon_personal.h"
+#include "system/game/game_data.h"
+#include "system/game/game_event_work.h"
+#include "system/game/game_version.h"
+#include "system/player/player_my_status.h"
+#include "system/save_data/save_data_bag.h"
+#include "system/save_data/save_data_box.h"
+#include "system/save_data/save_data_cygnus_save_control.h"
+#include "system/save_data/save_data_dream_world.h"
+#include "system/save_data/save_data_pokedex.h"
+#include "system/save_data/save_data_save_control.h"
+#include "system/sound/sound_system.h"
+#include "system/ui/ui_bmp_menu_list.h"
+#include "system/ui/ui_bmp_window_frame.h"
+#include "system/ui/ui_word_set.h"
+#include "text/system/key_system.h"
+
+// Pokémon Dream Radar: receiving the Pokémon and items that the 3DS game writes to the card. A legendary Pokémon
+// appears in a flash of light before the rest show up as icons. Named after the ROM's assertion string
+
+// What an entry of the data is
+typedef enum {
+    CYGNUS_ENTRY_NONE,
+    CYGNUS_ENTRY_POKEMON,
+    CYGNUS_ENTRY_ITEM,
+} CygnusEntryType;
+
+// What CygnusData_GetState says about the data
+enum {
+    CYGNUS_STATE_NONE,
+    CYGNUS_STATE_RECEIVED,
+    CYGNUS_STATE_NEW,
+    CYGNUS_STATE_INVALID,
+};
+
+// What CygnusFlow_GetState says to do
+enum {
+    CYGNUS_FLOW_CANT_RECEIVE,
+    CYGNUS_FLOW_NOTHING,
+    CYGNUS_FLOW_RECEIVE,
+};
+
+// The steps of CygnusFlow_SequenceMenu
+enum {
+    MENU_SEQUENCE_START_SCENE,
+    MENU_SEQUENCE_PRINT,
+    MENU_SEQUENCE_WAIT_PRINT,
+    MENU_SEQUENCE_WAIT_MENU,
+    MENU_SEQUENCE_SELECT,
+    MENU_SEQUENCE_END_MENU_SCENE,
+    MENU_SEQUENCE_RECEIVE,
+    MENU_SEQUENCE_END_SCENE,
+    MENU_SEQUENCE_END,
+};
+
+// The steps of CygnusFlow_SequenceCantReceive
+enum {
+    CANT_RECEIVE_SEQUENCE_START_SCENE,
+    CANT_RECEIVE_SEQUENCE_PRINT,
+    CANT_RECEIVE_SEQUENCE_WAIT_PRINT,
+    CANT_RECEIVE_SEQUENCE_END_SCENE,
+    CANT_RECEIVE_SEQUENCE_END,
+};
+
+// The steps of CygnusFlow_SequenceNothing
+enum {
+    NOTHING_SEQUENCE_START_SCENE,
+    NOTHING_SEQUENCE_PRINT,
+    NOTHING_SEQUENCE_WAIT_PRINT,
+    NOTHING_SEQUENCE_PRINT_INITIALIZING,
+    NOTHING_SEQUENCE_WAIT_INITIALIZING,
+    NOTHING_SEQUENCE_COMMIT,
+    NOTHING_SEQUENCE_SAVE,
+    NOTHING_SEQUENCE_PRINT_INITIALIZED,
+    NOTHING_SEQUENCE_WAIT_INITIALIZED,
+    NOTHING_SEQUENCE_END_SCENE,
+    NOTHING_SEQUENCE_END,
+};
+
+// The steps of CygnusFlow_SequenceReceive
+enum {
+    RECEIVE_SEQUENCE_READ,
+    RECEIVE_SEQUENCE_FADE_OUT,
+    RECEIVE_SEQUENCE_SHOW_LEGENDS,
+    RECEIVE_SEQUENCE_RECEIVE_ALL,
+    RECEIVE_SEQUENCE_END,
+};
+
+// The steps of CygnusFlow_SequenceReading
+enum {
+    READING_SEQUENCE_START_SCENE,
+    READING_SEQUENCE_PRINT,
+    READING_SEQUENCE_WAIT,
+    READING_SEQUENCE_END_SCENE,
+    READING_SEQUENCE_END,
+};
+
+// The steps of CygnusFlow_SequenceShowLegends
+enum {
+    LEGENDS_SEQUENCE_CREATE,
+    LEGENDS_SEQUENCE_FADE_IN,
+    LEGENDS_SEQUENCE_SHOW,
+    LEGENDS_SEQUENCE_NEXT,
+    LEGENDS_SEQUENCE_FADE_OUT,
+    LEGENDS_SEQUENCE_END,
+};
+
+// The steps of CygnusFlow_SequenceShowLegend
+enum {
+    LEGEND_SEQUENCE_LOAD,
+    LEGEND_SEQUENCE_APPEAR,
+    LEGEND_SEQUENCE_PRINT,
+    LEGEND_SEQUENCE_WAIT_SE,
+    LEGEND_SEQUENCE_WAIT_PRINT,
+    LEGEND_SEQUENCE_END,
+};
+
+// The steps of CygnusFlow_SequenceReceiveAll
+enum {
+    RECEIVE_ALL_SEQUENCE_RECEIVE,
+    RECEIVE_ALL_SEQUENCE_FADE_IN,
+    RECEIVE_ALL_SEQUENCE_PRINT,
+    RECEIVE_ALL_SEQUENCE_LOAD_ICONS,
+    RECEIVE_ALL_SEQUENCE_START,
+    RECEIVE_ALL_SEQUENCE_SAVE,
+    RECEIVE_ALL_SEQUENCE_PRINT_SAVED,
+    RECEIVE_ALL_SEQUENCE_WAIT_SE,
+    RECEIVE_ALL_SEQUENCE_WAIT_SAVED,
+    RECEIVE_ALL_SEQUENCE_PRINT_POKEMON,
+    RECEIVE_ALL_SEQUENCE_WAIT_POKEMON,
+    RECEIVE_ALL_SEQUENCE_PRINT_ITEMS,
+    RECEIVE_ALL_SEQUENCE_WAIT_ITEMS,
+    RECEIVE_ALL_SEQUENCE_END,
+};
+
+// What CygnusAppear_Run does: load the particles, flash, wait, show the sprite, fade it in, hold it, pause, whiten it,
+// wait, and end
+enum {
+    APPEAR_STATE_LOAD,
+    APPEAR_STATE_FLASH,
+    APPEAR_STATE_SHOW,
+    APPEAR_STATE_FADE_IN,
+    APPEAR_STATE_WAIT_FLASH,
+    APPEAR_STATE_HOLD,
+    APPEAR_STATE_PAUSE,
+    APPEAR_STATE_WHITEN,
+    APPEAR_STATE_WAIT_END,
+    APPEAR_STATE_END,
+};
+
+// The steps of CygnusData_Save
+enum {
+    SAVE_STATE_START,
+    SAVE_STATE_WAIT,
+    SAVE_STATE_DONE,
+};
+
+// The steps of CygnusIcons_Update: start an icon falling, wait for it to land, go on to the next
+enum {
+    ICONS_STATE_START,
+    ICONS_STATE_FALL,
+    ICONS_STATE_NEXT,
+};
+
+#define CYGNUS_ENTRY_MAX 12
+// The Pokémon that the words of the data can name, which the player hasn't received yet
+#define CYGNUS_WORD_POKEMON_END 8
+// Pokémon named by species, form and sex, of which there are at most 6
+#define CYGNUS_WORD_FREE_POKEMON_END 14
+#define CYGNUS_FREE_POKEMON_MAX 6
+// Items, by item and quantity
+#define CYGNUS_WORD_ITEM_END 20
+
+#define CYGNUS_LEGEND_COUNT 3
+// The flag that the player gets the Dream Radar's Pokémon after
+#define CYGNUS_FLAG 0x961
+// The OBJ palette that the legendary Pokémon uses
+#define CYGNUS_APPEAR_PALETTE 4
+// How long an icon takes to fall into place, in milliseconds
+#define CYGNUS_ICON_TIME 160
+
+typedef struct {
+    CygnusEntryType type;
+    // The species or the item
+    u16 id;
+    u8 form;
+    u8 sex;
+    u16 quantity;
+    // Whether it is one of the legendary Pokémon, which appear one by one
+    u16 legend;
+} CygnusEntry;
+
+struct CygnusData {
+    void *buffer;
+    GameData *gameData;
+    CygnusSaveData *radarData;
+    DreamRadarSave *save;
+    // What CygnusSaveData_Load says of the data
+    u32 status;
+    u32 saveState;
+    CygnusEntry entries[CYGNUS_ENTRY_MAX];
+    u32 count;
+    // The Pokémon received, a bit each
+    u32 received;
+};
+
+// A legendary Pokémon appearing
+struct CygnusAppear {
+    u16 heapId;
+    CellActorUnit *unit;
+    CellActor *actor;
+    BOOL done;
+    u32 palette;
+    u32 chars;
+    u32 cellAnims;
+    u32 timer;
+    u32 fade;
+    u32 state;
+    u16 blend;
+    u16 padding2A[64];
+    u16 blendedPalette[16];
+    u16 whitePalette[16];
+    u16 spritePalette[16];
+    // How far the sprite's lowest pixels are below the usual
+    s16 offset;
+    u16 padding10C;
+    KeySystemParticle *particle;
+    void (*func)(CygnusAppear *appear);
+};
+
+// A Pokémon's or an item's icon, which falls into place
+typedef struct {
+    u32 palette;
+    u32 chars;
+    u32 cellAnims;
+    CellActor *actor;
+    CellActorPosition pos;
+    u64 startTime;
+    BOOL falling;
+} CygnusIcon;
+
+struct CygnusIcons {
+    u16 heapId;
+    CellActorUnit *unit;
+    CygnusIcon icons[CYGNUS_ENTRY_MAX];
+    // The icon falling
+    u32 current;
+    BOOL done;
+    BOOL active;
+    u32 state;
+    CygnusData *data;
+};
+
+static void CygnusFlow_SequenceCantReceive(KeySystemSequence *seq, int *state, void *work);
+static void CygnusFlow_SequenceNothing(KeySystemSequence *seq, int *state, void *work);
+static void CygnusFlow_SequenceReceive(KeySystemSequence *seq, int *state, void *work);
+static void CygnusFlow_SequenceReading(KeySystemSequence *seq, int *state, void *work);
+static void CygnusFlow_SequenceShowLegends(KeySystemSequence *seq, int *state, void *work);
+static void CygnusFlow_SequenceShowLegend(KeySystemSequence *seq, int *state, void *work);
+static void CygnusFlow_SequenceReceiveAll(KeySystemSequence *seq, int *state, void *work);
+static void CygnusFlow_SequenceStartMenuScene(KeySystemSequence *seq, int *state, void *work);
+static void CygnusFlow_SequenceStartMessageScene(KeySystemSequence *seq, int *state, void *work);
+static void CygnusFlow_SequenceStartReceiveScene(KeySystemSequence *seq, int *state, void *work);
+static void CygnusFlow_MenuSceneInit(void *work, HeapID heapId);
+static BOOL CygnusFlow_MenuSceneMain(void *work);
+static void CygnusFlow_MenuSceneExit(void *work);
+static void CygnusFlow_MessageSceneInit(void *work, HeapID heapId);
+static BOOL CygnusFlow_MessageSceneMain(void *work);
+static void CygnusFlow_MessageSceneExit(void *work);
+static void CygnusFlow_ReceiveSceneInit(void *work, HeapID heapId);
+static BOOL CygnusFlow_ReceiveSceneMain(void *work);
+static void CygnusFlow_ReceiveSceneExit(void *work);
+static CygnusAppear *CygnusAppear_Create(KeySystemParticle *particle, KeySystemGraphic *graphic, HeapID heapId);
+static void CygnusAppear_Start(CygnusAppear *appear);
+static void CygnusAppear_Free(CygnusAppear *appear);
+static void CygnusAppear_Update(CygnusAppear *appear);
+static BOOL CygnusAppear_IsDone(CygnusAppear *appear);
+static void CygnusAppear_Load(CygnusAppear *appear, PartyPkm *pkm);
+static void CygnusAppear_Unload(CygnusAppear *appear);
+static void CygnusAppear_Run(CygnusAppear *appear);
+static CygnusData *CygnusData_Create(GameData *gameData, HeapID heapId);
+static void CygnusData_Free(CygnusData *data);
+static void CygnusData_Load(CygnusData *data, HeapID heapId);
+static u32 CygnusData_GetState(CygnusData *data);
+static BOOL CygnusData_HasLegend(const CygnusData *data);
+static int CygnusData_FindLegend(const CygnusData *data, u32 n);
+static void CygnusData_Commit(CygnusData *data);
+static BOOL CygnusData_Save(CygnusData *data);
+static BOOL CygnusData_GetEntry(const CygnusData *data, u32 index, CygnusEntryType *type, u32 *id);
+static PartyPkm *CygnusData_CreatePokemon(const CygnusData *data, u32 index, HeapID heapId);
+static BOOL CygnusData_GetItem(const CygnusData *data, u32 index, u16 *item, u8 *quantity);
+static u32 CygnusData_GetItemNumber(const CygnusData *data, u32 n);
+static u32 CygnusData_CountPokemon(const CygnusData *data);
+static u32 CygnusData_CountItems(const CygnusData *data);
+static u32 CygnusData_GetCount(const CygnusData *data);
+static void CygnusData_Receive(CygnusData *data, HeapID heapId);
+static void CygnusData_ReadEntries(CygnusData *data, const u32 *words, HeapID heapId);
+static BOOL CygnusData_IsPokemonValid(u16 species, u8 form, u8 sex, HeapID heapId);
+static u16 CygnusData_IsLegend(u16 species);
+static CygnusIcons *CygnusIcons_Create(KeySystemGraphic *graphic, CygnusData *data, HeapID heapId);
+static void CygnusIcons_Free(CygnusIcons *icons);
+static void CygnusIcons_Update(CygnusIcons *icons);
+static void CygnusIcons_Start(CygnusIcons *icons);
+static BOOL CygnusIcons_IsDone(CygnusIcons *icons);
+static void CygnusIcons_Load(CygnusIcons *icons);
+static void CygnusIcons_Unload(CygnusIcons *icons);
+static void CygnusIcon_Load(CygnusIcon *icon, CellActorUnit *unit, CygnusData *data, u16 index, HeapID heapId);
+static void CygnusIcon_Unload(CygnusIcon *icon);
+static void CygnusIcon_Start(CygnusIcon *icon);
+static BOOL CygnusIcon_Update(CygnusIcon *icon);
+static void CygnusFlow_CreateAppear(KeySystemWork *work, HeapID heapId);
+static void CygnusFlow_FreeAppear(KeySystemWork *work);
+static void CygnusFlow_HideScreen(KeySystemWork *work, HeapID heapId);
+static void CygnusFlow_ShowScreen(KeySystemWork *work);
+static u32 CygnusFlow_GetState(KeySystemWork *work, u32 *messageId);
+static int CygnusAppear_GetSpriteBottom(BoxPkm *pkm, HeapID heapId);
+
+// Sets the blend's weights of the two layers
+static inline void CygnusFlow_SetBlendAlpha(s16 alpha1, s16 alpha2) {
+    reg_G2_BLDALPHA = alpha1 | (alpha2 << 8);
+}
+
+// Thundurus, Tornadus and Landorus
+static const u32 sLegends[CYGNUS_LEGEND_COUNT] = { SPECIES_THUNDURUS, SPECIES_TORNADUS, SPECIES_LANDORUS };
+
+static const KeySystemSceneFuncs sCygnusMessageSceneFuncs = {
+    CygnusFlow_MessageSceneInit,
+    CygnusFlow_MessageSceneMain,
+    CygnusFlow_MessageSceneExit,
+    NULL,
+};
+
+static const KeySystemSceneFuncs sReceiveSceneFuncs = {
+    CygnusFlow_ReceiveSceneInit,
+    CygnusFlow_ReceiveSceneMain,
+    CygnusFlow_ReceiveSceneExit,
+    NULL,
+};
+
+static const KeySystemSceneFuncs sCygnusMenuSceneFuncs = {
+    CygnusFlow_MenuSceneInit,
+    CygnusFlow_MenuSceneMain,
+    CygnusFlow_MenuSceneExit,
+    NULL,
+};
+
+// The level of the Pokémon by the number of badges
+static const u32 sLevelsByBadges[9] = { 5, 10, 10, 20, 20, 30, 30, 40, 40 };
+
+void CygnusFlow_Init(KeySystemWork *work, HeapID heapId) {
+    work->cygnusData = CygnusData_Create(work->param->gameData, heapId);
+    work->cygnusIcons = CygnusIcons_Create(work->graphic, work->cygnusData, heapId);
+}
+
+void CygnusFlow_Exit(KeySystemWork *work) {
+    CygnusIcons_Free(work->cygnusIcons);
+    CygnusData_Free(work->cygnusData);
+}
+
+void CygnusFlow_SequenceMenu(KeySystemSequence *seq, int *state, void *data) {
+    KeySystemWork *work = data;
+    s32 result;
+
+    switch (*state) {
+    case MENU_SEQUENCE_START_SCENE:
+        CygnusData_Load(work->cygnusData, HEAPID_KEY_SYSTEM);
+        KeySystem_FreeTitleWindow(work);
+        KeySystem_CreateTitleWindow(work, 21, HEAPID_KEY_SYSTEM);
+        KeySystem_CreateMessageWindow(work, HEAPID_KEY_SYSTEM);
+        KeySystemSequence_Push(seq, CygnusFlow_SequenceStartMenuScene);
+        (*state)++;
+        break;
+    case MENU_SEQUENCE_PRINT:
+        KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                            KeySystem_Text_ReceiveResearchDataFrom_2, KEY_SYSTEM_MESSAGE_STREAM);
+        (*state)++;
+        break;
+    case MENU_SEQUENCE_WAIT_PRINT:
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
+            KeySystem_CreateYesNoMenu(work, HEAPID_KEY_SYSTEM);
+            (*state)++;
+        }
+        break;
+    case MENU_SEQUENCE_WAIT_MENU:
+        if (KeySystemMenu_UpdatePrint(work->menu)) {
+            GFL_BGSystemQueueScriptLoad(0);
+            (*state)++;
+        }
+        break;
+    case MENU_SEQUENCE_SELECT:
+        result = KeySystemMenu_Update(work->menu);
+        if (result == BMP_MENU_LIST_NULL) {
+            break;
+        }
+        KeySystem_FreeMenu(work);
+        switch (result) {
+        case KEY_SYSTEM_YES_NO_YES:
+            *state = MENU_SEQUENCE_END_MENU_SCENE;
+            break;
+        case KEY_SYSTEM_YES_NO_NUMBER:
+        default:
+            *state = MENU_SEQUENCE_END_SCENE;
+            break;
+        }
+        break;
+    case MENU_SEQUENCE_END_MENU_SCENE:
+        KeySystemSequence_Push(seq, KeySystem_SequenceEndScene);
+        (*state)++;
+        break;
+    case MENU_SEQUENCE_RECEIVE:
+        switch (CygnusFlow_GetState(work, NULL)) {
+        case CYGNUS_FLOW_RECEIVE:
+            KeySystemSequence_Push(seq, CygnusFlow_SequenceReceive);
+            break;
+        case CYGNUS_FLOW_CANT_RECEIVE:
+            KeySystemSequence_Push(seq, CygnusFlow_SequenceCantReceive);
+            break;
+        case CYGNUS_FLOW_NOTHING:
+            KeySystemSequence_Push(seq, CygnusFlow_SequenceNothing);
+            break;
+        }
+        (*state)++;
+        break;
+    case MENU_SEQUENCE_END_SCENE:
+        KeySystemSequence_Push(seq, KeySystem_SequenceEndScene);
+        (*state)++;
+        break;
+    case MENU_SEQUENCE_END:
+        KeySystem_FreeMessageWindow(work);
+        if (work->titleWindow != NULL) {
+            KeySystemMessageWindow_Free(work->titleWindow);
+            work->titleWindow = NULL;
+        }
+        KeySystemBG_StartFade(work->bg, KEY_SYSTEM_BG_FADE_0_TO_3, 30);
+        KeySystemSequence_Pop(seq);
+        break;
+    }
+}
+
+static void CygnusFlow_SequenceCantReceive(KeySystemSequence *seq, int *state, void *data) {
+    KeySystemWork *work = data;
+    u32 messageId;
+
+    switch (*state) {
+    case CANT_RECEIVE_SEQUENCE_START_SCENE:
+        KeySystemSequence_Push(seq, CygnusFlow_SequenceStartMessageScene);
+        (*state)++;
+        break;
+    case CANT_RECEIVE_SEQUENCE_PRINT:
+        CygnusFlow_GetState(work, &messageId);
+        KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData, messageId,
+                                            KEY_SYSTEM_MESSAGE_STREAM);
+        (*state)++;
+        break;
+    case CANT_RECEIVE_SEQUENCE_WAIT_PRINT:
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
+            (*state)++;
+        }
+        break;
+    case CANT_RECEIVE_SEQUENCE_END_SCENE:
+        KeySystemSequence_Push(seq, KeySystem_SequenceEndScene);
+        (*state)++;
+        break;
+    case CANT_RECEIVE_SEQUENCE_END:
+        KeySystemSequence_Pop(seq);
+        break;
+    }
+}
+
+// The data has nothing to receive, and is marked read anyway
+static void CygnusFlow_SequenceNothing(KeySystemSequence *seq, int *state, void *data) {
+    KeySystemWork *work = data;
+
+    switch (*state) {
+    case NOTHING_SEQUENCE_START_SCENE:
+        KeySystemSequence_Push(seq, CygnusFlow_SequenceStartMessageScene);
+        (*state)++;
+        break;
+    case NOTHING_SEQUENCE_PRINT:
+        KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                            KeySystem_Text_PokemonDreamRadarsResearch, KEY_SYSTEM_MESSAGE_STREAM);
+        (*state)++;
+        break;
+    case NOTHING_SEQUENCE_WAIT_PRINT:
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
+            (*state)++;
+        }
+        break;
+    case NOTHING_SEQUENCE_PRINT_INITIALIZING:
+        KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                            KeySystem_Text_InitializingResearchData,
+                                            KEY_SYSTEM_MESSAGE_PRINT_WAIT_ICON);
+        (*state)++;
+        break;
+    case NOTHING_SEQUENCE_WAIT_INITIALIZING:
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
+            (*state)++;
+        }
+        break;
+    case NOTHING_SEQUENCE_COMMIT:
+        CygnusData_Commit(work->cygnusData);
+        (*state)++;
+        break;
+    case NOTHING_SEQUENCE_SAVE:
+        if (CygnusData_Save(work->cygnusData)) {
+            (*state)++;
+        }
+        break;
+    case NOTHING_SEQUENCE_PRINT_INITIALIZED:
+        KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                            KeySystem_Text_ResearchDataInitializedStart, KEY_SYSTEM_MESSAGE_STREAM);
+        (*state)++;
+        break;
+    case NOTHING_SEQUENCE_WAIT_INITIALIZED:
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
+            (*state)++;
+        }
+        break;
+    case NOTHING_SEQUENCE_END_SCENE:
+        KeySystemSequence_Push(seq, KeySystem_SequenceEndScene);
+        (*state)++;
+        break;
+    case NOTHING_SEQUENCE_END:
+        KeySystemSequence_Pop(seq);
+        break;
+    }
+}
+
+static void CygnusFlow_SequenceReceive(KeySystemSequence *seq, int *state, void *data) {
+    KeySystemWork *work = data;
+
+    switch (*state) {
+    case RECEIVE_SEQUENCE_READ:
+        KeySystemSequence_Push(seq, CygnusFlow_SequenceReading);
+        (*state)++;
+        break;
+    case RECEIVE_SEQUENCE_FADE_OUT:
+        if (CygnusData_HasLegend(work->cygnusData)) {
+            KeySystemSequence_Push(seq, KeySystem_SequenceFadeOut);
+            *state = RECEIVE_SEQUENCE_SHOW_LEGENDS;
+        } else {
+            KeySystemSequence_Push(seq, KeySystem_SequenceFadeOutWhite);
+            *state = RECEIVE_SEQUENCE_RECEIVE_ALL;
+        }
+        break;
+    case RECEIVE_SEQUENCE_SHOW_LEGENDS:
+        KeySystemSequence_Push(seq, CygnusFlow_SequenceShowLegends);
+        (*state)++;
+        break;
+    case RECEIVE_SEQUENCE_RECEIVE_ALL:
+        KeySystemSequence_Push(seq, CygnusFlow_SequenceReceiveAll);
+        (*state)++;
+        break;
+    case RECEIVE_SEQUENCE_END:
+        KeySystemSequence_Pop(seq);
+        break;
+    }
+}
+
+static void CygnusFlow_SequenceReading(KeySystemSequence *seq, int *state, void *data) {
+    KeySystemWork *work = data;
+
+    switch (*state) {
+    case READING_SEQUENCE_START_SCENE:
+        KeySystemSequence_Push(seq, CygnusFlow_SequenceStartReceiveScene);
+        (*state)++;
+        break;
+    case READING_SEQUENCE_PRINT:
+        KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                            KeySystem_Text_ConnectingPokemonDreamRadar,
+                                            KEY_SYSTEM_MESSAGE_PRINT_WAIT_ICON);
+        (*state)++;
+        break;
+    case READING_SEQUENCE_WAIT:
+        if (work->timer++ > 180) {
+            work->timer = 0;
+            (*state)++;
+        }
+        break;
+    case READING_SEQUENCE_END_SCENE:
+        KeySystemSequence_Push(seq, KeySystem_SequenceEndScene);
+        (*state)++;
+        break;
+    case READING_SEQUENCE_END:
+        KeySystemSequence_Pop(seq);
+        break;
+    }
+}
+
+static void CygnusFlow_SequenceShowLegends(KeySystemSequence *seq, int *state, void *data) {
+    KeySystemWork *work = data;
+
+    switch (*state) {
+    case LEGENDS_SEQUENCE_CREATE:
+        CygnusFlow_CreateAppear(work, HEAPID_KEY_SYSTEM);
+        CygnusFlow_HideScreen(work, HEAPID_KEY_SYSTEM);
+        (*state)++;
+        break;
+    case LEGENDS_SEQUENCE_FADE_IN:
+        KeySystemSequence_Push(seq, KeySystem_SequenceFadeIn);
+        (*state)++;
+        break;
+    case LEGENDS_SEQUENCE_SHOW:
+        KeySystemSequence_Push(seq, CygnusFlow_SequenceShowLegend);
+        (*state)++;
+        break;
+    case LEGENDS_SEQUENCE_NEXT:
+        if (CygnusData_FindLegend(work->cygnusData, ++work->timer) != -1) {
+            *state = LEGENDS_SEQUENCE_SHOW;
+        } else {
+            work->timer = 0;
+            (*state)++;
+        }
+        break;
+    case LEGENDS_SEQUENCE_FADE_OUT:
+        KeySystemSequence_Push(seq, KeySystem_SequenceFadeOutWhite);
+        (*state)++;
+        break;
+    case LEGENDS_SEQUENCE_END:
+        CygnusFlow_FreeAppear(work);
+        CygnusFlow_ShowScreen(work);
+        KeySystemSequence_Pop(seq);
+        break;
+    }
+}
+
+// Shows the legendary Pokémon that wk->timer counts
+static void CygnusFlow_SequenceShowLegend(KeySystemSequence *seq, int *state, void *data) {
+    KeySystemWork *work = data;
+    PartyPkm *pkm;
+    u32 species;
+    CygnusEntryType type;
+    StringBuf *str;
+
+    switch (*state) {
+    case LEGEND_SEQUENCE_LOAD:
+        pkm = CygnusData_CreatePokemon(work->cygnusData, CygnusData_FindLegend(work->cygnusData, work->timer),
+                                       HEAPID_KEY_SYSTEM);
+        CygnusAppear_Load(work->cygnusAppear, pkm);
+        GFL_HeapFree(pkm);
+        CygnusAppear_Start(work->cygnusAppear);
+        (*state)++;
+        // fallthrough
+    case LEGEND_SEQUENCE_APPEAR:
+        CygnusAppear_Update(work->cygnusAppear);
+        if (CygnusAppear_IsDone(work->cygnusAppear)) {
+            (*state)++;
+        }
+        break;
+    case LEGEND_SEQUENCE_PRINT:
+        GFL_SoundSEPlay(SEQ_SE_SYS_50);
+        KeySystem_CreateMessageWindowOn(work, 2, HEAPID_KEY_SYSTEM);
+        GFL_BGSystemQueueScriptLoad(2);
+        CygnusData_GetEntry(work->cygnusData, CygnusData_FindLegend(work->cygnusData, work->timer), &type, &species);
+        WordSet_LoadSpeciesName(work->wordSet, 0, (u16)species);
+        str =
+            KeySystem_LoadFormattedString(work->wordSet, work->messageData, KeySystem_Text_Arrived, HEAPID_KEY_SYSTEM);
+        KeySystemMessageWindow_PrintString(work->messageWindow, str, KEY_SYSTEM_MESSAGE_STREAM_NO_CURSOR);
+        GFL_StringBufFree(str);
+        (*state)++;
+        break;
+    case LEGEND_SEQUENCE_WAIT_SE:
+        if (!GFL_SoundPlayerIsActiveAny()) {
+            KeySystemMessageWindow_CreateCursor(work->messageWindow);
+            (*state)++;
+        }
+        // fallthrough
+    case LEGEND_SEQUENCE_WAIT_PRINT:
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
+            (*state)++;
+        }
+        break;
+    case LEGEND_SEQUENCE_END:
+        CygnusAppear_Unload(work->cygnusAppear);
+        KeySystem_FreeMessageWindowOn(work, 2);
+        KeySystemSequence_Pop(seq);
+        break;
+    }
+}
+
+static void CygnusFlow_SequenceReceiveAll(KeySystemSequence *seq, int *state, void *data) {
+    KeySystemWork *work = data;
+    BOOL saved;
+    BOOL done;
+
+    switch (*state) {
+    case RECEIVE_ALL_SEQUENCE_RECEIVE:
+        CygnusData_Receive(work->cygnusData, HEAPID_KEY_SYSTEM);
+        KeySystemBG_LoadScreen(work->bg, 2, KEY_SYSTEM_SCREEN_DREAM_RADAR_RECEIVED);
+        (*state)++;
+        break;
+    case RECEIVE_ALL_SEQUENCE_FADE_IN:
+        KeySystemSequence_Push(seq, KeySystem_SequenceFadeInUnused);
+        (*state)++;
+        break;
+    case RECEIVE_ALL_SEQUENCE_PRINT:
+        KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                            KeySystem_Text_ReceivingResearchDataFrom,
+                                            KEY_SYSTEM_MESSAGE_PRINT_WAIT_ICON);
+        (*state)++;
+        break;
+    case RECEIVE_ALL_SEQUENCE_LOAD_ICONS:
+        CygnusIcons_Load(work->cygnusIcons);
+        (*state)++;
+        break;
+    case RECEIVE_ALL_SEQUENCE_START:
+        CygnusData_Commit(work->cygnusData);
+        CygnusIcons_Start(work->cygnusIcons);
+        (*state)++;
+        break;
+    case RECEIVE_ALL_SEQUENCE_SAVE:
+        saved = CygnusData_Save(work->cygnusData);
+        done = CygnusIcons_IsDone(work->cygnusIcons);
+        CygnusIcons_Update(work->cygnusIcons);
+        if (saved && done) {
+            (*state)++;
+        }
+        break;
+    case RECEIVE_ALL_SEQUENCE_PRINT_SAVED:
+        GFL_SoundSEPlay(SEQ_SE_SAVE);
+        KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                            KeySystem_Text_ResearchDataWrittenSaved,
+                                            KEY_SYSTEM_MESSAGE_STREAM_NO_CURSOR);
+        (*state)++;
+        break;
+    case RECEIVE_ALL_SEQUENCE_WAIT_SE:
+        if (!GFL_SoundPlayerIsActiveAny()) {
+            KeySystemMessageWindow_CreateCursor(work->messageWindow);
+            (*state)++;
+        }
+        // fallthrough
+    case RECEIVE_ALL_SEQUENCE_WAIT_SAVED:
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
+            (*state)++;
+        }
+        break;
+    case RECEIVE_ALL_SEQUENCE_PRINT_POKEMON:
+        if (CygnusData_CountPokemon(work->cygnusData)) {
+            KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                                KeySystem_Text_TransferredReceivedPokemonPc, KEY_SYSTEM_MESSAGE_STREAM);
+            (*state)++;
+        } else {
+            *state = RECEIVE_ALL_SEQUENCE_PRINT_ITEMS;
+        }
+        break;
+    case RECEIVE_ALL_SEQUENCE_WAIT_POKEMON:
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
+            (*state)++;
+        }
+        break;
+    case RECEIVE_ALL_SEQUENCE_PRINT_ITEMS:
+        if (CygnusData_CountItems(work->cygnusData)) {
+            KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData,
+                                                KeySystem_Text_ReceivedItemSWere, KEY_SYSTEM_MESSAGE_STREAM);
+            (*state)++;
+        } else {
+            *state = RECEIVE_ALL_SEQUENCE_END;
+        }
+        break;
+    case RECEIVE_ALL_SEQUENCE_WAIT_ITEMS:
+        if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
+            (*state)++;
+        }
+        break;
+    case RECEIVE_ALL_SEQUENCE_END:
+        CygnusIcons_Unload(work->cygnusIcons);
+        KeySystemSequence_Pop(seq);
+        break;
+    }
+}
+
+static void CygnusFlow_SequenceStartMenuScene(KeySystemSequence *seq, int *state, void *data) {
+    KeySystemWork *work = data;
+
+    switch (*state) {
+    case UNOVA_SCENE_START_STEP_START:
+        KeySystemScene_Start(work->scene, &sCygnusMenuSceneFuncs, HEAPID_KEY_SYSTEM);
+        (*state)++;
+        break;
+    case UNOVA_SCENE_START_STEP_WAIT:
+        if (KeySystemScene_IsIdle(work->scene)) {
+            (*state)++;
+        }
+        break;
+    case UNOVA_SCENE_START_STEP_END:
+        KeySystemSequence_Pop(seq);
+        break;
+    }
+}
+
+static void CygnusFlow_SequenceStartMessageScene(KeySystemSequence *seq, int *state, void *data) {
+    KeySystemWork *work = data;
+
+    switch (*state) {
+    case UNOVA_SCENE_START_STEP_START:
+        KeySystemScene_Start(work->scene, &sCygnusMessageSceneFuncs, HEAPID_KEY_SYSTEM);
+        (*state)++;
+        break;
+    case UNOVA_SCENE_START_STEP_WAIT:
+        if (KeySystemScene_IsIdle(work->scene)) {
+            (*state)++;
+        }
+        break;
+    case UNOVA_SCENE_START_STEP_END:
+        KeySystemSequence_Pop(seq);
+        break;
+    }
+}
+
+static void CygnusFlow_SequenceStartReceiveScene(KeySystemSequence *seq, int *state, void *data) {
+    KeySystemWork *work = data;
+
+    switch (*state) {
+    case UNOVA_SCENE_START_STEP_START:
+        KeySystemScene_Start(work->scene, &sReceiveSceneFuncs, HEAPID_KEY_SYSTEM);
+        (*state)++;
+        break;
+    case UNOVA_SCENE_START_STEP_WAIT:
+        if (KeySystemScene_IsIdle(work->scene)) {
+            (*state)++;
+        }
+        break;
+    case UNOVA_SCENE_START_STEP_END:
+        KeySystemSequence_Pop(seq);
+        break;
+    }
+}
+
+static void CygnusFlow_MenuSceneInit(void *data, HeapID heapId) {
+    KeySystemWork *work = data;
+
+    KeySystemBG_LoadScreen(work->bg, 2, KEY_SYSTEM_SCREEN_DREAM_RADAR_MENU);
+    KeySystemMessageWindow_PrintMessage(work->titleWindow, work->messageData, KeySystem_Text_Nintendo3dsLink,
+                                        KEY_SYSTEM_MESSAGE_PRINT);
+    KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData, KeySystem_Text_Empty,
+                                        KEY_SYSTEM_MESSAGE_PRINT);
+}
+
+static BOOL CygnusFlow_MenuSceneMain(void *data) {
+    KeySystemWork *work = data;
+    BOOL titleDone = KeySystemMessageWindow_IsDone(work->titleWindow);
+    BOOL messageDone = KeySystemMessageWindow_IsDone(work->messageWindow);
+
+    if (titleDone && messageDone) {
+        GFL_BGSystemQueueScriptLoad(0);
+        GFL_BGSystemQueueScriptLoad(2);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static void CygnusFlow_MenuSceneExit(void *data) {
+}
+
+static void CygnusFlow_MessageSceneInit(void *data, HeapID heapId) {
+    KeySystemWork *work = data;
+
+    KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData, KeySystem_Text_Empty,
+                                        KEY_SYSTEM_MESSAGE_PRINT);
+}
+
+static BOOL CygnusFlow_MessageSceneMain(void *data) {
+    KeySystemWork *work = data;
+
+    if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
+        GFL_BGSystemQueueScriptLoad(0);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static void CygnusFlow_MessageSceneExit(void *data) {
+}
+
+static void CygnusFlow_ReceiveSceneInit(void *data, HeapID heapId) {
+    KeySystemWork *work = data;
+
+    CellActor_SetVisible(KeySystemCellActor_Create(&work->cellActor, KEY_SYSTEM_ACTOR_LOADING, heapId), TRUE);
+    KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData, KeySystem_Text_Empty,
+                                        KEY_SYSTEM_MESSAGE_PRINT);
+}
+
+static BOOL CygnusFlow_ReceiveSceneMain(void *data) {
+    KeySystemWork *work = data;
+
+    if (KeySystemMessageWindow_IsDone(work->messageWindow)) {
+        GFL_BGSystemQueueScriptLoad(0);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static void CygnusFlow_ReceiveSceneExit(void *data) {
+    KeySystemWork *work = data;
+
+    KeySystemCellActor_Delete(&work->cellActor, KEY_SYSTEM_ACTOR_LOADING);
+}
+
+static CygnusAppear *CygnusAppear_Create(KeySystemParticle *particle, KeySystemGraphic *graphic, HeapID heapId) {
+    CygnusAppear *appear = GFL_HeapAllocate(heapId, sizeof(CygnusAppear), TRUE, "cygnus_flow.c", 1265);
+
+    appear->particle = particle;
+    appear->heapId = heapId;
+    appear->offset = 0;
+    appear->padding10C = 0;
+    appear->unit = KeySystemGraphic_GetCellActorUnit(graphic);
+    return appear;
+}
+
+static void CygnusAppear_Start(CygnusAppear *appear) {
+    appear->done = FALSE;
+    appear->state = APPEAR_STATE_LOAD;
+    appear->timer = 0;
+    appear->func = CygnusAppear_Run;
+}
+
+static void CygnusAppear_Free(CygnusAppear *appear) {
+    GFL_HeapFree(appear);
+}
+
+static void CygnusAppear_Update(CygnusAppear *appear) {
+    if (appear->func != NULL) {
+        appear->func(appear);
+        if (appear->done) {
+            appear->func = NULL;
+        }
+    }
+}
+
+static BOOL CygnusAppear_IsDone(CygnusAppear *appear) {
+    return appear->done;
+}
+
+static void CygnusAppear_Load(CygnusAppear *appear, PartyPkm *pkm) {
+    ArcTool *arc = MakePokemonGraphicArcHandle(appear->heapId);
+    CellActorSetup setup;
+
+    appear->palette = PokemonGraphic_LoadCellActorPaletteByBoxData(
+        arc, PokemonParty_ToBoxPkm(pkm), POKEMON_GRAPHIC_DIRECTION_FRONT, 0, 0x80, appear->heapId);
+    appear->cellAnims = PokemonGraphic_LoadCellActorCellAnimsByBoxData(
+        PokemonParty_ToBoxPkm(pkm), POKEMON_GRAPHIC_DIRECTION_FRONT, 2, 0, appear->heapId);
+    appear->chars = PokemonGraphic_LoadCellActorCharsByBoxData(arc, PokemonParty_ToBoxPkm(pkm),
+                                                               POKEMON_GRAPHIC_DIRECTION_FRONT, 0, appear->heapId);
+    appear->offset = CygnusAppear_GetSpriteBottom(PokemonParty_ToBoxPkm(pkm), appear->heapId) - 48;
+    appear->offset = MATH_CLAMP(appear->offset, 0, 48);
+    GFL_ArcToolFree(arc);
+    MI_CpuCopy8((void *)(HW_OBJ_PLTT + CYGNUS_APPEAR_PALETTE * 0x20), appear->spritePalette,
+                sizeof(appear->spritePalette));
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
+    setup.x = 0;
+    setup.y = 0;
+    setup.bgPriority = 0;
+    appear->actor =
+        CellActor_Create(appear->unit, appear->chars, appear->palette, appear->cellAnims, &setup, 0, appear->heapId);
+    CellActor_SetVisible(appear->actor, FALSE);
+    CellActor_SetObjMode(appear->actor, GX_OAM_MODE_XLU);
+}
+
+static void CygnusAppear_Unload(CygnusAppear *appear) {
+    if (appear->actor != NULL) {
+        CellActor_Delete(appear->actor);
+    }
+    CellActorSystem_FreePltt(appear->palette);
+    CellActorSystem_FreeChars(appear->chars);
+    CellActorSystem_FreeCellAnims(appear->cellAnims);
+}
+
+static void CygnusAppear_Run(CygnusAppear *appear) {
+    CellActorPosition pos;
+    u32 alpha;
+
+    switch (appear->state) {
+    case APPEAR_STATE_LOAD:
+        KeySystemParticle_Load(appear->particle, ARCID_KEY_SYSTEM, 15, appear->heapId);
+        appear->state = APPEAR_STATE_FLASH;
+        break;
+    case APPEAR_STATE_FLASH:
+        appear->timer = 0;
+        appear->state = APPEAR_STATE_WAIT_FLASH;
+        G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG0, 0x1f, 0, 16);
+        MIi_CpuClear16(0x7fff, (void *)(HW_OBJ_PLTT + CYGNUS_APPEAR_PALETTE * 0x20), 0x20);
+        MI_CpuCopy8((void *)(HW_OBJ_PLTT + CYGNUS_APPEAR_PALETTE * 0x20), appear->whitePalette,
+                    sizeof(appear->whitePalette));
+        KeySystemParticle_Emit(appear->particle, 0);
+        KeySystemParticle_Emit(appear->particle, 1);
+        KeySystemParticle_Emit(appear->particle, 2);
+        GFL_SoundSEPlay(SEQ_SE_SYS_88);
+        break;
+    case APPEAR_STATE_WAIT_FLASH:
+        if (appear->timer++ > 120) {
+            GFL_SoundSEPlay(SEQ_SE_SYS_89);
+            appear->timer = 0;
+            appear->state = APPEAR_STATE_SHOW;
+        }
+        break;
+    case APPEAR_STATE_SHOW:
+        pos.x = 128;
+        pos.y = 118 - appear->offset;
+        CellActor_SetSurfacePosition(appear->actor, &pos, 0);
+        CellActor_SetVisible(appear->actor, TRUE);
+        appear->fade = 0;
+        appear->state = APPEAR_STATE_FADE_IN;
+        break;
+    case APPEAR_STATE_FADE_IN:
+        alpha = (appear->fade * 16) / 10;
+        CygnusFlow_SetBlendAlpha(alpha, 16 - alpha);
+        appear->timer++;
+        if (appear->fade++ > 10) {
+            appear->fade = 0;
+            appear->state = APPEAR_STATE_HOLD;
+        }
+        break;
+    case APPEAR_STATE_HOLD:
+        if (appear->timer++ > 90) {
+            reg_G2_BLDCNT = 0;
+            appear->timer = 0;
+            appear->state = APPEAR_STATE_PAUSE;
+        }
+        break;
+    case APPEAR_STATE_PAUSE:
+        if (appear->timer++ > 10) {
+            appear->timer = 0;
+            appear->state = APPEAR_STATE_WHITEN;
+        }
+        break;
+    case APPEAR_STATE_WHITEN:
+        appear->blend = (appear->timer * 0x7fff) / 120;
+        KeySystem_BlendPalette(NNS_GFD_DST_2D_OBJ_PLTT_MAIN, appear->blendedPalette, appear->blend,
+                               CYGNUS_APPEAR_PALETTE, appear->spritePalette, appear->whitePalette);
+        if (appear->timer++ > 120) {
+            appear->timer = 0;
+            appear->state = APPEAR_STATE_WAIT_END;
+        }
+        break;
+    case APPEAR_STATE_WAIT_END:
+        if (appear->timer++ > 60) {
+            appear->timer = 0;
+            appear->state = APPEAR_STATE_END;
+        }
+        break;
+    case APPEAR_STATE_END:
+        reg_G2_BLDCNT = 0;
+        appear->done = TRUE;
+        break;
+    }
+}
+
+static CygnusData *CygnusData_Create(GameData *gameData, HeapID heapId) {
+    CygnusData *data = GFL_HeapAllocate(heapId, sizeof(CygnusData), TRUE, "cygnus_flow.c", 1768);
+
+    data->gameData = gameData;
+    data->buffer = DreamRadar_AllocBuffer(heapId);
+    return data;
+}
+
+static void CygnusData_Free(CygnusData *data) {
+    DreamRadar_FreeBuffer(data->buffer);
+    GFL_HeapFree(data);
+}
+
+static void CygnusData_Load(CygnusData *data, HeapID heapId) {
+    u32 words[CYGNUS_DATA_WORD_MAX];
+
+    ReadDreamRadarSaveData(data->buffer);
+    data->radarData = DreamRadar_GetSaveData(data->buffer);
+    data->save = GetDreamRadarSaveBlock(GameData_GetSaveControl(data->gameData));
+    data->received = GetDreamRadarFlag(data->save, DREAM_RADAR_FLAG_RECEIVED);
+    data->status = CygnusSaveData_Load(data->radarData, GetDreamRadarFlag(data->save, DREAM_RADAR_FLAG_SEED), words);
+    if (data->status == CYGNUS_DATA_VALID && words[CYGNUS_DATA_WORD_MAX - 1] == 0) {
+        CygnusData_ReadEntries(data, words, heapId);
+    }
+}
+
+static u32 CygnusData_GetState(CygnusData *data) {
+    BOOL read = GetDreamRadarFlag(data->save, DREAM_RADAR_FLAG_READ);
+    BOOL empty = FALSE;
+    BOOL valid;
+
+    if (data->count == 0) {
+        empty = TRUE;
+    }
+    valid = data->status == CYGNUS_DATA_VALID;
+    if (data->status == CYGNUS_DATA_INVALID || data->status == CYGNUS_DATA_BROKEN || (empty && valid)) {
+        return CYGNUS_STATE_INVALID;
+    }
+    if (!empty && valid) {
+        return CYGNUS_STATE_NEW;
+    }
+    if (read) {
+        return CYGNUS_STATE_RECEIVED;
+    }
+    return CYGNUS_STATE_NONE;
+}
+
+static BOOL CygnusData_HasLegend(const CygnusData *data) {
+    u32 i;
+
+    for (i = 0; i < data->count; i++) {
+        if (data->entries[i].legend) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+static int CygnusData_FindLegend(const CygnusData *data, u32 n) {
+    u32 i;
+    u32 found = 0;
+
+    for (i = 0; i < data->count; i++) {
+        if (data->entries[i].type == CYGNUS_ENTRY_POKEMON && data->entries[i].legend) {
+            if (found++ == n) {
+                return i;
+            }
+        }
+    }
+    return -1;
+}
+
+static void CygnusData_Commit(CygnusData *data) {
+    u32 seed;
+
+    seed = GFL_RandomLC(0);
+    SetDreamRadarFlag(data->save, DREAM_RADAR_FLAG_SEED, seed);
+    SetDreamRadarFlag(data->save, DREAM_RADAR_FLAG_READ, TRUE);
+    CygnusSaveData_Store(data->radarData, seed, data->received);
+    SetDreamRadarFlag(data->save, DREAM_RADAR_FLAG_RECEIVED, data->received);
+    GCTX_HIDBlockSoftReset(8);
+    data->saveState = SAVE_STATE_START;
+}
+
+static BOOL CygnusData_Save(CygnusData *data) {
+    switch (data->saveState) {
+    case SAVE_STATE_START:
+        GameData_StartSave(data->gameData);
+        data->saveState++;
+        // fallthrough
+    case SAVE_STATE_WAIT:
+        if (GameData_UpdateSave(data->gameData) != SAVE_RESULT_OK) {
+            break;
+        }
+        DreamRadar_WriteSaveData();
+        data->saveState++;
+        // fallthrough
+    case SAVE_STATE_DONE:
+        GCTX_HIDUnblockSoftReset(8);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static BOOL CygnusData_GetEntry(const CygnusData *data, u32 index, CygnusEntryType *type, u32 *id) {
+    if (data->entries[index].type != CYGNUS_ENTRY_NONE) {
+        *type = data->entries[index].type;
+        *id = data->entries[index].id;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static PartyPkm *CygnusData_CreatePokemon(const CygnusData *data, u32 index, HeapID heapId) {
+    if (data->entries[index].type == CYGNUS_ENTRY_POKEMON) {
+        u8 sex = data->entries[index].sex;
+        u16 species = data->entries[index].id;
+        u8 form = data->entries[index].form;
+        u32 id = getIDAsUInt(GetGameDataPlayerInfo(data->gameData));
+        u32 pid = PML_GenPID(id, species, form, sex, 2, PID_RARE_NEVER);
+        int badges = getBadgeCount(getTrainerCardDataBlkAddress(data->gameData));
+        u8 level = sLevelsByBadges[MATH_CLAMP(badges, 0, NELEMS(sLevelsByBadges) - 1)];
+        PartyPkm *pkm = PokemonParty_NewTempPkm(species, level, id, heapId);
+        PersonalData *personal;
+
+        PokemonParty_CreatePkm(pkm, species, level, id, -1, pid);
+        PokemonParty_ChangeForme(pkm, form);
+        PokemonParty_SetDefaultMoves(pkm);
+        personal = PML_PersonalLoad(species, form, heapId);
+        if (PML_PersonalGetParam(personal, PERSONAL_ABILITY_HIDDEN)) {
+            PokemonParty_SetHiddenAbil(pkm, species, form);
+        }
+        PML_PersonalFree(personal);
+        PokemonParty_SetParam(pkm, PKM_PARAM_OT_NAME_RAW, (u32)GetPlayerName(GetGameDataPlayerInfo(data->gameData)));
+        PokemonParty_SetParam(pkm, PKM_PARAM_OT_GENDER, getTrainerGender(GetGameDataPlayerInfo(data->gameData)));
+        PokemonParty_SetParam(pkm, PKM_PARAM_POKEBALL, 25);
+        PokemonParty_SetParam(pkm, PKM_PARAM_ORIGIN_GAME, game_version);
+        PokemonParty_SetParam(pkm, PKM_PARAM_REGION, region);
+        setDreamRadarPokemonMetInfo(PokemonParty_GetBoxPkm(pkm));
+        PokemonParty_RecalcStats(pkm);
+        if (PokemonParty_GetParam(pkm, PKM_PARAM_BAD_EGG, NULL)) {
+            GFL_HeapFree(pkm);
+            return NULL;
+        }
+        return pkm;
+    }
+    return NULL;
+}
+
+static BOOL CygnusData_GetItem(const CygnusData *data, u32 index, u16 *item, u8 *quantity) {
+    if (data->entries[index].type == CYGNUS_ENTRY_ITEM) {
+        *item = data->entries[index].id;
+        *quantity = data->entries[index].quantity;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+// Which of the items an entry is, counting from 1
+static u32 CygnusData_GetItemNumber(const CygnusData *data, u32 n) {
+    u32 i;
+    u32 found = 0;
+
+    for (i = 0; i < data->count; i++) {
+        if (data->entries[i].type == CYGNUS_ENTRY_ITEM) {
+            if (found++ == n) {
+                return found;
+            }
+        }
+    }
+    return 0;
+}
+
+static u32 CygnusData_CountPokemon(const CygnusData *data) {
+    u32 i;
+    u32 count = 0;
+
+    for (i = 0; i < data->count; i++) {
+        if (data->entries[i].type == CYGNUS_ENTRY_POKEMON) {
+            count++;
+        }
+    }
+    return count;
+}
+
+static u32 CygnusData_CountItems(const CygnusData *data) {
+    u32 i;
+    u32 count = 0;
+
+    for (i = 0; i < data->count; i++) {
+        if (data->entries[i].type == CYGNUS_ENTRY_ITEM) {
+            count++;
+        }
+    }
+    return count;
+}
+
+static u32 CygnusData_GetCount(const CygnusData *data) {
+    return data->count;
+}
+
+// Puts the Pokémon in the boxes and the items in the bag
+static void CygnusData_Receive(CygnusData *data, HeapID heapId) {
+    BoxSaveAccessor *boxes = GameData_GetBoxSaveAccessor(data->gameData);
+    PokemonDexSave *pokedex = GameData_GetPokedex(data->gameData);
+    BagSave *bag;
+    u32 i;
+    u8 quantity;
+    u16 item;
+
+    for (i = 0; i < data->count; i++) {
+        PartyPkm *pkm = CygnusData_CreatePokemon(data, i, heapId);
+
+        if (pkm != NULL) {
+            PlayerInfo *player = GetGameDataPlayerInfo(data->gameData);
+
+            if (PokemonParty_IsSpecialTransfer(pkm, 8, player)) {
+                setOneShotDRObtained(getTrainerCardDataBlkAddress(data->gameData), 7, player);
+            }
+            addPkmToDex(pokedex, pkm);
+            BoxSaveAccessor_InsertPkm(boxes, PokemonParty_GetBoxPkm(pkm));
+            GFL_HeapFree(pkm);
+        }
+    }
+    bag = GameData_GetBag(data->gameData);
+    for (i = 0; i < data->count; i++) {
+        if (CygnusData_GetItem(data, i, &item, &quantity)) {
+            BagSave_AddItem(bag, item, quantity, heapId);
+        }
+    }
+}
+
+static inline void CygnusData_SwapEntries(CygnusData *data, s16 a, s16 b) {
+    CygnusEntry entry = data->entries[a];
+
+    data->entries[a] = data->entries[b];
+    data->entries[b] = entry;
+}
+
+static void CygnusData_ReadEntries(CygnusData *data, const u32 *words, HeapID heapId) {
+    u16 species;
+    u8 form;
+    u8 sex;
+    int i;
+    int j;
+
+    MI_CpuFill8(data->entries, 0, sizeof(data->entries));
+    data->count = 0;
+    for (i = 0; i <= CYGNUS_WORD_POKEMON_END - 1; i++) {
+        if (DreamRadar_IsPokemonWord(words[i])) {
+            u32 bit = DreamRadar_GetPokemonBit(words[i]);
+
+            if (!(data->received & bit)) {
+                u8 radarForm;
+                u8 radarSex;
+                u16 radarSpecies;
+
+                DreamRadar_GetPokemonByWord(words[i], &radarSpecies, &radarForm, &radarSex);
+                data->entries[data->count].type = CYGNUS_ENTRY_POKEMON;
+                data->entries[data->count].id = radarSpecies;
+                data->entries[data->count].form = radarForm;
+                data->entries[data->count].sex = radarSex;
+                data->entries[data->count].legend = CygnusData_IsLegend(radarSpecies);
+                data->count++;
+                data->received |= bit;
+            }
+        }
+    }
+    // The legendary Pokémon go first
+    if (data->count != 0) {
+        for (j = 0; j < data->count - 1; j++) {
+            for (i = data->count - 1; i > j; i--) {
+                s16 prev = i - 1;
+                s16 cur = i;
+
+                if (data->entries[prev].legend < data->entries[cur].legend) {
+                    CygnusData_SwapEntries(data, prev, cur);
+                }
+            }
+        }
+    }
+    for (i = CYGNUS_WORD_POKEMON_END; i <= CYGNUS_WORD_FREE_POKEMON_END - 1; i++) {
+        if (data->count >= CYGNUS_FREE_POKEMON_MAX) {
+            break;
+        }
+        species = words[i] >> 16;
+        form = words[i] >> 8;
+        sex = words[i];
+        if (CygnusData_IsPokemonValid(species, form, sex, heapId)) {
+            data->entries[data->count].type = CYGNUS_ENTRY_POKEMON;
+            data->entries[data->count].id = species;
+            data->entries[data->count].form = form;
+            data->entries[data->count].sex = sex;
+            data->entries[data->count].legend = FALSE;
+            data->count++;
+        }
+    }
+    for (i = CYGNUS_WORD_FREE_POKEMON_END; i <= CYGNUS_WORD_ITEM_END - 1; i++) {
+        u16 item;
+        u16 quantity;
+
+        if (data->count >= CYGNUS_ENTRY_MAX) {
+            break;
+        }
+        item = words[i] >> 16;
+        quantity = words[i];
+        if (item != 0 && item < 638 && quantity != 0) {
+            data->entries[data->count].type = CYGNUS_ENTRY_ITEM;
+            data->entries[data->count].id = item;
+            data->entries[data->count].quantity = quantity;
+            data->entries[data->count].form = 0;
+            data->entries[data->count].sex = 0;
+            data->entries[data->count].legend = FALSE;
+            data->count++;
+        }
+    }
+}
+
+static BOOL CygnusData_IsPokemonValid(u16 species, u8 form, u8 sex, HeapID heapId) {
+    PersonalData *personal;
+    u32 formCount;
+    u32 sexRatio;
+
+    if (species > 649 || species == 0) {
+        return FALSE;
+    }
+    personal = PML_PersonalLoad(species, 0, heapId);
+    formCount = PML_PersonalGetParam(personal, PERSONAL_FORM_COUNT);
+    sexRatio = PML_PersonalGetParam(personal, PERSONAL_SEX_RATIO);
+    PML_PersonalFree(personal);
+    if (form > formCount) {
+        return FALSE;
+    }
+    switch (sexRatio) {
+    case GENDER_RATIO_MALE_ONLY:
+        if (sex != GENDER_MALE) {
+            return FALSE;
+        }
+        break;
+    case GENDER_RATIO_GENDERLESS:
+        if (sex != GENDER_UNKNOWN) {
+            return FALSE;
+        }
+        break;
+    case GENDER_RATIO_FEMALE_ONLY:
+        if (sex != GENDER_FEMALE) {
+            return FALSE;
+        }
+        break;
+    default:
+        if (sex != GENDER_MALE && sex != GENDER_FEMALE) {
+            return FALSE;
+        }
+        break;
+    }
+    return TRUE;
+}
+
+static u16 CygnusData_IsLegend(u16 species) {
+    u32 i;
+
+    for (i = 0; i < CYGNUS_LEGEND_COUNT; i++) {
+        if (species == sLegends[i]) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+static CygnusIcons *CygnusIcons_Create(KeySystemGraphic *graphic, CygnusData *data, HeapID heapId) {
+    CygnusIcons *icons = GFL_HeapAllocate(heapId, sizeof(CygnusIcons), TRUE, "cygnus_flow.c", 2610);
+
+    icons->heapId = heapId;
+    icons->unit = KeySystemGraphic_GetCellActorUnit(graphic);
+    icons->data = data;
+    return icons;
+}
+
+static void CygnusIcons_Free(CygnusIcons *icons) {
+    GFL_HeapFree(icons);
+}
+
+static void CygnusIcons_Update(CygnusIcons *icons) {
+    u32 count = CygnusData_GetCount(icons->data);
+
+    if (!icons->active) {
+        return;
+    }
+    if (icons->current >= count) {
+        icons->done = TRUE;
+        return;
+    }
+    switch (icons->state) {
+    case ICONS_STATE_START:
+        CygnusIcon_Start(&icons->icons[icons->current]);
+        icons->state++;
+        // fallthrough
+    case ICONS_STATE_FALL:
+        if (CygnusIcon_Update(&icons->icons[icons->current])) {
+            GFL_SoundSEPlay(SEQ_SE_MSCL_04);
+            icons->state++;
+            icons->current++;
+        }
+        break;
+    case ICONS_STATE_NEXT:
+        icons->state = ICONS_STATE_START;
+        break;
+    }
+}
+
+static void CygnusIcons_Start(CygnusIcons *icons) {
+    icons->active = TRUE;
+    icons->done = FALSE;
+    icons->state = ICONS_STATE_START;
+    icons->current = 0;
+}
+
+static BOOL CygnusIcons_IsDone(CygnusIcons *icons) {
+    return icons->done;
+}
+
+static void CygnusIcons_Load(CygnusIcons *icons) {
+    u32 count = CygnusData_GetCount(icons->data);
+    u32 i;
+
+    for (i = 0; i < count; i++) {
+        CygnusIcon_Load(&icons->icons[i], icons->unit, icons->data, i, icons->heapId);
+    }
+    icons->active = FALSE;
+    icons->done = FALSE;
+}
+
+static void CygnusIcons_Unload(CygnusIcons *icons) {
+    u32 count = CygnusData_GetCount(icons->data);
+    u32 i;
+
+    for (i = 0; i < count; i++) {
+        CygnusIcon_Unload(&icons->icons[i]);
+    }
+}
+
+static void CygnusIcon_Load(CygnusIcon *icon, CellActorUnit *unit, CygnusData *data, u16 index, HeapID heapId) {
+    CygnusEntryType type;
+    u32 id;
+    int x = 0;
+    s16 y = 0;
+    u32 iconPalette = 0;
+    int rowGap;
+    int row;
+    int posY;
+    CellActorSetup setup;
+
+    MI_CpuFill8(icon, 0, sizeof(CygnusIcon));
+    CygnusData_GetEntry(data, index, &type, &id);
+    switch (type) {
+    case CYGNUS_ENTRY_POKEMON:
+    default: {
+        PartyPkm *pkm = CygnusData_CreatePokemon(data, index, heapId);
+        ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEICON, heapId);
+        u32 cells;
+
+        icon->palette = CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetPaletteFile(), 0, 0x80, heapId);
+        cells = PokemonIcon_GetCellFile_Main();
+        icon->cellAnims = CellActorSystem_LoadCellAnims(arc, cells, getOBJTileMapping_MainEng(), heapId);
+        icon->chars =
+            CellActorSystem_LoadChars(arc, PokemonIcon_GetFileOfPkm(PokemonParty_GetBoxPkm(pkm)), FALSE, 0, heapId);
+        iconPalette = PokemonIcon_GetPaletteOfPkm(PokemonParty_GetBoxPkm(pkm));
+        GFL_ArcToolFree(arc);
+        GFL_HeapFree(pkm);
+        break;
+    }
+    case CYGNUS_ENTRY_ITEM: {
+        ArcTool *arc = GFL_ArcSystemCreateFileHandle(ARCID_ITEMGRA, heapId);
+        u32 number = CygnusData_GetItemNumber(data, index - CygnusData_CountPokemon(data));
+
+        icon->palette = CellActorSystem_LoadPlttRange(arc, GetItemGraphicsDataID(id, ITEM_FILE_ICON_PLTT), x,
+                                                      (number + 7) * 0x20, 0, 1, heapId);
+        icon->cellAnims = CellActorSystem_LoadCellAnims(arc, 1, x, heapId);
+        icon->chars = CellActorSystem_LoadChars(arc, GetItemGraphicsDataID(id, ITEM_FILE_ICON_CHAR), x, x, heapId);
+        GFL_ArcToolFree(arc);
+        x = 4;
+        y = 8;
+        break;
+    }
+    }
+    MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
+    rowGap = 0;
+    icon->pos.x = (index % 6) * 32 + 48 + x;
+    row = index / 6;
+    if (row != 0) {
+        rowGap = 16;
+    }
+    posY = y + (row * 24 + 56);
+    icon->pos.y = posY + rowGap;
+    setup.x = icon->pos.x;
+    setup.y = icon->pos.y - 16;
+    setup.bgPriority = 0;
+    icon->actor = CellActor_Create(unit, icon->chars, icon->palette, icon->cellAnims, &setup, 0, heapId);
+    CellActor_SetPalette(icon->actor, (u8)iconPalette, 0);
+    CellActor_SetVisible(icon->actor, FALSE);
+    CellActor_SetObjMode(icon->actor, GX_OAM_MODE_XLU);
+}
+
+static void CygnusIcon_Unload(CygnusIcon *icon) {
+    CellActor_Delete(icon->actor);
+    CellActorSystem_FreePltt(icon->palette);
+    CellActorSystem_FreeChars(icon->chars);
+    CellActorSystem_FreeCellAnims(icon->cellAnims);
+    MI_CpuFill8(icon, 0, sizeof(CygnusIcon));
+}
+
+static void CygnusIcon_Start(CygnusIcon *icon) {
+    G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, 0, 0xf, 0, 16);
+    CellActor_SetVisible(icon->actor, TRUE);
+    icon->falling = TRUE;
+    icon->startTime = OS_TicksToMilliSeconds(OS_GetTick());
+}
+
+static BOOL CygnusIcon_Update(CygnusIcon *icon) {
+    u64 elapsed;
+    CellActorPosition pos;
+    u64 alpha;
+
+    if (icon->falling) {
+        elapsed = OS_TicksToMilliSeconds(OS_GetTick()) - icon->startTime;
+        if (elapsed > CYGNUS_ICON_TIME) {
+            CellActor_SetSurfacePosition(icon->actor, &icon->pos, 0);
+            CellActor_SetObjMode(icon->actor, GX_OAM_MODE_NORMAL);
+            reg_G2_BLDCNT = 0;
+            return TRUE;
+        }
+        pos.x = icon->pos.x;
+        alpha = (elapsed * 16) / CYGNUS_ICON_TIME;
+        pos.y = icon->pos.y - 16 + alpha;
+        CellActor_SetSurfacePosition(icon->actor, &pos, 0);
+        CygnusFlow_SetBlendAlpha(alpha, 16 - alpha);
+    }
+    return FALSE;
+}
+
+static void CygnusFlow_CreateAppear(KeySystemWork *work, HeapID heapId) {
+    KeySystemGraphic_Set3D(work->graphic, KEY_SYSTEM_GRAPHIC_3D_ON);
+    work->particle = KeySystemParticle_Create(heapId);
+    work->cygnusAppear = CygnusAppear_Create(work->particle, work->graphic, heapId);
+}
+
+static void CygnusFlow_FreeAppear(KeySystemWork *work) {
+    CygnusAppear_Free(work->cygnusAppear);
+    work->cygnusAppear = NULL;
+    KeySystemParticle_Free(work->particle);
+    work->particle = NULL;
+    KeySystemGraphic_Set3D(work->graphic, KEY_SYSTEM_GRAPHIC_3D_OFF);
+}
+
+static void CygnusFlow_HideScreen(KeySystemWork *work, HeapID heapId) {
+    GFL_BGSystemClearScript(2);
+    KeySystem_FreeTitleWindow(work);
+    KeySystem_FreeMessageWindow(work);
+    LoadSystemMessageBox(2, 1, 15, 0, HEAPID_KEY_SYSTEM);
+    KeySystemBG_StartFade(work->bg, KEY_SYSTEM_BG_FADE_4_TO_3, 1);
+}
+
+static void CygnusFlow_ShowScreen(KeySystemWork *work) {
+    GFL_BGSystemLoadNCGRStatic(ARCID_KEY_SYSTEM, 3, 2, 0, 0, FALSE, HEAPID_KEY_SYSTEM);
+    KeySystemBG_LoadScreen(work->bg, 2, KEY_SYSTEM_SCREEN_DREAM_RADAR_MENU);
+    KeySystem_CreateMessageWindow(work, HEAPID_KEY_SYSTEM);
+    KeySystem_CreateTitleWindow(work, 21, HEAPID_KEY_SYSTEM);
+    KeySystemMessageWindow_PrintMessage(work->titleWindow, work->messageData, KeySystem_Text_Nintendo3dsLink,
+                                        KEY_SYSTEM_MESSAGE_PRINT);
+    KeySystemMessageWindow_PrintMessage(work->messageWindow, work->messageData, KeySystem_Text_Empty,
+                                        KEY_SYSTEM_MESSAGE_PRINT);
+    GFL_BGSystemQueueScriptLoad(0);
+    GFL_BGSystemQueueScriptLoad(2);
+    KeySystemBG_StartFade(work->bg, KEY_SYSTEM_BG_FADE_3_TO_4, 1);
+}
+
+// Whether the Pokémon and items can be received, and if not, the message that says why
+static u32 CygnusFlow_GetState(KeySystemWork *work, u32 *messageId) {
+    u32 unused;
+    SaveControl *save;
+    EventWork *eventWork;
+    u32 dataState;
+
+    if (messageId == NULL) {
+        messageId = &unused;
+    }
+    save = GameData_GetSaveControl(work->param->gameData);
+    eventWork = GameData_GetEventWork(work->param->gameData);
+    if (SaveControl_IsDataAlreadyPresent(save)) {
+        if (!EventWork_FlagGet(eventWork, CYGNUS_FLAG)) {
+            *messageId = KeySystem_Text_ReceiveResearchDataPlay;
+            return CYGNUS_FLOW_CANT_RECEIVE;
+        }
+    } else {
+        *messageId = KeySystem_Text_ResearchDataCannotSent;
+        return CYGNUS_FLOW_CANT_RECEIVE;
+    }
+    if (CygnusData_GetState(work->cygnusData) == CYGNUS_STATE_INVALID) {
+        return CYGNUS_FLOW_NOTHING;
+    }
+    dataState = CygnusData_GetState(work->cygnusData);
+    if (dataState == CYGNUS_STATE_NONE) {
+        *messageId = KeySystem_Text_ThereNoResearchData;
+        return CYGNUS_FLOW_CANT_RECEIVE;
+    }
+    if (dataState == CYGNUS_STATE_RECEIVED) {
+        *messageId = KeySystem_Text_ThereNoResearchData_2;
+        return CYGNUS_FLOW_CANT_RECEIVE;
+    }
+    if (BoxSaveAccessor_CountEmptySlots(GameData_GetBoxSaveAccessor(work->param->gameData)) < 6) {
+        *messageId = KeySystem_Text_ReceiveResearchDataMust;
+        return CYGNUS_FLOW_CANT_RECEIVE;
+    }
+    return CYGNUS_FLOW_RECEIVE;
+}
+
+// The lowest row of the sprite that has a pixel, at least 48
+static int CygnusAppear_GetSpriteBottom(BoxPkm *pkm, HeapID heapId) {
+    NNSG2dCharacterData *charData;
+    u32 bottom = 48;
+    BOOL found = FALSE;
+    void *buffer =
+        LoadSingleCellSpindaGraphicsByBoxData(&charData, pkm, POKEMON_GRAPHIC_DIRECTION_FRONT, HEAPID_TAIL(heapId));
+    int tileY;
+
+    PokemonGraphic_CellCharsToImage(charData, HEAPID_TAIL(heapId));
+    for (tileY = 11; tileY >= 0; tileY--) {
+        int tileX;
+
+        for (tileX = 0; tileX < 12; tileX++) {
+            int y;
+            u32 *tile = &((u32 *)charData->pRawData)[(tileX + tileY * 12) * 8];
+
+            for (y = 7; y >= 0; y--) {
+                if (tile[y] != 0) {
+                    if (bottom < y + tileY * 8) {
+                        bottom = y + tileY * 8;
+                    }
+                    found = TRUE;
+                }
+            }
+        }
+        if (found) {
+            break;
+        }
+    }
+    GFL_HeapFree(buffer);
+    return bottom;
+}

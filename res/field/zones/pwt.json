@@ -1,0 +1,33 @@
+{
+    "$schema": "zone.schema.json",
+    "map_type": 0,
+    "npc_cache": "NPC_CACHE_PWT",
+    "area": "AREA_PWT",
+    "matrix": "MAP_MATRIX_OVERWORLD",
+    "scripts": "SCRIPTS_PWT",
+    "text": "SCRIPT_TEXT_PWT",
+    "bgm": "SEQ_BGM_SW_C_5_NEW",
+    "encounters": null,
+    "enc_slot": 0,
+    "parent": "ZONE_PWT",
+    "place": "PLACE_PWT",
+    "place_display": 1,
+    "weather": "WEATHER_SUNNY",
+    "projection": 1,
+    "camera": "CAMERA_SETUP_DEFAULT",
+    "transition": 0,
+    "battle_bg": "BATTLE_BG_CITY",
+    "cycling": true,
+    "escape_rope": false,
+    "fly_from": true,
+    "cycle_surf_bgm": true,
+    "entralink_warp": true,
+    "cam_bound": "CAMERA_BOUNDARY_STRIATON_CITY",
+    "name_icon": "NARC_FIELD_PLACE_NAME_ICON_CITY_NANR",
+    "easy_level": 3,
+    "fly": {
+        "x": 197,
+        "y": 0,
+        "z": 469
+    }
+}

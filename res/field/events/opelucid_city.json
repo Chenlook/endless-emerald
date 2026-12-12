@@ -1,0 +1,926 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [
+        {
+            "script": "OpelucidCity_Sign_Town",
+            "condition": 0,
+            "direction": 6,
+            "grid": {
+                "x": 392,
+                "y": 172,
+                "z": 0
+            }
+        },
+        {
+            "script": "OpelucidCity_Sign_Town",
+            "condition": 0,
+            "direction": 6,
+            "grid": {
+                "x": 439,
+                "y": 172,
+                "z": 0
+            }
+        },
+        {
+            "script": "OpelucidCity_Sign_DraydenHouse",
+            "condition": 0,
+            "direction": 0,
+            "grid": {
+                "x": 420,
+                "y": 163,
+                "z": 0
+            }
+        },
+        {
+            "script": "OpelucidCity_Sign_BattleHouse",
+            "condition": 0,
+            "direction": 0,
+            "grid": {
+                "x": 420,
+                "y": 144,
+                "z": 0
+            }
+        },
+        {
+            "script": "OpelucidCity_Sign_TrainerTips",
+            "condition": 0,
+            "direction": 6,
+            "grid": {
+                "x": 405,
+                "y": 172,
+                "z": 0
+            }
+        },
+        {
+            "script": "OpelucidCity_Sign_Gym",
+            "condition": 0,
+            "direction": 0,
+            "grid": {
+                "x": 407,
+                "y": 144,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 392,
+                "y": 173,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 416,
+                "y": 162,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 385,
+                "y": 177,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 419,
+                "y": 160,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 417,
+                "y": 160,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 420,
+                "y": 162,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 425,
+                "y": 145,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 446,
+                "y": 173,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 428,
+                "y": 172,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 397,
+                "y": 165,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 400,
+                "y": 168,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 430,
+                "y": 137,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 424,
+                "y": 157,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 403,
+                "y": 159,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 446,
+                "y": 177,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 404,
+                "y": 167,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 414,
+                "y": 145,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 423,
+                "y": 155,
+                "z": 0
+            }
+        }
+    ],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_DRAYDEN",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_DRAYDEN_GYM_ENTRY",
+            "script": "OpelucidCity_Npc_DraydenGymEntry",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 405,
+                "z": 144,
+                "y": 0
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_ZINZOLIN",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_ZINZOLIN",
+            "script": "OpelucidCity_Npc_ZinzolinBattle",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 405,
+                "z": 145,
+                "y": 0
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_TEAM_PLASMA_GRUNT_M",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_PLASMA_GRUNTS",
+            "script": "OpelucidCity_Npc_PlasmaGruntBattle",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 430,
+                "z": 168,
+                "y": 0
+            }
+        },
+        {
+            "id": 3,
+            "model": "OBJ_CODE_TEAM_PLASMA_GRUNT_M",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_PLASMA_GRUNTS",
+            "script": "OpelucidCity_Npc_PlasmaGruntBattle_2",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 404,
+                "z": 160,
+                "y": 0
+            }
+        },
+        {
+            "id": 4,
+            "model": "OBJ_CODE_TEAM_PLASMA_GRUNT_F",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_PLASMA_GRUNTS",
+            "script": "OpelucidCity_Npc_PlasmaGruntFBattle",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 424,
+                "z": 145,
+                "y": 0
+            }
+        },
+        {
+            "id": 5,
+            "model": "OBJ_CODE_TEAM_PLASMA_GRUNT_M",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_PLASMA_GRUNTS",
+            "script": "OpelucidCity_Npc_PlasmaGruntM",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 430,
+                "z": 180,
+                "y": 0
+            }
+        },
+        {
+            "id": 6,
+            "model": "OBJ_CODE_TEAM_PLASMA_GRUNT_M",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_PLASMA_GRUNTS",
+            "script": "OpelucidCity_Npc_PlasmaGruntM_2",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 424,
+                "z": 174,
+                "y": 0
+            }
+        },
+        {
+            "id": 7,
+            "model": "OBJ_CODE_TEAM_PLASMA_GRUNT_F",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_PLASMA_GRUNTS",
+            "script": "OpelucidCity_Npc_PlasmaGruntF",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 426,
+                "z": 174,
+                "y": 0
+            }
+        },
+        {
+            "id": 8,
+            "model": "OBJ_CODE_182",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_BGM_NPC",
+            "script": "OpelucidCity_Npc_BgmNpc",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 396,
+                "z": 139,
+                "y": 0
+            }
+        },
+        {
+            "id": 9,
+            "model": "OBJ_CODE_182",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_SHADOW_TRIAD_ICE_WORLD",
+            "script": "System_Global_Passerby",
+            "direction": "DIR_RIGHT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 396,
+                "z": 138,
+                "y": 0
+            }
+        },
+        {
+            "id": 10,
+            "model": "OBJ_CODE_182",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_SHADOW_TRIAD_ICE_WORLD",
+            "script": "System_Global_Passerby",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 397,
+                "z": 138,
+                "y": 0
+            }
+        },
+        {
+            "id": 11,
+            "model": "OBJ_CODE_355",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_IRIS_PASSERBY",
+            "script": "System_Global_Passerby",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 436,
+                "z": 175,
+                "y": 0
+            }
+        },
+        {
+            "id": 12,
+            "model": "OBJ_CODE_BLACK_BELT",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_RESIDENTS",
+            "script": "OpelucidCity_Npc_BlackBelt",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 3,
+                "height": 3
+            },
+            "grid": {
+                "x": 430,
+                "z": 175,
+                "y": 0
+            }
+        },
+        {
+            "id": 13,
+            "model": "OBJ_CODE_ARTIST",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_RESIDENTS",
+            "script": "OpelucidCity_Npc_Artist",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 3,
+                "height": 0
+            },
+            "grid": {
+                "x": 436,
+                "z": 176,
+                "y": 0
+            }
+        },
+        {
+            "id": 14,
+            "model": "OBJ_CODE_GENTLEMAN",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_RESIDENTS",
+            "script": "OpelucidCity_Npc_Gentleman",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 3,
+                "height": 3
+            },
+            "grid": {
+                "x": 430,
+                "z": 165,
+                "y": 0
+            }
+        },
+        {
+            "id": 15,
+            "model": "OBJ_CODE_YOUNGSTER",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_RESIDENTS",
+            "script": "OpelucidCity_Npc_Youngster",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 429,
+                "z": 151,
+                "y": 0
+            }
+        },
+        {
+            "id": 16,
+            "model": "OBJ_CODE_BACKERS_M",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_RESIDENTS",
+            "script": "OpelucidCity_Npc_BackersM",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 3
+            },
+            "grid": {
+                "x": 403,
+                "z": 151,
+                "y": 0
+            }
+        },
+        {
+            "id": 17,
+            "model": "OBJ_CODE_21",
+            "movement": "MOVE_CODE_WALK_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_RESIDENTS",
+            "script": "OpelucidCity_Npc_GymFan",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 3,
+                "height": 3
+            },
+            "grid": {
+                "x": 404,
+                "z": 160,
+                "y": 0
+            }
+        },
+        {
+            "id": 18,
+            "model": "OBJ_CODE_WORK_00",
+            "movement": "MOVE_CODE_TURN_RANDOM",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_RESIDENTS",
+            "script": "OpelucidCity_Npc_Worker",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 420,
+                "z": 172,
+                "y": 0
+            }
+        },
+        {
+            "id": 19,
+            "model": "OBJ_CODE_WORK_01",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_ICE_WORLD_ACTOR",
+            "script": "System_Global_Passerby",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 418,
+                "z": 163,
+                "y": 0
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_OPELUCID_GATE",
+            "warp": 1,
+            "unk4": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 6152,
+                "y": 0,
+                "z": 2792,
+                "width": 1,
+                "height": 3,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_OPELUCID_CITY_POKEMON_CENTER",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_DOOR",
+            "grid": {
+                "x": 6808,
+                "y": 0,
+                "z": 2760,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_OPELUCID_CITY_GYM",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "ENTRANCE_CAMERA_OPELUCID_CITY_GYM",
+            "grid": {
+                "x": 6488,
+                "y": 0,
+                "z": 2312,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_OPELUCID_CITY_2",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_DOOR",
+            "grid": {
+                "x": 6696,
+                "y": 0,
+                "z": 2552,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_OPELUCID_CITY_4",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_DOOR",
+            "grid": {
+                "x": 6792,
+                "y": 0,
+                "z": 2312,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_OPELUCID_CITY_6",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_DOOR",
+            "grid": {
+                "x": 6376,
+                "y": 0,
+                "z": 2632,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_OPELUCID_CITY_8",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_DOOR",
+            "grid": {
+                "x": 6808,
+                "y": 0,
+                "z": 2472,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_OPELUCID_GATE_GATE_2",
+            "warp": 0,
+            "unk4": 3,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 7160,
+                "y": 0,
+                "z": 2792,
+                "width": 1,
+                "height": 3,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_OPELUCID_CITY_10",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_DOOR",
+            "grid": {
+                "x": 6648,
+                "y": 0,
+                "z": 2312,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        }
+    ],
+    "triggers": [
+        {
+            "script": "OpelucidCity_Trigger_ShadowTriadBattle",
+            "var": "EVENT_WORK_OPELUCID_CITY_SHADOW_TRIAD_BATTLE_STATE",
+            "value": 1,
+            "type": 0,
+            "grid": {
+                "x": 440,
+                "z": 173,
+                "width": 1,
+                "height": 5,
+                "y": 0
+            },
+            "unk14": 0
+        },
+        {
+            "script": "OpelucidCity_Trigger_IrisArrival",
+            "var": "EVENT_WORK_OPELUCID_CITY_IRIS_ARRIVAL_STATE",
+            "value": 0,
+            "type": 0,
+            "grid": {
+                "x": 440,
+                "z": 173,
+                "width": 1,
+                "height": 5,
+                "y": 0
+            },
+            "unk14": 0
+        },
+        {
+            "script": "OpelucidCity_Trigger_FollowDrayden",
+            "var": "EVENT_WORK_OPELUCID_CITY_DRAYDEN_GUIDE_STATE",
+            "value": 2,
+            "type": 0,
+            "grid": {
+                "x": 415,
+                "z": 171,
+                "width": 7,
+                "height": 1,
+                "y": -17
+            },
+            "unk14": 0
+        },
+        {
+            "script": "OpelucidCity_Trigger_FollowDrayden",
+            "var": "EVENT_WORK_OPELUCID_CITY_DRAYDEN_GUIDE_STATE",
+            "value": 2,
+            "type": 0,
+            "grid": {
+                "x": 415,
+                "z": 171,
+                "width": 7,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        },
+        {
+            "script": "OpelucidCity_Trigger_ArriveAtGym",
+            "var": "EVENT_WORK_OPELUCID_CITY_DRAYDEN_GUIDE_STATE",
+            "value": 3,
+            "type": 0,
+            "grid": {
+                "x": 415,
+                "z": 163,
+                "width": 7,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        },
+        {
+            "script": "OpelucidCity_Trigger_ReturnToGym",
+            "var": "EVENT_WORK_OPELUCID_CITY_RETURN_TO_GYM_STATE",
+            "value": 1,
+            "type": 0,
+            "grid": {
+                "x": 415,
+                "z": 171,
+                "width": 7,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        },
+        {
+            "script": "OpelucidCity_Trigger_ReturnToGym",
+            "var": "EVENT_WORK_OPELUCID_CITY_RETURN_TO_GYM_STATE",
+            "value": 1,
+            "type": 0,
+            "grid": {
+                "x": 415,
+                "z": 171,
+                "width": 7,
+                "height": 1,
+                "y": -17
+            },
+            "unk14": 0
+        },
+        {
+            "script": "System_Global_Passerby",
+            "var": 0,
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 418,
+                "z": 168,
+                "width": 1,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        },
+        {
+            "script": "System_Global_Passerby",
+            "var": 0,
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 418,
+                "z": 168,
+                "width": 1,
+                "height": 1,
+                "y": -17
+            },
+            "unk14": 0
+        },
+        {
+            "script": "System_Global_Passerby",
+            "var": 0,
+            "value": 0,
+            "type": 6,
+            "grid": {
+                "x": 418,
+                "z": 162,
+                "width": 1,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": [
+        {
+            "type": 2,
+            "script": "OpelucidCity_Init_Setup"
+        },
+        {
+            "type": 4,
+            "script": "OpelucidCity_Init_PlaceNpcs"
+        },
+        {
+            "type": 1,
+            "conditions": [
+                {
+                    "var": "EVENT_WORK_OPELUCID_CITY_DRAYDEN_GUIDE_STATE",
+                    "value": 1,
+                    "script": "OpelucidCity_Init_DraydenGuide"
+                },
+                {
+                    "var": "EVENT_WORK_OPELUCID_CITY_RETURN_TO_GYM_STATE",
+                    "value": 2,
+                    "script": "OpelucidCity_Init_ReturnToGym"
+                }
+            ]
+        },
+        {
+            "type": 3,
+            "script": "OpelucidCity_Init_Type3"
+        }
+    ]
+}

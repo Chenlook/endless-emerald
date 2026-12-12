@@ -1,0 +1,736 @@
+{
+    "$schema": "events.schema.json",
+    "bg_events": [
+        {
+            "script": "HiddenItem_ReversalMountain10_Elixir",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 27,
+                "y": 18,
+                "z": 32
+            }
+        },
+        {
+            "script": "HiddenItem_ReversalMountain10_YellowShard",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 39,
+                "y": 16,
+                "z": 0
+            }
+        },
+        {
+            "script": "HiddenItem_ReversalMountain10_Calcium",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 39,
+                "y": 6,
+                "z": 0
+            }
+        },
+        {
+            "script": "HiddenItem_ReversalMountain10_StarPiece",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 57,
+                "y": 32,
+                "z": 32
+            }
+        },
+        {
+            "script": "HiddenItem_ReversalMountain10_RedShard",
+            "condition": 2,
+            "direction": 4,
+            "grid": {
+                "x": 87,
+                "y": 57,
+                "z": 32
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 20,
+                "y": 8,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 22,
+                "y": 9,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 26,
+                "y": 8,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 25,
+                "y": 17,
+                "z": 32
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 27,
+                "y": 20,
+                "z": 32
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 31,
+                "y": 47,
+                "z": 32
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 27,
+                "y": 50,
+                "z": 32
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 49,
+                "y": 47,
+                "z": 32
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 52,
+                "y": 49,
+                "z": 32
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 88,
+                "y": 56,
+                "z": 32
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 90,
+                "y": 58,
+                "z": 32
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 71,
+                "y": 44,
+                "z": 32
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 67,
+                "y": 48,
+                "z": 32
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 48,
+                "y": 18,
+                "z": 32
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 49,
+                "y": 20,
+                "z": 32
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 51,
+                "y": 19,
+                "z": 32
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 81,
+                "y": 16,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 79,
+                "y": 18,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 38,
+                "y": 15,
+                "z": 0
+            }
+        },
+        {
+            "script": 0,
+            "condition": 4,
+            "direction": 4,
+            "grid": {
+                "x": 40,
+                "y": 17,
+                "z": 0
+            }
+        }
+    ],
+    "npcs": [
+        {
+            "id": 0,
+            "model": "OBJ_CODE_BATTLE_GIRL",
+            "movement": "MOVE_CODE_LOOP_RIGHT_DOWN_LEFT_UP",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_BATTLE_GIRL_CHAN"
+            },
+            "direction": "DIR_RIGHT",
+            "params": [ 2, 0, 0 ],
+            "area": {
+                "width": 2,
+                "height": 8
+            },
+            "grid": {
+                "x": 16,
+                "z": 22,
+                "y": 131072
+            }
+        },
+        {
+            "id": 1,
+            "model": "OBJ_CODE_BACKPACKER_M",
+            "movement": "MOVE_CODE_FACE_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_KIYO_2"
+            },
+            "direction": "DIR_RIGHT",
+            "params": [ 5, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 4,
+                "z": 36,
+                "y": 131072
+            }
+        },
+        {
+            "id": 2,
+            "model": "OBJ_CODE_BLACK_BELT",
+            "movement": "MOVE_CODE_LOOP_DOWN_RIGHT_UP_LEFT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_BLACK_BELT_COREY"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 2, 0, 0 ],
+            "area": {
+                "width": 2,
+                "height": 15
+            },
+            "grid": {
+                "x": 59,
+                "z": 32,
+                "y": 131072
+            }
+        },
+        {
+            "id": 3,
+            "model": "OBJ_CODE_HIKER",
+            "movement": "MOVE_CODE_FACE_LEFT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_HIKER_MARKUS"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 5, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 10,
+                "z": 36,
+                "y": 131072
+            }
+        },
+        {
+            "id": 4,
+            "model": "OBJ_CODE_PKMN_RANGER_M",
+            "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
+            "type": "ACTOR_EVENT_TYPE_TRAINER_LOOK_AROUND",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_PKMN_RANGER_LEWIS_2"
+            },
+            "direction": "DIR_RIGHT",
+            "params": [ 2, 4, 0 ],
+            "area": {
+                "width": 16,
+                "height": 0
+            },
+            "grid": {
+                "x": 14,
+                "z": 57,
+                "y": 131072
+            }
+        },
+        {
+            "id": 5,
+            "model": "OBJ_CODE_ACE_TRAINER_F",
+            "movement": "MOVE_CODE_FACE_LEFT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_CORA_2"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 4, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 69,
+                "z": 12,
+                "y": 131072
+            }
+        },
+        {
+            "id": 6,
+            "model": "OBJ_CODE_ACE_TRAINER_M",
+            "movement": "MOVE_CODE_FACE_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_ACE_TRAINER_RAY"
+            },
+            "direction": "DIR_RIGHT",
+            "params": [ 5, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 61,
+                "z": 12,
+                "y": 131072
+            }
+        },
+        {
+            "id": 7,
+            "model": "OBJ_CODE_DOCTOR",
+            "movement": "MOVE_CODE_FACE_DOWN",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_DOCTOR_DEREK"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 43,
+                "z": 54,
+                "y": 131072
+            }
+        },
+        {
+            "id": 8,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_REVERSAL_MOUNTAIN_10_REVIVE",
+            "script": "ItemBall_ReversalMountain10_Revive",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 67,
+                "z": 36,
+                "y": 131072
+            }
+        },
+        {
+            "id": 9,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_REVERSAL_MOUNTAIN_10_TM69",
+            "script": "ItemBall_ReversalMountain10_TM69",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 30,
+                "z": 49,
+                "y": 131072
+            }
+        },
+        {
+            "id": 10,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_REVERSAL_MOUNTAIN_10_PP_UP",
+            "script": "ItemBall_ReversalMountain10_PPUp",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 49,
+                "z": 19,
+                "y": 131072
+            }
+        },
+        {
+            "id": 11,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_REVERSAL_MOUNTAIN_10_NUGGET",
+            "script": "ItemBall_ReversalMountain10_Nugget",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 80,
+                "z": 17,
+                "y": 0
+            }
+        },
+        {
+            "id": 12,
+            "model": "OBJ_CODE_ITEM_BALL",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_ITEM_BALL_REVERSAL_MOUNTAIN_10_HYPER_POTION",
+            "script": "ItemBall_ReversalMountain10_HyperPotion",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 26,
+                "z": 9,
+                "y": 0
+            }
+        },
+        {
+            "id": 13,
+            "model": "OBJ_CODE_BIANCA",
+            "movement": "MOVE_CODE_NONE",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": "EVENT_FLAG_REVERSAL_MOUNTAIN_HIDE_BIANCA_MEETING",
+            "script": "ReversalMountain10_Npc_Model249",
+            "direction": "DIR_LEFT",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 8,
+                "z": 9,
+                "y": 0
+            }
+        },
+        {
+            "id": 14,
+            "model": "OBJ_CODE_BACKPACKER_F",
+            "movement": "MOVE_CODE_FACE_LEFT",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_BACKPACKER_KUMIKO"
+            },
+            "direction": "DIR_LEFT",
+            "params": [ 4, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 71,
+                "z": 42,
+                "y": 131072
+            }
+        },
+        {
+            "id": 15,
+            "model": "OBJ_CODE_HIKER",
+            "movement": "MOVE_CODE_FACE_DOWN",
+            "type": "ACTOR_EVENT_TYPE_TRAINER",
+            "flag": 0,
+            "script": {
+                "trainer": "TRAINER_HIKER_JARED"
+            },
+            "direction": "DIR_DOWN",
+            "params": [ 5, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 68,
+                "z": 37,
+                "y": 131072
+            }
+        },
+        {
+            "id": 16,
+            "model": "OBJ_CODE_SCIENTIST_M_52",
+            "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT_RIGHT",
+            "type": "ACTOR_EVENT_TYPE_NONE",
+            "flag": 0,
+            "script": "ReversalMountain10_Npc_ScientistHabitat",
+            "direction": "DIR_DOWN",
+            "params": [ 0, 0, 0 ],
+            "area": {
+                "width": 0,
+                "height": 0
+            },
+            "grid": {
+                "x": 80,
+                "z": 8,
+                "y": 0
+            }
+        }
+    ],
+    "warps": [
+        {
+            "zone": "ZONE_REVERSAL_MOUNTAIN_8",
+            "warp": 0,
+            "unk4": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 72,
+                "y": 0,
+                "z": 152,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_REVERSAL_MOUNTAIN_12",
+            "warp": 0,
+            "unk4": 1,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 136,
+                "y": 32,
+                "z": 920,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_REVERSAL_MOUNTAIN_11",
+            "warp": 0,
+            "unk4": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
+            "grid": {
+                "x": 648,
+                "y": 0,
+                "z": 792,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_REVERSAL_MOUNTAIN_9",
+            "warp": 0,
+            "unk4": 3,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
+            "grid": {
+                "x": 1000,
+                "y": 32,
+                "z": 472,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        },
+        {
+            "zone": "ZONE_REVERSAL_MOUNTAIN_13",
+            "warp": 0,
+            "unk4": 3,
+            "transition": "WARP_TRANSITION_WALK_IN",
+            "grid": {
+                "x": 1464,
+                "y": 0,
+                "z": 152,
+                "width": 1,
+                "height": 1,
+                "unk0a": 0
+            }
+        }
+    ],
+    "triggers": [
+        {
+            "script": "ReversalMountain10_Trigger_BiancaHere",
+            "var": "EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_HEATRAN_STATE",
+            "value": 1,
+            "type": 0,
+            "grid": {
+                "x": 36,
+                "z": 56,
+                "width": 1,
+                "height": 4,
+                "y": 32
+            },
+            "unk14": 0
+        },
+        {
+            "script": "ReversalMountain10_Trigger_BiancaHere",
+            "var": "EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_HEATRAN_STATE",
+            "value": 1,
+            "type": 0,
+            "grid": {
+                "x": 44,
+                "z": 55,
+                "width": 1,
+                "height": 5,
+                "y": 32
+            },
+            "unk14": 0
+        },
+        {
+            "script": "ReversalMountain10_Trigger_BiancaLeave",
+            "var": "EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_LEAVE_STATE",
+            "value": 2,
+            "type": 0,
+            "grid": {
+                "x": 5,
+                "z": 9,
+                "width": 1,
+                "height": 1,
+                "y": 0
+            },
+            "unk14": 0
+        }
+    ],
+    "init_scripts": [
+        {
+            "type": 2,
+            "script": "ReversalMountain10_Init_ResetFlag"
+        },
+        {
+            "type": 4,
+            "script": "ReversalMountain10_Init_Empty"
+        },
+        {
+            "type": 1,
+            "conditions": [
+                {
+                    "var": "EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_LEAVE_STATE",
+                    "value": 1,
+                    "script": "ReversalMountain10_Init_BiancaMeeting"
+                }
+            ]
+        }
+    ]
+}

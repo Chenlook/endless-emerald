@@ -1,0 +1,33 @@
+{
+    "$schema": "zone.schema.json",
+    "map_type": 14,
+    "npc_cache": "NPC_CACHE_NONE",
+    "area": "AREA_ICIRRUS_CITY_2",
+    "matrix": "MAP_MATRIX_ICIRRUS_CITY_2",
+    "scripts": "SCRIPTS_ICIRRUS_CITY_2",
+    "text": "SCRIPT_TEXT_ICIRRUS_CITY_2",
+    "bgm": "SEQ_BGM_C_07",
+    "encounters": null,
+    "enc_slot": 6,
+    "parent": "ZONE_ICIRRUS_CITY",
+    "place": "PLACE_ICIRRUS_CITY",
+    "place_display": 0,
+    "weather": "WEATHER_SUNNY",
+    "projection": 0,
+    "camera": "CAMERA_SETUP_ICIRRUS_CITY_2",
+    "transition": 1,
+    "battle_bg": "BATTLE_BG_INDOOR",
+    "cycling": false,
+    "escape_rope": false,
+    "fly_from": false,
+    "cycle_surf_bgm": true,
+    "entralink_warp": false,
+    "cam_bound": null,
+    "name_icon": "NARC_FIELD_PLACE_NAME_ICON_NONE_NANR",
+    "easy_level": 5,
+    "fly": {
+        "x": 5,
+        "y": 0,
+        "z": 4
+    }
+}

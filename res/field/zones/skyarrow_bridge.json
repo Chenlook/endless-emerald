@@ -1,0 +1,33 @@
+{
+    "$schema": "zone.schema.json",
+    "map_type": 1,
+    "npc_cache": "NPC_CACHE_NONE",
+    "area": "AREA_SKYARROW_BRIDGE",
+    "matrix": "MAP_MATRIX_SKYARROW_BRIDGE",
+    "scripts": "SCRIPTS_SKYARROW_BRIDGE",
+    "text": "SCRIPT_TEXT_SKYARROW_BRIDGE",
+    "bgm": "SEQ_BGM_H_01",
+    "encounters": null,
+    "enc_slot": 0,
+    "parent": "ZONE_SKYARROW_BRIDGE",
+    "place": "PLACE_SKYARROW_BRIDGE",
+    "place_display": 1,
+    "weather": "WEATHER_SUNNY",
+    "projection": 1,
+    "camera": "CAMERA_SETUP_SKYARROW_BRIDGE",
+    "transition": 4,
+    "battle_bg": "BATTLE_BG_CITY",
+    "cycling": true,
+    "escape_rope": false,
+    "fly_from": true,
+    "cycle_surf_bgm": false,
+    "entralink_warp": true,
+    "cam_bound": null,
+    "name_icon": "NARC_FIELD_PLACE_NAME_ICON_BRIDGE_NANR",
+    "easy_level": 5,
+    "fly": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+    }
+}
