@@ -1,3 +1,15 @@
+# Endless Emerald (this repository)
+
+This repository is Endless Emerald, a mod built on the pokebw2 decompilation, not the decompilation itself.
+**Read ENDLESS.md first: it is the source of truth here and overrides the rules below where they conflict.**
+
+- The game is modified, so the ROMs no longer match: build with `ninja build/pokeblack2_us.nds`, not plain `ninja`,
+  and never revert mod changes to restore matching.
+- Never claim, comment on or close issues of fuddlesworth/pokebw2, and never open pull requests there.
+- Push to this repository's `main` (Chenlook/endless-emerald) only.
+- The rules below describe the upstream decompilation's workflow; they apply only if Shaïn asks for
+  decompilation work.
+
 # pokebw2
 
 A matching decompilation of Pokémon Black 2 and White 2 (NDS/DSi, MWCC `dsi/1.1p1`), aiming at 100% C like
