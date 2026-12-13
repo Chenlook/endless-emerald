@@ -7,7 +7,8 @@ Two bars frame almost every touch screen: the status bar at the top (res/graphic
 IR, online and wireless lights) and the bottom bar under the return button (res/graphics/app_menu_common/027.pal, the
 bar's background, a gradient of greys that every app loads). Their greys become teal blues of the same lightness,
 so the bag, the party, the Pokédex and the field menu share the new look; the buttons themselves (019.pal) keep their
-colors. The originals are read from git, so the script can be run again.
+colors. The shared list buttons (031.pal) take Emerald's blue, and orange when selected. The originals are read from
+git, so the script can be run again.
 """
 import subprocess
 from pathlib import Path
@@ -46,7 +47,23 @@ def status_bar(lines):
         lines[3 + index] = "{} {} {}".format(*rgb)
 
 
+# The shared list buttons (app_menu_common 031.pal and 032.png: the party's submenu, the box and trainer card
+# menus...): palette 1 the normal button, palette 0 the selected one. Index 2 the rim, 3 the light edge, 5-7 the
+# fill from dark to light.
+BUTTONS = {
+    1: {2: (196, 230, 248), 3: (120, 180, 230), 5: (28, 78, 128), 6: (40, 104, 168), 7: (52, 128, 200)},
+    0: {2: (255, 244, 200), 3: (255, 206, 120), 5: (176, 66, 12), 6: (214, 100, 32), 7: (238, 128, 48)},
+}
+
+
+def list_buttons(lines):
+    for palette, colors in BUTTONS.items():
+        for index, rgb in colors.items():
+            lines[3 + palette * 16 + index] = "{} {} {}".format(*rgb)
+
+
 def main():
+    edit("res/graphics/app_menu_common/031.pal", list_buttons)
     edit("res/graphics/app_menu_common/027.pal", bottom_bar)
     edit("res/graphics/infowin/00.pal", status_bar)
     print("ui bars: done")
