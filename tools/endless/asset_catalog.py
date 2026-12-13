@@ -94,7 +94,8 @@ ASSETS = {
     "wall_clock": ("decor/wall", "Round blue wall clock", "Room.on_wall(clock)", (HOME_2F, 5, 0, 1, 2)),
     "stairs_down": ("structure", "Staircase going down in a wall recess", "Room.stairs(up=False)",
                     (HOME_2F, 7, 0, 1, 2)),
-    "bed": ("furniture/bedroom", "Bed: white sheets, an orange stripe, metal headboard", "Room.b.box(bed)",
+    "bed": ("furniture/bedroom", "Bed: white sheets, a pillow, an orange stripe across the duvet, a metal "
+            "headboard of tubes", "Room.bed",
             (HOME_2F, 0, 3, 3, 3)),
 }
 

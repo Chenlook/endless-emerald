@@ -150,6 +150,33 @@ class Room:
                        self.atlas.uv(piece, us[i + 1], us[j + 1]), self.atlas.uv(piece, us[i + 1], us[j])]
                 self.mesh.quad(self.b.material, corners, uvs, [gray(0.97)] * 4)
 
+    def bed(self, x0, x1, z0, z1):
+        """Emerald's bed: a gray metal frame on short legs, a tall headboard of tubes at the head (north), a white
+        mattress, a raised pillow, the duvet with its orange stripe hanging over the sides, a low footboard."""
+        self.foot(x0, x1, z0, z1)
+        X0, X1, Z0, Z1 = T(x0), T(x1), T(z0), T(z1)
+        for lx, lz in ((X0, Z0), (X1 - 1.5, Z0), (X0, Z1 - 1.5), (X1 - 1.5, Z1 - 1.5)):
+            self.b.box(lx, lx + 1.5, lz, lz + 1.5, 0, 4, front="steel", left="steel", right="steel", ao=0.6)
+        self.b.box(X0, X1, Z0, Z1, 3, 6, front="steel", left="steel", right="steel", ao=0.85)
+        self.b.box(X0 + 0.5, X1 - 0.5, Z0 + 1, Z1 - 0.5, 6, 10, top="sheet", front="sheet", left="sheet",
+                   right="sheet", ao=0.9)
+        # The pillow, then the duvet over the rest
+        self.b.box(X0 + 2.5, X1 - 2.5, Z0 + 2, Z0 + 8, 10, 12.5, top="pillow", front="sheet", left="sheet",
+                   right="sheet", ao=0.95)
+        self.b.box(X0 - 0.3, X1 + 0.3, Z0 + 9, Z1 - 0.2, 5.5, 11, top="blanket", front="blanket_side",
+                   left="blanket_side", right="blanket_side", ao=0.88)
+        # Headboard: two posts, two rails and the tubes between them
+        for px in (X0, X1 - 1.6):
+            self.b.box(px, px + 1.6, Z0, Z0 + 1.6, 0, 20, top="steel", front="steel", left="steel", right="steel",
+                       ao=0.8)
+        for y in (12, 18):
+            self.b.box(X0 + 1.6, X1 - 1.6, Z0 + 0.3, Z0 + 1.3, y, y + 1.6, top="steel", front="steel", ao=1.0)
+        for i in range(1, 4):
+            tx = X0 + (X1 - X0) * i / 4 - 0.4
+            self.b.box(tx, tx + 0.8, Z0 + 0.4, Z0 + 1.2, 10, 18, front="steel", ao=1.0)
+        # Footboard
+        self.b.box(X0, X1, Z1 - 1, Z1, 3, 9, top="steel", front="steel", left="steel", right="steel", ao=0.85)
+
     def chair_wood(self, cx, cz, fabric, facing):
         """A dining chair: wooden legs, a padded seat, a backrest on the side away from the table."""
         x, z = T(cx), T(cz)
@@ -481,20 +508,16 @@ def build_home_2f(room, cells, width, height):
     room.keyboard(1.3, 1.75, 14)
     room.chair(0.7, 2.35, "fabric_orange", "up")
     room.on_wall(2.5, 22, 15, 11, "picture")
-    # A Nintendo Switch 2 in its dock, on the floor by the TV (Emerald's bedroom has the console of its day)
-    room.foot(3, 4, 1, 2)
-    room.b.box(T(3) + 3, T(4) - 3, T(1) + 6, T(2) - 6, 0, 8, top="dock_top", front="switch2", left="dock_top",
-               right="dock_top")
+    # A Nintendo Switch 2 lying on the floor by the TV, its screen lit (Emerald's bedroom has the console of its day)
+    room.b.box(T(3) + 1.5, T(4) + 1.5, T(1) + 8, T(1) + 15, 0, 1.6, top="switch2_top", front="dock_top",
+               left="dock_top", right="dock_top", ao=0.9)
     room.foot(4, 5, 1, 2)
     room.b.box(T(4) + 1.5, T(5) - 1.5, T(1) + 2, T(2) - 2, 0, 5, top="tv_stand", front="tv_stand",
                left="tv_stand", right="tv_stand")
     room.b.box(T(4) + 1, T(5) - 1, T(1) + 2, T(2) - 3, 5, 17, top="tv_side", front="tv", left="tv_side",
                right="tv_side")
     room.on_wall(5.45, 25, 12, 12, "clock")
-    # The bed: a white frame, the blanket
-    room.foot(0.9, 2.1, 3.9, 5.8)
-    room.b.box(T(0.9), T(2.1), T(3.9), T(5.8), 0, 8, top="bed", front="white", left="white", right="white")
-    room.b.box(T(0.9), T(2.1), T(3.9), T(3.9) + 2, 8, 15, top="steel", front="steel", left="steel", right="steel")
+    room.bed(0.9, 2.1, 3.9, 5.8)
     room.rug(4.2, 7.8, 3.2, 6.9)
     room.floor(cells)
     room.back_wall(0, width, 1, gaps=[(7, 8, 30)])
@@ -510,7 +533,11 @@ ROOMS = {
                         "floor": lambda: paint.wood_floor("d8c060"),
                         "wall": lambda: paint.wall("ece8cc", "e2dcbc", "c8b890", "a08858")},
     "player_house_2f": {"atlas": lambda: house_atlas([("bed", paint.bed_top(32, 64)),
-                                                      ("switch2", paint.switch2(32, 16)),
+                                                      ("switch2_top", paint.switch2_top(64, 28)),
+                                                      ("sheet", paint.bed_sheet(32, 16)),
+                                                      ("blanket", paint.blanket(32, 48)),
+                                                      ("blanket_side", paint.blanket_side(32, 8)),
+                                                      ("pillow", paint.pillow(32, 16)),
                                                       ("dock_top", paint.panel(16, 16, "383840")),
                                                       ("clock", paint.clock(24)),
                                                       ("picture", paint.picture(32, 24))]),

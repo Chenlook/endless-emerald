@@ -667,3 +667,72 @@ def switch2(w=32, h=16):
     c.hline(0, h - 5, w, shade(dock, 1.5))
     c.rect(w // 2 - 3, h - 3, 6, 1, hexc("707080"))
     return c
+
+
+def switch2_top(w=64, h=28):
+    """A Nintendo Switch 2 lying flat, seen from above: its two controllers (dark, a blue and a red accent, sticks
+    and buttons) on each side of a lit screen showing a bright game (sky, hills, a path)."""
+    c = Canvas(w, h, hexc("24242c"))
+    jw = 10
+    for x0, accent in ((0, "38a8f0"), (w - jw, "f04848")):
+        c.rect(x0, 0, jw, h, hexc("2c2c36"))
+        c.vline(x0 if x0 == 0 else x0 + jw - 1, 2, h - 4, hexc("50505c"))
+        inner = x0 + jw - 2 if x0 == 0 else x0 + 1
+        c.vline(inner, 1, h - 2, hexc(accent))
+        stick_y = 8 if x0 == 0 else 18
+        c.ellipse(x0 + jw / 2, stick_y, 3, 3, hexc("101016"))
+        c.ellipse(x0 + jw / 2 - 0.5, stick_y - 0.5, 1.6, 1.6, hexc("484854"))
+        by = 19 if x0 == 0 else 9
+        for dx, dy in ((0, -3), (0, 3), (-3, 0), (3, 0)):
+            c.px(int(x0 + jw / 2 + dx), by + dy, hexc("9090a0"))
+    c.rect(jw, 0, w - 2 * jw, h, hexc("101014"))
+    sx, sy, sw, sh = jw + 2, 2, w - 2 * jw - 4, h - 4
+    c.vgradient(sx, sy, sw, sh // 2, hexc("68b8f8"), hexc("b8e4ff"))
+    c.ellipse(sx + sw * 0.3, sy + sh * 0.95, sw * 0.45, sh * 0.45, hexc("58c048"))
+    c.ellipse(sx + sw * 0.8, sy + sh, sw * 0.4, sh * 0.5, hexc("48a840"))
+    c.rect(sx, sy + sh - 3, sw, 3, hexc("58c048"))
+    c.ellipse(sx + sw * 0.55, sy + sh * 0.8, 2, 3, hexc("f04040"))
+    c.ellipse(sx + sw * 0.18, sy + 3, 2.5, 1.2, hexc("ffffff"))
+    c.frame(sx - 1, sy - 1, sw + 2, sh + 2, hexc("000000"))
+    for i in range(3):
+        c.px(sx + sw - 3 - i, sy + 1 + i, hexc("ffffff"))
+    return c
+
+
+def bed_sheet(w=32, h=16):
+    c = Canvas(w, h, hexc("f8f8fc"))
+    c.vgradient(0, 0, w, h, hexc("ffffff"), hexc("dcdcec"))
+    c.hline(0, 0, w, hexc("ffffff"))
+    for x in range(3, w, 8):
+        c.vline(x, 2, h - 3, hexc("e8e8f4"))
+    return c
+
+
+def blanket(w=32, h=48):
+    """The duvet from above: white with Emerald's orange stripe across its top, soft folds."""
+    c = Canvas(w, h, hexc("fafafc"))
+    c.vgradient(0, 0, w, h, hexc("ffffff"), hexc("e4e4f0"))
+    c.rect(0, 4, w, 6, hexc("f09838"))
+    c.hline(0, 4, w, hexc("f8c070"))
+    c.hline(0, 9, w, hexc("c87020"))
+    c.rect(0, 12, w, 2, hexc("f8b860"))
+    for y in (22, 33, 42):
+        c.hline(2, y, w - 4, hexc("dcdcea"))
+        c.hline(2, y + 1, w - 4, hexc("ffffff"))
+    c.frame(0, 0, w, h, hexc("c8c8d8"))
+    return c
+
+
+def blanket_side(w=32, h=8):
+    c = Canvas(w, h, hexc("ececf4"))
+    c.vgradient(0, 0, w, h, hexc("ffffff"), hexc("d0d0e0"))
+    c.rect(0, 0, 6, h, hexc("f09838"))
+    return c
+
+
+def pillow(w=32, h=16):
+    c = Canvas(w, h, hexc("ffffff"))
+    c.ellipse(w / 2, h / 2, w / 2 - 0.5, h / 2 - 0.5, hexc("f4f4fa"))
+    c.ellipse(w / 2 - 2, h / 2 - 2, w / 2 - 6, h / 2 - 5, hexc("ffffff"))
+    c.hline(4, h - 3, w - 8, hexc("d8d8e8"))
+    return c

@@ -133,8 +133,8 @@
   },
   "game_console": {
     "category": "decor/objects",
-    "emerald": "Purple game console and its controller",
-    "remake": "Room.b.box(console)",
+    "emerald": "Purple game console and its controller (Emerald's GameCube); the remake has a Nintendo Switch 2 in its dock, at Shain's request",
+    "remake": "Room.b.box(switch2)",
     "reference": {
       "layout": "LittlerootTown_BrendansHouse_2F_Layout",
       "x": 3,
@@ -257,8 +257,8 @@
   },
   "bed": {
     "category": "furniture/bedroom",
-    "emerald": "Bed: white sheets, an orange stripe, metal headboard",
-    "remake": "Room.b.box(bed)",
+    "emerald": "Bed: white sheets, a pillow, an orange stripe across the duvet, a metal headboard of tubes",
+    "remake": "Room.bed",
     "reference": {
       "layout": "LittlerootTown_BrendansHouse_2F_Layout",
       "x": 0,
@@ -457,8 +457,8 @@
   },
   "stool_orange": {
     "category": "furniture/seats",
-    "emerald": "Orange stool",
-    "remake": "Room.b.box(fabric_orange)",
+    "emerald": "Orange desk seat",
+    "remake": "Room.chair(fabric_orange)",
     "reference": {
       "layout": "LittlerootTown_BrendansHouse_2F_Layout",
       "x": 0,
