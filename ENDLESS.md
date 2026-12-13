@@ -96,10 +96,24 @@ termine en mettant à jour « État actuel » et « Prochaine étape ».
 - [x] **Changer de carte dans un script : `MapChangeWarp ZONE, x, z, dir`** (après `RTReserveScript` pour enchaîner
   un script à l'arrivée ; il gère le fondu). `MapChangeCore` laisse la carte d'arrivée sans portes ni objets actifs
   jusqu'à la porte suivante (cause des plantages de v0.02).
+- [x] **Une seule aire pour Hoenn** (v0.06) : le jeu charge l'aire (jeu de textures + jeu de props + éclairage) de
+  la zone où l'on entre par une porte ou un fondu, et la garde en marchant d'un chunk à l'autre. Bourg-en-Vol, la
+  Route 101 (`ZONE_ROUTE_19`) et Rosyères utilisent donc toutes `AREA_ASPERTIA_CITY` (`route101.py` et `oldale.py`
+  l'écrivent). C'était la cause des maisons en rochers de Rosyères (après un combat sur la Route 101, l'aire de la
+  Route 19 n'a pas les props 305/306) et des sols violets (textures de la Route 19 lues dans le jeu d'Aspertia, ou
+  l'inverse). Toute nouvelle carte de Hoenn reliée à pied doit prendre cette aire.
+- [x] **Éclairage d'Émeraude** (v0.06) : `FIELD_LIGHTS_HOENN` (`tools/endless/hoenn_lights.py`), plein jour clair à
+  toute heure et toute saison, donné aux aires d'Aspertia ; plus de nuit bleue de Noir 2.
+- [x] Collision du Centre Pokémon de Rosyères copiée de celle de Floccesy (7 cases de large, 5 rangées + la rangée de
+  la porte), vérifiée en jeu (côtés bloqués, porte → intérieur).
+- [x] Maman est là dès l'entrée dans la maison (drapeau levé avant le changement de carte, place (5, 6) dans
+  `aspertia_city_2.json`) au lieu d'apparaître après le fondu. Règle : un PNJ d'une scène d'arrivée doit être placé
+  avant le changement de carte, jamais avec `ActorAdd` après.
 - [ ] Non vérifié : sauts de rebords, aspect de jour, intérieurs de Rosyères (ceux de Floccesy en attendant).
 
 Astuce de script : `VMJumpIf CMP_STACK, X` saute quand la comparaison est **fausse** (voir le choix du starter).
-Position du joueur en RAM (savestates de test) : `0x0223E4E0` (x) et `0x0223E4E4` (z), en cases, u16.
+Position du joueur en RAM : voir `PLAYER_X`/`PLAYER_Z` dans `emu_run.py` (elle vaut 0 quelques images quand le
+bandeau du nom de lieu s'ouvre ; `goto` attend).
 
 ## Prochaine étape : corriger Rosyères et les sols, puis les assets d'Émeraude
 
@@ -151,7 +165,6 @@ lancer une fois `python3 tools/endless/arm7_key.py` (écrit `orig/arm7_key.bin`,
 de DeSmuME) puis `python3 configure.py`. Pour les tests en émulateur, refaire les savestates après chaque build qui
 touche au code : un savestate d'un ancien build garde les anciennes empreintes en RAM et le jeu s'arrête au chargement
 du prochain overlay (écran noir, PC dans `FS_StartOverlay`). `emu_run.py` a `keydown`/`keyup` (tenir R + A) et `peek`.
-Position du joueur en RAM (cases, u16) : x en `0x02143C4E`.
 
 Le ninja complet (`ninja` seul) échoue volontairement : il vérifie que le jeu est identique à l'original, ce qui
 n'est plus le cas. Toujours viser `build/pokeblack2_us.nds`. La ROM FR ne sert qu'à refaire la traduction.

@@ -84,9 +84,11 @@ def build_grid(town):
     for zone, (x, z) in DOORS.items():
         door_x, door_z = TOWN_X + x, TOWN_Z + z
         if zone == "ZONE_FLOCCESY_TOWN_POKEMON_CENTER":
-            # Centered on the tile 2 north of its door, as in Floccesy
+            # Centered on the tile 2 north of its door, as in Floccesy, whose collision (map03_21's terrain) it
+            # copies: 7 tiles wide from 3 rows above its center to the row below it, and the 5 tiles of the door's row
             props.append((POKEMON_CENTER, door_x, door_z - 2, True))
-            block(range(door_x - 2, door_x + 3), range(door_z - 4, door_z + 1))
+            block(range(door_x - 3, door_x + 4), range(door_z - 5, door_z))
+            block(range(door_x - 2, door_x + 3), [door_z])
         else:
             # Its corner is the tile north of the door, as littleroot.py places Aspertia's houses
             props.append((HOUSES[zone], door_x, door_z - 1, False))

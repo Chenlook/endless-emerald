@@ -35,6 +35,15 @@ def main():
         for _ in range(frames):
             emu.cycle(with_joystick=False)
 
+    def position():
+        # Reads (0, 0) for a few frames while a map name banner opens: wait for the real tile
+        for _ in range(120):
+            tile = emu.memory.unsigned.read_short(PLAYER_X), emu.memory.unsigned.read_short(PLAYER_Z)
+            if tile != (0, 0):
+                return tile
+            run(1)
+        return tile
+
     for command in filter(None, (part.strip() for part in sys.argv[2].split(";"))):
         word, *args = command.split()
         if word == "load":
@@ -65,7 +74,7 @@ def main():
             # Walks step by step toward the tile (x, z), the x axis first, then z; stops when blocked
             target = int(args[0]), int(args[1])
             for _ in range(200):
-                x, z = emu.memory.unsigned.read_short(PLAYER_X), emu.memory.unsigned.read_short(PLAYER_Z)
+                x, z = position()
                 if (x, z) == target:
                     break
                 if x != target[0]:
@@ -76,13 +85,13 @@ def main():
                 run(16)
                 emu.input.keypad_rm_key(keymask(KEYS[key]))
                 run(4)
-                if (emu.memory.unsigned.read_short(PLAYER_X), emu.memory.unsigned.read_short(PLAYER_Z)) == (x, z):
+                if position() == (x, z):
                     run(12)
-                    if (emu.memory.unsigned.read_short(PLAYER_X), emu.memory.unsigned.read_short(PLAYER_Z)) == (x, z):
+                    if position() == (x, z):
                         break
-            print("at", emu.memory.unsigned.read_short(PLAYER_X), emu.memory.unsigned.read_short(PLAYER_Z))
+            print("at", *position())
         elif word == "pos":
-            print("at", emu.memory.unsigned.read_short(PLAYER_X), emu.memory.unsigned.read_short(PLAYER_Z))
+            print("at", *position())
         elif word == "peek":
             print(args[0], hex(emu.memory.unsigned.read_short(int(args[0], 16))))
         else:

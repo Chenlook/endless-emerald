@@ -65,9 +65,6 @@ L_00CB:
 // Endless Emerald: reserved by Littleroot's arrival (AspertiaCity_Event_AureaSeasons), Emerald's welcome indoors
 AspertiaCity2_Event_MomWelcome:
     ActorsPauseAll
-    FlagReset EVENT_FLAG_ASPERTIA_CITY_2_HIDE_MOM_WELCOME
-    ActorAdd 0
-    ActorSetGPosition 0, 5, 0, 6, 1
     WordSetPlayerName 0
     ActorMessage MSGFILE_SCRIPT, AspertiaCity2_Text_MomNiceInHere, 0, 0, 0
     MessageWindowCloseAll

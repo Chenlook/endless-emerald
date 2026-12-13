@@ -1,0 +1,1355 @@
+{
+    "$schema": "../lights.schema.json",
+    "periods": [
+        {
+            "end": {
+                "hour": 4,
+                "minutes": 0
+            },
+            "lights": [
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 29,
+                        "green": 28,
+                        "blue": 26
+                    },
+                    "direction": {
+                        "x": -1914,
+                        "y": -3584,
+                        "z": -296
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 7,
+                        "blue": 8
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 16,
+                        "green": 24,
+                        "blue": 30
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 4096,
+                        "z": 0
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 5,
+                        "blue": 4
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                }
+            ],
+            "diffuse": {
+                "red": 18,
+                "green": 18,
+                "blue": 18
+            },
+            "ambient": {
+                "red": 14,
+                "green": 14,
+                "blue": 14
+            },
+            "specular": {
+                "red": 16,
+                "green": 16,
+                "blue": 16
+            },
+            "emission": {
+                "red": 4,
+                "green": 4,
+                "blue": 4
+            },
+            "fog": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            },
+            "clear": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            }
+        },
+        {
+            "end": {
+                "hour": 0,
+                "minutes": 0
+            },
+            "lights": [
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 29,
+                        "green": 28,
+                        "blue": 26
+                    },
+                    "direction": {
+                        "x": -1914,
+                        "y": -3584,
+                        "z": -296
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 7,
+                        "blue": 8
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 16,
+                        "green": 24,
+                        "blue": 30
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 4096,
+                        "z": 0
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 5,
+                        "blue": 4
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                }
+            ],
+            "diffuse": {
+                "red": 18,
+                "green": 18,
+                "blue": 18
+            },
+            "ambient": {
+                "red": 14,
+                "green": 14,
+                "blue": 14
+            },
+            "specular": {
+                "red": 16,
+                "green": 16,
+                "blue": 16
+            },
+            "emission": {
+                "red": 4,
+                "green": 4,
+                "blue": 4
+            },
+            "fog": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            },
+            "clear": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            }
+        },
+        {
+            "end": {
+                "hour": 0,
+                "minutes": 30
+            },
+            "lights": [
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 29,
+                        "green": 28,
+                        "blue": 26
+                    },
+                    "direction": {
+                        "x": -1914,
+                        "y": -3584,
+                        "z": -296
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 7,
+                        "blue": 8
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 16,
+                        "green": 24,
+                        "blue": 30
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 4096,
+                        "z": 0
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 5,
+                        "blue": 4
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                }
+            ],
+            "diffuse": {
+                "red": 18,
+                "green": 18,
+                "blue": 18
+            },
+            "ambient": {
+                "red": 14,
+                "green": 14,
+                "blue": 14
+            },
+            "specular": {
+                "red": 16,
+                "green": 16,
+                "blue": 16
+            },
+            "emission": {
+                "red": 4,
+                "green": 4,
+                "blue": 4
+            },
+            "fog": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            },
+            "clear": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            }
+        },
+        {
+            "end": {
+                "hour": 0,
+                "minutes": 60
+            },
+            "lights": [
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 29,
+                        "green": 28,
+                        "blue": 26
+                    },
+                    "direction": {
+                        "x": -1914,
+                        "y": -3584,
+                        "z": -296
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 7,
+                        "blue": 8
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 16,
+                        "green": 24,
+                        "blue": 30
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 4096,
+                        "z": 0
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 5,
+                        "blue": 4
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                }
+            ],
+            "diffuse": {
+                "red": 18,
+                "green": 18,
+                "blue": 18
+            },
+            "ambient": {
+                "red": 14,
+                "green": 14,
+                "blue": 14
+            },
+            "specular": {
+                "red": 16,
+                "green": 16,
+                "blue": 16
+            },
+            "emission": {
+                "red": 4,
+                "green": 4,
+                "blue": 4
+            },
+            "fog": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            },
+            "clear": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            }
+        },
+        {
+            "end": {
+                "hour": 0,
+                "minutes": 240
+            },
+            "lights": [
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 29,
+                        "green": 28,
+                        "blue": 26
+                    },
+                    "direction": {
+                        "x": -1914,
+                        "y": -3584,
+                        "z": -296
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 7,
+                        "blue": 8
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 16,
+                        "green": 24,
+                        "blue": 30
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 4096,
+                        "z": 0
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 5,
+                        "blue": 4
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                }
+            ],
+            "diffuse": {
+                "red": 18,
+                "green": 18,
+                "blue": 18
+            },
+            "ambient": {
+                "red": 14,
+                "green": 14,
+                "blue": 14
+            },
+            "specular": {
+                "red": 16,
+                "green": 16,
+                "blue": 16
+            },
+            "emission": {
+                "red": 4,
+                "green": 4,
+                "blue": 4
+            },
+            "fog": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            },
+            "clear": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            }
+        },
+        {
+            "end": {
+                "hour": 1,
+                "minutes": 90
+            },
+            "lights": [
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 29,
+                        "green": 28,
+                        "blue": 26
+                    },
+                    "direction": {
+                        "x": -1914,
+                        "y": -3584,
+                        "z": -296
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 7,
+                        "blue": 8
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 16,
+                        "green": 24,
+                        "blue": 30
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 4096,
+                        "z": 0
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 5,
+                        "blue": 4
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                }
+            ],
+            "diffuse": {
+                "red": 18,
+                "green": 18,
+                "blue": 18
+            },
+            "ambient": {
+                "red": 14,
+                "green": 14,
+                "blue": 14
+            },
+            "specular": {
+                "red": 16,
+                "green": 16,
+                "blue": 16
+            },
+            "emission": {
+                "red": 4,
+                "green": 4,
+                "blue": 4
+            },
+            "fog": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            },
+            "clear": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            }
+        },
+        {
+            "end": {
+                "hour": 1,
+                "minutes": 120
+            },
+            "lights": [
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 29,
+                        "green": 28,
+                        "blue": 26
+                    },
+                    "direction": {
+                        "x": -1914,
+                        "y": -3584,
+                        "z": -296
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 7,
+                        "blue": 8
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 16,
+                        "green": 24,
+                        "blue": 30
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 4096,
+                        "z": 0
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 5,
+                        "blue": 4
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                }
+            ],
+            "diffuse": {
+                "red": 18,
+                "green": 18,
+                "blue": 18
+            },
+            "ambient": {
+                "red": 14,
+                "green": 14,
+                "blue": 14
+            },
+            "specular": {
+                "red": 16,
+                "green": 16,
+                "blue": 16
+            },
+            "emission": {
+                "red": 4,
+                "green": 4,
+                "blue": 4
+            },
+            "fog": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            },
+            "clear": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            }
+        },
+        {
+            "end": {
+                "hour": 2,
+                "minutes": -90
+            },
+            "lights": [
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 29,
+                        "green": 28,
+                        "blue": 26
+                    },
+                    "direction": {
+                        "x": -1914,
+                        "y": -3584,
+                        "z": -296
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 7,
+                        "blue": 8
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 16,
+                        "green": 24,
+                        "blue": 30
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 4096,
+                        "z": 0
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 5,
+                        "blue": 4
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                }
+            ],
+            "diffuse": {
+                "red": 18,
+                "green": 18,
+                "blue": 18
+            },
+            "ambient": {
+                "red": 14,
+                "green": 14,
+                "blue": 14
+            },
+            "specular": {
+                "red": 16,
+                "green": 16,
+                "blue": 16
+            },
+            "emission": {
+                "red": 4,
+                "green": 4,
+                "blue": 4
+            },
+            "fog": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            },
+            "clear": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            }
+        },
+        {
+            "end": {
+                "hour": 2,
+                "minutes": -60
+            },
+            "lights": [
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 29,
+                        "green": 28,
+                        "blue": 26
+                    },
+                    "direction": {
+                        "x": -1914,
+                        "y": -3584,
+                        "z": -296
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 7,
+                        "blue": 8
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 16,
+                        "green": 24,
+                        "blue": 30
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 4096,
+                        "z": 0
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 5,
+                        "blue": 4
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                }
+            ],
+            "diffuse": {
+                "red": 18,
+                "green": 18,
+                "blue": 18
+            },
+            "ambient": {
+                "red": 14,
+                "green": 14,
+                "blue": 14
+            },
+            "specular": {
+                "red": 16,
+                "green": 16,
+                "blue": 16
+            },
+            "emission": {
+                "red": 4,
+                "green": 4,
+                "blue": 4
+            },
+            "fog": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            },
+            "clear": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            }
+        },
+        {
+            "end": {
+                "hour": 2,
+                "minutes": 0
+            },
+            "lights": [
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 29,
+                        "green": 28,
+                        "blue": 26
+                    },
+                    "direction": {
+                        "x": -1914,
+                        "y": -3584,
+                        "z": -296
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 7,
+                        "blue": 8
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 16,
+                        "green": 24,
+                        "blue": 30
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 4096,
+                        "z": 0
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 5,
+                        "blue": 4
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                }
+            ],
+            "diffuse": {
+                "red": 18,
+                "green": 18,
+                "blue": 18
+            },
+            "ambient": {
+                "red": 14,
+                "green": 14,
+                "blue": 14
+            },
+            "specular": {
+                "red": 16,
+                "green": 16,
+                "blue": 16
+            },
+            "emission": {
+                "red": 4,
+                "green": 4,
+                "blue": 4
+            },
+            "fog": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            },
+            "clear": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            }
+        },
+        {
+            "end": {
+                "hour": 2,
+                "minutes": 60
+            },
+            "lights": [
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 29,
+                        "green": 28,
+                        "blue": 26
+                    },
+                    "direction": {
+                        "x": -1914,
+                        "y": -3584,
+                        "z": -296
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 7,
+                        "blue": 8
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 16,
+                        "green": 24,
+                        "blue": 30
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 4096,
+                        "z": 0
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 5,
+                        "blue": 4
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                }
+            ],
+            "diffuse": {
+                "red": 18,
+                "green": 18,
+                "blue": 18
+            },
+            "ambient": {
+                "red": 14,
+                "green": 14,
+                "blue": 14
+            },
+            "specular": {
+                "red": 16,
+                "green": 16,
+                "blue": 16
+            },
+            "emission": {
+                "red": 4,
+                "green": 4,
+                "blue": 4
+            },
+            "fog": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            },
+            "clear": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            }
+        },
+        {
+            "end": {
+                "hour": 2,
+                "minutes": 90
+            },
+            "lights": [
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 29,
+                        "green": 28,
+                        "blue": 26
+                    },
+                    "direction": {
+                        "x": -1914,
+                        "y": -3584,
+                        "z": -296
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 7,
+                        "blue": 8
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 16,
+                        "green": 24,
+                        "blue": 30
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 4096,
+                        "z": 0
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 5,
+                        "blue": 4
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                }
+            ],
+            "diffuse": {
+                "red": 18,
+                "green": 18,
+                "blue": 18
+            },
+            "ambient": {
+                "red": 14,
+                "green": 14,
+                "blue": 14
+            },
+            "specular": {
+                "red": 16,
+                "green": 16,
+                "blue": 16
+            },
+            "emission": {
+                "red": 4,
+                "green": 4,
+                "blue": 4
+            },
+            "fog": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            },
+            "clear": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            }
+        },
+        {
+            "end": {
+                "hour": 3,
+                "minutes": 0
+            },
+            "lights": [
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 29,
+                        "green": 28,
+                        "blue": 26
+                    },
+                    "direction": {
+                        "x": -1914,
+                        "y": -3584,
+                        "z": -296
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 7,
+                        "blue": 8
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 16,
+                        "green": 24,
+                        "blue": 30
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 4096,
+                        "z": 0
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 5,
+                        "blue": 4
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                }
+            ],
+            "diffuse": {
+                "red": 18,
+                "green": 18,
+                "blue": 18
+            },
+            "ambient": {
+                "red": 14,
+                "green": 14,
+                "blue": 14
+            },
+            "specular": {
+                "red": 16,
+                "green": 16,
+                "blue": 16
+            },
+            "emission": {
+                "red": 4,
+                "green": 4,
+                "blue": 4
+            },
+            "fog": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            },
+            "clear": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            }
+        },
+        {
+            "end": {
+                "hour": 3,
+                "minutes": 60
+            },
+            "lights": [
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 29,
+                        "green": 28,
+                        "blue": 26
+                    },
+                    "direction": {
+                        "x": -1914,
+                        "y": -3584,
+                        "z": -296
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 7,
+                        "blue": 8
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 16,
+                        "green": 24,
+                        "blue": 30
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 4096,
+                        "z": 0
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 5,
+                        "blue": 4
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                }
+            ],
+            "diffuse": {
+                "red": 18,
+                "green": 18,
+                "blue": 18
+            },
+            "ambient": {
+                "red": 14,
+                "green": 14,
+                "blue": 14
+            },
+            "specular": {
+                "red": 16,
+                "green": 16,
+                "blue": 16
+            },
+            "emission": {
+                "red": 4,
+                "green": 4,
+                "blue": 4
+            },
+            "fog": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            },
+            "clear": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            }
+        },
+        {
+            "end": {
+                "hour": 3,
+                "minutes": 180
+            },
+            "lights": [
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 29,
+                        "green": 28,
+                        "blue": 26
+                    },
+                    "direction": {
+                        "x": -1914,
+                        "y": -3584,
+                        "z": -296
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 7,
+                        "blue": 8
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 16,
+                        "green": 24,
+                        "blue": 30
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 4096,
+                        "z": 0
+                    }
+                },
+                {
+                    "enabled": true,
+                    "color": {
+                        "red": 6,
+                        "green": 5,
+                        "blue": 4
+                    },
+                    "direction": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 4096
+                    }
+                }
+            ],
+            "diffuse": {
+                "red": 18,
+                "green": 18,
+                "blue": 18
+            },
+            "ambient": {
+                "red": 14,
+                "green": 14,
+                "blue": 14
+            },
+            "specular": {
+                "red": 16,
+                "green": 16,
+                "blue": 16
+            },
+            "emission": {
+                "red": 4,
+                "green": 4,
+                "blue": 4
+            },
+            "fog": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            },
+            "clear": {
+                "red": 26,
+                "green": 29,
+                "blue": 31
+            }
+        }
+    ]
+}

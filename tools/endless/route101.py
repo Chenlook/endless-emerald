@@ -7,7 +7,9 @@ Reads Route101's layout (map.bin, 20x20 metatiles) and its metatile behaviors fr
 chunk overworld_2_map01_21 (ZONE_ROUTE_19, right above Littleroot's chunk 22): model.glb (written whole by the packer),
 terrain_0.csv (collision) and data.json. The route sits at the chunk's tiles (6, 12), so its south exit (columns 10
 and 11) lines up with Littleroot's north exit, as Emerald connects the two maps with an offset of 0. The geometry uses
-Route 19's texture set (MAP_TEXTURE_SET_SHARED_DANSA01A_183) and its GLB's materials: a grass ground, dirt paths, tall
+Route 19's GLB's materials with Aspertia's texture set (MAP_TEXTURE_SET_ASPERTIA_CITY), and the zone takes Aspertia's
+area: the game loads one area (textures and props) when the player enters a map and keeps it while they walk across
+chunks, so Littleroot, Route 101 and Oldale must share one (Aspertia's set has the same texture names). The model has a grass ground, dirt paths, tall
 grass made like Black 2's (three stacked planes), ledges, forests as littleroot.py draws them and the route's sign. The way north (the route's
 columns 8-11) goes straight up through the forest to Oldale Town's chunk above (oldale.py).
 
@@ -31,7 +33,7 @@ from littleroot import Mesh, ORIGINAL_COMMIT, ROOT, original_glb, write_glb  # n
 
 CHUNK = "overworld_2_map01_21"
 MODEL_DIR = ROOT / "res/field/maps/models" / CHUNK
-TEXTURES = "../../textures/shared_dansa01a_183/"
+TEXTURES = "../../textures/aspertia_city/"
 EVENTS = ROOT / "res/field/events/route_19.json"
 CHUNK_X, CHUNK_Z = 32, 672  # the chunk's first overworld tile
 ROUTE_X, ROUTE_Z = 6, 12  # the route's place in the chunk's 32x32 tiles
@@ -305,9 +307,13 @@ def main():
     write_glb(MODEL_DIR / "model.glb", name, mesh, props, materials(), TEXTURES)
     write_terrain(kinds)
     (MODEL_DIR / "data.json").write_text(json.dumps({
-        "$schema": "../map_model.schema.json", "texture_set": "MAP_TEXTURE_SET_SHARED_DANSA01A_183",
+        "$schema": "../map_model.schema.json", "texture_set": "MAP_TEXTURE_SET_ASPERTIA_CITY",
         "written": True}, indent=4) + "\n")
     move_events(kinds)
+    zone_path = ROOT / "res/field/zones/route_19.json"
+    zone = json.loads(zone_path.read_text())
+    zone["area"] = "AREA_ASPERTIA_CITY"
+    zone_path.write_text(json.dumps(zone, indent=4, ensure_ascii=False) + "\n")
     counts = {}
     for (x, z), kind in kinds.items():
         if 0 <= x < 32 and 0 <= z < 32:

@@ -1845,6 +1845,8 @@ AspertiaCity_Event_AureaSeasons:
     FlagSet EVENT_FLAG_ASPERTIA_CITY_HIDE_MOM_BON_VOYAGE
     ActorCommandExec 255, AspertiaCity_Movement_Arrival_PlayerIn
     ActorCommandWait
+    // Mom stands in the house (at her place, 5, 6) when it loads, instead of appearing after the fade
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_2_HIDE_MOM_WELCOME
     RTReserveScript SCRIPT_ID(AspertiaCity2_Event_MomWelcome)
     MapChangeWarp ZONE_ASPERTIA_CITY_2, 5, 8, 0
     FinishAllEvents
