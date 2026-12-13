@@ -142,6 +142,10 @@ termine en mettant à jour « État actuel » et « Prochaine étape ».
   Route 19 sort de la matrice). Sprites : `sprite_edits.py` (Maman, assistant, héros, Flora), `birch_sprite.py`
   (Seko trapu d'après l'artwork, raie au milieu), `zigzagoon_sprite.py` (Zigzaton d'après Émeraude). Ordre :
   `boundless_sprites.py`, puis `sprite_edits.py`, puis `birch_sprite.py`.
+- [x] Interface, première passe (v0.09) : `intro_professor.py` (grand Seko de l'intro, `res/graphics/intro/professor.*`,
+  cellules MCSS d'un seul quad), `ui_colors.py` (bulle de dialogue et fenêtres système en sarcelle, bordure épaisse),
+  `ui_recolor.py` (menu du terrain), `ui_subscreen.py` (écran du bas avant le C-Gear : ciel et mer, tuile 0 vide
+  obligatoire car BG4/BG5 partagent les tuiles). Panneaux : styles de `winframe/01.pal` (inchangés).
 - [x] Choix du starter : message du sac fermé avant la liste, image du Pokémon, confirmation oui/non (`route_19.s`).
 - [x] Raccourcis de dev (tenir R au lancement d'une nouvelle partie, plus) : L labo, L+Select rez-de-chaussée,
   Select chambre, Haut Route 101 (après la scène de Seko), Bas Rosyères.
@@ -162,10 +166,10 @@ côté, examiner chaque objet en gros plan, textures douces sans cassure, aucun 
 
 1. Retours de Shaïn sur les extérieurs (captures `v0.08_exterieurs_v1.png`), puis finitions : ombres des arbres,
    maison de Flora (intérieur, réutiliser le catalogue), intérieurs de Rosyères (aujourd'hui ceux de Floccesy).
-2. **Grand sprite de Seko pour l'intro**, redessiné en version DS moderne (pas celui de la GBA), puis ceux de
-   Brice/Flora.
-3. **Refaire toute l'interface** dans l'esprit d'Émeraude mais en neuf (boîtes de dialogue, menu, Pokédex, sac...),
-   au lieu de l'UI de Noir 2 (garder les deux écrans).
+2. Grand sprite de Seko pour l'intro : v0.09 a une première version (Émeraude agrandie et affinée) ; la redessiner
+   avec plus de nuances DS, puis ceux de Brice/Flora.
+3. **Suite de l'interface** (couleurs faites en v0.09) : redessiner le menu X (icônes et fond), puis sac, équipe,
+   Pokédex, dans l'esprit d'Émeraude mais en neuf (garder les deux écrans).
 4. Camion de déménagement et son intérieur ; puis Route 102, Pétalia, Route 103.
 
 Tests en émulateur : `emu_run.py` ; la position du joueur (`PLAYER_X`) est fausse dans certaines pièces, se fier aux
@@ -173,7 +177,7 @@ captures. Un savestate ne survit pas à un nouveau build (même de données seul
 raccourci R.
 
 Convention de version de la ROM : `EndlessEmerald_vX.XX` (v0.01 = Rosyères, premier test de Shaïn ; v0.02 = correctif du
-plantage dans la maison ; dernière : v0.08). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
+plantage dans la maison ; dernière : v0.09). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
 le numéro suivant.
 
 ## Démarrer une session (espace de travail vierge)
