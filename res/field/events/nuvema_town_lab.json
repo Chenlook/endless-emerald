@@ -55,7 +55,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_SCIENTIST_M_52",
+            "model": "OBJ_CODE_LAB_AIDE",
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,

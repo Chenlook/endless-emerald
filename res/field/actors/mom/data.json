@@ -7,8 +7,8 @@
     "reflections": true,
     "billboard_size": 0,
     "sprite_atlas_size": 22,
-    "sprite_controller_type": 2,
-    "gender": "GENDER_FEMALE",
+    "sprite_controller_type": 3,
+    "gender": "GENDER_MALE",
     "collision": {
         "width": 1,
         "height": 1

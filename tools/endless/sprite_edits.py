@@ -17,6 +17,13 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 
 EDITS = {
+    # Mom: Emerald's red-brown hair, pink top and blue skirt on Boundless's woman with long brown hair (record 8409)
+    "mom": {"colors": {13: (238, 156, 196), 11: (206, 104, 156), 10: (150, 58, 104), 8: (96, 128, 184),
+                       3: (72, 34, 30), 4: (114, 58, 50), 7: (152, 90, 74)},
+            "rows": [], "regions": [(20, 27, {15: 13, 13: 11, 9: 10}), (27, 32, {10: 8, 9: 8, 13: 11, 15: 13})]},
+    # Birch's aide (Emerald's scientist): red-brown hair, glasses, lab coat, a green shirt
+    "lab_aide": {"colors": {5: (82, 30, 16), 8: (136, 60, 40), 11: (176, 92, 62), 3: (65, 123, 0),
+                            4: (115, 189, 0)}, "rows": []},
     # The player: Emerald's green band on the white hat (Boundless has Omega Ruby's red one); the red and black
     # clothes and the green bag already match
     "hero": {"colors": {10: (206, 62, 56), 6: (130, 30, 24)}, "rows": [], "head": {10: 8, 6: 5}},
@@ -42,6 +49,11 @@ def apply(name, edit):
     for old, new in edit.get("head", {}).items():
         head = pixels[:16]
         head[head == old] = new
+    # Recolors in a band of rows of every frame: (first row, end row, {index: index})
+    for top, bottom, mapping in edit.get("regions", []):
+        band = pixels[top:bottom].copy()
+        for old, new in mapping.items():
+            pixels[top:bottom][band == old] = new
     rows = ["".join(code(v) for v in row) for row in pixels]
     changed = 0
     for old, new in edit["rows"]:

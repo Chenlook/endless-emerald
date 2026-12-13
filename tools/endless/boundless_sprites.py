@@ -12,6 +12,8 @@ one only if its NPC cache (res/field/actors/npc_caches/<zone>.json) lists it.
 
 Black 2 already has every walking Pokémon of generations 1 to 5 (OBJ_CODE_POKEMON_*, Zigzagoon included), and
 Boundless leaves them as they are, so those are the game's.
+
+Then sprite_edits.py and birch_sprite.py turn them into Emerald's characters: run the three in that order.
 """
 import json
 import struct
@@ -32,7 +34,9 @@ from tools.data.nitro_2d import write_indexed_png, write_palette  # noqa: E402
 SPRITES = {
     "OBJ_CODE_BRENDAN": 8359,  # Brendan (Brice), Omega Ruby and Alpha Sapphire's outfit
     "OBJ_CODE_MAY": 8360,  # May (Flora)
-    "OBJ_CODE_BIRCH": 8404,  # Professor Birch (Seko)
+    "OBJ_CODE_BIRCH": 8404,  # Professor Birch (Seko), redrawn after Emerald's artwork by birch_sprite.py
+    "OBJ_CODE_LAB_AIDE": 8404,  # Birch's aide: Omega Ruby's Birch (glasses, lab coat), recolored by sprite_edits.py
+    "OBJ_CODE_MOM": 8409,  # Mom (Black 2's is replaced): a woman with long brown hair, recolored by sprite_edits.py
 }
 # The player's walking sprites (OBJ_CODE_HERO, OBJ_CODE_HEROINE: 12 walking frames, then 12 running ones), from the
 # same sprites: Boundless's have only the walking frames, which stand for the running ones too. The other sprites of
