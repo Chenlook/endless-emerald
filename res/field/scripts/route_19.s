@@ -511,7 +511,7 @@ Route19_BirchsBag_Take:
     WorkSetConst EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE, 11
     WorkSetConst EVENT_WORK_LOCAL_10, 1
     RTReserveScript SCRIPT_ID(NuvemaTownLab_Event_BirchThanks)
-    MapChangeWarp ZONE_NUVEMA_TOWN_LAB, 4, 7, 0
+    MapChangeWarp ZONE_NUVEMA_TOWN_LAB, 6, 5, 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

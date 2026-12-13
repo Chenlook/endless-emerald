@@ -389,6 +389,46 @@ def pack_textures(original, folder, label):
     return bytes(blob)
 
 
+def png_size(data):
+    return struct.unpack_from(">II", data, 16)
+
+
+def generated_set(folder):
+    """Returns a new texture set (BTX0), for a set added after the game's (Endless Emerald): each PNG of folder is a
+    texture of its name, in 8-bit colors (4-bit when it has 16 or fewer), with its own palette named <name>_pl, color 0
+    transparent when the PNG has transparent pixels. Its sides must be powers of two from 8 to 1024."""
+    from nitro_btx import texture_set
+    textures, palettes = [], []
+    for path in sorted(folder.glob("*.png")):
+        data = path.read_bytes()
+        width, height = png_size(data)
+        if any(side not in (8, 16, 32, 64, 128, 256, 512, 1024) for side in (width, height)):
+            raise ValueError(f"{path}: a texture's sides must be powers of two")
+        pixels = decode_png(data, width, height, str(path))
+        values = [tuple(pixels[i:i + 4]) for i in range(0, len(pixels), 4)]
+        transparent = any(value[3] < 128 for value in values)
+        colors = sorted({(r >> 3) | (g >> 3) << 5 | (b >> 3) << 10 for r, g, b, a in values if a >= 128})
+        capacity = 256 - transparent
+        if len(colors) > capacity:
+            raise ValueError(f"{path}: {len(colors)} colors, more than {capacity}")
+        fmt = 3 if len(colors) + transparent <= 16 else 4
+        index = {color: number + transparent for number, color in enumerate(colors)}
+        source = bytes(0 if a < 128 else index[(r >> 3) | (g >> 3) << 5 | (b >> 3) << 10] for r, g, b, a in values)
+        size = 16 if fmt == 3 else 256
+        palette = [0] * transparent + colors
+        palette += [0] * (size - len(palette))
+        textures.append((path.stem, width, height, fmt, transparent, encode_pixels(source, fmt)))
+        palettes.append((path.stem + "_pl", struct.pack(f"<{size}H", *palette)))
+    if not textures:
+        raise ValueError(f"{folder}: a new texture set needs PNGs")
+    return texture_set(textures, palettes)
+
+
+def with_generated(archive, folders):
+    """Returns the game's texture sets, then the new ones whose folders come after them in the list."""
+    return list(archive) + [generated_set(folder) for folder in folders[len(archive):]]
+
+
 def pack(directory, game, output):
     version = {"black2": "b2_us", "white2": "w2_us"}[game]
     archive_name = next((name for name in TEXTURE_ARCHIVES if Path(output).as_posix().endswith("/" + name)), None)
@@ -396,10 +436,11 @@ def pack(directory, game, output):
         raise ValueError(f"output {output} names no field texture archive")
     archive = read_narc((ROOT / "extract" / version / "files" / archive_name).read_bytes())
     folders = directories(archive_name, directory)
-    if len(folders) != len(archive):
+    if len(folders) < len(archive):
         raise ValueError(f"{archive_name} has {len(archive)} texture sets and its list {len(folders)}")
     result = [pack_textures(original, folder, f"texture set {set_id}")
               for set_id, (original, folder) in enumerate(zip(archive, folders))]
+    result += [generated_set(folder) for folder in folders[len(archive):]]
     if archive_name == "a/0/1/4":
         result = with_imports(result, folders)
     destination = Path(output)

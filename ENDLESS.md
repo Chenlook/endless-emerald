@@ -118,6 +118,16 @@ termine en mettant à jour « État actuel » et « Prochaine étape ».
   `OBJ_CODE_POKEMON_ZIGZAGOON`. Un code doit être dans le cache PNJ de la zone (`npc_caches/`). La course du joueur
   reprend les images de marche (Boundless n'a pas de course) ; vélo, surf, etc. restent ceux de Matis/Mei.
   Sprites de Boundless Black 2 (hack de Noir 2) : crédit à son équipe.
+- [x] **Intérieurs d'Émeraude avec ses graphismes** (v0.08) : `tools/endless/interior.py POKEEMERALD_DIR lab` dessine la
+  carte d'Émeraude comme la GBA (`gba_map.py` : tuiles, palettes, métatiles des tilesets de pokeemerald) dans une
+  texture d'un nouveau jeu de textures (`res/field/maps/textures/hoenn_lab/`), et la monte en diorama : cases
+  praticables au sol, chaque colonne de cases bloquées (murs, étagères, bureaux, machines) en panneau debout incliné
+  face à la caméra (53°), sol sous les panneaux. Collision d'Émeraude. Le labo du Prof. Seko remplace le modèle du
+  labo de Keteleeria (`ZONE_NUVEMA_TOWN_LAB`), avec sa propre aire `AREA_HOENN_LAB` ; Seko (6, 4), l'assistant
+  (9, 8), le tapis de sortie (6-7, 12), arrivée après le sauvetage (6, 5). Vérifié en jeu.
+  Ce qu'il a fallu ouvrir : `map_texture_data.py`/`map_model_data.py` construisent les jeux de textures ajoutés
+  après ceux du jeu depuis leurs PNG (`generated_set`, 8 bits, une palette par texture), et `AREA_COUNT`
+  (`src/system/zone/zone_area_data.c`) passe de 0x199 à 0x200 (au-delà, le jeu chargeait l'aire 0 : textures absentes).
 - [ ] Non vérifié : sauts de rebords, aspect de jour, intérieurs de Rosyères (ceux de Floccesy en attendant).
 
 Astuce de script : `VMJumpIf CMP_STACK, X` saute quand la comparaison est **fausse** (voir le choix du starter).

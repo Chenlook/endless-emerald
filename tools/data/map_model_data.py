@@ -24,7 +24,7 @@ import tempfile
 from pathlib import Path
 
 from narc import read_narc, write_narc
-from map_texture_data import decode, decode_png, palette_for, read_png, resources, with_imports
+from map_texture_data import decode, decode_png, palette_for, read_png, resources, with_generated, with_imports
 from map_terrain_data import export_terrains, patch_terrains
 from nitro_dictionary import build_dictionary, replace_names
 import nitro_model_writer
@@ -1335,8 +1335,8 @@ def pack(directory, game, output):
     archive = read_narc(source.read_bytes())
     texture_dirs = directories("a/0/1/4")
     # With the textures that the sets import from others (imports.json), which models bind to by name like their own
-    texture_archive = with_imports(read_narc((ROOT / "extract" / version / "files/a/0/1/4").read_bytes()),
-                                   texture_dirs)
+    texture_archive = with_imports(with_generated(read_narc((ROOT / "extract" / version / "files/a/0/1/4").read_bytes()),
+                                                  texture_dirs), texture_dirs)
     game_models = len(archive)
     for chunk_id, (model_dir, data) in enumerate(models(directory, game_models)):
         if chunk_id >= game_models:

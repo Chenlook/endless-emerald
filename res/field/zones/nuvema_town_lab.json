@@ -2,7 +2,7 @@
     "$schema": "zone.schema.json",
     "map_type": 16,
     "npc_cache": "NPC_CACHE_NONE",
-    "area": "AREA_STRIATON_CITY_4",
+    "area": "AREA_HOENN_LAB",
     "matrix": "MAP_MATRIX_NUVEMA_TOWN_LAB",
     "scripts": "SCRIPTS_NUVEMA_TOWN_LAB",
     "text": "SCRIPT_TEXT_NUVEMA_TOWN_LAB",

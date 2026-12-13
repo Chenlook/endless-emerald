@@ -8,7 +8,8 @@
 // An area's record, which names the graphics its zones share. The ROM doesn't name the file; the name is a guess.
 // Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 
-#define AREA_COUNT 0x199
+// Endless Emerald: room for areas added after the game's 409 (Hoenn's rooms, generated/areas.txt)
+#define AREA_COUNT 0x200
 
 AreaData *AreaData_Create(HeapID heapId, u16 areaId, u32 variant) {
     u16 id = areaId + (u16)variant;
