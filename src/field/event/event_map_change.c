@@ -42,6 +42,7 @@
 #include "system/game/game_data.h"
 #include "system/game/game_event.h"
 #include "system/save_data/save_data_bag.h"
+#include "system/save_data/save_data_pokedex.h"
 #include "system/game/game_event_work.h"
 #include "system/game/game_field_event.h"
 #include "system/game/game_playtime_control.h"
@@ -311,9 +312,12 @@ GameEventReturnCode EventFieldFirst_Callback(GameEvent *event, u32 *state, void 
                     PartyPkm *pkm = PokemonParty_NewTempPkm(species, 5 + i, trainerId, HEAPID_USER);
 
                     PokemonParty_AddPkm(party, pkm);
+                    addPkmToDex(GameData_GetPokedex(gameData), pkm);
                     GFL_HeapFree(pkm);
                 }
                 EventWork_FlagSet(GameData_GetEventWork(gameData), EVENT_FLAG_FIELD_MENU_HAS_POKEMON);
+                EventWork_FlagSet(GameData_GetEventWork(gameData), EVENT_FLAG_FIELD_MENU_HAS_POKEDEX);
+                givePlayerPokedex(GameData_GetPokedex(gameData));
             }
             work->devFillBag = FALSE;
         }
