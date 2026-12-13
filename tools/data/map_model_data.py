@@ -492,7 +492,8 @@ def material_settings(material):
     """Returns the settings of a GLB material that patch_materials packs: its base color and opacity, its emission and
     whether it is double-sided. Its texture is patch_material_bindings's."""
     return (material.get("pbrMetallicRoughness", {}).get("baseColorFactor", [1, 1, 1, 1]),
-            material.get("emissiveFactor"), material.get("doubleSided", False))
+            material.get("emissiveFactor"), material.get("doubleSided", False),
+            material.get("extras", {}).get("polygon_id"))
 
 
 def patch_materials(chunk, doc, primitives, name):
@@ -538,6 +539,12 @@ def patch_materials(chunk, doc, primitives, name):
             raise ValueError(f"{name}: GLB doubleSided must be a boolean")
         if double_sided != bool(polygon & (1 << 6)):
             polygon = (polygon | (1 << 6)) if double_sided else (polygon & ~(1 << 6))
+        # Endless Emerald: a material's polygon ID (bits 24 to 29), from the GLB's extras (kit3d.MATERIAL_POLYGON_ID)
+        polygon_id = material.get("extras", {}).get("polygon_id")
+        if polygon_id is not None:
+            if not 0 <= polygon_id <= 63:
+                raise ValueError(f"{name}: polygon ID {polygon_id} out of range")
+            polygon = (polygon & ~(63 << 24)) | (polygon_id << 24)
         struct.pack_into("<I", data, entry + 12, polygon)
         if "emissiveFactor" in material:
             emission = material["emissiveFactor"]

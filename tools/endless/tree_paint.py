@@ -23,7 +23,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kit3d import Canvas, hexc  # noqa: E402
 
 SIZE = 64          # texels of one tree, square
-PANEL = 46.0       # panel units for SIZE texels (one texel ~ one screen pixel: 1.3 to 1.45 pixels a unit on screen)
+PANEL = 53.3       # panel units for SIZE texels: 1.2 texels a unit, a little under one a screen pixel (1.3 to 1.45 pixels a
+#                    unit on screen). At 46 (1.39 a unit) the far rows were sampled under one texel a pixel, and leaf
+#                    marks blinked out and back as the camera moved; magnified, they only widen by a pixel
 BASE_ROW = 57      # the texel row of the trunk's foot
 VARIANTS = 4
 SCALE = SIZE / PANEL  # texels per unit
