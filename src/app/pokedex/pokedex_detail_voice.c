@@ -30,6 +30,8 @@
 #include "system/sound/sound_system.h"
 #include "system/ui/ui_print_system.h"
 
+// Endless Emerald: texts print in dark ink (PRINT_COLOR(1, 2, 0)) on the cream panels of ui_pokedex_detail.py
+
 // The detail screen's cry page, pokedex_detail_voice.c, zukan_detail_voice.c by the ROM's own string: the Pokémon on
 // the top screen, which stretches while its cry plays, with the cry's length and its wave scrolling by on the touch
 // screen
@@ -830,7 +832,7 @@ static void PokedexDetailVoice_PrintName(PokedexDetailVoiceParam *param, Pokedex
     u16 x = (windowWidth - width) / 2;
 
     PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(work->nameWindow), x, 1, name, work->font,
-                          PRINT_COLOR(15, 2, 0));
+                          PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(name);
     work->nameFlushPending = TRUE;
     PokedexDetailVoice_FlushName(param, work, common);
@@ -1176,7 +1178,7 @@ static void PokedexDetailVoice_SetActorsOpaque(PokedexDetailVoiceParam *param, P
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_BLEND_PLANEMASK_BG2,
                        GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 |
                            GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD,
-                       16, 8);
+                       16, 0); // Endless Emerald: the cry's screen is opaque over the sea (Black 2: 16, 8)
     G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, 0,
                        GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 |
                            GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD,

@@ -43,12 +43,13 @@
 
 // The Pokédex's graphics (ARCID_POKEDEX_GRA) members
 #define POKEDEX_GRAPHIC_PALETTE 9
-#define POKEDEX_GRAPHIC_PALETTE_EXTRA 2
+// Endless Emerald: the top screen's background is the detail pages' sea (ui_pokedex_detail.py)
+#define POKEDEX_GRAPHIC_PALETTE_EXTRA 146
 #define POKEDEX_GRAPHIC_CHARS 0x1a
-#define POKEDEX_GRAPHIC_CHARS_EXTRA 0xc
+#define POKEDEX_GRAPHIC_CHARS_EXTRA 143
 #define POKEDEX_GRAPHIC_SCREEN_MID 0x29
 #define POKEDEX_GRAPHIC_SCREEN_BACK 0x20
-#define POKEDEX_GRAPHIC_SCREEN_EXTRA 0x25
+#define POKEDEX_GRAPHIC_SCREEN_EXTRA 144
 
 // The archives it reads besides ARCID_POKEDEX_DATA, which has the table of the next form of each species and form: the
 // footprints of each species, and of the forms that have a footprint of their own
@@ -124,7 +125,8 @@ enum {
 #define POKEDEX_INFO_LANGUAGE_GAME POKEDEX_INFO_LANGUAGE_COUNT
 
 #define COLOR_LABEL PRINT_COLOR(1, 2, 0)
-#define COLOR_TEXT PRINT_COLOR(15, 2, 0)
+// Endless Emerald: the entry is on a cream panel, in the labels' dark ink
+#define COLOR_TEXT PRINT_COLOR(1, 2, 0)
 
 struct PokedexInfo {
     /* 0x000 */ HeapID heapId;

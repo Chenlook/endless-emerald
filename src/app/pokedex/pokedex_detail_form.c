@@ -37,6 +37,8 @@
 #include "system/ui/ui_word_set.h"
 #include "text/system/pokedex_detail.h"
 
+// Endless Emerald: texts print in dark ink (PRINT_COLOR(1, 2, 0)) on the cream panels of ui_pokedex_detail.py
+
 // The detail screen's forms page, pokedex_detail_form.c, zukan_detail_form.c by the ROM's own string: the Pokémon's
 // sprite on the top screen in each sex, color and form that the Pokédex has seen, one at a time or two side by side to
 // compare them, with its icon, the names of the forms shown and a slider to pick the second one on the touch screen.
@@ -1291,11 +1293,11 @@ static void PokedexDetailForm_CreateText(PokedexDetailFormParam *param, PokedexD
     bitmap = BmpWindow_GetBitmap(work->windows[WINDOW_LABELS]);
     stringBuffer1 = GFL_MessageDataLoadStringBufferNew(work->messageData, PokedexDetail_Text_FormsSeen);
     PrintQueue_PrintColor(work->printQueues[WINDOW_LABELS], bitmap, 0, 1, stringBuffer1, work->font,
-                          PRINT_COLOR(15, 2, 0));
+                          PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(stringBuffer1);
     stringBuffer2 = GFL_MessageDataLoadStringBufferNew(work->messageData, PokedexDetail_Text_ShinySeen);
     PrintQueue_PrintColor(work->printQueues[WINDOW_LABELS], bitmap, 0, 17, stringBuffer2, work->font,
-                          PRINT_COLOR(15, 2, 0));
+                          PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(stringBuffer2);
     work->flushPending[WINDOW_LABELS] = TRUE;
     PokedexDetailForm_FlushWindow(param, work, common, WINDOW_LABELS);
@@ -1381,7 +1383,7 @@ static void PokedexDetailForm_PrintName(PokedexDetailFormParam *param, PokedexDe
         int windowWidth = GFL_BitmapGetWidth(bitmap);
         u16 x = (windowWidth - width) / 2;
 
-        PrintQueue_PrintColor(work->printQueues[WINDOW_NAME], bitmap, x, 1, name, work->font, PRINT_COLOR(15, 2, 0));
+        PrintQueue_PrintColor(work->printQueues[WINDOW_NAME], bitmap, x, 1, name, work->font, PRINT_COLOR(1, 2, 0));
         work->flushPending[WINDOW_NAME] = TRUE;
         GFL_StringBufFree(name);
     }
@@ -1397,7 +1399,7 @@ static void PokedexDetailForm_PrintName(PokedexDetailFormParam *param, PokedexDe
             WordSetNumber(wordSet, 0, work->nameCount, 2, 1, TRUE);
             GFL_WordSetFormatStringBuffer(wordSet, stringBuffer, template);
             PrintQueue_PrintColor(work->printQueues[WINDOW_COUNTS], bitmap, 0, 1, stringBuffer, work->font,
-                                  PRINT_COLOR(15, 2, 0));
+                                  PRINT_COLOR(1, 2, 0));
             GFL_StringBufFree(stringBuffer);
             GFL_WordSetSystemFree(wordSet);
         }
@@ -1409,7 +1411,7 @@ static void PokedexDetailForm_PrintName(PokedexDetailFormParam *param, PokedexDe
             WordSetNumber(wordSet, 0, work->rareCount, 2, 1, TRUE);
             GFL_WordSetFormatStringBuffer(wordSet, stringBuffer, template);
             PrintQueue_PrintColor(work->printQueues[WINDOW_COUNTS], bitmap, 0, 17, stringBuffer, work->font,
-                                  PRINT_COLOR(15, 2, 0));
+                                  PRINT_COLOR(1, 2, 0));
             GFL_StringBufFree(stringBuffer);
             GFL_WordSetSystemFree(wordSet);
         }
@@ -1443,13 +1445,13 @@ static void PokedexDetailForm_PrintEntry(PokedexDetailFormParam *param, PokedexD
         u16 width = GFL_FontGetBlockWidth(name, work->font, 0);
         u16 x = (windowWidth - width) / 2;
 
-        PrintQueue_PrintColor(printQueue, bitmap, x, y, name, work->font, PRINT_COLOR(15, 2, 0));
+        PrintQueue_PrintColor(printQueue, bitmap, x, y, name, work->font, PRINT_COLOR(1, 2, 0));
     }
     if (color != NULL) {
         u16 width = GFL_FontGetBlockWidth(color, work->font, 0);
         u16 x = (windowWidth - width) / 2;
 
-        PrintQueue_PrintColor(printQueue, bitmap, x, colorY, color, work->font, PRINT_COLOR(15, 2, 0));
+        PrintQueue_PrintColor(printQueue, bitmap, x, colorY, color, work->font, PRINT_COLOR(1, 2, 0));
     }
     if (name != NULL && freeName) {
         GFL_StringBufFree(name);

@@ -41,6 +41,8 @@
 #include "system/zone/zone_season.h"
 #include "text/system/pokedex_detail.h"
 
+// Endless Emerald: texts print in dark ink (PRINT_COLOR(1, 2, 0)) on the cream panels of ui_pokedex_detail.py
+
 // The detail screen's habitat map page, which the ROM does not name: the town map on the main screen with the areas
 // where the Pokémon lives in each season, and a cursor to pick a place for the Pokédex's habitat list
 
@@ -2036,7 +2038,7 @@ static void PokedexDetailMap_LoadPokemon(PokedexDetailMapParam *param, PokedexDe
     GFL_StringBufFree(format);
     GFL_WordSetSystemFree(wordSet);
     PrintQueue_PrintColor(work->printQueues[WINDOW_NAME], BmpWindow_GetBitmap(work->windows[WINDOW_NAME]), 0, 5, name,
-                          work->font, PRINT_COLOR(15, 2, 0));
+                          work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(name);
     work->transferPending[WINDOW_NAME] = TRUE;
     PokedexDetailMap_TransferWindow(param, work, common, WINDOW_NAME);
@@ -2085,7 +2087,7 @@ static void PokedexDetailMap_PrintPlace(PokedexDetailMapParam *param, PokedexDet
         CellActorPosition pos;
 
         PrintQueue_PrintColor(work->printQueues[WINDOW_PLACE], BmpWindow_GetBitmap(work->windows[WINDOW_PLACE]), 0, 1,
-                              stringBuffer, work->font, PRINT_COLOR(15, 2, 0));
+                              stringBuffer, work->font, PRINT_COLOR(1, 2, 0));
         GFL_StringBufFree(stringBuffer);
         work->transferPending[WINDOW_PLACE] = TRUE;
         PokedexDetailMap_TransferWindow(param, work, common, WINDOW_PLACE);
@@ -2159,7 +2161,7 @@ static void PokedexDetailMap_PrintSeason(PokedexDetailMapParam *param, PokedexDe
     u16 x = (windowWidth - width) / 2;
 
     PrintQueue_PrintColor(work->printQueues[WINDOW_SEASON], BmpWindow_GetBitmap(work->windows[WINDOW_SEASON]), x, 1,
-                          stringBuffer, work->font, PRINT_COLOR(15, 2, 0));
+                          stringBuffer, work->font, PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(stringBuffer);
     work->transferPending[WINDOW_SEASON] = TRUE;
     PokedexDetailMap_TransferWindow(param, work, common, WINDOW_SEASON);
@@ -2226,7 +2228,7 @@ static void PokedexDetailMap_ShowAreas(PokedexDetailMapParam *param, PokedexDeta
 
             PrintQueue_PrintColor(work->printQueues[WINDOW_AREA_UNKNOWN],
                                   BmpWindow_GetBitmap(work->windows[WINDOW_AREA_UNKNOWN]), x, 1, stringBuffer,
-                                  work->font, PRINT_COLOR(15, 2, 0));
+                                  work->font, PRINT_COLOR(1, 2, 0));
             GFL_StringBufFree(stringBuffer);
             work->transferPending[WINDOW_AREA_UNKNOWN] = TRUE;
             PokedexDetailMap_TransferWindow(param, work, common, WINDOW_AREA_UNKNOWN);
@@ -2254,7 +2256,7 @@ static void PokedexDetailMap_PrintButton(PokedexDetailMapParam *param, PokedexDe
 
     if (active == TRUE) {
         PrintQueue_PrintColor(work->printQueues[WINDOW_BUTTON], BmpWindow_GetBitmap(work->windows[WINDOW_BUTTON]), 0, 5,
-                              stringBuffer, work->font, PRINT_COLOR(15, 2, 0));
+                              stringBuffer, work->font, PRINT_COLOR(1, 2, 0));
     } else {
         PrintQueue_PrintColor(work->printQueues[WINDOW_BUTTON], BmpWindow_GetBitmap(work->windows[WINDOW_BUTTON]), 0, 5,
                               stringBuffer, work->font, PRINT_COLOR(2, 1, 0));

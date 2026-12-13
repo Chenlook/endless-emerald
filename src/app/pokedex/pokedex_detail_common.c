@@ -30,19 +30,21 @@ typedef struct {
 } BackgroundFiles;
 
 // The palettes of the backgrounds' files that their bottom three rows and the rest of them take, by screen and page
+// Endless Emerald: every page has the Hoenn sea of the list (ui_pokedex_detail.py, members 143-146) instead of Black
+// 2's grids of the page's color; its one palette row is row 0 of member 146
 static const u8 sBottomPalettes[2][4] = {
-    { 0, 3, 2, 4 },
-    { 1, 1, 1, 1 },
+    { 0, 0, 0, 0 },
+    { 0, 0, 0, 0 },
 };
 
 static const u8 sTopPalettes[2][4] = {
-    { 0, 3, 2, 4 },
-    { 0, 3, 2, 4 },
+    { 0, 0, 0, 0 },
+    { 0, 0, 0, 0 },
 };
 
 static const BackgroundFiles sBackgroundFiles[2] = {
-    { 1, 11, 42 },
-    { 2, 12, 37 },
+    { 146, 143, 144 },
+    { 146, 143, 144 },
 };
 
 PokedexDetailCommon *PokedexDetailCommon_Create(HeapID heapId, GameData *gameData, PokedexDetailGraphic *graphic,
@@ -373,7 +375,7 @@ PokedexDetailBackground *PokedexDetailBackground_Create(HeapID heapId, u32 page,
     background->chars = GFL_BGSystemLoadArcNCGRDynamic(arc, sBackgroundFiles[screen].ncgr, bg, 0, FALSE, heapId);
     nscr = sBackgroundFiles[screen].nscr;
     if (page == POKEDEX_DETAIL_PAGE_FORM - 1 && screen == 0) {
-        nscr = 33;
+        nscr = 145; // Endless Emerald: the sea with the sand stage that the Pokémon stands on
     }
     GFL_G2DIOLoadNSCRSync(arc, nscr, bg, 0, CHAR_POSITION(background->chars), 0, FALSE, heapId);
     GFL_BGSystemSetScriptPaletteNumber(bg, 0, 21, 32, 3, bottomPalette);
@@ -390,14 +392,9 @@ void PokedexDetailBackground_Free(PokedexDetailBackground *background) {
     GFL_HeapFree(background);
 }
 
-// Scrolls the background by a pixel every few frames
 void PokedexDetailBackground_Update(PokedexDetailBackground *background) {
-    if (background->wait == 0) {
-        GFL_BGSystemMoveBGRequest(background->bg, BG_MOVE_RIGHT, 1);
-        background->wait = 4;
-    } else {
-        background->wait--;
-    }
+    // Endless Emerald: the sea stays still (its sun and clouds don't repeat across), Black 2 scrolled its grid
+    (void)background;
 }
 
 // Loads a BG's palette, characters and screen from an archive. The characters are only loaded, and returned, when
