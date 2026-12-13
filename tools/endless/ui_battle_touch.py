@@ -41,6 +41,8 @@ ROOT = Path(__file__).resolve().parents[2]
 ORIGINAL = "6c0346f42"
 BTLV = ROOT / "res/graphics/btlv"
 KEEP_TILES = 405
+# the maps on 358.png that keep Black 2's art: the recorder's and rotation's, the empty one and the target screens
+KEPT_MAPS = [366, 368, 376, 380] + list(range(384, 420)) + [571]
 
 CREAM_T, CREAM_B = (255, 252, 238), (244, 230, 200)
 INK = (52, 56, 64)
@@ -86,6 +88,14 @@ class TileSet:
         self.px = self.sheet.load()
         self.index = {}
         self.next = KEEP_TILES
+        # tiles below KEEP_TILES that no map keeping Black 2's art reads: filled first
+        used = {0}
+        for number in KEPT_MAPS:
+            data = git_bytes(f"res/graphics/btlv/{number}.nscr")
+            o = struct.unpack_from("<H", data, 12)[0]
+            size = struct.unpack_from("<I", data, o + 16)[0]
+            used |= {v & 1023 for v in struct.unpack_from(f"<{size // 2}H", data, o + 20)}
+        self.free = [t for t in range(KEEP_TILES) if t not in used]
 
     def add(self, pixels):
         """The entry bits (tile number and flips) for 64 color indices, a new tile only when no flip of it exists."""
@@ -100,10 +110,13 @@ class TileSet:
             key = tuple(v)
             if key in self.index:
                 return self.index[key] | (flip << 10)
-        if self.next >= 1024:
-            raise SystemExit("358.png is full")
-        t = self.next
-        self.next += 1
+        if self.free:
+            t = self.free.pop(0)
+        else:
+            if self.next >= 1024:
+                raise SystemExit("358.png is full")
+            t = self.next
+            self.next += 1
         bx, by = (t % 32) * 8, (t // 32) * 8
         for y in range(8):
             for x in range(8):
@@ -398,7 +411,46 @@ def bg4_buttons(number):
     return out
 
 
+YES_BOX, NO_BOX = (8, 36, 247, 77), (8, 84, 247, 125)
+
+
+def check_icon(img, x, y):
+    ImageDraw.Draw(img).line([(x - 5, y), (x - 1, y + 4), (x + 6, y - 5)], fill=(255, 252, 238), width=3)
+
+
+def cross_icon(img, x, y):
+    d = ImageDraw.Draw(img)
+    d.line((x - 4, y - 4, x + 4, y + 4), fill=(255, 252, 238), width=3)
+    d.line((x - 4, y + 4, x + 4, y - 4), fill=(255, 252, 238), width=3)
+
+
+def yes_no_window():
+    """The Yes / No screen (map 375, window 256,192): two wide cream buttons over the sea; the game writes the two
+    choices at y 40 and 88, centered. Yes keeps Black 2's palette row 2 (amber) and No row 3 (green), the rows the
+    press flash lights."""
+    im = background()
+    # a deep teal tray under the buttons, so that their tiles repeat across (358.png has few tiles left)
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 32, 255, 127), fill=(34, 52, 60))
+    for box, color, icon in ((YES_BOX, "amber", check_icon), (NO_BOX, "green", cross_icon)):
+        c = BUTTON_COLORS[color]
+        panel(im, box, 9, c, CREAM_T, CREAM_B, bw=3, shadow=None)
+        cy = (box[1] + box[3]) // 2
+        d.ellipse((box[0] + 10, cy - 12, box[0] + 34, cy + 12), fill=(34, 52, 60))
+        d.ellipse((box[0] + 12, cy - 10, box[0] + 32, cy + 10), fill=c)
+        icon(im, box[0] + 22, cy)
+    return im
+
+
+def yes_no_tiles(rows):
+    """The tiles of each Yes / No button: tile rows 4-9 and 10-15 of the window, all 32 columns."""
+    return {"amber": [(tx, ty) for ty in range(4, 10) for tx in range(32)],
+            "green": [(tx, ty) for ty in range(10, 16) for tx in range(32)]}
+
+
 def build_bg4(tiles, palette):
+    yes_no = yes_no_window()
+    yes_no_sets = yes_no_tiles(None)
     drawings = {}
     for number in (361, 362, 363, 364, 365, 367, 369, 370, 371):
         im = Image.new("RGB", (512, 192), (255, 0, 255))
@@ -419,6 +471,8 @@ def build_bg4(tiles, palette):
                     for x in range(wx + box[0], wx + box[2] + 1):
                         if px[x, y] != (255, 0, 255):
                             colors.append(px[x, y])
+        for t in yes_no_sets.get(color, ()):
+            colors += tile_colors(yes_no, *t)
         pals[color] = quantize(colors, 15)
         palette[row] = [(0, 0, 0)] + pals[color] + [(0, 0, 0)] * (15 - len(pals[color]))
     for number, im in drawings.items():
@@ -432,15 +486,134 @@ def build_bg4(tiles, palette):
                 if any(idx):
                     entries[entry_index(tx, ty, w)] = tiles.add(idx) | (BUTTON_ROWS[color] << 12)
         write_map(number, data, o, entries)
+    # the Yes / No window of map 375 (already written by build_bg5 with the plain background)
+    data = (BTLV / "375.nscr").read_bytes()
+    o = struct.unpack_from("<H", data, 12)[0]
+    w = struct.unpack_from("<H", data, o + 8)[0]
+    size = struct.unpack_from("<I", data, o + 16)[0]
+    entries = list(struct.unpack_from(f"<{size // 2}H", data, o + 20))
+    for color, ts in yes_no_sets.items():
+        for tx, ty in ts:
+            idx = [nearest(c, pals[color]) + 1 for c in tile_colors(yes_no, tx, ty)]
+            entries[entry_index(32 + tx, 24 + ty, w)] = tiles.add(idx) | (BUTTON_ROWS[color] << 12)
+    write_map(375, data, o, entries)
+
+
+# --------------------------------------------------------------------------------------------- BG 7
+BALL_ROWS = (0, 1, 5, 14, 2, 3, 4, 7, 8)  # rows that stay put while the ball shows (not the move types' 9-12)
+
+
+def build_ball(palette):
+    """The standby ball (BG 7, 381.png 8 bits a pixel with the whole palette, map 382 512x512): a Hoenn Poké Ball,
+    coral top and cream bottom like the ATTAQUE button, in a sea-blue ring. Black 2 scales it from a third of its
+    size, on the backdrop, to the whole screen before the buttons show. Drawn as a left half mirrored, so the right
+    half's tiles are the left's flipped. Its colors are the nearest of the palette rows above (indices 0 and 16 are
+    transparent / black)."""
+    S = 512
+    big = Image.new("RGBA", (S * 2, S * 2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(big)
+    c = S  # center, at 2x
+    outline = (24, 58, 70)
+    def disk(r, fill):
+        d.ellipse((c - r, c - r, c + r, c + r), fill=fill)
+    disk(470, (24, 58, 70))
+    disk(462, (54, 148, 182))
+    disk(440, (92, 188, 204))
+    disk(428, outline)
+    disk(420, (255, 252, 238))
+    # coral top half with a soft vertical shade
+    top = Image.new("RGBA", big.size, (0, 0, 0, 0))
+    td = ImageDraw.Draw(top)
+    for y in range(c - 420, c):
+        t = (y - (c - 420)) / 420
+        td.line((0, y, S * 2, y), fill=lerp((246, 120, 92), (214, 62, 46), t) + (255,))
+    m = Image.new("L", big.size, 0)
+    ImageDraw.Draw(m).pieslice((c - 420, c - 420, c + 420, c + 420), 180, 360, fill=255)
+    big.paste(top, (0, 0), m)
+    # cream bottom shade
+    bot = Image.new("RGBA", big.size, (0, 0, 0, 0))
+    bd = ImageDraw.Draw(bot)
+    for y in range(c, c + 420):
+        t = (y - c) / 420
+        bd.line((0, y, S * 2, y), fill=lerp((255, 252, 238), (232, 216, 184), t) + (255,))
+    m = Image.new("L", big.size, 0)
+    ImageDraw.Draw(m).pieslice((c - 420, c - 420, c + 420, c + 420), 0, 180, fill=255)
+    big.paste(bot, (0, 0), m)
+    # a gloss arc on the top half
+    d.arc((c - 380, c - 380, c + 380, c + 380), 200, 250, fill=(255, 190, 160), width=18)
+    # the band and the button
+    d.rectangle((c - 424, c - 18, c + 424, c + 18), fill=outline)
+    d.line((c - 418, c - 12, c + 418, c - 12), fill=(54, 148, 182), width=4)
+    disk(104, outline)
+    disk(92, (54, 148, 182))
+    disk(80, outline)
+    disk(70, (255, 252, 238))
+    disk(46, (232, 216, 184))
+    disk(40, (255, 252, 238))
+    d.arc((c - 62, c - 62, c + 62, c + 62), 200, 260, fill=(255, 255, 255), width=8)
+    img = big.resize((S, S), Image.LANCZOS)
+    # mirror the left half
+    left = img.crop((0, 0, S // 2, S))
+    img.paste(left.transpose(Image.FLIP_LEFT_RIGHT), (S // 2, 0))
+    allowed = [(r * 16 + i, palette[r][i]) for r in BALL_ROWS for i in range(1, 16)]
+    cache = {}
+    def index(p):
+        if p[3] < 128:
+            return 0
+        k = p[:3]
+        if k not in cache:
+            cache[k] = min(allowed, key=lambda a: sum((x - y) ** 2 for x, y in zip(k, a[1])))[0]
+        return cache[k]
+    px = img.load()
+    ind = [[index(px[x, y]) for x in range(S)] for y in range(S)]
+    sheet = Image.open(io.BytesIO(git_bytes("res/graphics/btlv/381.png")))
+    out = Image.new("P", sheet.size, 0)
+    out.putpalette(sheet.getpalette())
+    op = out.load()
+    seen, nxt, entries = {}, 0, []
+    for ty in range(S // 8):
+        for tx in range(S // 8):
+            rows = tuple(tuple(ind[ty * 8 + y][tx * 8:tx * 8 + 8]) for y in range(8))
+            var = {0: rows, 1: tuple(r[::-1] for r in rows), 2: rows[::-1], 3: tuple(r[::-1] for r in rows[::-1])}
+            for f, v in var.items():
+                if v in seen:
+                    entries.append(seen[v] | (f << 10))
+                    break
+            else:
+                if nxt >= 1024:
+                    raise SystemExit("the ball has more than 1024 tiles")
+                bx, by = (nxt % 32) * 8, (nxt // 32) * 8
+                for y in range(8):
+                    for x in range(8):
+                        op[bx + x, by + y] = rows[y][x]
+                seen[rows] = nxt
+                entries.append(nxt)
+                nxt += 1
+    out.save(BTLV / "381.png")
+    data = git_bytes("res/graphics/btlv/382.nscr")
+    o = struct.unpack_from("<H", data, 12)[0]
+    write_map(382, data, o, entries)
+    print(f"ui battle touch: standby ball in {nxt} tiles")
+
+
+def cursor_colors():
+    """The key cursor's corners (OBJ characters 424.png, palette 421.pal row 0): Black 2's red (14) and pink (15)
+    become the coral of the field menu's cursor."""
+    lines = git_bytes("res/graphics/btlv/421.pal").decode().splitlines()
+    lines[3 + 14] = "232 88 64"
+    lines[3 + 15] = "255 172 140"
+    (BTLV / "421.pal").write_text("\n".join(lines) + "\n")
 
 
 def main():
+    cursor_colors()
     tiles = TileSet()
     lines = git_bytes("res/graphics/btlv/360.pal").decode().splitlines()
     palette = {r: [tuple(int(v) for v in lines[3 + r * 16 + i].split()) for i in range(16)] for r in range(15)}
     build_bg5(tiles, palette)
     build_bg4(tiles, palette)
     tiles.save()
+    build_ball(palette)
     # the backdrop (palette 0, color 0) shows only where nothing is drawn: the sea's deep blue
     palette[0][0] = (34, 106, 150)
     out = lines[:3] + ["{} {} {}".format(*palette[r][i]) for r in range(15) for i in range(16)] + lines[3 + 240:]
