@@ -116,20 +116,21 @@ def profile(t):
 LEAF_PX = (7.0, 5.0)  # Emerald's leaves: diamonds 6 texels wide, rows 4 texels apart, staggered, pointing down
 
 
-def leaf_cells(variant):
-    """Each texel's leaf: the staggered lattice of diamonds, its rows arched over the crown's dome (rows bend down
-    toward the sides, as Emerald's leaves fan out from the top); returns the leaf's center (col, row) and the texel's
-    place in it (du, dv in -1..1, dv down)."""
+def leaf_cells(variant, apex_row):
+    """Each texel's leaf (v0.21): the staggered lattice of Emerald's diamond leaves, its rows arched over the crown
+    (they fall away toward the sides early, as Emerald's do), each leaf turned to point away from a point a little
+    above the crown's middle: up and out on top, out on the sides, down at the foot. Returns the leaf's center (col,
+    row), the texel's place in it (du across, dv toward its tip, in -1..1) and its distance to the leaf's edge."""
     rows, cols = np.mgrid[0:SIZE, 0:SIZE] + 0.5
     lw, lh = LEAF_PX
     cx = SIZE / 2
-    bend = 0.012 * (cols - cx) ** 2  # rows lower toward the sides
+    bend = 0.022
     best = np.full((SIZE, SIZE), 9.0)
     center_c = np.zeros((SIZE, SIZE))
     center_r = np.zeros((SIZE, SIZE))
     du_best = np.zeros((SIZE, SIZE))
     dv_best = np.zeros((SIZE, SIZE))
-    r_lat = rows - bend
+    r_lat = rows - bend * (cols - cx) ** 2
     j0 = np.floor(r_lat / lh)
     for dj in (-1, 0, 1, 2):
         j = j0 + dj
@@ -137,17 +138,25 @@ def leaf_cells(variant):
         i = np.round((cols - offset) / lw)
         for di in (-1, 0, 1):
             cc = (i + di) * lw + offset
-            rr = j * lh + 0.012 * (cc - cx) ** 2
-            du = (cols - cc) / (lw / 2)
-            dv = (rows - rr) / lh
-            # pointed downward: the leaf reaches further below its center than above
-            metric = np.abs(du) + np.where(dv > 0, dv * 0.72, -dv * 1.3)
+            rr = j * lh + bend * (cc - cx) ** 2
+            # The leaf's axis: from the fan's center through the leaf's center (straight down below it)
+            ax, ay = cc - cx, rr - apex_row
+            norm = np.hypot(ax, ay) + 1e-6
+            weight = np.clip(norm / 6, 0, 1)
+            weight = 0.6 * weight  # partly turned: Emerald's leaves lean out, they don't lie flat sideways
+            ax, ay = ax / norm * weight, ay / norm * weight + (1 - weight)
+            norm = np.hypot(ax, ay)
+            ax, ay = ax / norm, ay / norm
+            ox, oy = cols - cc, rows - rr
+            along = (ox * ax + oy * ay) / lh
+            across = (ox * ay - oy * ax) / (lw / 2)
+            metric = np.abs(across) + np.where(along > 0, along * 0.85, -along * 1.2)
             closer = metric < best
             best = np.where(closer, metric, best)
             center_c = np.where(closer, cc, center_c)
             center_r = np.where(closer, rr, center_r)
-            du_best = np.where(closer, du, du_best)
-            dv_best = np.where(closer, dv, dv_best)
+            du_best = np.where(closer, across, du_best)
+            dv_best = np.where(closer, along, dv_best)
     return center_c, center_r, du_best, dv_best, best
 
 
@@ -186,17 +195,25 @@ def render_tree(variant):
     base = -0.12 + 0.42 * np.clip(normal @ light, 0, 1) + 0.9 * sv
 
     # The leaves: each takes the light at its center (a leaf whose center is off the crown is an edge leaf, darker)
-    cc, rr, du, dv, metric = leaf_cells(variant)
+    # The leaves fan out from a point a little above the crown's middle (Emerald's leaves point up on top, out on the
+    # sides, down at the foot)
+    filled = np.nonzero(hit.any(axis=1))[0]
+    apex_row = filled[0] + 0.42 * (filled[-1] - filled[0])
+    cc, rr, du, dv, metric = leaf_cells(variant, apex_row)
     ci = np.clip(cc.astype(int), 0, SIZE - 1)
     ri = np.clip(rr.astype(int), 0, SIZE - 1)
     center_in = hit[ri, ci]
     leaf_level = np.where(center_in, base[ri, ci], -9)
     # The crown's outline follows its leaves: a texel is foliage if its leaf's center is on the crown
-    crown = center_in & (metric <= 1.0) | hit & ~center_in
+    near = hit.copy()
+    for _ in range(2):
+        pad = np.pad(near, 1)
+        near = near | pad[:-2, 1:-1] | pad[2:, 1:-1] | pad[1:-1, :-2] | pad[1:-1, 2:]
+    crown = center_in & (metric <= 1.0) & near | hit & ~center_in
     leaf_level = np.where(center_in, leaf_level, base - 0.25)
     # Whole bands: the leaf's own, one lighter on its upper left, two darker along its lower edges (the V where it
     # lies over the leaf below)
-    rim = np.abs(du) + np.where(dv > 0, dv * 0.72, -dv * 1.3)
+    rim = metric
     facet = np.where((du < 0.1) & (dv < 0.1) & (rim < 0.62), 1, 0) - np.where((dv > -0.1) & (rim > 0.74), 2, 0)
     bands = np.round(leaf_level * (len(EMERALD_LEAF) - 1)).astype(int) + facet
     bands = np.clip(bands, 0, len(EMERALD_LEAF) - 1)
@@ -219,6 +236,27 @@ def render_tree(variant):
     rgb[out & trunk] = TRUNK[0]
     c.a[..., :3] = rgb
     c.a[..., 3] = np.where(solid, 255, 0)
+    return c
+
+
+SHADOW_SPAN = 2 * (CROWN_R + 4)  # units the shadow texture covers
+
+
+def tree_shadow():
+    """The tree's shadow on the ground (v0.21): the crown's outline seen from above (a disc of its widest radius,
+    scalloped by its leaves), the shape the panel's tree casts, drawn translucent by its material."""
+    size = 64
+    c = Canvas(size, size, (0, 0, 0), 0)
+    ys, xs = np.mgrid[0:size, 0:size] + 0.5
+    k = size / SHADOW_SPAN
+    dx, dy = (xs - size / 2) / k, (ys - size / 2) / k
+    r = np.hypot(dx, dy)
+    theta = np.arctan2(dy, dx)
+    lobes = round(2 * math.pi * CROWN_R / LEAF_W)
+    edge = CROWN_R * (1.06 + 0.06 * np.abs(np.cos(theta * lobes / 2)))
+    mask = r <= edge
+    c.a[mask, :3] = hexc("1c4038")
+    c.a[mask, 3] = 255
     return c
 
 
