@@ -35,7 +35,7 @@ class Room:
         self.b = Builder(self.mesh, "props", atlas)
         self.footprints = []  # (x0, x1, z0, z1) in tiles, for the floor's ambient occlusion
         self.stairs_up = True
-        self.walls = []  # the back walls' lines: (x0, x1, z) in tiles, for push_back_walls
+        self.walls = []  # the back walls' lines: (x0, x1, z) in tiles
         self.solid = set()  # tiles that furniture makes solid where Emerald's collision lets the player walk (chairs)
 
     # -------------------------------------------------- furniture
@@ -495,33 +495,6 @@ def house_atlas(extra, flip=()):
     return atlas
 
 
-# How far the back walls stand behind the first row the player walks on. Actors are billboards that lean back to face
-# the camera, so a character in front of a wall on the tile line had its head cut by the wall; Black 2's rooms keep
-# their back walls about a tile behind. The furniture against the wall is deepened to reach it, the floor extended.
-WALL_BACK = 20
-
-
-def push_back_walls(room):
-    """Moves the back walls (and what stands against them: furniture's backs, pictures, the stairs' recess) WALL_BACK
-    units back, and lays the floor over the strip that opens."""
-    def shifted(x, z):
-        for x0, x1, wall_z in room.walls:
-            if T(x0) - 0.01 <= x <= T(x1) + 0.01 and T(wall_z) - 17 <= z <= T(wall_z) + 3:
-                return True
-        return False
-    for name, group in room.mesh.groups.items():
-        if name == "floor":
-            continue
-        room.mesh.groups[name] = [tuple(((p[0], p[1], p[2] - WALL_BACK if shifted(p[0], p[2]) else p[2]), uv, c)
-                                        for p, uv, c in tri) for tri in group]
-    for x0, x1, wall_z in room.walls:
-        z0, z1 = T(wall_z) - WALL_BACK, T(wall_z)
-        for x in range(x0, x1):
-            corners = [(T(x), z0), (T(x), z1), (T(x + 1), z1), (T(x + 1), z0)]
-            room.mesh.quad("floor", [(a, 0, b) for a, b in corners],
-                           [((a + HALF) / UNIT / 2, (b + HALF) / UNIT / 2) for a, b in corners], [gray(0.8)] * 4)
-
-
 # The bedroom's own pieces, Brendan's colors by default and May's by `may`
 def bedroom_pieces(may=False):
     return [("bed", paint.bed_top(32, 64)),
@@ -673,7 +646,6 @@ def build_room(pokeemerald, name):
     spec["wall"]().image().save(set_dir / images["wall"])
     room = Room(atlas)
     spec["build"](room, cells, width, height)
-    push_back_walls(room)
     set_constant = "MAP_TEXTURE_SET_" + set_name.upper()
     add_constant(ROOT / "generated/map_texture_sets.txt", set_constant)
     model_dir = ROOT / "res/field/maps/models" / interior["model"]
@@ -682,24 +654,54 @@ def build_room(pokeemerald, name):
     write_glb(model_dir / "model.glb", node_name, room.mesh, images, f"../../textures/{set_name}/")
     blocked = {key for key, cell in cells.items() if cell["collision"] or cell.get("stairs")} | room.solid
     write_terrain(model_dir / "terrain_0.csv", cells, blocked)
-    # A staircase's warp tile is a wall with Black 2's stairs slope (16, height offset 13), which the walk-in warp
-    # needs, as the game's houses have it
+    # A staircase's warp tile is a wall with a slope, which the walk-in warp needs, as the game's houses have it. The
+    # height on a sloped tile depends on where the tile is (the plane is the chunk's), so the slope and offset are
+    # chosen per tile: level with the floor at the tile's front edge, 8 units up (or down) at its back edge. A fixed
+    # pair put the player 270 units up on arriving at the bedroom's stairs, until the first step
     stairs = {key for key, cell in cells.items() if cell.get("stairs")}
     terrain = model_dir / "terrain_0.csv"
     rows = terrain.read_text().splitlines()
     for number, row in enumerate(rows[1:], 1):
         x, z, shape, slope, offset, tile, diagonal = row.split(",")
         if (int(x), int(z)) in stairs:
-            # Stairs going down: the tile sinks instead (the offset is a signed byte), so that the player steps down
-            # into the recess instead of rising over its doorway
-            offset = "13" if room.stairs_up else str(256 - 9)
-            rows[number] = ",".join([x, z, shape, "16", offset, tile, diagonal])
+            slope, offset = stairs_plane(int(x), int(z), 8 if room.stairs_up else -8)
+            rows[number] = ",".join([x, z, shape, str(slope), str(offset), tile, diagonal])
     terrain.write_text("\n".join(rows) + "\n")
     data = json.loads((model_dir / "data.json").read_text())
     data.update({"texture_set": set_constant, "written": True})
     (model_dir / "data.json").write_text(json.dumps(data, indent=4) + "\n")
     setup_zone(interior, width, height)
     print(f"{name}: {room.mesh.count()} triangles")
+
+
+def height_tables():
+    """The game's slope (normals) and height offset tables, read from map_chunk_height.c."""
+    import re
+    source = (ROOT / "src/field/map/map_chunk_height.c").read_text()
+
+    def table(name):
+        body = re.search(name + r"\[[^\]]*\]\s*=\s*\{(.*?)\};", source, re.S).group(1)
+        return [int(v, 0) for v in re.findall(r"-?0x[0-9a-fA-F]+|-?\d+", body)]
+    return table("MAP_HEIGHT_SLOPE_TABLE"), table("MAP_HEIGHT_OFFSET_TABLE")
+
+
+def stairs_plane(x, z, rise, chunk_tiles=32):
+    """The (slope, offset) indices of a plane over tile (x, z) of a chunk: height 0 at the tile's front edge (z + 1),
+    `rise` at its back edge (z), level across x. The game's height is -(offset + nx * px + nz * pz) / ny, with
+    (px, pz) relative to the chunk's center (FieldChunkAccessor_GetTerrainCore)."""
+    slopes, offsets = height_tables()
+    front = (z + 1) * 16 - chunk_tiles * 8
+    best = None
+    for index in range(len(slopes) // 3):
+        nx, ny, nz = slopes[3 * index], slopes[3 * index + 1], -slopes[3 * index + 2]
+        if nx != 0 or ny <= 0 or nz == 0 or abs(nz / ny * 16 - rise) > 1.5:
+            continue
+        target = -nz * front
+        for offset_index, offset in enumerate(offsets):
+            error = abs(offset - target) + abs(nz / ny * 16 - rise) * 4096
+            if best is None or error < best[0]:
+                best = (error, index, offset_index)
+    return best[1], best[2]
 
 
 def setup_zone(interior, width, height):

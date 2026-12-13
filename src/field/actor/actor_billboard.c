@@ -296,7 +296,9 @@ static u16 FieldActorSystem_AddBillboardActor(MMSystem *system, VecFx32 *pos, u3
     request.lights = lights;
     request.callback = FieldBillboardActor_ActorCallback;
     request.callbackData = billboardActor;
-    actor = BillboardActorSystem_ExecActorRequests(billboardActor->sys, billboardActor->firstMat, &request, 1, 0);
+    // Endless Emerald: characters stand upright (see BillboardActorScene_Draw)
+    actor = BillboardActorSystem_ExecActorRequests(billboardActor->sys, billboardActor->firstMat, &request, 1,
+                                                   BILLBOARD_ACTOR_TYPE_FACE_CAMERA_Y);
     anims = FieldBillboardActor_GetBillboardAnimSet(controlType);
     if (anims->animations != NULL) {
         BillboardActorSystem_SetActorAnims(billboardActor->sys, actor, anims->animations, anims->count);

@@ -14,6 +14,7 @@ Commands, separated by ';':
     pos                print the player's tile
     touch X Y          tap the touch screen at (X, Y)
     goto X Z           walk toward tile (X, Z), x first then z, until there or blocked
+    film PREFIX N STEP [KEY]  N captures STEP frames apart, KEY held meanwhile (frame by frame checks)
 KEY is one of a b x y l r start select up down left right.
 """
 import sys
@@ -103,6 +104,16 @@ def main():
                         continue
                 stuck = 0
             print("at", *position())
+        elif word == "film":
+            # film PREFIX N STEP [KEY]: N captures STEP frames apart (KEY held meanwhile), PREFIX_000.png...
+            key = args[3] if len(args) > 3 else None
+            if key:
+                emu.input.keypad_add_key(keymask(KEYS[key]))
+            for i in range(int(args[1])):
+                run(int(args[2]))
+                emu.screenshot().save(f"{args[0]}_{i:03d}.png")
+            if key:
+                emu.input.keypad_rm_key(keymask(KEYS[key]))
         elif word == "pos":
             print("at", *position())
         elif word == "dumppal":

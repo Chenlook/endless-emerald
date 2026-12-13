@@ -426,6 +426,7 @@ void BillboardActorScene_Draw(BillboardActorScene *scene, G3DCamera *camera, G3D
     fx16 normalX;
     fx16 normalY;
     fx16 normalZ;
+    fx32 uprightStretch;
 
     G3X_Reset();
     scene->keepViewMtx = FALSE;
@@ -451,6 +452,10 @@ void BillboardActorScene_Draw(BillboardActorScene *scene, G3DCamera *camera, G3D
 
     VEC_Subtract(&camPos, &target, &cameraDirection);
     VEC_Normalize(&cameraDirection, &cameraDirection);
+    // Endless Emerald: an actor turning only about the y axis stands upright, so that it never leans back into the
+    // wall or furniture behind its tile; it is stretched by 1 / cos(pitch) to keep the height it has on screen
+    uprightStretch = FX_Sqrt(FX_Mul(cameraDirection.x, cameraDirection.x) + FX_Mul(cameraDirection.z, cameraDirection.z));
+    uprightStretch = uprightStretch > FX32_CONST(0.25) ? FX_Div(FX32_ONE, uprightStretch) : FX32_CONST(4);
     if (scene->customNormal == TRUE) {
         normalX = scene->normal.x;
         normalY = scene->normal.y;
@@ -508,6 +513,8 @@ void BillboardActorScene_Draw(BillboardActorScene *scene, G3DCamera *camera, G3D
         G3_RotZ(-FX_SinIdx(actor->rotation), FX_CosIdx(actor->rotation));
         if (actor->type == BILLBOARD_ACTOR_TYPE_FACE_CAMERA_Y_FLAT) {
             G3_Scale(actor->scaleX, FX32_ONE, actor->scaleY);
+        } else if (actor->type == BILLBOARD_ACTOR_TYPE_FACE_CAMERA_Y) {
+            G3_Scale(actor->scaleX, FX_Mul(actor->scaleY, uprightStretch), FX32_ONE);
         } else {
             G3_Scale(actor->scaleX, actor->scaleY, FX32_ONE);
         }
