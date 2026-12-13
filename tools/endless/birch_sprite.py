@@ -40,6 +40,30 @@ HEAD_ROWS = [
     ("8ceeccc885oo", "855e555885oo"),
 ]
 
+# The hair parted in the middle, falling to both sides (rows 2-9 of a frame before the walking bob), as the artwork
+# draws it: front and back from their left half (mirrored), the side as seen facing left (mirrored for the right)
+HAIR = {
+    "front": [(2, "................"), (3, "............oooo"), (4, "..........oo8bbb"), (5, ".........o8bbbbb"),
+              (6, "........o8bbbbb5"), (7, "........o8bbbb5e"), (8, "........o5bbb5ee"), (9, "........o8b8eeee")],
+    "back": [(2, "................"), (3, "............oooo"), (4, "..........oo8bbb"), (5, ".........o8bbbb8"),
+             (6, "........o8bbbbb8"), (7, "........o8bbbbb8")],
+    "side": [(1, "................................"), (2, "................................"),
+             (3, "...........oooooooooo..........."), (4, "..........o8bbbbbbbbb8o........."),
+             (5, "..........o8bbbbbbbbb8o.........")],
+}
+
+
+def hair(cell, facing):
+    """Draws HAIR's rows on a frame (facing: 0 up, 1 down, 2 left, 3 right)."""
+    kind = ("back", "front", "side", "side")[facing]
+    for y, row in HAIR[kind]:
+        if len(row) == 16:
+            row = row + row[::-1]
+        if facing == 3:
+            row = row[::-1]
+        cell[y] = [0 if char == "." else 1 if char == "o" else int(char, 16) for char in row]
+
+
 FRONT = [
     "...oowWWwSSwWWwoo...",
     "..owWWWwSSSSwWWWwo..",
@@ -123,15 +147,17 @@ def main():
     pixels = np.array(image).astype(int)
     head_edits(pixels)
     # Black 2's frames: up, down, left, right, each standing then two steps
+    source = pixels.copy()
     for frame in range(12):
         facing, step = divmod(frame, 3)
         cell = pixels[:, frame * 32:(frame + 1) * 32]
-        stand = pixels[:, (facing * 3) * 32:(facing * 3 + 1) * 32]
+        stand = source[:, (facing * 3) * 32:(facing * 3 + 1) * 32]
         new = np.zeros((32, 32), dtype=int)
         new[:18] = stand[2:20]
         template, legs = {0: (BACK, FRONT_LEGS), 1: (FRONT, FRONT_LEGS), 2: (SIDE, SIDE_LEGS),
                           3: (SIDE, SIDE_LEGS)}[facing]
         new[18:32, 6:26] = body(template, legs[step], facing == 3)
+        hair(new, facing)
         if step:
             new = np.vstack([new[1:], np.zeros((1, 32), dtype=int)])
         cell[:] = new
