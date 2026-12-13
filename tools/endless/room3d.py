@@ -479,13 +479,12 @@ def build_home_2f(room, cells, width, height):
     room.table(0, 2, 1, 2, 14)
     room.monitor(0.6, 1.45, 14)
     room.keyboard(1.3, 1.75, 14)
-    room.b.box(T(0.25), T(0.95), T(2.1), T(2.8), 0, 8, top="fabric_orange", front="fabric_orange",
-               left="fabric_orange", right="fabric_orange")
+    room.chair(0.7, 2.35, "fabric_orange", "up")
     room.on_wall(2.5, 22, 15, 11, "picture")
+    # A Nintendo Switch 2 in its dock, on the floor by the TV (Emerald's bedroom has the console of its day)
     room.foot(3, 4, 1, 2)
-    room.b.box(T(3) + 3, T(4) - 4, T(1) + 3, T(2) - 4, 0, 9, top="console", front="console", left="console",
-               right="console")
-    room.flat(3.7, 1.85, 0.5, 5, 4, "pad")
+    room.b.box(T(3) + 3, T(4) - 3, T(1) + 6, T(2) - 6, 0, 8, top="dock_top", front="switch2", left="dock_top",
+               right="dock_top")
     room.foot(4, 5, 1, 2)
     room.b.box(T(4) + 1.5, T(5) - 1.5, T(1) + 2, T(2) - 2, 0, 5, top="tv_stand", front="tv_stand",
                left="tv_stand", right="tv_stand")
@@ -511,8 +510,8 @@ ROOMS = {
                         "floor": lambda: paint.wood_floor("d8c060"),
                         "wall": lambda: paint.wall("ece8cc", "e2dcbc", "c8b890", "a08858")},
     "player_house_2f": {"atlas": lambda: house_atlas([("bed", paint.bed_top(32, 64)),
-                                                      ("console", paint.console(16, 16)),
-                                                      ("pad", paint.console(16, 16, "9080d8")),
+                                                      ("switch2", paint.switch2(32, 16)),
+                                                      ("dock_top", paint.panel(16, 16, "383840")),
                                                       ("clock", paint.clock(24)),
                                                       ("picture", paint.picture(32, 24))]),
                         "build": build_home_2f, "floor": lambda: paint.wood_floor("d8c060"),
@@ -547,6 +546,16 @@ def build_room(pokeemerald, name):
     write_glb(model_dir / "model.glb", node_name, room.mesh, images, f"../../textures/{set_name}/")
     blocked = {key for key, cell in cells.items() if cell["collision"] or cell.get("stairs")}
     write_terrain(model_dir / "terrain_0.csv", cells, blocked)
+    # A staircase's warp tile is a wall with Black 2's stairs slope (16, height offset 13), which the walk-in warp
+    # needs, as the game's houses have it
+    stairs = {key for key, cell in cells.items() if cell.get("stairs")}
+    terrain = model_dir / "terrain_0.csv"
+    rows = terrain.read_text().splitlines()
+    for number, row in enumerate(rows[1:], 1):
+        x, z, shape, slope, offset, tile, diagonal = row.split(",")
+        if (int(x), int(z)) in stairs:
+            rows[number] = ",".join([x, z, shape, "16", "13", tile, diagonal])
+    terrain.write_text("\n".join(rows) + "\n")
     data = json.loads((model_dir / "data.json").read_text())
     data.update({"texture_set": set_constant, "written": True})
     (model_dir / "data.json").write_text(json.dumps(data, indent=4) + "\n")

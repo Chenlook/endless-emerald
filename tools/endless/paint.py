@@ -11,45 +11,46 @@ from kit3d import Canvas, RNG, hexc, shade
 OUTLINE = hexc("383040")
 
 
-def floor_tiles(base="dcd8bc", line="b8b498", size=64, tile=32):
-    """Emerald's lab floor: large light tiles in a grid, each with a soft bevel and grain."""
+def floor_tiles(base="dcd8bc", line="c4c0a2", size=64, tile=32):
+    """Emerald's lab floor: large light tiles in a grid, all alike so that the pattern repeats without a seam: soft
+    grout, a lit top-left edge and a shaded bottom-right one, the same small sheen mark on each tile (as Emerald's)."""
     c = Canvas(size, size, hexc(base))
     base = hexc(base)
     for ty in range(0, size, tile):
         for tx in range(0, size, tile):
-            tone = base * (1 + RNG.uniform(-0.02, 0.02))
-            c.rect(tx, ty, tile, tile, tone)
-            c.noise(tx, ty, tile, tile, 2.2, 2)
-            c.hline(tx + 1, ty + 1, tile - 2, shade(tone, 1.18))
-            c.vline(tx + 1, ty + 1, tile - 2, shade(tone, 1.12))
-            c.hline(tx + 1, ty + tile - 2, tile - 2, shade(tone, 0.93))
-            c.vline(tx + tile - 2, ty + 1, tile - 2, shade(tone, 0.95))
+            c.vgradient(tx, ty, tile, tile, shade(base, 1.03), shade(base, 0.985))
+            c.hline(tx + 1, ty + 1, tile - 1, shade(base, 1.07))
+            c.vline(tx + 1, ty + 1, tile - 1, shade(base, 1.05))
+            c.hline(tx + 1, ty + tile - 1, tile - 1, shade(base, 0.95))
+            c.vline(tx + tile - 1, ty + 1, tile - 1, shade(base, 0.96))
             c.hline(tx, ty, tile, hexc(line))
             c.vline(tx, ty, tile, hexc(line))
-            # A faint sheen across each tile
-            for i in range(6):
-                c.px(tx + 6 + i, ty + 4 + i // 2, shade(tone, 1.1))
+            for i in range(4):
+                c.px(tx + 7 + i, ty + 10 - i, shade(base, 1.08))
     return c
 
 
-def wood_floor(base="d8a860", size=64):
-    """Planks running across, for the houses (Emerald's warm wooden floors)."""
+def wood_floor(base="d8b868", size=64, plank=16):
+    """Wooden planks running across (Emerald's warm house floors), soft: low-contrast joints with a lit edge, a gentle
+    grain and a slightly different tone for each plank, a nail at each plank's end."""
     c = Canvas(size, size, hexc(base))
     base = hexc(base)
-    plank = 8
+    tones = [1.0, 0.965, 1.02, 0.985]
     for row, y in enumerate(range(0, size, plank)):
-        offset = (row * 23) % size
-        tone = base * (1 + RNG.uniform(-0.05, 0.04))
+        tone = base * tones[row % len(tones)]
         c.rect(0, y, size, plank, tone)
-        c.noise(0, y, size, plank, 3.0, 1)
-        for x in range(0, size, 3):
-            if RNG.random() < 0.35:
-                c.px(x, y + int(RNG.integers(1, plank - 1)), shade(tone, 0.9))
-        c.hline(0, y, size, shade(tone, 1.12))
-        c.hline(0, y + plank - 1, size, shade(base, 0.68))
-        for joint in (offset, (offset + 37) % size):
-            c.vline(joint, y, plank, shade(base, 0.7))
-            c.vline((joint + 1) % size, y + 1, plank - 2, shade(tone, 1.1))
+        for gy in range(y + 3, y + plank - 2, 4):
+            start = (row * 17 + gy * 7) % size
+            for i in range(size // 2):
+                c.px((start + i) % size, gy, shade(tone, 0.975))
+        c.hline(0, y, size, shade(tone, 1.06))
+        c.hline(0, y + plank - 1, size, shade(base, 0.86))
+        joint = (row * 37 + 11) % size
+        c.vline(joint, y + 1, plank - 2, shade(base, 0.86))
+        c.vline((joint + 1) % size, y + 1, plank - 2, shade(tone, 1.04))
+        for nail in ((joint + 4) % size, (joint - 4) % size):
+            c.px(nail, y + 3, shade(base, 0.78))
+            c.px(nail, y + plank - 4, shade(base, 0.78))
     return c
 
 
@@ -643,4 +644,26 @@ def porcelain(w=32, h=8):
     c.vgradient(0, 0, w, h, hexc("ffffff"), hexc("d0d0dc"))
     c.hline(0, 0, w, hexc("ffffff"))
     c.hline(0, 2, w, hexc("4a5a90"))
+    return c
+
+
+def switch2(w=32, h=16):
+    """A Nintendo Switch 2 standing in its dock, seen from the front: dark dock, the console's screen between its two
+    controllers (dark, with blue and red accents)."""
+    c = Canvas(w, h, hexc("303038"))
+    dock = hexc("303038")
+    c.vgradient(0, 0, w, h, shade(dock, 1.2), shade(dock, 0.8))
+    c.rect(0, 0, 5, h - 5, hexc("2a2a34"))
+    c.vline(4, 0, h - 5, hexc("4878e0"))
+    c.rect(w - 5, 0, 5, h - 5, hexc("2a2a34"))
+    c.vline(w - 5, 0, h - 5, hexc("e04848"))
+    c.rect(5, 0, w - 10, h - 5, hexc("101018"))
+    c.vgradient(6, 1, w - 12, h - 7, hexc("3a5a90"), hexc("182038"))
+    for i in range(4):
+        c.px(8 + i, 2 + i, hexc("90b0e0"))
+    c.px(2, 3, hexc("a0a0b0"))
+    c.px(w - 3, 5, hexc("a0a0b0"))
+    c.rect(0, h - 5, w, 5, dock)
+    c.hline(0, h - 5, w, shade(dock, 1.5))
+    c.rect(w // 2 - 3, h - 3, 6, 1, hexc("707080"))
     return c

@@ -85,10 +85,11 @@ ASSETS = {
     # Player's bedroom
     "home_pc_desk": ("furniture/tables", "Yellow hatched desk: white PC and printer", "Room.table + Room.monitor",
                      (HOME_2F, 0, 0, 2, 2)),
-    "stool_orange": ("furniture/seats", "Orange stool", "Room.b.box(fabric_orange)", (HOME_2F, 0, 2, 1, 1)),
+    "stool_orange": ("furniture/seats", "Orange desk seat", "Room.chair(fabric_orange)", (HOME_2F, 0, 2, 1, 1)),
     "picture_hoenn_map": ("decor/wall", "Framed picture (a map) on the wall", "Room.on_wall(picture)",
                           (HOME_2F, 2, 0, 1, 2)),
-    "game_console": ("decor/objects", "Purple game console and its controller", "Room.b.box(console)",
+    "game_console": ("decor/objects", "Purple game console and its controller (Emerald's GameCube); the remake "
+                     "has a Nintendo Switch 2 in its dock, at Shain's request", "Room.b.box(switch2)",
                      (HOME_2F, 3, 1, 1, 1)),
     "wall_clock": ("decor/wall", "Round blue wall clock", "Room.on_wall(clock)", (HOME_2F, 5, 0, 1, 2)),
     "stairs_down": ("structure", "Staircase going down in a wall recess", "Room.stairs(up=False)",

@@ -190,6 +190,9 @@ def move_events(room):
     for (x, z), width, zone, index, transition in room["warps"]:
         warp = json.loads(json.dumps(template))
         warp.update({"zone": zone, "warp": index, "transition": transition})
+        if transition != "WARP_TRANSITION_MAT":
+            # Walked into facing up (stairs in the back wall): the warp's direction is the way out, down
+            warp["unk4"] = 2
         warp["grid"].update({"x": x * 16 + 8, "z": z * 16 + 8, "y": 0, "width": width, "height": 1})
         warps.append(warp)
     events["warps"] = warps
