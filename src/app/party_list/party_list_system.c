@@ -431,8 +431,10 @@ static void PokemonList_UpdateGlow(PokemonListWork *work) {
     {
         // The glow angle's step. Its reads are folded, but a function's static constant stays in .rodata
         static const u16 angleStep = 0x400;
-        u16 glowColors[3] = { 0x7ff4, 0x7fff, 0x7be9 };
-        u16 baseColors[3] = { 0x4a0a, 0x5ef7, 0x4140 };
+        // Endless Emerald: the cursor's plate glows in coral and cream (its rim, face and icon well, colors 2-4 of
+        // the selected plates' palettes, tools/endless/ui_party.py) instead of Black 2's aqua and grey
+        u16 glowColors[3] = { GX_RGB(31, 20, 15), GX_RGB(31, 31, 30), GX_RGB(31, 28, 25) };
+        u16 baseColors[3] = { GX_RGB(29, 13, 8), GX_RGB(31, 29, 27), GX_RGB(30, 25, 22) };
         u8 i;
         u8 j;
         fx32 ratio;
