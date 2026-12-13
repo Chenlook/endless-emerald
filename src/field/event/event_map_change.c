@@ -4,6 +4,7 @@
 #include "constants/arc.h"
 #include "constants/flags.h"
 #include "constants/items.h"
+#include "constants/species.h"
 #include "constants/npc_caches.h"
 #include "constants/sound.h"
 #include "constants/vars.h"
@@ -298,6 +299,22 @@ GameEventReturnCode EventFieldFirst_Callback(GameEvent *event, u32 *state, void 
             BagSave_AddItem(bag, ITEM_POKE_BALL, 10, HEAPID_USER);
             BagSave_AddItem(bag, ITEM_ORAN_BERRY, 3, HEAPID_USER);
             BagSave_AddItem(bag, ITEM_TM01, 1, HEAPID_USER);
+            // and a party of three
+            {
+                PokemonParty *party = GameData_GetParty(gameData);
+                u32 trainerId = getIDAsUInt(GetGameDataPlayerInfo(gameData));
+                int i;
+
+                // (no table: this overlay's link has no .rodata for this file)
+                for (i = 0; i < 3; i++) {
+                    u16 species = i == 0 ? SPECIES_TREECKO : (i == 1 ? SPECIES_ZIGZAGOON : SPECIES_WURMPLE);
+                    PartyPkm *pkm = PokemonParty_NewTempPkm(species, 5 + i, trainerId, HEAPID_USER);
+
+                    PokemonParty_AddPkm(party, pkm);
+                    GFL_HeapFree(pkm);
+                }
+                EventWork_FlagSet(GameData_GetEventWork(gameData), EVENT_FLAG_FIELD_MENU_HAS_POKEMON);
+            }
             work->devFillBag = FALSE;
         }
         return GAMEEVENT_DONE;
