@@ -742,7 +742,7 @@ Route19_Movement_RescueRing_Birch:
     MoveEnd
 
 Route19_Movement_RescueRing_Zigzagoon:
-    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_WALK_UP_4F, 1
     Move MOVEMENT_WALK_RIGHT_4F, 2
     Move MOVEMENT_WALK_DOWN_4F, 2
