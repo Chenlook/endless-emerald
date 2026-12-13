@@ -184,6 +184,9 @@ côté, examiner chaque objet en gros plan, textures douces sans cassure, aucun 
    Ball blanche en bas). **Pokédex** : il se fige si le Pokédex régional (Unys) est vide, ce qui sera toujours le cas
    avec les Pokémon de Hoenn ; quand le script de Seko le donnera, appeler aussi `PokemonDex_SetNationalObtained` et
    `PokemonDex_SetMode(DEX_NATIONAL)` (comme le raccourci R+Y dans `event_map_change.c`).
+   Fait en v0.13 : boîte de texte du combat (`ui_battle.py`, 357.pal) et fenêtres système du terrain (`ui_colors.py`,
+   police 07.pal index 15) en sarcelle ; graphismes à texte des menus repris de la ROM FR
+   (`french_graphics.py US_ROM FR_ROM`, à relancer si un outil réécrit un de ces membres).
 4. Camion de déménagement et son intérieur ; puis Route 102, Pétalia, Route 103.
 
 Tests en émulateur : `emu_run.py` ; la position du joueur (`PLAYER_X`) est fausse dans certaines pièces, se fier aux
@@ -191,7 +194,7 @@ captures. Un savestate ne survit pas à un nouveau build (même de données seul
 raccourci R.
 
 Convention de version de la ROM : `EndlessEmerald_vX.XX` (v0.01 = Rosyères, premier test de Shaïn ; v0.02 = correctif du
-plantage dans la maison ; dernière : v0.12). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
+plantage dans la maison ; dernière : v0.13). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
 le numéro suivant.
 
 ## Démarrer une session (espace de travail vierge)
