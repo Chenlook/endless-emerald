@@ -228,12 +228,23 @@ Boutique vont jusqu'au bord des cases et `SPREAD` (2) unités au-delà, les avan
 collisions et les portes restent sur les cases d'Émeraude (un personnage qui longe un mur ne le traverse pas).
 Comparaison : `captures/v016_batiments_gba_vs_ds.png`.
 
+Fait en v0.17 (retour de Shaïn : « les arbres ont encore l'air pas fou ») : arbres refaits par
+`tools/endless/tree_paint.py`, qui rend chaque arbre en 3D (houppier de onze touffes rondes, feuilles pointues en
+cellules de Worley, lumière du nord-ouest, bandes de vert d'Émeraude, contour sélectif, tronc à racines) dans le
+repère d'un panneau face à la caméra : la caméra du terrain ne tourne jamais, donc l'image est juste sous tous les
+angles et ne coûte qu'un quad par arbre. Quatre variantes (`o_trees`, 256x64), un texel pour un pixel d'écran. Le pied
+de l'arbre est à l'avant de ses 2x2 cases (comme Émeraude) et le houppier fait ~36 unités : un arbre ne couvre plus
+que ses cases et une rangée derrière, ce qui dégage la devanture du Centre de Rosyères ; dans une forêt, chaque rangée
+cache les troncs de la suivante. `outdoor3d.py trees()` les pose (léger décalage vers la caméra un arbre sur deux
+pour que les houppiers ne se battent pas). Aperçu hors jeu : `python3 tools/endless/tree_paint.py OUT.png`.
+Comparaison : `captures/v017_arbres.png`.
+
 Tests en émulateur : `emu_run.py` ; la position du joueur (`PLAYER_X`) est fausse dans certaines pièces, se fier aux
 captures. Un savestate ne survit pas à un nouveau build (même de données seules) : repartir de zéro avec le
 raccourci R.
 
 Convention de version de la ROM : `EndlessEmerald_vX.XX` (v0.01 = Rosyères, premier test de Shaïn ; v0.02 = correctif du
-plantage dans la maison ; dernière : v0.16). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
+plantage dans la maison ; dernière : v0.17). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
 le numéro suivant.
 
 ## Démarrer une session (espace de travail vierge)

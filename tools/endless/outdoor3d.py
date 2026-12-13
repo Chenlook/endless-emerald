@@ -13,8 +13,8 @@ its models used Black 2's textures.
 What it draws, after Emerald's metatiles:
 - the ground: grass, and the path drawn on a dual grid (each piece spans four tiles' centers and is one of 16
   painted transitions), large even areas merged into single quads;
-- trees, tall grass and flowers as panels leaning back to face the camera (as the actors are), a row of trees in one
-  panel whose texture repeats, so the forests cost little;
+- trees as panels facing the camera, each textured with a tree rendered in 3D by tree_paint.py (one quad a tree);
+  tall grass and flowers;
 - ledges as low rock ridges, signs as boards on posts, the sandy spot in front of each door;
 - the buildings as 3D models with their own painted textures: the two houses and the lab of Littleroot, the houses,
   the Pokémon Center and the Mart of Oldale (their doors on Emerald's door tiles).
@@ -33,6 +33,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import outdoor_paint as paint  # noqa: E402
+import tree_paint  # noqa: E402
 from gba_map import render  # noqa: E402
 from interior import ROOT, add_constant, read_glb_json  # noqa: E402
 from kit3d import Atlas, Builder, LIGHT, MATERIAL_ALPHA, Mesh, gray, write_glb  # noqa: E402
@@ -162,9 +163,7 @@ def textures():
     for old in folder.glob("*.png"):
         old.unlink()
     plain = {"o_grass": paint.grass(), "o_sand": paint.sand(), "o_trans": paint.path_edges(),
-             "o_tside": paint.pair(lambda v: paint.tree_side(variant=v), 64, 128),
-             "o_tring": paint.pair(lambda v: paint.tree_ring(variant=v), 64, 64),
-             "o_ttop": paint.pair(lambda v: paint.tree_top(variant=v), 64, 64),
+             "o_trees": tree_paint.tree_strip(),
              "o_tshadow": paint.tree_shadow(), "o_shadow": paint.shadow(), "o_shade": paint.shade_tile(),
              "o_plaster": paint.plaster_tile(), "o_planks": paint.wood_tile("d8b07c"),
              "o_wood": paint.wood_tile("a8743e"), "o_trim": paint.plaster_tile("fcfaf2"),
@@ -302,50 +301,39 @@ def ground_shadow(mesh, cx, cz, width, depth):
 
 
 def trees(chunks, kinds):
-    """The trees, built as Black 2 builds its forests: each tree is two crossed upright planes (its side view, 32
-    units wide and 53 tall for a 2x2 tree) through a wide ring of foliage seen from above at a third of its height and
-    a bright crown on top, over a lumpy shadow on the ground. Along a row of touching trees the east-west plane and the
-    layers are single quads whose textures repeat once a tree (two variants alternating); the north-south planes are
-    one a tree. The forest's floor is shaded under every tree tile."""
+    """The trees (v0.17): each tree is one panel facing the camera, textured with a tree rendered in 3D by
+    tree_paint.py (a crown of leaf clumps on a trunk, four variants), standing on a lumpy shadow. The trunk's foot is
+    near the front of the tree's 2x2 tiles, as Emerald draws it, so that a tree covers its own tiles and one row
+    behind them on screen, not the door of a building three rows north of it. Neighbors in a row sit a hair apart
+    toward the camera, alternately, so that their overlapping crowns never fight. The forest's floor is shaded under
+    every tree tile."""
     cells = tree_cells(kinds)
     for z in Z_RANGE:
         for start, end in runs(x for x in X_RANGE if kinds[x, z] == "tree"):
             flat(chunks.at(z), "o_shade", start * 16, end * 16 + 16, z * 16, z * 16 + 16, ((0, 0), (1, 1)), y=SHADOW_Y)
-    by_row = {}
-    for x, z, size in cells:
-        by_row.setdefault((z, size), []).append(x)
-    for (z, size), xs in sorted(by_row.items()):
-        groups = []
-        for x in sorted(xs):
-            if groups and groups[-1][1] == x - size:
-                groups[-1][1] = x
-            else:
-                groups.append([x, x])
+    sink = (tree_paint.SIZE - tree_paint.BASE_ROW - 0.5) / tree_paint.SCALE
+    inset = 0.5 / (tree_paint.SIZE * tree_paint.VARIANTS)
+    for x, z, size in sorted(cells, key=lambda cell: (cell[1], cell[0])):
         s = 1.0 if size == 2 else 0.62
-        half = 16 * s
-        for start, end in groups:
-            count = (end - start) // size + 1
-            mesh = chunks.at(z + size - 1)
-            cz = z * 16 + 8 * size
-            xa, xb = start * 16 + 8 * size - half, end * 16 + 8 * size + half
-            u1 = count / 2
-            # The ground shadow, the east-west plane, the ring and the top
-            mesh.quad("o_tshadow", [(xa - 4 * s, SHADOW_Y + 0.2, cz - half - 4 * s), (xa - 4 * s, SHADOW_Y + 0.2, cz + half + 4 * s),
-                                    (xb + 4 * s, SHADOW_Y + 0.2, cz + half + 4 * s), (xb + 4 * s, SHADOW_Y + 0.2, cz - half - 4 * s)],
-                      [(0, 0), (0, 1), (count, 1), (count, 0)], [gray(1.0)] * 4)
-            top_y = GROUND_Y + 53 * s
-            mesh.quad("o_tside", [(xa, top_y, cz), (xa, GROUND_Y, cz), (xb, GROUND_Y, cz), (xb, top_y, cz)],
-                      [(0, 0), (0, 1), (u1, 1), (u1, 0)], [gray(0.92), gray(0.78), gray(0.78), gray(0.92)])
-            for material, y, light in (("o_tring", GROUND_Y + 23 * s, 0.9), ("o_ttop", GROUND_Y + 46.3 * s, 1.0)):
-                mesh.quad(material, [(xa, y, cz - half), (xa, y, cz + half), (xb, y, cz + half), (xb, y, cz - half)],
-                          [(0, 0), (0, 1), (u1, 1), (u1, 0)], [gray(light)] * 4)
-            # The north-south planes, one a tree
-            for i in range(count):
-                cx = (start + i * size) * 16 + 8 * size
-                u0 = 0.5 * ((i + 1) % 2)
-                mesh.quad("o_tside", [(cx, top_y, cz - half), (cx, GROUND_Y, cz - half), (cx, GROUND_Y, cz + half),
-                                      (cx, top_y, cz + half)],
-                          [(u0, 0), (u0, 1), (u0 + 0.5, 1), (u0 + 0.5, 0)], [gray(0.8), gray(0.7), gray(0.7), gray(0.8)])
+        mesh = chunks.at(z + size - 1)
+        cx = x * 16 + 8 * size
+        foot = (z + size) * 16 - 5 * s
+        # The shadow, a little wider than the tiles, toward the south east (the sun is at the north west)
+        half = 16 * s + 3
+        mesh.quad("o_tshadow", [(cx - half + 2, SHADOW_Y + 0.2, foot - 2 * half + 6), (cx - half + 2, SHADOW_Y + 0.2, foot + 4),
+                                (cx + half + 2, SHADOW_Y + 0.2, foot + 4), (cx + half + 2, SHADOW_Y + 0.2, foot - 2 * half + 6)],
+                  [(0, 0), (0, 1), (1, 1), (1, 0)], [gray(1.0)] * 4)
+        variant = (x // 2 + 2 * (z // 2) + (z // 2) // 2) % tree_paint.VARIANTS
+        width, length = tree_paint.PANEL * s, tree_paint.PANEL * s
+        nudge = 0.8 * ((x // size) % 2) + 0.4 * ((z // size) % 2)
+        # The panel's bottom edge sinks below the ground line by the texture's margin under the trunk's foot
+        y0 = GROUND_Y - sink * s * LEAN_UP + nudge * LEAN_BACK
+        z0 = foot + sink * s * LEAN_BACK + nudge * LEAN_UP
+        y1, z1 = y0 + length * LEAN_UP, z0 - length * LEAN_BACK
+        u0, u1 = variant / tree_paint.VARIANTS + inset, (variant + 1) / tree_paint.VARIANTS - inset
+        mesh.quad("o_trees", [(cx - width / 2, y1, z1), (cx - width / 2, y0, z0), (cx + width / 2, y0, z0),
+                              (cx + width / 2, y1, z1)],
+                  [(u0, inset * 4), (u0, 1 - inset * 4), (u1, 1 - inset * 4), (u1, inset * 4)], [gray(1.0)] * 4)
 
 
 def small_things(chunks, kinds, atlas, doors):
