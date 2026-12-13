@@ -649,12 +649,19 @@ def eave_fascia(mesh, x0, x1, z0, z1, y, height=2.5):
         tquad(mesh, "o_trim", corners, length, height, light, 0.9)
 
 
+# Emerald's buildings fill their tiles, and at Black 2's height they need all of it to keep their proportions: the
+# walls stand SPREAD units past the tiles' edges (the collision stays on Emerald's tiles; a character walking alongside
+# still clears them) and the eaves reach EAVE units past the walls.
+SPREAD = 2
+EAVE = 11
+
+
 def house_v2(chunks, atlas, kind, bx, bz, w, h, door):
     """Emerald's houses as modelled buildings at Black 2's scale: a stone base, plastered (Littleroot) or planked
     (Oldale) walls with wooden corner posts and a beam under the eaves, a recessed door under a small porch roof, a
     framed window, and a clay tile roof with thick eaves (two tiers for Littleroot's, as Emerald draws them)."""
     mesh = chunks.at(bz + h - 1)
-    x0, x1 = bx * 16 + 2, (bx + w) * 16 - 2
+    x0, x1 = bx * 16 - SPREAD, (bx + w) * 16 + SPREAD
     z1 = (bz + h) * 16 - 3
     big = kind == "house"
     z0 = (bz + 2) * 16 if big else (bz + 1) * 16 + 8
@@ -680,18 +687,18 @@ def house_v2(chunks, atlas, kind, bx, bz, w, h, door):
                                (x0 - 0.3, GROUND_Y + 20, z0 + 30), (x0 - 0.3, GROUND_Y + 36, z0 + 30)], 16, 16, 0.8, 0.9)
     y = GROUND_Y + height
     if big:
-        roof(mesh, roof_material, x0 - 6, x1 + 6, z0 - 6, z1 + 7, y, y + 14, 14, 12)
-        eave_fascia(mesh, x0 - 6, x1 + 6, z0 - 6, z1 + 7, y)
+        roof(mesh, roof_material, x0 - EAVE, x1 + EAVE, z0 - 6, z1 + 9, y, y + 14, 16, 12)
+        eave_fascia(mesh, x0 - EAVE, x1 + EAVE, z0 - 6, z1 + 9, y)
         # The upper storey: a white band with small windows, its own roof with a ridge
         ux0, ux1, uz0, uz1 = x0 + 12, x1 - 12, z0 + 2, z1 - 20
         tbox(mesh, "o_trim", ux0, ux1, uz0, uz1, height + 14, height + 23, ("front", "left", "right"))
-        roof(mesh, roof_material, ux0 - 6, ux1 + 6, uz0 - 6, uz1 + 6, y + 23, y + 42, 10, (uz1 - uz0 + 12) / 2)
-        eave_fascia(mesh, ux0 - 6, ux1 + 6, uz0 - 6, uz1 + 6, y + 23)
+        roof(mesh, roof_material, ux0 - 8, ux1 + 8, uz0 - 6, uz1 + 6, y + 23, y + 42, 10, (uz1 - uz0 + 12) / 2)
+        eave_fascia(mesh, ux0 - 8, ux1 + 8, uz0 - 6, uz1 + 6, y + 23)
         rz = (uz0 + uz1) / 2
         tbox(mesh, "o_ridge", ux0 + 4 - 1, ux1 - 4 + 1, rz - 2, rz + 2, height + 42, height + 45)
     else:
-        roof(mesh, roof_material, x0 - 6, x1 + 6, z0 - 6, z1 + 7, y, y + 30, 12, (z1 - z0 + 13) / 2)
-        eave_fascia(mesh, x0 - 6, x1 + 6, z0 - 6, z1 + 7, y)
+        roof(mesh, roof_material, x0 - EAVE, x1 + EAVE, z0 - 6, z1 + 9, y, y + 30, 14, (z1 - z0 + 15) / 2)
+        eave_fascia(mesh, x0 - EAVE, x1 + EAVE, z0 - 6, z1 + 9, y)
         rz = (z0 - 6 + z1 + 7) / 2
         tbox(mesh, "o_ridge", x0 + 6 - 1, x1 - 6 + 1, rz - 2, rz + 2, height + 30, height + 33)
 
@@ -702,7 +709,7 @@ def lab_v2(chunks, atlas, bx, bz, w, h, door):
     vent."""
     mesh = chunks.at(bz + h - 1)
     b = Builder(mesh, "o_atlas", atlas)
-    x0, x1 = bx * 16 + 2, (bx + w) * 16 - 2
+    x0, x1 = bx * 16 - SPREAD, (bx + w) * 16 + SPREAD
     z1 = (bz + h) * 16 - 3
     z0 = (bz + 2) * 16 + 4
     height = WALL["lab"]
@@ -722,15 +729,15 @@ def lab_v2(chunks, atlas, bx, bz, w, h, door):
     y = GROUND_Y + height
     # Emerald's lab roof: a low tiled slope toward the front, and at the back a flat light deck behind a white edge
     deck_z = z0 + 6
-    mesh.quad("o_roof_ol", [(x0 - 5, y + 12, deck_z), (x0 - 5, y, z1 + 6), (x1 + 5, y, z1 + 6), (x1 + 5, y + 12, deck_z)],
+    mesh.quad("o_roof_ol", [(x0 - EAVE, y + 12, deck_z), (x0 - EAVE, y, z1 + 6), (x1 + EAVE, y, z1 + 6), (x1 + EAVE, y + 12, deck_z)],
               [(x0 / 16, deck_z / 16), (x0 / 16, (z1 + 6) / 16 + 0.6), (x1 / 16, (z1 + 6) / 16 + 0.6),
                (x1 / 16, deck_z / 16)], [gray(1.0), gray(0.88), gray(0.88), gray(1.0)])
-    for xa, light, sign in ((x0 - 5, 0.82, 1), (x1 + 5, 0.66, -1)):
+    for xa, light, sign in ((x0 - EAVE, 0.82, 1), (x1 + EAVE, 0.66, -1)):
         mesh.quad("o_roof_ol", [(xa, y + 12, deck_z), (xa, y, deck_z), (xa, y, z1 + 6), (xa, y, z1 + 6)],
                   [(0, 0), (0, 0.8), (2, 0.8), (2, 0.8)], [gray(light)] * 4)
-    eave_fascia(mesh, x0 - 5, x1 + 5, z0 - 10, z1 + 6, y)
-    tbox(mesh, "o_deck", x0 - 5, x1 + 5, z0 - 10, deck_z, height, height + 12, ("left", "right", "top"))
-    tbox(mesh, "o_trim", x0 - 5, x1 + 5, deck_z - 1.5, deck_z + 0.5, height + 12, height + 14, ("front", "left", "right", "top"))
+    eave_fascia(mesh, x0 - EAVE, x1 + EAVE, z0 - 10, z1 + 6, y)
+    tbox(mesh, "o_deck", x0 - EAVE, x1 + EAVE, z0 - 10, deck_z, height, height + 12, ("left", "right", "top"))
+    tbox(mesh, "o_trim", x0 - EAVE, x1 + EAVE, deck_z - 1.5, deck_z + 0.5, height + 12, height + 14, ("front", "left", "right", "top"))
     # The chimney: a square concrete base sloping into the roof, and a round stack with a ring top
     vx, vz = (bx + 2) * 16 + 6, deck_z + 10
     tbox(mesh, "o_concrete", vx - 11, vx + 11, vz - 8, vz + 9, 6, 14, ("front", "left", "right", "top"))
@@ -835,10 +842,10 @@ def service_v3(chunks, atlas, kind, bx, bz, w, h, door):
     """The Pokémon Center and the Mart (SERVICE)."""
     style = SERVICE[kind]
     mesh = chunks.at(bz + h - 1)
-    x0, x1 = bx * 16 + 3, (bx + w) * 16 - 3
+    x0, x1 = bx * 16 - SPREAD, (bx + w) * 16 + SPREAD
     z1 = (bz + h) * 16 - 3
     z0 = (bz + 1) * 16 + 6
-    cut = 7
+    cut = 9
     cx = (door[0] + 0.5) * 16
     wall_top, band_top, roof_top = 40, 54, 62
     # The stone base, the walls (the doors' opening), the pale stripe along their foot
@@ -856,11 +863,11 @@ def service_v3(chunks, atlas, kind, bx, bz, w, h, door):
     octagon_ring(mesh, style["band"], x0 - 2, x1 + 2, z0 - 2, z1 + 2, cut + 0.8, wall_top, band_top)
     octagon_ring(mesh, "o_trim", x0 - 2.5, x1 + 2.5, z0 - 2.5, z1 + 2.5, cut + 1, band_top - 1.2, band_top)
     # The roof: low slopes to a flat top; the Pokémon Center's middle stands higher, as Emerald draws it
-    octagon_roof(mesh, style["roof"], x0 - 2.5, x1 + 2.5, z0 - 2.5, z1 + 2.5, cut + 1, band_top, roof_top, 12)
+    octagon_roof(mesh, style["roof"], x0 - 5, x1 + 5, z0 - 2.5, z1 + 4, cut + 2, band_top, roof_top, 14)
     if style["crown"]:
         mx = (x0 + x1) / 2
-        octagon_ring(mesh, style["top"], mx - 13, mx + 13, z0 + 12, z1 - 14, 4, roof_top, roof_top + 7, light=1.05)
-        octagon_roof(mesh, style["top"], mx - 14, mx + 14, z0 + 11, z1 - 13, 5, roof_top + 7, roof_top + 11, 6)
+        octagon_ring(mesh, style["top"], mx - 16, mx + 16, z0 + 12, z1 - 14, 4, roof_top, roof_top + 7, light=1.05)
+        octagon_roof(mesh, style["top"], mx - 17, mx + 17, z0 + 11, z1 - 13, 5, roof_top + 7, roof_top + 11, 6)
     else:
         octagon_roof(mesh, style["top"], x0 + 9.5, x1 - 9.5, z0 + 9.5, z1 - 9.5, 2, roof_top, roof_top + 0.2, 0.1)
     # The emblem on the band, in the middle of the front, standing out over the roof's edge

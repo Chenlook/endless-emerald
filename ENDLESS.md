@@ -222,12 +222,18 @@ dans `aspertia_city.s`). Centre Pokémon et Boutique refaits (`service_v3` : coi
 toit à joints debout calme, haut plus clair, couronne du Centre). `emu_run.py` a `film` (image par image).
 Reste : les PNJ scriptés ailleurs traversent encore les portes s'ils n'ont pas de commande d'ouverture.
 
+Fait en v0.16 (retour de Shaïn : « les bâtiments ne sont pas assez larges ») : à la hauteur de Noir 2, les bâtiments
+doivent occuper toute leur emprise d'Émeraude. Dans `outdoor3d.py`, les murs des maisons, du labo, du Centre et de la
+Boutique vont jusqu'au bord des cases et `SPREAD` (2) unités au-delà, les avant-toits débordent de `EAVE` (11) ; les
+collisions et les portes restent sur les cases d'Émeraude (un personnage qui longe un mur ne le traverse pas).
+Comparaison : `captures/v016_batiments_gba_vs_ds.png`.
+
 Tests en émulateur : `emu_run.py` ; la position du joueur (`PLAYER_X`) est fausse dans certaines pièces, se fier aux
 captures. Un savestate ne survit pas à un nouveau build (même de données seules) : repartir de zéro avec le
 raccourci R.
 
 Convention de version de la ROM : `EndlessEmerald_vX.XX` (v0.01 = Rosyères, premier test de Shaïn ; v0.02 = correctif du
-plantage dans la maison ; dernière : v0.15). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
+plantage dans la maison ; dernière : v0.16). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
 le numéro suivant.
 
 ## Démarrer une session (espace de travail vierge)
