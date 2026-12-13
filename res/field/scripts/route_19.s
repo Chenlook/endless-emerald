@@ -442,7 +442,13 @@ Route19_Npc_BirchsBag:
     // searching the tall grass, whose actor became the bag). Birch's rescue from the Zigzagoon comes with the story
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
+    // The bag's message is closed before the list, so that nothing covers it; each Pokémon is shown in its window
+    // and asked about, as Emerald's bag does
     SystemMessage Route19_Text_BirchsBag, 1
+    MessageWaitAdvance
+    SystemMessageClose
+
+Route19_BirchsBag_Menu:
     WorkSetConst 0x8021, 3
     ListMenuAnchorTopRight 31, 1, 0, 1, 0x8021
     ListMenuAdd Route19_Text_Treecko, 65535, 0
@@ -455,7 +461,9 @@ Route19_Npc_BirchsBag:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, Route19_BirchsBag_NotTreecko
     WorkSetConst 0x8025, SPECIES_TREECKO
-    VMJump Route19_BirchsBag_Take
+    CallPokemonPreview SPECIES_TREECKO, 0, 0, 0
+    SystemMessage Route19_Text_ChooseTreecko, 1
+    VMJump Route19_BirchsBag_Confirm
 
 Route19_BirchsBag_NotTreecko:
     VMStackPush 0x8021
@@ -463,7 +471,9 @@ Route19_BirchsBag_NotTreecko:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, Route19_BirchsBag_NotTorchic
     WorkSetConst 0x8025, SPECIES_TORCHIC
-    VMJump Route19_BirchsBag_Take
+    CallPokemonPreview SPECIES_TORCHIC, 0, 0, 0
+    SystemMessage Route19_Text_ChooseTorchic, 1
+    VMJump Route19_BirchsBag_Confirm
 
 Route19_BirchsBag_NotTorchic:
     VMStackPush 0x8021
@@ -471,10 +481,21 @@ Route19_BirchsBag_NotTorchic:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, Route19_BirchsBag_Cancel
     WorkSetConst 0x8025, SPECIES_MUDKIP
+    CallPokemonPreview SPECIES_MUDKIP, 0, 0, 0
+    SystemMessage Route19_Text_ChooseMudkip, 1
+    VMJump Route19_BirchsBag_Confirm
+
+Route19_BirchsBag_Confirm:
+    YesNoWindow 0x8022
+    SystemMessageClose
+    // 0: yes, 1: no (back to the bag)
+    VMStackPush 0x8022
+    VMStackPushConst 0
+    VMStackCmp CMP_EQ
+    VMJumpIf CMP_STACK, Route19_BirchsBag_Menu
     VMJump Route19_BirchsBag_Take
 
 Route19_BirchsBag_Cancel:
-    SystemMessageClose
     ActorsUnpauseAll
     VMHalt
 
