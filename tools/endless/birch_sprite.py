@@ -43,22 +43,46 @@ HEAD_ROWS = [
 # The hair parted in the middle, falling to both sides (rows 2-9 of a frame before the walking bob), as the artwork
 # draws it: front and back from their left half (mirrored), the side as seen facing left (mirrored for the right)
 HAIR = {
-    "front": [(2, "................"), (3, "............oooo"), (4, "..........oo8bbb"), (5, ".........o8bbbbb"),
-              (6, "........o8bbbbb5"), (7, "........o8bbbb5e"), (8, "........o5bbb5ee"), (9, "........o8b8eeee")],
-    "back": [(2, "................"), (3, "............oooo"), (4, "..........oo8bbb"), (5, ".........o8bbbb8"),
-             (6, "........o8bbbbb8"), (7, "........o8bbbbb8")],
+    # (row, left half, right half): parted in the middle, strands in two browns, sheen (khaki, 9) on the left
+    "front": [(2, "................", "................"),
+              (3, "...........ooooo", "ooooo..........."),
+              (4, ".........oo8b995", "5bbb8oo........."),
+              (5, "........o58b99b5", "5bb8b85o........"),
+              (6, "........o8b99b85", "58bb8b8o........"),
+              (7, ".......o58b9b85e", "e58b8b85o......."),
+              (8, ".......o8bb885ee", "ee588b8bo......."),
+              (9, ".......o8b85eeee", "eeee58b8o.......")],
+    "back": [(2, "................", "................"),
+             (3, "...........ooooo", "ooooo..........."),
+             (4, ".........oo8b995", "5bbb8oo........."),
+             (5, "........o58b99b5", "5bb8b85o........"),
+             (6, "........o8b99bb8", "8bbb8b8o........"),
+             (7, ".......o58b9bb8b", "b8bb8b85o......."),
+             (8, ".......o8bb9b8bb", "bb8bb8b8o......."),
+             (9, ".......o8b9bb8bb", "bb8bbb88o......."),
+             (10, ".......oc8b9b8bb", "b8bb8b8co......."),
+             (11, ".......oc8bb8bb8", "bb8bb88co......."),
+             (12, ".......oc88b8bb8", "b8bb8b8co......."),
+             (13, "........o58b8bb8", "8bb8b85o........"),
+             (14, ".........o88b8bb", "b8b888o........."),
+             (15, "..........o8885b", "b5888o.........."),
+             (16, "..........o88585", "58588o..........")],
+    # Facing left (mirrored for the right)
     "side": [(1, "................................"), (2, "................................"),
-             (3, "...........oooooooooo..........."), (4, "..........o8bbbbbbbbb8o........."),
-             (5, "..........o8bbbbbbbbb8o.........")],
+             (3, "...........oooooooooo..........."),
+             (4, ".........oo8b99bbbb88oo........."),
+             (5, "........o58b99bb8bbb885o........"),
+             (6, "........o8b9bb8bbb8bb85o........"),
+             (7, "........o58bb8b8bb8bb88o........"),
+             (8, ".........o58b8bbb8bb8b8o........")],
 }
 
 
 def hair(cell, facing):
     """Draws HAIR's rows on a frame (facing: 0 up, 1 down, 2 left, 3 right)."""
     kind = ("back", "front", "side", "side")[facing]
-    for y, row in HAIR[kind]:
-        if len(row) == 16:
-            row = row + row[::-1]
+    for y, *halves in HAIR[kind]:
+        row = "".join(halves)
         if facing == 3:
             row = row[::-1]
         cell[y] = [0 if char == "." else 1 if char == "o" else int(char, 16) for char in row]
