@@ -287,12 +287,21 @@ en corail (`PokemonList_UpdateGlow`, couleurs 2-4 des palettes 6-8), texte sombr
 `captures/v019_resume.png`, `v019_pokedex.png`. Accès rapide en émulateur : nouvelle partie R+Bas+Y (Rosyères),
 X, Pokémon, Arcko, Résumé ; Pokédex : X puis toucher (190, 42).
 
+Fait en v0.21 (retour de Shaïn : ombres pas cohérentes avec la forme des arbres, feuillage qui va vers l'intérieur
+alors qu'Émeraude l'ouvre vers l'extérieur) : dans `tree_paint.py leaf_cells`, les rangées de feuilles s'arquent plus
+tôt (`bend` 0,022) et chaque feuille est tournée pour pointer à l'opposé d'un point un peu au-dessus du milieu du
+houppier (vers le haut au sommet, vers l'extérieur sur les côtés, vers le bas au pied) ; les feuilles du bord ne
+dépassent plus la silhouette de plus de deux texels. Ombre : `tree_paint.tree_shadow` dessine la silhouette du
+houppier vue d'en haut (disque festonné par les feuilles, rayon du houppier), posée sous l'arbre avec un léger
+décalage vers le sud-est (`SHADOW_SPAN`), au lieu de la tache bosselée commune. Comparaison :
+`captures/v021_arbres.png`.
+
 Tests en émulateur : `emu_run.py` ; la position du joueur (`PLAYER_X`) est fausse dans certaines pièces, se fier aux
 captures. Un savestate ne survit pas à un nouveau build (même de données seules) : repartir de zéro avec le
 raccourci R.
 
 Convention de version de la ROM : `EndlessEmerald_vX.XX` (v0.01 = Rosyères, premier test de Shaïn ; v0.02 = correctif du
-plantage dans la maison ; dernière : v0.20). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
+plantage dans la maison ; dernière : v0.21). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
 le numéro suivant.
 
 ## Démarrer une session (espace de travail vierge)

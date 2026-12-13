@@ -164,7 +164,7 @@ def textures():
         old.unlink()
     plain = {"o_grass": paint.grass(), "o_sand": paint.sand(), "o_trans": paint.path_edges(),
              "o_trees": tree_paint.tree_strip(),
-             "o_tshadow": paint.tree_shadow(), "o_shadow": paint.shadow(), "o_shade": paint.shade_tile(),
+             "o_tshadow": tree_paint.tree_shadow(), "o_shadow": paint.shadow(), "o_shade": paint.shade_tile(),
              "o_plaster": paint.plaster_tile(), "o_planks": paint.wood_tile("d8b07c"),
              "o_wood": paint.wood_tile("a8743e"), "o_trim": paint.plaster_tile("fcfaf2"),
              "o_stone": paint.stone_tile(), "o_clay_or": paint.clay_tile("e8844a"),
@@ -325,10 +325,12 @@ def trees(chunks, kinds):
         mesh = chunks.at(z + size - 1)
         cx = x * 16 + 8 * size
         foot = z * 16 + 8 * size  # the trunk stands in the middle of its tiles
-        # The shadow, a little wider than the tiles, toward the south east (the sun is at the north west)
-        half = 16 * s + 3
-        mesh.quad("o_tshadow", [(cx - half + 2, SHADOW_Y + 0.2, foot - half + 2), (cx - half + 2, SHADOW_Y + 0.2, foot + half + 2),
-                                (cx + half + 2, SHADOW_Y + 0.2, foot + half + 2), (cx + half + 2, SHADOW_Y + 0.2, foot - half + 2)],
+        # The shadow: the crown's outline seen from above, under it, a little toward the south east (the sun is at
+        # the north west)
+        half = tree_paint.SHADOW_SPAN / 2 * s
+        sx, sz = cx + 3.5 * s, foot + 3 * s
+        mesh.quad("o_tshadow", [(sx - half, SHADOW_Y + 0.2, sz - half), (sx - half, SHADOW_Y + 0.2, sz + half),
+                                (sx + half, SHADOW_Y + 0.2, sz + half), (sx + half, SHADOW_Y + 0.2, sz - half)],
                   [(0, 0), (0, 1), (1, 1), (1, 0)], [gray(1.0)] * 4)
         variant = (x // 2 + 2 * (z // 2) + (z // 2) // 2) % tree_paint.VARIANTS
         width, length = tree_paint.PANEL * s, tree_paint.PANEL * s
