@@ -49,9 +49,9 @@ def balloon():
 
 
 # The field's system windows (signs' "It's Professor Birch's bag!", yes/no, lists: BG2, blended over the field at
-# 16/4) are filled with the font's palette 07.pal, index 15, black in Black 2: a deep sea teal instead, its letters'
-# shadow (2) a muted teal
-FONT_EDITS = {"07.pal": {15: (14, 44, 58), 2: (70, 112, 124)}}
+# 16/4) are filled with the font's palette 07.pal, index 15, black in Black 2. They match the talk balloon instead,
+# as all of Emerald's boxes look alike: white, with dark grey letters (1) and a light shadow (2)
+FONT_EDITS = {"07.pal": {15: (248, 250, 250), 1: (72, 80, 88), 2: (200, 208, 212)}}
 
 
 def main():

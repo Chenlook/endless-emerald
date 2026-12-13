@@ -35,7 +35,7 @@ AspertiaCity2_Init_PlaceActors:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0081
-    ActorSetGPosition 0, 2, 0, 6, 3
+    ActorSetGPosition 0, 1, 0, 6, 3
 
 L_0081:
     VMCall L_0091

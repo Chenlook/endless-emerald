@@ -34,10 +34,19 @@ class Room:
         self.atlas = atlas
         self.b = Builder(self.mesh, "props", atlas)
         self.footprints = []  # (x0, x1, z0, z1) in tiles, for the floor's ambient occlusion
+        self.stairs_up = True
+        self.walls = []  # the back walls' lines: (x0, x1, z) in tiles, for push_back_walls
+        self.solid = set()  # tiles that furniture makes solid where Emerald's collision lets the player walk (chairs)
 
     # -------------------------------------------------- furniture
     def foot(self, x0, x1, z0, z1):
+        """Furniture's footprint (tiles, may be fractional): it darkens the floor around it, and the tiles whose
+        centers it covers are solid (Emerald lets the player walk on some, as its bed; not in 3D)."""
         self.footprints.append((x0, x1, z0, z1))
+        for x in range(int(x0), int(x1) + 1):
+            for z in range(int(z0), int(z1) + 1):
+                if x0 <= x + 0.5 <= x1 and z0 <= z + 0.5 <= z1:
+                    self.solid.add((x, z))
 
     def desk(self, x0, x1, z0, z1, h=14, top="desk_top", front="desk_front", side="desk_side"):
         self.foot(x0, x1, z0, z1)
@@ -114,7 +123,8 @@ class Room:
 
     def chair(self, cx, cz, fabric, facing="up"):
         """An office chair: a five-legged base and post in steel, a padded seat and a backrest on the far side
-        from where the sitter faces."""
+        from where the sitter faces. Its tile is solid: the player doesn't walk through chairs."""
+        self.solid.add((int(cx), int(cz)))
         x, z = T(cx), T(cz)
         self.b.box(x - 5, x + 5, z - 1, z + 1, 0, 1.5, top="steel", front="steel")
         self.b.box(x - 1, x + 1, z - 5, z + 5, 0, 1.5, top="steel", left="steel", right="steel")
@@ -138,17 +148,33 @@ class Room:
         self.b.dome(x, z, 10, 13, 9, 8, 3, "gloss")
 
     def rug(self, x0, x1, z0, z1, piece="rug", border=0.35):
-        """A rug in nine parts, so that its border keeps its width however large it is."""
+        """A rug in nine parts, so that its border keeps its width however large it is. Its middle is cut into tiles:
+        the DS interpolates depth across a polygon coarsely, and a large quad this close to the floor flickered
+        through it (triangles of floor showing on the rug)."""
         xs = [T(x0), T(x0 + border), T(x1 - border), T(x1)]
         zs = [T(z0), T(z0 + border), T(z1 - border), T(z1)]
         us = [0, 0.25, 0.75, 1]
+        y = 1.5
+
+        def cuts(a, b, i):
+            if i != 1:
+                return [a, b]
+            count = max(1, round((b - a) / UNIT))
+            return [a + (b - a) * k / count for k in range(count + 1)]
+
         for i in range(3):
             for j in range(3):
-                corners = [(xs[i], 0.3, zs[j]), (xs[i], 0.3, zs[j + 1]), (xs[i + 1], 0.3, zs[j + 1]),
-                           (xs[i + 1], 0.3, zs[j])]
-                uvs = [self.atlas.uv(piece, us[i], us[j]), self.atlas.uv(piece, us[i], us[j + 1]),
-                       self.atlas.uv(piece, us[i + 1], us[j + 1]), self.atlas.uv(piece, us[i + 1], us[j])]
-                self.mesh.quad(self.b.material, corners, uvs, [gray(0.97)] * 4)
+                px, pz = cuts(xs[i], xs[i + 1], i), cuts(zs[j], zs[j + 1], j)
+                for a in range(len(px) - 1):
+                    for b in range(len(pz) - 1):
+                        def uv(x, z):
+                            fu = (x - xs[i]) / (xs[i + 1] - xs[i])
+                            fv = (z - zs[j]) / (zs[j + 1] - zs[j])
+                            return self.atlas.uv(piece, us[i] + (us[i + 1] - us[i]) * fu,
+                                                 us[j] + (us[j + 1] - us[j]) * fv)
+                        quad = [(px[a], pz[b]), (px[a], pz[b + 1]), (px[a + 1], pz[b + 1]), (px[a + 1], pz[b])]
+                        self.mesh.quad(self.b.material, [(x, y, z) for x, z in quad], [uv(x, z) for x, z in quad],
+                                       [gray(0.97)] * 4)
 
     def bed(self, x0, x1, z0, z1):
         """Emerald's bed: a gray metal frame on short legs, a tall headboard of tubes at the head (north), a white
@@ -178,7 +204,9 @@ class Room:
         self.b.box(X0, X1, Z1 - 1, Z1, 3, 9, top="steel", front="steel", left="steel", right="steel", ao=0.85)
 
     def chair_wood(self, cx, cz, fabric, facing):
-        """A dining chair: wooden legs, a padded seat, a backrest on the side away from the table."""
+        """A dining chair: wooden legs, a padded seat, a backrest on the side away from the table. Its tile is
+        solid."""
+        self.solid.add((int(cx), int(cz)))
         x, z = T(cx), T(cz)
         for lx, lz in ((x - 4, z - 4), (x + 3, z - 4), (x - 4, z + 3), (x + 3, z + 3)):
             self.b.box(lx, lx + 1.2, lz, lz + 1.2, 0, 6, front="wood_dark", left="wood_dark", right="wood_dark",
@@ -189,7 +217,7 @@ class Room:
                    right=fabric)
 
     def mat(self, x0, x1, z0, z1, piece="mat"):
-        self.b.face([(T(x0), 0.4, T(z0)), (T(x0), 0.4, T(z1)), (T(x1), 0.4, T(z1)), (T(x1), 0.4, T(z0))],
+        self.b.face([(T(x0), 1.6, T(z0)), (T(x0), 1.6, T(z1)), (T(x1), 1.6, T(z1)), (T(x1), 1.6, T(z0))],
                     piece, 0.98, 1.0)
 
     def flat(self, cx, cz, y, w, d, piece):
@@ -225,6 +253,7 @@ class Room:
     def stairs(self, x0, x1, z_front, up=True, steps=4, height=26):
         """A staircase in a recess of the back wall, one tile deep, behind its doorway: the treads rise (or sink)
         toward the back, between dark side walls, under a wooden frame."""
+        self.stairs_up = up
         za, zb = T(z_front - 1), T(z_front)
         X0, X1 = T(x0), T(x1)
         depth = (zb - za) / steps
@@ -256,6 +285,7 @@ class Room:
 
     def back_wall(self, x0, x1, wall_z=1, height=WALL_HEIGHT, gaps=()):
         """The back wall from column x0 to x1 at row wall_z; gaps are (xa, xb, top) doorways, open below top."""
+        self.walls.append((x0, x1, wall_z))
         z = T(wall_z)
         parts = []
         start = x0
@@ -465,6 +495,33 @@ def house_atlas(extra, flip=()):
     return atlas
 
 
+# How far the back walls stand behind the first row the player walks on. Actors are billboards that lean back to face
+# the camera, so a character in front of a wall on the tile line had its head cut by the wall; Black 2's rooms keep
+# their back walls about a tile behind. The furniture against the wall is deepened to reach it, the floor extended.
+WALL_BACK = 20
+
+
+def push_back_walls(room):
+    """Moves the back walls (and what stands against them: furniture's backs, pictures, the stairs' recess) WALL_BACK
+    units back, and lays the floor over the strip that opens."""
+    def shifted(x, z):
+        for x0, x1, wall_z in room.walls:
+            if T(x0) - 0.01 <= x <= T(x1) + 0.01 and T(wall_z) - 17 <= z <= T(wall_z) + 3:
+                return True
+        return False
+    for name, group in room.mesh.groups.items():
+        if name == "floor":
+            continue
+        room.mesh.groups[name] = [tuple(((p[0], p[1], p[2] - WALL_BACK if shifted(p[0], p[2]) else p[2]), uv, c)
+                                        for p, uv, c in tri) for tri in group]
+    for x0, x1, wall_z in room.walls:
+        z0, z1 = T(wall_z) - WALL_BACK, T(wall_z)
+        for x in range(x0, x1):
+            corners = [(T(x), z0), (T(x), z1), (T(x + 1), z1), (T(x + 1), z0)]
+            room.mesh.quad("floor", [(a, 0, b) for a, b in corners],
+                           [((a + HALF) / UNIT / 2, (b + HALF) / UNIT / 2) for a, b in corners], [gray(0.8)] * 4)
+
+
 # The bedroom's own pieces, Brendan's colors by default and May's by `may`
 def bedroom_pieces(may=False):
     return [("bed", paint.bed_top(32, 64)),
@@ -499,6 +556,8 @@ def mirror(build):
     May's house is Brendan's mirrored, tile for tile."""
     def build_mirrored(room, cells, width, height):
         build(room, {(width - 1 - x, z): cell for (x, z), cell in cells.items()}, width, height)
+        room.solid = {(width - 1 - x, z) for x, z in room.solid}
+        room.walls = [(width - x1, width - x0, z) for x0, x1, z in room.walls]
         axis = T(0) + T(width)
         for name, group in room.mesh.groups.items():
             room.mesh.groups[name] = [tuple((((axis - p[0]), p[1], p[2]), uv, color) for p, uv, color in tri[::-1])
@@ -614,13 +673,14 @@ def build_room(pokeemerald, name):
     spec["wall"]().image().save(set_dir / images["wall"])
     room = Room(atlas)
     spec["build"](room, cells, width, height)
+    push_back_walls(room)
     set_constant = "MAP_TEXTURE_SET_" + set_name.upper()
     add_constant(ROOT / "generated/map_texture_sets.txt", set_constant)
     model_dir = ROOT / "res/field/maps/models" / interior["model"]
     doc = read_glb_json(model_dir / "model.glb")
     node_name = next(node["name"] for node in doc["nodes"] if "mesh" in node)
     write_glb(model_dir / "model.glb", node_name, room.mesh, images, f"../../textures/{set_name}/")
-    blocked = {key for key, cell in cells.items() if cell["collision"] or cell.get("stairs")}
+    blocked = {key for key, cell in cells.items() if cell["collision"] or cell.get("stairs")} | room.solid
     write_terrain(model_dir / "terrain_0.csv", cells, blocked)
     # A staircase's warp tile is a wall with Black 2's stairs slope (16, height offset 13), which the walk-in warp
     # needs, as the game's houses have it
@@ -630,7 +690,10 @@ def build_room(pokeemerald, name):
     for number, row in enumerate(rows[1:], 1):
         x, z, shape, slope, offset, tile, diagonal = row.split(",")
         if (int(x), int(z)) in stairs:
-            rows[number] = ",".join([x, z, shape, "16", "13", tile, diagonal])
+            # Stairs going down: the tile sinks instead (the offset is a signed byte), so that the player steps down
+            # into the recess instead of rising over its doorway
+            offset = "13" if room.stairs_up else str(256 - 9)
+            rows[number] = ",".join([x, z, shape, "16", offset, tile, diagonal])
     terrain.write_text("\n".join(rows) + "\n")
     data = json.loads((model_dir / "data.json").read_text())
     data.update({"texture_set": set_constant, "written": True})

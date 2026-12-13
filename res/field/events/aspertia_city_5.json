@@ -9,7 +9,7 @@
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
             "script": "AspertiaCity5_Npc_TakeGoodCare",
-            "direction": "DIR_DOWN",
+            "direction": "DIR_LEFT",
             "params": [
                 0,
                 0,
@@ -20,7 +20,7 @@
                 "height": 0
             },
             "grid": {
-                "x": 8,
+                "x": 9,
                 "z": 7,
                 "y": 0
             }

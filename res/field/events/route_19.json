@@ -195,7 +195,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_YOUNGSTER",
+            "model": "OBJ_CODE_HOENN_YOUNGSTER",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
@@ -235,7 +235,7 @@
             },
             "grid": {
                 "x": 46,
-                "z": 698,
+                "z": 694,
                 "y": 65536
             }
         },
@@ -257,7 +257,7 @@
                 "height": 0
             },
             "grid": {
-                "x": 36,
+                "x": 80,
                 "z": 672,
                 "y": 65536
             }
@@ -303,8 +303,8 @@
                 "height": 0
             },
             "grid": {
-                "x": 45,
-                "z": 698,
+                "x": 44,
+                "z": 695,
                 "y": 65536
             }
         },
@@ -327,7 +327,7 @@
             },
             "grid": {
                 "x": 46,
-                "z": 699,
+                "z": 695,
                 "y": 65536
             }
         },
@@ -472,7 +472,7 @@
             "type": 0,
             "grid": {
                 "x": 43,
-                "z": 698,
+                "z": 694,
                 "width": 1,
                 "height": 4,
                 "y": 16
@@ -486,7 +486,7 @@
             "type": 0,
             "grid": {
                 "x": 42,
-                "z": 697,
+                "z": 693,
                 "width": 4,
                 "height": 1,
                 "y": 16

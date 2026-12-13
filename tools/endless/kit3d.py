@@ -273,8 +273,12 @@ class Builder:
 
 # ---------------------------------------------------------------- GLB
 
+MATERIAL_ALPHA = {}  # material name -> opacity (0 to 1) for translucent materials, such as ground shadows
+
+
 def write_glb(path, name, mesh, materials, textures):
-    """materials: name -> image file name (in textures, a folder relative to the GLB's packer)."""
+    """materials: name -> image file name (in textures, a folder relative to the GLB's packer); a material named in
+    MATERIAL_ALPHA is drawn translucent."""
     names = sorted(mesh.groups)
     doc = {"asset": {"version": "2.0", "generator": "Endless Emerald kit3d.py"},
            "extensionsUsed": ["KHR_materials_unlit"], "scene": 0,
@@ -306,9 +310,11 @@ def write_glb(path, name, mesh, materials, textures):
         return len(doc["accessors"]) - 1
 
     for index, material_name in enumerate(names):
-        doc["materials"].append({"name": material_name, "pbrMetallicRoughness": {
-            "baseColorTexture": {"index": index}, "metallicFactor": 0}, "doubleSided": True,
-            "extensions": {"KHR_materials_unlit": {}}})
+        pbr = {"baseColorTexture": {"index": index}, "metallicFactor": 0}
+        if material_name in MATERIAL_ALPHA:
+            pbr["baseColorFactor"] = [1, 1, 1, MATERIAL_ALPHA[material_name]]
+        doc["materials"].append({"name": material_name, "pbrMetallicRoughness": pbr, "doubleSided": True,
+                                 "extensions": {"KHR_materials_unlit": {}}})
         doc["textures"].append({"source": index, "sampler": 0})
         doc["images"].append({"uri": textures + materials[material_name]})
         positions, uvs, colors = [], [], []

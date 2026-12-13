@@ -39,7 +39,15 @@ SPRITES = {
     "OBJ_CODE_MOM": 8409,
     # The rival's mother (Emerald's WOMAN_4 in the rival's house): a woman with curly brown hair, recolored by
     # sprite_edits.py
-    "OBJ_CODE_RIVAL_MOM": 8644,  # Mom (Black 2's is replaced): a woman with long brown hair, recolored by sprite_edits.py
+    "OBJ_CODE_RIVAL_MOM": 8644,
+    # Emerald's townsfolk, each on the Boundless person closest to Emerald's sprite, recolored by sprite_edits.py:
+    # Littleroot's twin girl, fat man and boy, Route 101's youngster, Oldale's girl and maniac
+    "OBJ_CODE_HOENN_TWIN": 8708,
+    "OBJ_CODE_HOENN_FAT_MAN": 8651,
+    "OBJ_CODE_HOENN_BOY": 8686,
+    "OBJ_CODE_HOENN_YOUNGSTER": 8646,
+    "OBJ_CODE_HOENN_GIRL": 8720,
+    "OBJ_CODE_HOENN_MANIAC": 8694,  # Mom (Black 2's is replaced): a woman with long brown hair, recolored by sprite_edits.py
 }
 # The player's walking sprites (OBJ_CODE_HERO, OBJ_CODE_HEROINE: 12 walking frames, then 12 running ones), from the
 # same sprites: Boundless's have only the walking frames, which stand for the running ones too. The other sprites of

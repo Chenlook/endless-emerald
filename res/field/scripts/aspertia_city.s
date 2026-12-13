@@ -1707,7 +1707,7 @@ AspertiaCity_Sign_AspertiaCity:
     ActorsPauseAll
     FunfestMissionBroadcast 17, 0
     SEPlay SEQ_SE_MESSAGE
-    // "This is Aspertia City.\nA city that reaches for the sky."
+    // "LITTLEROOT TOWN\n“A town that can't be shaded any hue.”" (Emerald's town sign)
     MessagePlaceSign AspertiaCity_Text_AspertiaCityCityReaches, 1
     MessagePlaceSignClose
     FinishAllEvents

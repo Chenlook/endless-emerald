@@ -61,9 +61,10 @@ INTERIORS = {
         "arrivals": [("res/field/scripts/aspertia_city.s", "MapChangeWarp ZONE_ASPERTIA_CITY_2", (8, 8, 0))],
         "replace": [("res/field/scripts/aspertia_city_2.s", "ActorSetGPosition 0, 5, 0, 10, 0",
                      "ActorSetGPosition 0, 8, 0, 7, 0"),
-                    # Mom's place once the player has a Pokémon: Emerald's, by the table
+                    # Mom's place once the player has a Pokémon: by the table, next to the chair where Emerald puts
+                    # her (standing on a chair would look wrong in 3D)
                     ("res/field/scripts/aspertia_city_2.s", "ActorSetGPosition 0, 4, 0, 5, 3",
-                     "ActorSetGPosition 0, 2, 0, 6, 3")],
+                     "ActorSetGPosition 0, 1, 0, 6, 3")],
     },
     "player_house_2f": {
         "layout": "LittlerootTown_BrendansHouse_2F_Layout",
@@ -83,8 +84,9 @@ INTERIORS = {
         "model": "aspertia_city_3_m_buill08_00_00",
         "set": "hoenn_may_1f",
         "zone": "aspertia_city_5",
-        # May's mother by the door, as Emerald has her for Brendan; the other actor hidden
-        "npcs": {1: (8, 7)},
+        # May's mother by the table, beside the chair where Emerald has her (standing on a chair would look wrong
+        # in 3D); the other actor hidden
+        "npcs": {1: (9, 7)},
         "warps": [((1, 8), 2, "ZONE_ASPERTIA_CITY", 2, "WARP_TRANSITION_MAT"),
                   ((2, 2), 1, "ZONE_ASPERTIA_CITY_6", 0, "WARP_TRANSITION_WALK_IN_2")],
         "signs": {},

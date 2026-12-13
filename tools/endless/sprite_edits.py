@@ -23,6 +23,22 @@ EDITS = {
             "rows": [], "regions": [(20, 27, {15: 13, 13: 11, 9: 10}), (27, 32, {10: 8, 9: 8, 13: 11, 15: 13})]},
     # The rival's mother: Emerald's blue top (Boundless's woman 8644 wears purple)
     "rival_mom": {"colors": {3: (40, 64, 120), 5: (56, 96, 176), 7: (96, 144, 224)}, "rows": []},
+    # Emerald's townsfolk (Boundless's people in Emerald's colors)
+    # Twin: dark red-brown hair, a red bow and a red top
+    "hoenn_twin": {"colors": {4: (120, 52, 44), 5: (168, 84, 64), 8: (176, 36, 44), 12: (248, 96, 104),
+                              9: (224, 64, 72)}, "rows": []},
+    # Fat man: khaki hair, a blue shirt (Boundless: grey hair, pink overalls)
+    "hoenn_fat_man": {"colors": {2: (96, 80, 40), 5: (168, 144, 72), 11: (64, 104, 192), 12: (112, 152, 232),
+                                 4: (176, 196, 220), 9: (236, 240, 248)}, "rows": []},
+    # Boy: a red shirt
+    "hoenn_boy": {"colors": {8: (176, 44, 44), 10: (240, 104, 96)}, "rows": []},
+    # Youngster: a blue cap, a white shirt
+    "hoenn_youngster": {"colors": {3: (40, 64, 136), 4: (64, 104, 200), 6: (104, 152, 232), 7: (192, 200, 220),
+                                   9: (240, 244, 250)}, "rows": []},
+    # Girl: a yellow hairband
+    "hoenn_girl": {"colors": {11: (248, 200, 48), 6: (192, 136, 24)}, "rows": []},
+    # Maniac: dark clothes
+    "hoenn_maniac": {"colors": {3: (52, 52, 70), 5: (86, 86, 112)}, "rows": []},
     # Birch's aide (Emerald's scientist): red-brown hair, glasses, lab coat, a green shirt
     "lab_aide": {"colors": {5: (82, 30, 16), 8: (136, 60, 40), 11: (176, 92, 62), 3: (65, 123, 0),
                             4: (115, 189, 0)}, "rows": []},

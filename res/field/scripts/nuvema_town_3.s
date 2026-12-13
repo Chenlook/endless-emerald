@@ -64,7 +64,7 @@ L_00D9:
 NuvemaTown3_Bg_GameConsole:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    // "It's a Wii console!\nIt has a Wii Remote!"
+    // The Nintendo Switch 2 by the TV (Emerald has a GameCube there)
     SystemMessage NuvemaTown3_Text_ItsWiiConsoleHas, 2
     LastKeyWait
     MessageWindowCloseAll
@@ -75,7 +75,7 @@ NuvemaTown3_Bg_GameConsole:
 NuvemaTown3_Bg_FlatScreen:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    // "It's a shiny flat-screen television\nthat someone has been polishing..."
+    // The TV
     InfoMessage NuvemaTown3_Text_ItsShinyFlatScreen, 2
     LastKeyWait
     MessageWindowCloseAll
@@ -86,7 +86,7 @@ NuvemaTown3_Bg_FlatScreen:
 NuvemaTown3_Bg_PC:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    // "This PC doesn't look like it's\nbeen used in a while..."
+    // The PC on the desk
     SystemMessage NuvemaTown3_Text_PcDoesntLookLike, 2
     LastKeyWait
     MessageWindowCloseAll
@@ -97,7 +97,7 @@ NuvemaTown3_Bg_PC:
 NuvemaTown3_Bg_Bed:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    // "The sheets on the bed don't have\na single wrinkle."
+    // The bed
     SystemMessage NuvemaTown3_Text_SheetsBedDontHave, 2
     LastKeyWait
     MessageWindowCloseAll

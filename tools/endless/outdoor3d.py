@@ -28,13 +28,17 @@ import math
 import sys
 from pathlib import Path
 
+import numpy as np
+from PIL import Image
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import outdoor_paint as paint  # noqa: E402
 from gba_map import render  # noqa: E402
 from interior import ROOT, add_constant, read_glb_json  # noqa: E402
-from kit3d import Atlas, Builder, LIGHT, Mesh, gray, write_glb  # noqa: E402
+from kit3d import Atlas, Builder, LIGHT, MATERIAL_ALPHA, Mesh, gray, write_glb  # noqa: E402
 
 SET = "hoenn_out"
+B2_TEXTURES = ROOT / "res/field/maps/textures/shared_dansa01a_183"
 AREA = "AREA_HOENN_OUT"
 TEXTURES = f"../../textures/{SET}/"
 PITCH = 9688 / 65536 * 2 * math.pi  # CAMERA_SETUP_DEFAULT: panels lean back this far from upright
@@ -157,25 +161,42 @@ def textures():
     folder.mkdir(parents=True, exist_ok=True)
     for old in folder.glob("*.png"):
         old.unlink()
-    plain = {"o_grass": paint.grass(), "o_path": paint.path(), "o_trans": paint.path_transitions(),
-             "o_tree": paint.tree(), "o_tall": paint.tall_grass(), "o_ledge": paint.ledge(),
-             "o_roof_or": paint.roof_tiles("e8884a"), "o_roof_br": paint.roof_tiles("c87848"),
-             "o_roof_ol": paint.roof_ribs("a8b46a"), "o_roof_rd": paint.roof_ribs("e05050"),
-             "o_roof_bl": paint.roof_ribs("4c88d8")}
+    plain = {"o_grass": paint.grass(), "o_sand": paint.sand(), "o_trans": paint.path_edges(),
+             "o_tside": paint.pair(lambda v: paint.tree_side(variant=v), 64, 128),
+             "o_tring": paint.pair(lambda v: paint.tree_ring(variant=v), 64, 64),
+             "o_ttop": paint.pair(lambda v: paint.tree_top(variant=v), 64, 64),
+             "o_tshadow": paint.tree_shadow(), "o_shadow": paint.shadow(), "o_shade": paint.shade_tile(),
+             "o_plaster": paint.plaster_tile(), "o_planks": paint.wood_tile("d8b07c"),
+             "o_wood": paint.wood_tile("a8743e"), "o_trim": paint.plaster_tile("fcfaf2"),
+             "o_stone": paint.stone_tile(), "o_clay_or": paint.clay_tile("e8844a"),
+             "o_clay_br": paint.clay_tile("b8744a"), "o_ridge": paint.clay_tile("b05a34"),
+             "o_labwall": paint.stone_tile("e4e6d2"), "o_green": paint.plaster_tile("78b848"),
+             "o_metal": paint.wood_tile("a8acb8"), "o_white": paint.plaster_tile("f6f8fa"),
+             "o_red": paint.plaster_tile("e05050"), "o_blue": paint.plaster_tile("4c88d8"),
+             "o_bluebase": paint.stone_tile("a8c0e0"), "o_concrete": paint.plaster_tile("c4c8d0"),
+             "o_roof_ol": paint.lab_roof_tile(), "o_deck": paint.lab_roof_tile("d8dca0"), "o_roof_rd": paint.ribs_tile("e05050"),
+             "o_roof_bl": paint.ribs_tile("4c88d8")}
     for name, canvas in plain.items():
         canvas.image().save(folder / f"{name}.png")
+    # Black 2's tall grass (three stacked planes) and ledge face, which Shaïn chose to keep (same use, same look),
+    # lightened toward Emerald's brighter greens
+    for name, source, amount in (("o_kusa1", "kusa_ec1", 0.18), ("o_kusa2", "kusa_ec2", 0.14),
+                                 ("o_kusa3", "kusa_ec3", 0.0), ("o_dansa", "dansa01a", 0.08)):
+        image = Image.open(B2_TEXTURES / f"{source}.png").convert("RGBA")
+        pixels = np.array(image).astype(float)
+        pixels[..., :3] += (np.array([236, 255, 220]) - pixels[..., :3]) * amount
+        Image.fromarray(pixels.round().astype(np.uint8), "RGBA").save(folder / f"{name}.png")
+        plain[name] = None
     atlas = Atlas(256, 512)
     pieces = {
-        "lab_front": paint.lab_front(4, 7), "house_front_r": paint.house_front(3), "house_front_l": paint.house_front(1),
-        "small_front": paint.house_front(1, 4), "plaster": paint.plaster(64, 60, band_height=14),
-        "lab_side": paint.plaster(64, 60, base="e6e8d0", band="b8bca8", band_height=6),
-        "fascia": paint.fascia(), "vent_side": paint.vent_side(), "vent_top": paint.vent_top(),
-        "flower": paint.flowers(), "mat": paint.door_mat(), "shadow": paint.shadow(),
-        "sign": paint.sign_face(), "metal": paint.metal(), "parapet": paint.fascia(64, 8),
-        "center_front": paint.service_front(1, "P.C", "e05050"), "mart_front": paint.service_front(1, "MART", "4c88d8"),
+        "fascia": paint.fascia(), "vent_side": paint.concrete(), "vent_top": paint.stack_top(),
+        "flower": paint.flowers(), "mat": paint.door_mat(), "door": paint.door_piece(),
+        "window": paint.window_piece(), "window_green": paint.window_piece(frame="e8f4e0"),
+        "glass_door": paint.glass_door_piece(), "plate_pc": paint.name_plate("P.C", "e05050"),
+        "plate_mart": paint.name_plate("MART", "4c88d8"),
+        "sign": paint.sign_board(), "metal": paint.metal(), "parapet": paint.fascia(64, 8),
         "center_emblem": paint.emblem(color="e05050"), "mart_emblem": paint.emblem(color="4c88d8"),
-        "service_side": paint.plaster(64, 60, base="f4f6fa", band="a8c4e8", band_height=10),
-    }
+            }
     for name, piece in sorted(pieces.items(), key=lambda item: -item[1].h):
         atlas.add(name, piece)
     atlas.canvas.image().save(folder / "o_atlas.png")
@@ -223,26 +244,39 @@ def flat(mesh, material, x0, x1, z0, z1, uv, y=GROUND_Y, light=1.0):
               [(u0, v0), (u0, v1), (u1, v1), (u1, v0)], [gray(light)] * 4)
 
 
+PATH_Y = GROUND_Y + 1.0
+SHADOW_Y = GROUND_Y + 1.6
+MATERIAL_ALPHA["o_shadow"] = 0.38
+MATERIAL_ALPHA["o_shade"] = 0.38
+MATERIAL_ALPHA["o_tshadow"] = 0.38
+
+
 def ground(chunks, kinds):
-    """The ground on the dual grid: piece (x, z) spans the centers of tiles (x, z) to (x + 1, z + 1). Pieces all
-    grass or all path are merged, row by row, into quads with the repeating texture (one repeat a tile); the others
-    take their transition from o_trans."""
+    """The ground: the grass everywhere, in blocks of 4x2 tiles (its texture repeats every two tiles), then the paths
+    drawn over it on the dual grid (piece (x, z) spans the centers of tiles (x, z) to (x + 1, z + 1)): pieces all path
+    are the earth, merged along their row; the others take their edge from o_trans, transparent on the grass side,
+    with the turf's blades leaning over the earth."""
     def is_path(tile):
         return kinds.get(tile) == "path"
 
+    for z in range(Z_RANGE.start, Z_RANGE.stop, 2):
+        for x in range(X_RANGE.start, X_RANGE.stop, 4):
+            x0, x1 = x * 16, min(X_RANGE.stop, x + 4) * 16
+            z0, z1 = z * 16, min(Z_RANGE.stop, z + 2) * 16
+            flat(chunks.at(z), "o_grass", x0, x1, z0, z1, ((x0 / 32, z0 / 32), (x1 / 32, z1 / 32)))
     xs = range(X_RANGE.start, X_RANGE.stop - 1)
     for z in range(Z_RANGE.start, Z_RANGE.stop - 1):
         mesh = chunks.at(z)
         pieces = {}
         for x in xs:
-            bits = (is_path((x, z)) | is_path((x + 1, z)) << 1 | is_path((x, z + 1)) << 2
-                    | is_path((x + 1, z + 1)) << 3)
-            pieces[x] = bits
-        for bits, material in ((0, "o_grass"), (15, "o_path")):
-            for start, end in runs(x for x in xs if pieces[x] == bits):
-                x0, x1 = start * 16 + 8, end * 16 + 24
+            pieces[x] = (is_path((x, z)) | is_path((x + 1, z)) << 1 | is_path((x, z + 1)) << 2
+                         | is_path((x + 1, z + 1)) << 3)
+        for start, end in runs(x for x in xs if pieces[x] == 15):
+            for a in range(start, end + 1, 4):
+                b = min(end, a + 3)
+                x0, x1 = a * 16 + 8, b * 16 + 24
                 z0, z1 = z * 16 + 8, z * 16 + 24
-                flat(mesh, material, x0, x1, z0, z1, ((x0 / 16, z0 / 16), (x1 / 16, z1 / 16)))
+                flat(mesh, "o_sand", x0, x1, z0, z1, ((x0 / 16, z0 / 16), (x1 / 16, z1 / 16)), y=PATH_Y)
         for x in xs:
             bits = pieces[x]
             if bits in (0, 15):
@@ -250,16 +284,27 @@ def ground(chunks, kinds):
             col, row = bits % 4, bits // 4
             inset = 0.25 / 128
             uv = ((col / 4 + inset, row / 4 + inset), ((col + 1) / 4 - inset, (row + 1) / 4 - inset))
-            flat(mesh, "o_trans", x * 16 + 8, x * 16 + 24, z * 16 + 8, z * 16 + 24, uv)
+            flat(mesh, "o_trans", x * 16 + 8, x * 16 + 24, z * 16 + 8, z * 16 + 24, uv, y=PATH_Y)
+
+
+def ground_shadow(mesh, cx, cz, width, depth):
+    flat(mesh, "o_shadow", cx - width / 2, cx + width / 2, cz - depth / 2, cz + depth / 2, ((0, 0), (1, 1)),
+         y=SHADOW_Y)
 
 
 def trees(chunks, kinds):
-    """The trees: each row of 2x2 trees whose tiles touch is one panel, its texture repeating once a tree."""
+    """The trees, built as Black 2 builds its forests: each tree is two crossed upright planes (its side view, 32
+    units wide and 53 tall for a 2x2 tree) through a wide ring of foliage seen from above at a third of its height and
+    a bright crown on top, over a lumpy shadow on the ground. Along a row of touching trees the east-west plane and the
+    layers are single quads whose textures repeat once a tree (two variants alternating); the north-south planes are
+    one a tree. The forest's floor is shaded under every tree tile."""
     cells = tree_cells(kinds)
+    for z in Z_RANGE:
+        for start, end in runs(x for x in X_RANGE if kinds[x, z] == "tree"):
+            flat(chunks.at(z), "o_shade", start * 16, end * 16 + 16, z * 16, z * 16 + 16, ((0, 0), (1, 1)), y=SHADOW_Y)
     by_row = {}
     for x, z, size in cells:
         by_row.setdefault((z, size), []).append(x)
-    v_top = 1 - 84 / 128
     for (z, size), xs in sorted(by_row.items()):
         groups = []
         for x in sorted(xs):
@@ -267,17 +312,31 @@ def trees(chunks, kinds):
                 groups[-1][1] = x
             else:
                 groups.append([x, x])
+        s = 1.0 if size == 2 else 0.62
+        half = 16 * s
         for start, end in groups:
             count = (end - start) // size + 1
-            if size == 2:
-                x0, x1 = start * 16, end * 16 + 32
-                base = z * 16 + 30
-                length = 42
-            else:
-                x0, x1 = start * 16 - 4, end * 16 + 20
-                base = z * 16 + 15
-                length = 32
-            panel(chunks.at(z + size - 1), "o_tree", x0, x1, base, length, ((0, v_top), (count, 1)))
+            mesh = chunks.at(z + size - 1)
+            cz = z * 16 + 8 * size
+            xa, xb = start * 16 + 8 * size - half, end * 16 + 8 * size + half
+            u1 = count / 2
+            # The ground shadow, the east-west plane, the ring and the top
+            mesh.quad("o_tshadow", [(xa - 4 * s, SHADOW_Y + 0.2, cz - half - 4 * s), (xa - 4 * s, SHADOW_Y + 0.2, cz + half + 4 * s),
+                                    (xb + 4 * s, SHADOW_Y + 0.2, cz + half + 4 * s), (xb + 4 * s, SHADOW_Y + 0.2, cz - half - 4 * s)],
+                      [(0, 0), (0, 1), (count, 1), (count, 0)], [gray(1.0)] * 4)
+            top_y = GROUND_Y + 53 * s
+            mesh.quad("o_tside", [(xa, top_y, cz), (xa, GROUND_Y, cz), (xb, GROUND_Y, cz), (xb, top_y, cz)],
+                      [(0, 0), (0, 1), (u1, 1), (u1, 0)], [gray(0.92), gray(0.78), gray(0.78), gray(0.92)])
+            for material, y, light in (("o_tring", GROUND_Y + 23 * s, 0.9), ("o_ttop", GROUND_Y + 46.3 * s, 1.0)):
+                mesh.quad(material, [(xa, y, cz - half), (xa, y, cz + half), (xb, y, cz + half), (xb, y, cz - half)],
+                          [(0, 0), (0, 1), (u1, 1), (u1, 0)], [gray(light)] * 4)
+            # The north-south planes, one a tree
+            for i in range(count):
+                cx = (start + i * size) * 16 + 8 * size
+                u0 = 0.5 * ((i + 1) % 2)
+                mesh.quad("o_tside", [(cx, top_y, cz - half), (cx, GROUND_Y, cz - half), (cx, GROUND_Y, cz + half),
+                                      (cx, top_y, cz + half)],
+                          [(u0, 0), (u0, 1), (u0 + 0.5, 1), (u0 + 0.5, 0)], [gray(0.8), gray(0.7), gray(0.7), gray(0.8)])
 
 
 def small_things(chunks, kinds, atlas, doors):
@@ -285,10 +344,22 @@ def small_things(chunks, kinds, atlas, doors):
         mesh = chunks.at(z)
         row = [x for x in X_RANGE if kinds[x, z] == "tall"]
         for start, end in runs(row):
-            panel(mesh, "o_tall", start * 16, end * 16 + 16, z * 16 + 15, 17, ((0, 0), (end - start + 1, 1)))
+            # Black 2's tall grass: three planes over the run, its shadow (kusa_ec3) low, the blades above
+            x0, x1, z0, z1 = start * 16, end * 16 + 16, z * 16, z * 16 + 16
+            for material, y in (("o_kusa3", GROUND_Y + 1.5), ("o_kusa2", GROUND_Y + 6), ("o_kusa1", GROUND_Y + 8)):
+                flat(mesh, material, x0, x1, z0, z1, ((x0 / 16, z0 / 16), (x1 / 16, z1 / 16)), y=y)
         for start, end in runs(x for x in X_RANGE if kinds[x, z] in ("ledge", "ledge_wall")):
-            # A ridge of rocks facing the camera, at the tile's south part, as Emerald draws it
-            panel(mesh, "o_ledge", start * 16, end * 16 + 16, z * 16 + 13, 16, ((0, 0), (end - start + 1, 1)))
+            # Black 2's ledge: the grass raised a little over the tile, its dirt face (dansa01a) toward the south,
+            # where the player jumps down
+            x0, x1, top = start * 16, end * 16 + 16, GROUND_Y + 9
+            za, zb = z * 16 + 1, z * 16 + 11
+            flat(mesh, "o_grass", x0, x1, za, zb, ((x0 / 16, za / 16), (x1 / 16, zb / 16)), y=top)
+            # The north side, a slope back down to the ground
+            mesh.quad("o_grass", [(x0, GROUND_Y, za - 5), (x0, top, za), (x1, top, za), (x1, GROUND_Y, za - 5)],
+                      [(x0 / 16, 0), (x0 / 16, 0.5), (x1 / 16, 0.5), (x1 / 16, 0)], [gray(0.9)] * 4)
+            mesh.quad("o_dansa", [(x0, top + 2, zb), (x0, GROUND_Y, zb + 4), (x1, GROUND_Y, zb + 4),
+                                  (x1, top + 2, zb)],
+                      [(0, 0), (0, 1), (end - start + 1, 1), (end - start + 1, 0)], [gray(1.0)] * 4)
         for x in X_RANGE:
             kind = kinds[x, z]
             if kind == "flower":
@@ -296,7 +367,7 @@ def small_things(chunks, kinds, atlas, doors):
                                                                      uv))
             elif kind == "mat":
                 face(mesh, atlas, "mat", lambda m, mat, uv: flat(m, mat, x * 16, x * 16 + 16, z * 16 - 2,
-                                                                 z * 16 + 12, uv, GROUND_Y + 0.25))
+                                                                 z * 16 + 12, uv, GROUND_Y + 1.3))
             elif kind == "sign":
                 sign(Builder(mesh, "o_atlas", atlas), x * 16 + 8, z * 16 + 10)
 
@@ -307,15 +378,28 @@ def face(mesh, atlas, piece, draw):
 
 
 def sign(builder, cx, cz):
-    """A board on two short posts, leaning back a little to face the camera as Emerald's signs face the player."""
-    y = GROUND_Y
-    for px in (cx - 6, cx + 4.5):
-        builder.box(px, px + 1.5, cz - 1, cz + 0.5, y, y + 7, front="metal", left="metal", right="metal")
-    (u0, v0), (u1, v1) = builder.atlas.uv("sign", 0, 0), builder.atlas.uv("sign", 1, 1)
-    panel(builder.mesh, "o_atlas", cx - 8, cx + 8, cz, 12, ((u0, v0), (u1, v1)), y=y + 4)
+    """Emerald's town sign as a small metal board on two legs: the board has thickness (its top and sides in the
+    frame's metal), its face the painted panel, a shadow on the ground under it."""
+    mesh = builder.mesh
+    ground_shadow(mesh, cx, cz + 1, 18, 7)
+    for px in (cx - 6, cx + 4):
+        tbox(mesh, "o_metal", px, px + 2, cz - 1, cz + 1, 0, 6, ("front", "left", "right"))
+    # The board leans back, so that its face looks at the camera as Emerald's signs face the player
+    x0, x1, zb, yb, lean, height, thick = cx - 8, cx + 8, cz + 1.5, GROUND_Y + 5, 7, 11, 2
+    zt, yt = zb - lean, yb + height
+    atlas_quad(mesh, builder.atlas, "sign", [(x0, yt, zt), (x0, yb, zb), (x1, yb, zb), (x1, yt, zt)], 1.0, 0.92)
+    tquad(mesh, "o_metal", [(x0, yt + 0.8, zt - thick), (x0, yt, zt), (x1, yt, zt), (x1, yt + 0.8, zt - thick)], 16, 2,
+          1.0, 0.9)
+    for xa, light in ((x0, 0.8), (x1, 0.62)):
+        tquad(mesh, "o_metal", [(xa, yt, zt), (xa, yb, zb), (xa, yb, zb - thick), (xa, yt + 0.8, zt - thick)], 2, height,
+              light, 0.9)
 
 
 # ---------------------------------------------------------------- buildings
+
+# The walls' heights: Emerald squashes its buildings (a house's wall is barely the player's height); in 3D they stand
+# at Black 2's scale, a storey and a half, so that the player is a third of the house as in Black and White
+WALL = {"house": 48, "small_house": 44, "lab": 56, "service": 46}
 
 def roof(mesh, material, x0, x1, z0, z1, y0, y1, inset_x, inset_z, light=1.0):
     """A hip roof over the rectangle (x0..x1, z0..z1) from eaves at y0 to a top rectangle inset by inset_x and inset_z
@@ -349,6 +433,11 @@ def walls(builder, x0, x1, z0, z1, height, front, side):
 def building(chunks, atlas, kind, bx, bz, w, h, door):
     """One of Emerald's buildings on its tiles: (bx, bz) its north-west tile, the roof's top row; the walls stand on
     the rows it blocks."""
+    if kind in ("house", "small_house"):
+        return house_v2(chunks, atlas, kind, bx, bz, w, h, door)
+    if kind == "lab":
+        return lab_v2(chunks, atlas, bx, bz, w, h, door)
+    return service_v2(chunks, atlas, kind, bx, bz, w, h, door)
     mesh = chunks.at(bz + h - 1)
     b = Builder(mesh, "o_atlas", atlas)
     x0, x1 = bx * 16 + 1, (bx + w) * 16 - 1
@@ -356,22 +445,22 @@ def building(chunks, atlas, kind, bx, bz, w, h, door):
     if kind == "house":
         z0 = (bz + 2) * 16
         front = "house_front_r" if door[0] - bx >= w // 2 else "house_front_l"
-        walls(b, x0, x1, z0, z1, 30, front, "plaster")
-        y = GROUND_Y + 30
-        roof(mesh, "o_roof_or", x0 - 5, x1 + 5, z0 - 6, z1 + 6, y, y + 10, 14, 12)
+        walls(b, x0, x1, z0, z1, WALL["house"], front, "plaster")
+        y = GROUND_Y + WALL["house"]
+        roof(mesh, "o_roof_or", x0 - 5, x1 + 5, z0 - 6, z1 + 6, y, y + 14, 14, 12)
         # The upper storey's white band and roof, set back, as Emerald's two-tier roof
         ux0, ux1, uz0, uz1 = x0 + 12, x1 - 12, z0 + 2, z1 - 20
-        b.box(ux0, ux1, uz0, uz1, y + 10, y + 16, front="fascia", left="fascia", right="fascia")
-        roof(mesh, "o_roof_or", ux0 - 6, ux1 + 6, uz0 - 6, uz1 + 6, y + 16, y + 32, 10, (uz1 - uz0 + 12) / 2)
+        b.box(ux0, ux1, uz0, uz1, y + 14, y + 22, front="fascia", left="fascia", right="fascia")
+        roof(mesh, "o_roof_or", ux0 - 6, ux1 + 6, uz0 - 6, uz1 + 6, y + 22, y + 44, 10, (uz1 - uz0 + 12) / 2)
     elif kind == "small_house":
         z0 = (bz + 1) * 16 + 8
-        walls(b, x0, x1, z0, z1, 28, "small_front", "plaster")
-        y = GROUND_Y + 28
-        roof(mesh, "o_roof_br", x0 - 5, x1 + 5, z0 - 6, z1 + 6, y, y + 22, 12, (z1 - z0 + 12) / 2)
+        walls(b, x0, x1, z0, z1, WALL["small_house"], "small_front", "plaster")
+        y = GROUND_Y + WALL["small_house"]
+        roof(mesh, "o_roof_br", x0 - 5, x1 + 5, z0 - 6, z1 + 6, y, y + 30, 12, (z1 - z0 + 12) / 2)
     elif kind == "lab":
         z0 = (bz + 2) * 16 + 4
-        walls(b, x0, x1, z0, z1, 40, "lab_front", "lab_side")
-        y = GROUND_Y + 40
+        walls(b, x0, x1, z0, z1, WALL["lab"], "lab_front", "lab_side")
+        y = GROUND_Y + WALL["lab"]
         roof(mesh, "o_roof_ol", x0 - 4, x1 + 4, z0 - 10, z1 + 5, y, y + 10, 6, 14)
         # The light coping along the back of the roof and the round vent
         b.box(x0 - 4, x1 + 4, z0 - 14, z0 - 6, y, y + 4, top="parapet", front="parapet", left="parapet",
@@ -381,10 +470,10 @@ def building(chunks, atlas, kind, bx, bz, w, h, door):
     else:
         # The Pokémon Center and the Mart: white walls, a ribbed roof in their color with the Poké Ball emblem
         z0 = (bz + 1) * 16 + 8
-        walls(b, x0, x1, z0, z1, 30, f"{kind}_front", "service_side")
-        y = GROUND_Y + 30
+        walls(b, x0, x1, z0, z1, WALL["service"], f"{kind}_front", "service_side")
+        y = GROUND_Y + WALL["service"]
         material = "o_roof_rd" if kind == "center" else "o_roof_bl"
-        ex0, ex1, ez0, ez1, rise = x0 - 4, x1 + 4, z0 - 4, z1 + 5, 20
+        ex0, ex1, ez0, ez1, rise = x0 - 4, x1 + 4, z0 - 4, z1 + 5, 26
         vault(mesh, material, ex0, ex1, ez0, ez1, y, rise)
         # The emblem stands on the vault's front, over the door, leaning like the roof there
         cx = (door[0] + 0.5) * 16
@@ -425,6 +514,251 @@ def vault(mesh, material, x0, x1, z0, z1, y, rise, steps=6):
             mesh.quad(material, [(x, y, zc), (x, ya, za), (x, yb, zb), (x, y, zc)],
                       [(zc / 16, 0), (za / 16, (ya - y) / 16), (zb / 16, (yb - y) / 16), (zc / 16, 0)],
                       [gray(light)] * 4)
+
+
+
+# ---------------------------------------------------------------- buildings, v0.14: modelled parts
+
+FACE_LIGHT = {"front": 0.96, "left": 0.84, "right": 0.7, "top": 1.0}
+
+
+def tquad(mesh, material, corners, width, height, light=1.0, ao=0.82, u0=0.0, v0=0.0):
+    """A quad with a tileable material (one repeat every 16 units): corners top-left, bottom-left, bottom-right,
+    top-right; width and height in units; lit light at the top and light * ao at the bottom."""
+    u1, v1 = u0 + width / 16, v0 + height / 16
+    mesh.quad(material, corners, [(u0, v0), (u0, v1), (u1, v1), (u1, v0)],
+              [gray(light), gray(light * ao), gray(light * ao), gray(light)])
+
+
+def tbox(mesh, material, x0, x1, z0, z1, y0, y1, faces=("front", "left", "right", "top"), ao=0.82, top_material=None):
+    """A box with a tileable material on the faces the camera sees, from y0 to y1 above the ground."""
+    a, b = GROUND_Y + y0, GROUND_Y + y1
+    if "front" in faces:
+        tquad(mesh, material, [(x0, b, z1), (x0, a, z1), (x1, a, z1), (x1, b, z1)], x1 - x0, y1 - y0,
+              FACE_LIGHT["front"], ao, x0 / 16, -y1 / 16)
+    if "left" in faces:
+        tquad(mesh, material, [(x0, b, z0), (x0, a, z0), (x0, a, z1), (x0, b, z1)], z1 - z0, y1 - y0,
+              FACE_LIGHT["left"], ao, z0 / 16, -y1 / 16)
+    if "right" in faces:
+        tquad(mesh, material, [(x1, b, z1), (x1, a, z1), (x1, a, z0), (x1, b, z0)], z1 - z0, y1 - y0,
+              FACE_LIGHT["right"], ao, -z1 / 16, -y1 / 16)
+    if "top" in faces:
+        tquad(mesh, top_material or material, [(x0, b, z0), (x0, b, z1), (x1, b, z1), (x1, b, z0)], x1 - x0,
+              z1 - z0, FACE_LIGHT["top"], 1.0, x0 / 16, z0 / 16)
+
+
+def atlas_quad(mesh, atlas, piece, corners, light=1.0, ao=0.9):
+    (u0, v0), (u1, v1) = atlas.uv(piece, 0, 0), atlas.uv(piece, 1, 1)
+    mesh.quad("o_atlas", corners, [(u0, v0), (u0, v1), (u1, v1), (u1, v0)],
+              [gray(light), gray(light * ao), gray(light * ao), gray(light)])
+
+
+def front_wall(mesh, material, x0, x1, z, y0, y1, holes):
+    """A front wall from x0 to x1 at z, from y0 to y1, with rectangular holes (hx0, hx1, hy0, hy1) cut out: drawn as
+    vertical strips between the holes, and the pieces above and below each hole."""
+    edges = sorted({x0, x1, *[h[0] for h in holes], *[h[1] for h in holes]})
+    for a, b in zip(edges, edges[1:]):
+        spans = [(y0, y1)]
+        for hx0, hx1, hy0, hy1 in holes:
+            if hx0 <= a and b <= hx1:
+                spans = [part for lo, hi in spans for part in ((lo, min(hi, hy0)), (max(lo, hy1), hi)) if part[1] > part[0]]
+        for lo, hi in spans:
+            ya, yb = GROUND_Y + lo, GROUND_Y + hi
+            t = (hi - y0) / (y1 - y0)
+            u = (lo - y0) / (y1 - y0)
+            light = FACE_LIGHT["front"]
+            mesh.quad(material, [(a, yb, z), (a, ya, z), (b, ya, z), (b, yb, z)],
+                      [(a / 16, -hi / 16), (a / 16, -lo / 16), (b / 16, -lo / 16), (b / 16, -hi / 16)],
+                      [gray(light * (0.82 + 0.18 * t))] + [gray(light * (0.82 + 0.18 * u))] * 2
+                      + [gray(light * (0.82 + 0.18 * t))])
+
+
+def door_and_porch(mesh, atlas, cx, z, top=38, porch=True, roof_material="o_clay_or"):
+    """A recessed front door at cx in the wall at z: its jambs and lintel in wood, the door 2 units in, a stone step,
+    and a small tiled porch roof over it."""
+    half = 10
+    recess = 3
+    atlas_quad(mesh, atlas, "door", [(cx - half, GROUND_Y + top - 4, z - recess), (cx - half, GROUND_Y + 5, z - recess),
+                                     (cx + half, GROUND_Y + 5, z - recess), (cx + half, GROUND_Y + top - 4, z - recess)],
+               0.9, 0.85)
+    # The recess's sides (shaded) and the jambs
+    for xa, light in ((cx - half, 0.6), (cx + half, 0.5)):
+        tquad(mesh, "o_wood", [(xa, GROUND_Y + top, z - recess), (xa, GROUND_Y + 5, z - recess),
+                               (xa, GROUND_Y + 5, z), (xa, GROUND_Y + top, z)], recess, top - 5, light, 0.85)
+    tbox(mesh, "o_wood", cx - half - 3, cx - half, z - 1, z + 1.5, 5, top, ("front", "left", "top"))
+    tbox(mesh, "o_wood", cx + half, cx + half + 3, z - 1, z + 1.5, 5, top, ("front", "right", "top"))
+    tbox(mesh, "o_wood", cx - half - 3, cx + half + 3, z - 1, z + 1.5, top - 4, top, ("front", "top"))
+    # The step
+    tbox(mesh, "o_stone", cx - half - 2, cx + half + 2, z - recess, z + 5, 0, 3, ("front", "left", "right", "top"))
+    if porch:
+        # A little tiled roof over the door, on two brackets
+        y0, y1, depth = GROUND_Y + top + 6, GROUND_Y + top + 1, 10
+        mesh.quad(roof_material, [(cx - half - 6, y0, z), (cx - half - 6, y1, z + depth), (cx + half + 6, y1, z + depth),
+                                  (cx + half + 6, y0, z)],
+                  [(0, 0), (0, depth / 16), ((2 * half + 12) / 16, depth / 16), ((2 * half + 12) / 16, 0)],
+                  [gray(1.0), gray(0.92), gray(0.92), gray(1.0)])
+        tquad(mesh, "o_trim", [(cx - half - 6, y1, z + depth), (cx - half - 6, y1 - 2, z + depth),
+                               (cx + half + 6, y1 - 2, z + depth), (cx + half + 6, y1, z + depth)], 2 * half + 12, 2,
+              0.95, 0.9)
+        for xa in (cx - half - 5, cx + half + 5):
+            tquad(mesh, "o_wood", [(xa, y1 - 2, z + depth - 1), (xa, y1 - 2, z), (xa, y1 - 8, z), (xa, y1 - 2, z + depth - 1)],
+                  depth, 6, 0.8, 0.8)
+
+
+def window3d(mesh, atlas, cx, z, y0, w=30, h=17):
+    """A window in the wall at z: the glass (a texture), a light frame standing out, a wooden sill under it."""
+    atlas_quad(mesh, atlas, "window", [(cx - w / 2, GROUND_Y + y0 + h, z + 0.3), (cx - w / 2, GROUND_Y + y0, z + 0.3),
+                                       (cx + w / 2, GROUND_Y + y0, z + 0.3), (cx + w / 2, GROUND_Y + y0 + h, z + 0.3)],
+               1.0, 0.92)
+    tbox(mesh, "o_trim", cx - w / 2 - 1.5, cx + w / 2 + 1.5, z, z + 1.2, y0 + h, y0 + h + 1.5, ("front", "top"))
+    tbox(mesh, "o_wood", cx - w / 2 - 2.5, cx + w / 2 + 2.5, z, z + 3, y0 - 2, y0, ("front", "left", "right", "top"))
+
+
+def eave_fascia(mesh, x0, x1, z0, z1, y, height=2.5):
+    """The boards along the roof's eaves (front and sides), white, so that the roof reads thick."""
+    for corners, length, light in (
+            ([(x0, y, z1), (x0, y - height, z1), (x1, y - height, z1), (x1, y, z1)], x1 - x0, 0.95),
+            ([(x0, y, z0), (x0, y - height, z0), (x0, y - height, z1), (x0, y, z1)], z1 - z0, 0.82),
+            ([(x1, y, z1), (x1, y - height, z1), (x1, y - height, z0), (x1, y, z0)], z1 - z0, 0.68)):
+        tquad(mesh, "o_trim", corners, length, height, light, 0.9)
+
+
+def house_v2(chunks, atlas, kind, bx, bz, w, h, door):
+    """Emerald's houses as modelled buildings at Black 2's scale: a stone base, plastered (Littleroot) or planked
+    (Oldale) walls with wooden corner posts and a beam under the eaves, a recessed door under a small porch roof, a
+    framed window, and a clay tile roof with thick eaves (two tiers for Littleroot's, as Emerald draws them)."""
+    mesh = chunks.at(bz + h - 1)
+    x0, x1 = bx * 16 + 2, (bx + w) * 16 - 2
+    z1 = (bz + h) * 16 - 3
+    big = kind == "house"
+    z0 = (bz + 2) * 16 if big else (bz + 1) * 16 + 8
+    height = WALL[kind]
+    wall_material = "o_plaster" if big else "o_planks"
+    roof_material = "o_clay_or" if big else "o_clay_br"
+    cx = (door[0] + 0.5) * 16
+    # Base, walls (the front with the door's and the window's openings), posts and beam
+    tbox(mesh, "o_stone", x0 - 1.5, x1 + 1.5, z0 - 1, z1 + 1.5, 0, 5)
+    tbox(mesh, wall_material, x0, x1, z0, z1, 5, height, ("left", "right"))
+    front_wall(mesh, wall_material, x0, x1, z1, 5, height, [(cx - 10, cx + 10, 5, 38)])
+    for px in (x0 - 1, x1 - 3):
+        tbox(mesh, "o_wood", px, px + 4, z1 - 2, z1 + 1.5, 5, height, ("front", "left", "right"))
+    tbox(mesh, "o_wood", x0 - 1, x1 + 1, z1 - 1, z1 + 2, height - 6, height, ("front", "left", "right"))
+    door_and_porch(mesh, atlas, cx, z1, porch=True, roof_material=roof_material)
+    # The window on the wider side of the door
+    left_space, right_space = (cx - 13) - x0, x1 - (cx + 13)
+    wx = (x0 + 3 + cx - 13) / 2 if left_space > right_space else (cx + 13 + x1 - 3) / 2
+    window3d(mesh, atlas, wx, z1, 18, min(34, max(left_space, right_space) - 12))
+    if big:
+        # A side window too
+        tquad(mesh, "o_trim", [(x0 - 0.3, GROUND_Y + 36, z0 + 14), (x0 - 0.3, GROUND_Y + 20, z0 + 14),
+                               (x0 - 0.3, GROUND_Y + 20, z0 + 30), (x0 - 0.3, GROUND_Y + 36, z0 + 30)], 16, 16, 0.8, 0.9)
+    y = GROUND_Y + height
+    if big:
+        roof(mesh, roof_material, x0 - 6, x1 + 6, z0 - 6, z1 + 7, y, y + 14, 14, 12)
+        eave_fascia(mesh, x0 - 6, x1 + 6, z0 - 6, z1 + 7, y)
+        # The upper storey: a white band with small windows, its own roof with a ridge
+        ux0, ux1, uz0, uz1 = x0 + 12, x1 - 12, z0 + 2, z1 - 20
+        tbox(mesh, "o_trim", ux0, ux1, uz0, uz1, height + 14, height + 23, ("front", "left", "right"))
+        roof(mesh, roof_material, ux0 - 6, ux1 + 6, uz0 - 6, uz1 + 6, y + 23, y + 42, 10, (uz1 - uz0 + 12) / 2)
+        eave_fascia(mesh, ux0 - 6, ux1 + 6, uz0 - 6, uz1 + 6, y + 23)
+        rz = (uz0 + uz1) / 2
+        tbox(mesh, "o_ridge", ux0 + 4 - 1, ux1 - 4 + 1, rz - 2, rz + 2, height + 42, height + 45)
+    else:
+        roof(mesh, roof_material, x0 - 6, x1 + 6, z0 - 6, z1 + 7, y, y + 30, 12, (z1 - z0 + 13) / 2)
+        eave_fascia(mesh, x0 - 6, x1 + 6, z0 - 6, z1 + 7, y)
+        rz = (z0 - 6 + z1 + 7) / 2
+        tbox(mesh, "o_ridge", x0 + 6 - 1, x1 - 6 + 1, rz - 2, rz + 2, height + 30, height + 33)
+
+
+def lab_v2(chunks, atlas, bx, bz, w, h, door):
+    """Professor Birch's lab: a stone base, light stone walls with a green band under the roof, grey pilasters at the
+    corners and around the glass doors, two green-framed windows, the olive ribbed roof with its coping and round
+    vent."""
+    mesh = chunks.at(bz + h - 1)
+    b = Builder(mesh, "o_atlas", atlas)
+    x0, x1 = bx * 16 + 2, (bx + w) * 16 - 2
+    z1 = (bz + h) * 16 - 3
+    z0 = (bz + 2) * 16 + 4
+    height = WALL["lab"]
+    cx = (door[0] + 0.5) * 16
+    tbox(mesh, "o_stone", x0 - 1.5, x1 + 1.5, z0 - 1, z1 + 1.5, 0, 5)
+    tbox(mesh, "o_labwall", x0, x1, z0, z1, 5, height - 8, ("left", "right"))
+    front_wall(mesh, "o_labwall", x0, x1, z1, 5, height - 8, [(cx - 12, cx + 12, 5, 40)])
+    tbox(mesh, "o_green", x0 - 1, x1 + 1, z0 - 1, z1 + 1, height - 8, height, ("front", "left", "right"))
+    for px in (x0 - 1.5, x1 - 4.5, cx - 17, cx + 12):
+        tbox(mesh, "o_metal", px, px + 5, z1 - 1, z1 + 2, 5, height - 8, ("front", "left", "right"))
+    atlas_quad(mesh, atlas, "glass_door", [(cx - 12, GROUND_Y + 40, z1 - 2), (cx - 12, GROUND_Y + 5, z1 - 2),
+                                           (cx + 12, GROUND_Y + 5, z1 - 2), (cx + 12, GROUND_Y + 40, z1 - 2)], 1.0, 0.9)
+    tbox(mesh, "o_metal", cx - 12, cx + 12, z1 - 2, z1 + 0.5, 40, 43, ("front", "top"))
+    tbox(mesh, "o_stone", cx - 14, cx + 14, z1 - 2, z1 + 5, 0, 3, ("front", "left", "right", "top"))
+    span = (cx - 17) - x0
+    for i in range(2):
+        window3d(mesh, atlas, x0 + span * (i + 0.5) / 2 + 2, z1, 20, min(26, span / 2 - 8), 16)
+    y = GROUND_Y + height
+    # Emerald's lab roof: a low tiled slope toward the front, and at the back a flat light deck behind a white edge
+    deck_z = z0 + 6
+    mesh.quad("o_roof_ol", [(x0 - 5, y + 12, deck_z), (x0 - 5, y, z1 + 6), (x1 + 5, y, z1 + 6), (x1 + 5, y + 12, deck_z)],
+              [(x0 / 16, deck_z / 16), (x0 / 16, (z1 + 6) / 16 + 0.6), (x1 / 16, (z1 + 6) / 16 + 0.6),
+               (x1 / 16, deck_z / 16)], [gray(1.0), gray(0.88), gray(0.88), gray(1.0)])
+    for xa, light, sign in ((x0 - 5, 0.82, 1), (x1 + 5, 0.66, -1)):
+        mesh.quad("o_roof_ol", [(xa, y + 12, deck_z), (xa, y, deck_z), (xa, y, z1 + 6), (xa, y, z1 + 6)],
+                  [(0, 0), (0, 0.8), (2, 0.8), (2, 0.8)], [gray(light)] * 4)
+    eave_fascia(mesh, x0 - 5, x1 + 5, z0 - 10, z1 + 6, y)
+    tbox(mesh, "o_deck", x0 - 5, x1 + 5, z0 - 10, deck_z, height, height + 12, ("left", "right", "top"))
+    tbox(mesh, "o_trim", x0 - 5, x1 + 5, deck_z - 1.5, deck_z + 0.5, height + 12, height + 14, ("front", "left", "right", "top"))
+    # The chimney: a square concrete base sloping into the roof, and a round stack with a ring top
+    vx, vz = (bx + 2) * 16 + 6, deck_z + 10
+    tbox(mesh, "o_concrete", vx - 11, vx + 11, vz - 8, vz + 9, 6, 14, ("front", "left", "right", "top"))
+    b.prism(vx, vz, 9, y + 14, y + 22, 14, "vent_side", top="vent_top")
+
+
+def service_v2(chunks, atlas, kind, bx, bz, w, h, door):
+    """The Pokémon Center and the Mart: a pale blue base, white walls with a band of the building's color under a
+    rounded roof of that color, sliding glass doors under a canopy, the name plate, wide windows, the emblem."""
+    mesh = chunks.at(bz + h - 1)
+    x0, x1 = bx * 16 + 2, (bx + w) * 16 - 2
+    z1 = (bz + h) * 16 - 3
+    z0 = (bz + 1) * 16 + 8
+    height = WALL["service"]
+    cx = (door[0] + 0.5) * 16
+    color = "o_red" if kind == "center" else "o_blue"
+    tbox(mesh, "o_bluebase", x0 - 1.5, x1 + 1.5, z0 - 1, z1 + 1.5, 0, 7)
+    tbox(mesh, "o_white", x0, x1, z0, z1, 7, height - 9, ("left", "right"))
+    front_wall(mesh, "o_white", x0, x1, z1, 7, height - 9, [(cx - 13, cx + 13, 7, 38)])
+    tbox(mesh, color, x0 - 1, x1 + 1, z0 - 1, z1 + 1, height - 9, height, ("front", "left", "right"))
+    atlas_quad(mesh, atlas, "glass_door", [(cx - 13, GROUND_Y + 38, z1 - 2), (cx - 13, GROUND_Y + 7, z1 - 2),
+                                           (cx + 13, GROUND_Y + 7, z1 - 2), (cx + 13, GROUND_Y + 38, z1 - 2)], 1.0, 0.9)
+    # The canopy over the doors, in the building's color
+    tbox(mesh, color, cx - 17, cx + 17, z1, z1 + 8, 38, 41, ("front", "left", "right", "top"))
+    tbox(mesh, "o_bluebase", cx - 15, cx + 15, z1 - 2, z1 + 5, 0, 3, ("front", "left", "right", "top"))
+    # The name plate on the other side, and a wide window
+    left_space, right_space = (cx - 17) - x0, x1 - (cx + 17)
+    plate_x = (cx + 17 + x1) / 2 if right_space >= left_space else (x0 + cx - 17) / 2
+    plate_w = min(32, max(left_space, right_space) - 6)
+    atlas_quad(mesh, atlas, f"plate_{'pc' if kind == 'center' else 'mart'}",
+               [(plate_x - plate_w / 2, GROUND_Y + 34, z1 + 0.4), (plate_x - plate_w / 2, GROUND_Y + 34 - plate_w / 4, z1 + 0.4),
+                (plate_x + plate_w / 2, GROUND_Y + 34 - plate_w / 4, z1 + 0.4), (plate_x + plate_w / 2, GROUND_Y + 34, z1 + 0.4)],
+               1.0, 0.95)
+    window_x = (x0 + cx - 17) / 2 if right_space >= left_space else (cx + 17 + x1) / 2
+    window_w = min(left_space, right_space) - 8
+    if window_w >= 10:
+        window3d(mesh, atlas, window_x, z1, 14, window_w, 14)
+    y = GROUND_Y + height
+    material = "o_roof_rd" if kind == "center" else "o_roof_bl"
+    ex0, ex1, ez0, ez1, rise = x0 - 4, x1 + 4, z0 - 4, z1 + 5, 26
+    vault(mesh, material, ex0, ex1, ez0, ez1, y, rise)
+    (u0, v0), (u1, v1) = atlas.uv(f"{kind}_emblem", 0, 0), atlas.uv(f"{kind}_emblem", 1, 1)
+    depth = ez1 - ez0
+
+    def front(t, dx):
+        a = math.pi / 2 * t
+        return (cx + dx, y + rise * math.sin(a) + 1.0 * math.cos(a), ez1 - depth / 2 * (1 - math.cos(a)) + 1.0)
+    strips = 4
+    for i in range(strips):
+        ta, tb = 0.85 - 0.7 * i / strips, 0.85 - 0.7 * (i + 1) / strips
+        va, vb = v0 + (v1 - v0) * i / strips, v0 + (v1 - v0) * (i + 1) / strips
+        mesh.quad("o_atlas", [front(ta, -11), front(tb, -11), front(tb, 11), front(ta, 11)],
+                  [(u0, va), (u0, vb), (u1, vb), (u1, va)], [gray(1.0)] * 4)
 
 
 # ---------------------------------------------------------------- output

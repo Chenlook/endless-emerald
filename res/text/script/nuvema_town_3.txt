@@ -1,7 +1,7 @@
-NuvemaTown3_Text_ItsWiiConsoleHas = Il y a une console Wii!\nAvec des télécommandes Wii!
-NuvemaTown3_Text_ItsShinyFlatScreen = C'est une TV à écran plat.\nElle est comme neuve...
-NuvemaTown3_Text_SheetsBedDontHave = Les draps n'ont pas le moindre pli.
-NuvemaTown3_Text_PcDoesntLookLike = Un PC... On dirait qu'il n'a pas été\nutilisé depuis un bon moment.
+NuvemaTown3_Text_ItsWiiConsoleHas = C'est une Nintendo Switch 2!\nUn jeu d'aventure est en pause.
+NuvemaTown3_Text_ItsShinyFlatScreen = C'est une télé. Elle a l'air\ntoute neuve!
+NuvemaTown3_Text_SheetsBedDontHave = Le lit est tout juste fait.\nIl sent encore le carton du déménagement!
+NuvemaTown3_Text_PcDoesntLookLike = C'est le PC. Il est encore\nen train de s'installer...
 NuvemaTown3_Text_ItsAwardCompletingUnova = C'est un certificat de complétion\ndu Pokédex d'Unys!
 NuvemaTown3_Text_ItsAwardCompletingNational = C'est un certificat de complétion\ndu Pokédex National!
 NuvemaTown3_Text_ItsTrophyProvingDefeated = C'est un trophée attestant d'une\nvictoire Solo sur le Chef du Métro!

@@ -755,7 +755,7 @@ Route19_Movement_NeedPokemon_Down:
     .balign 4, 0
 
 Route19_Movement_RescueEnter_Player:
-    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
 
 Route19_Movement_RescueRing_Birch:
