@@ -534,15 +534,49 @@ def service_front(door_index, word, color, tiles=4, h=60):
 
 
 def emblem(size=32, color="e05050"):
-    """The Poké Ball emblem on the roof of the Pokémon Center and the Mart: a white disc, a band and a center."""
+    """The emblem on the front of the Pokémon Center and the Mart (v0.18, drawn as Emerald's): a pale disc with a
+    dark rim, a ring of the building's color cut left and right by a white band, a white ring inside it, a disc of
+    the color in the middle with a white center, a shine on the upper left."""
     c = Canvas(size, size, (0, 0, 0), 0)
     color = hexc(color)
-    c.ellipse(16, 16, 15, 15, OUTLINE)
-    c.ellipse(16, 16, 14, 14, hexc("f4f6fa"))
-    c.ellipse(16, 16, 9, 9, shade(color, 0.8))
-    c.ellipse(16, 16, 7, 7, hexc("f4f6fa"))
-    c.ellipse(16, 16, 4, 4, shade(color, 0.9))
-    c.ellipse(13, 10, 4, 2.5, hexc("ffffff"))
+    dark = hexc("4a4e62")
+    ys, xs = np.mgrid[0:size, 0:size] + 0.5
+    r = np.hypot(xs - 16, ys - 16)
+    band = np.abs(ys - 16) < 1.6
+
+    def paint_where(mask, value):
+        c.a[mask, :3] = value
+        c.a[mask, 3] = 255
+
+    paint_where(r <= 15.9, dark)
+    paint_where(r <= 14.5, hexc("dfe3ec"))
+    paint_where((r <= 14.5) & (ys < 16) & (xs + ys < 26), hexc("f4f6fa"))
+    paint_where((r <= 12.2) & (r > 8.0), color)
+    paint_where((r <= 12.2) & (r > 8.0) & (ys > 17), shade(color, 0.85))
+    paint_where((r <= 12.2) & (r > 8.0) & (xs + ys < 22), shade(color, 1.18))
+    paint_where((r <= 12.2) & (r > 7.2) & band, hexc("f4f6fa"))
+    paint_where((r <= 8.0) & (r > 4.8), hexc("f8f8fc"))
+    paint_where((r <= 4.8), color)
+    paint_where((r <= 2.0), hexc("ffffff"))
+    paint_where((r > 12.2) & (r <= 13.0), shade(hexc("dfe3ec"), 0.85))
+    return c
+
+
+def pc_sign(word="P.C", color="e2584e", w=40, h=20):
+    """Emerald's big sign beside the Pokémon Center's doors (v0.18): a white panel with a grey frame, the word in
+    large bold letters of the building's color, a row of small dashes under it."""
+    color = hexc(color)
+    c = Canvas(w, h, hexc("8890a4"))
+    c.rect(1, 1, w - 2, h - 2, hexc("fcfcfe"))
+    c.hline(1, h - 2, w - 2, hexc("dde0ea"))
+    scale = 3  # one texel for one screen pixel: the sign is 28 units wide
+    width = len(word) * 4 * scale - scale
+    x0, y0 = (w - width) // 2, 2
+    # Bold: each letter drawn twice, one texel apart, the second darker as a shadow
+    text(c, x0 + 1, y0 + 1, word, shade(color, 0.7), scale)
+    text(c, x0, y0, word, color, scale)
+    for k in range(4):
+        c.rect(5 + k * 8, h - 3, 5, 1, color)
     return c
 # ---------------------------------------------------------------- Endless Emerald v0.14: the DS-quality ground and trees
 
@@ -1220,6 +1254,19 @@ def pair(fn, w, h):
 
 
 # ---------------------------------------------------------------- Endless Emerald v0.15: the Pokémon Center and Mart
+
+def stripe_roof_tile(light="f8b070", dark="e87048", size=32):
+    """Emerald's Pokémon Center roof (v0.18): bold vertical stripes, light and dark, eight texels each, with a soft
+    edge so that they don't shimmer."""
+    c = Canvas(size, size, hexc(light))
+    ys, xs = np.mgrid[0:size, 0:size]
+    col = xs % 16
+    color = np.where((col < 8)[..., None], hexc(light), hexc(dark))
+    color = np.where((col == 0)[..., None], shade(hexc(light), 1.12), color)
+    color = np.where((col == 15)[..., None], shade(hexc(dark), 0.85), color)
+    c.a[..., :3] = color
+    return c
+
 
 def seam_roof_tile(base="f07c5c", size=32):
     """A standing-seam metal roof (Emerald's Pokémon Center and Mart), calm enough not to shimmer as the camera

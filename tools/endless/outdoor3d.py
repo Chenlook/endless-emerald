@@ -178,6 +178,7 @@ def textures():
              # v0.15: the Pokémon Center and Mart redone in Emerald's colors, softer (SERVICE)
              "o_seam_rd": paint.seam_roof_tile("ee7a5a"), "o_seam_bl": paint.seam_roof_tile("5c98e0"),
              "o_seam_rl": paint.seam_roof_tile("f8a070"), "o_seam_bll": paint.seam_roof_tile("88b8f0"),
+             "o_stripes": paint.stripe_roof_tile(), "o_stripes_lo": paint.stripe_roof_tile("f09060", "d85840"),
              "o_band_rd": paint.plaster_tile("e2584e"), "o_band_bl": paint.plaster_tile("3e78c8"),
              "o_stripe": paint.plaster_tile("b4cbea"), "o_wallsv": paint.plaster_tile("f4f6fb")}
     for name, canvas in plain.items():
@@ -196,7 +197,7 @@ def textures():
         "fascia": paint.fascia(), "vent_side": paint.concrete(), "vent_top": paint.stack_top(),
         "flower": paint.flowers(), "mat": paint.door_mat(), "door": paint.door_piece(),
         "window": paint.window_piece(), "window_green": paint.window_piece(frame="e8f4e0"),
-        "glass_door": paint.glass_door_piece(), "plate_pc": paint.name_plate("P.C", "e2584e"),
+        "glass_door": paint.glass_door_piece(), "plate_pc": paint.pc_sign("P.C", "e2584e"),
         "plate_mart": paint.name_plate("MART", "3e78c8"),
         "sign": paint.sign_board(), "metal": paint.metal(), "parapet": paint.fascia(64, 8),
         "center_emblem": paint.emblem(color="e2584e"), "mart_emblem": paint.emblem(color="3e78c8"),
@@ -255,7 +256,7 @@ def flat(mesh, material, x0, x1, z0, z1, uv, y=GROUND_Y, light=1.0):
 PATH_Y = GROUND_Y + 1.0
 SHADOW_Y = GROUND_Y + 1.6
 MATERIAL_ALPHA["o_shadow"] = 0.38
-MATERIAL_ALPHA["o_shade"] = 0.38
+MATERIAL_ALPHA["o_shade"] = 0.24
 MATERIAL_ALPHA["o_tshadow"] = 0.38
 
 
@@ -301,12 +302,11 @@ def ground_shadow(mesh, cx, cz, width, depth):
 
 
 def trees(chunks, kinds):
-    """The trees (v0.17): each tree is one panel facing the camera, textured with a tree rendered in 3D by
-    tree_paint.py (a crown of leaf clumps on a trunk, four variants), standing on a lumpy shadow. The trunk's foot is
-    near the front of the tree's 2x2 tiles, as Emerald draws it, so that a tree covers its own tiles and one row
-    behind them on screen, not the door of a building three rows north of it. Neighbors in a row sit a hair apart
-    toward the camera, alternately, so that their overlapping crowns never fight. The forest's floor is shaded under
-    every tree tile."""
+    """The trees (v0.18): each tree is one panel facing the camera, textured with Emerald's tree rendered in 3D by
+    tree_paint.py (an egg-shaped crown covered with diamond leaves, four variants), over a lumpy shadow. The trunk
+    stands in the middle of its 2x2 tiles; the panel stands LIFT units toward the camera from it, so that the crown's
+    front never dips under the ground. Neighbors sit a hair apart toward the camera, alternately, so that their
+    crowns never fight. The forest's floor is shaded under every tree tile."""
     cells = tree_cells(kinds)
     for z in Z_RANGE:
         for start, end in runs(x for x in X_RANGE if kinds[x, z] == "tree"):
@@ -317,15 +317,15 @@ def trees(chunks, kinds):
         s = 1.0 if size == 2 else 0.62
         mesh = chunks.at(z + size - 1)
         cx = x * 16 + 8 * size
-        foot = (z + size) * 16 - 5 * s
+        foot = z * 16 + 8 * size  # the trunk stands in the middle of its tiles
         # The shadow, a little wider than the tiles, toward the south east (the sun is at the north west)
         half = 16 * s + 3
-        mesh.quad("o_tshadow", [(cx - half + 2, SHADOW_Y + 0.2, foot - 2 * half + 6), (cx - half + 2, SHADOW_Y + 0.2, foot + 4),
-                                (cx + half + 2, SHADOW_Y + 0.2, foot + 4), (cx + half + 2, SHADOW_Y + 0.2, foot - 2 * half + 6)],
+        mesh.quad("o_tshadow", [(cx - half + 2, SHADOW_Y + 0.2, foot - half + 2), (cx - half + 2, SHADOW_Y + 0.2, foot + half + 2),
+                                (cx + half + 2, SHADOW_Y + 0.2, foot + half + 2), (cx + half + 2, SHADOW_Y + 0.2, foot - half + 2)],
                   [(0, 0), (0, 1), (1, 1), (1, 0)], [gray(1.0)] * 4)
         variant = (x // 2 + 2 * (z // 2) + (z // 2) // 2) % tree_paint.VARIANTS
         width, length = tree_paint.PANEL * s, tree_paint.PANEL * s
-        nudge = 0.8 * ((x // size) % 2) + 0.4 * ((z // size) % 2)
+        nudge = tree_paint.LIFT * s + 0.8 * ((x // size) % 2) + 0.4 * ((z // size) % 2)
         # The panel's bottom edge sinks below the ground line by the texture's margin under the trunk's foot
         y0 = GROUND_Y - sink * s * LEAN_UP + nudge * LEAN_BACK
         z0 = foot + sink * s * LEAN_BACK + nudge * LEAN_UP
@@ -783,7 +783,7 @@ def service_v2(chunks, atlas, kind, bx, bz, w, h, door):
 # The Pokémon Center and the Mart (v0.15), after Emerald's: a footprint with cut front corners, a pale blue stone
 # base, white walls with a pale blue stripe, a band of the building's color (red, blue) carrying the Poké Ball emblem,
 # a low standing-seam roof with a flat top, raised in the middle for the Pokémon Center; colors softened
-SERVICE = {"center": {"band": "o_band_rd", "roof": "o_seam_rd", "top": "o_seam_rl", "crown": True},
+SERVICE = {"center": {"band": "o_band_rd", "roof": "o_stripes_lo", "top": "o_stripes", "crown": True},
            "mart": {"band": "o_band_bl", "roof": "o_seam_bl", "top": "o_seam_bll", "crown": False}}
 
 
@@ -860,7 +860,7 @@ def service_v3(chunks, atlas, kind, bx, bz, w, h, door):
         octagon_roof(mesh, style["top"], x0 + 9.5, x1 - 9.5, z0 + 9.5, z1 - 9.5, 2, roof_top, roof_top + 0.2, 0.1)
     # The emblem on the band, in the middle of the front, standing out over the roof's edge
     mx = (x0 + x1) / 2
-    size, middle = 22, (wall_top + band_top) / 2 + 1
+    size, middle = 26, (wall_top + band_top) / 2 + 2
     atlas_quad(mesh, atlas, f"{kind}_emblem", [(mx - size / 2, GROUND_Y + middle + size / 2, z1 + 2.6),
                                                (mx - size / 2, GROUND_Y + middle - size / 2, z1 + 2.6),
                                                (mx + size / 2, GROUND_Y + middle - size / 2, z1 + 2.6),
@@ -868,12 +868,15 @@ def service_v3(chunks, atlas, kind, bx, bz, w, h, door):
     # The name plate on the wall beside the doors, on the wider side
     left_space, right_space = (cx - 15) - (x0 + cut), (x1 - cut) - (cx + 15)
     plate_x = (cx + 15 + x1 - cut) / 2 if right_space >= left_space else (x0 + cut + cx - 15) / 2
-    plate_w = max(14, min(24, max(left_space, right_space) - 1))
+    plate_w = max(14, min(28, max(left_space, right_space) - 1))
+    # Emerald's "P.C" is a big sign (a third of the front), the Mart's name a plate
+    plate_h = plate_w / 2 if kind == "center" else plate_w / 4
+    plate_top = 36 if kind == "center" else 32
     atlas_quad(mesh, atlas, f"plate_{'pc' if kind == 'center' else 'mart'}",
-               [(plate_x - plate_w / 2, GROUND_Y + 32, z1 + 0.4),
-                (plate_x - plate_w / 2, GROUND_Y + 32 - plate_w / 4, z1 + 0.4),
-                (plate_x + plate_w / 2, GROUND_Y + 32 - plate_w / 4, z1 + 0.4),
-                (plate_x + plate_w / 2, GROUND_Y + 32, z1 + 0.4)], 1.0, 0.95)
+               [(plate_x - plate_w / 2, GROUND_Y + plate_top, z1 + 0.4),
+                (plate_x - plate_w / 2, GROUND_Y + plate_top - plate_h, z1 + 0.4),
+                (plate_x + plate_w / 2, GROUND_Y + plate_top - plate_h, z1 + 0.4),
+                (plate_x + plate_w / 2, GROUND_Y + plate_top, z1 + 0.4)], 1.0, 0.95)
 
 
 # ---------------------------------------------------------------- output
