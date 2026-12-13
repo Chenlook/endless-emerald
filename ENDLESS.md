@@ -101,23 +101,28 @@ termine en mettant à jour « État actuel » et « Prochaine étape ».
 Astuce de script : `VMJumpIf CMP_STACK, X` saute quand la comparaison est **fausse** (voir le choix du starter).
 Position du joueur en RAM (savestates de test) : `0x0223E4E0` (x) et `0x0223E4E4` (z), en cases, u16.
 
-## Prochaine étape : refaire le début d'Émeraude fidèlement, avec des assets adaptés de la GBA
+## Prochaine étape : corriger Rosyères et les sols, puis les assets d'Émeraude
 
-Retours de Shaïn après le test de v0.01 (à respecter) :
+Fait dans la conversation précédente (v0.03 à v0.05) : intro d'Émeraude, raccourci R, arrivée avec Maman, scène du
+Zigzaton, labo. Retours de Shaïn encore ouverts, dans cet ordre :
 
-- Le but est de **recréer le début de Pokémon Émeraude** et d'imiter fidèlement : camion, maison, Maman, Rosyères,
-  laboratoire du Prof. Seko (un vrai laboratoire, pas une simple maison), le sac du Prof. Seko comme dans Émeraude
-  (Seko poursuivi par un Zigzaton, le joueur choisit le Pokémon avec la scène et l'histoire), avec l'histoire.
-- **Retirer l'intro de Noir 2** (discours de la Prof. Junie, nom, sexe, scène d'Aurea : environ 9 000 images, trop long
-  pour tester). Elle est dans le code C du jeu (overlay), pas dans les scripts de `res/field/scripts` : à raccourcir
-  ou remplacer par une intro d'Émeraude (camion, choix du sexe et du nom). Les PNJ de Noir 2 n'ont plus lieu d'être,
-  le Prof. Seko remplace la Prof. Junie.
-- **Assets** : ceux de Noir 2 réutilisés (maisons, arbres, sprites) ne ressemblent pas à Émeraude. Il faut recréer des
-  assets 3D à partir des tiles et sprites GBA de pokeemerald, dans le style DS (sprites du joueur et des PNJ,
-  maisons, arbres, labo, Centre Pokémon). Les textes et dialogues restent en français (mêmes ID que Noir 2).
-- Bugs de texture au sol à corriger (chemins, jointures entre chunks), maisons et arbres plus fidèles.
-- Plus tard : intérieurs de Hoenn (maisons, Centre Pokémon, labo) à la place de ceux de Pavonnay/Floccesy, Route 102,
-  Pétalia.
+1. **Rosyères** (signalé sur v0.04) : les maisons s'affichent comme des **rochers** (sans doute les ids de props 305/306
+   lus dans le jeu de props d'une autre aire depuis que `ZONE_FLOCCESY_TOWN` utilise `AREA_ASPERTIA_CITY`), la
+   **collision du Centre Pokémon** est fausse, et il reste d'**énormes bugs de texture au sol** (chemins, jointures
+   entre chunks). Vérifier chaque point en jeu avec une capture, ne rien annoncer sans l'avoir vu.
+2. **Sprites de Pokémon sur la carte** : les reprendre de **Boundless Black 2** (ROM patchée FR déposée par Shaïn :
+   `/mnt/project-files/Pokemon Boundless Black 2 PATCH FR.zip`), ne pas les recréer. D'abord le Zigzaton de la
+   Route 101 (aujourd'hui Ponchiot `OBJ_CODE_306`). Créditer Boundless Black 2 ici.
+3. **Labo du Prof. Seko exactement comme dans Émeraude** : Shaïn refuse le labo de Keteleeria réutilisé (v0.04). Le
+   générer depuis `LittlerootTown_ProfessorBirchsLab` de pokeemerald (disposition, meubles, PNJ), comme les villes ;
+   idem pour la maison du joueur et celle de Seko (étage, horloge, chambre de Flora/Brice). Règle générale : aucun
+   lieu de Noir 2 réutilisé tel quel.
+4. **Sprites recréés au style DS** depuis la GBA : Prof. Seko (sur la carte : modèle de Cédric Keteleeria en
+   attendant ; dans l'intro : sprite de Keteleeria), Brice/Flora (modèles de Matis/Mei dans l'intro et sur la carte),
+   Maman, PNJ. Chercher d'abord ce qui existe déjà (Boundless, décomps Gen 4) avant de dessiner.
+5. **Camion** : un modèle 3D de camion de déménagement (boîte texturée depuis le sprite GBA) à la place de départ
+   (x 41, z 721, à gauche de la maison), et si possible l'intérieur du camion d'Émeraude.
+6. Plus tard : Route 102, Pétalia, Route 103 (Flora/Brice), intérieurs de Rosyères.
 
 Convention de version de la ROM : `EndlessEmerald_vX.XX` (v0.01 = Rosyères, premier test de Shaïn ; v0.02 = correctif du
 plantage dans la maison). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
