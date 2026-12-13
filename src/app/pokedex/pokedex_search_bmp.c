@@ -14,7 +14,8 @@
 // The windows and text of the Pokédex's search screen. The ROM doesn't name this file; pokedex_search_bmp.c is a guess
 // after pokedex_search_main.c
 
-#define COLOR_WHITE PRINT_COLOR(15, 2, 0)
+// Endless Emerald: dark ink on the cream buttons (ui_pokedex_detail.py recolors the search)
+#define COLOR_WHITE PRINT_COLOR(1, 2, 0)
 #define COLOR_BLACK PRINT_COLOR(1, 2, 0)
 #define COLOR_MESSAGE PRINT_COLOR(1, 2, 6)
 #define COLOR_ITEM PRINT_COLOR(14, 15, 0)

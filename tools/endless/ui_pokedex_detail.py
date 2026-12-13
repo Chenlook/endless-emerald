@@ -344,13 +344,18 @@ def creamify(c):
         return WHITE
     if r > b + 60 and g > b + 40:  # yellows
         return TEAL_DARK if lum < 110 else TEAL if lum < 170 else TEAL_LIGHT
+    if r > g + 80 and r > b + 80:  # Black 2's red grids: the sea's blues
+        t = min(1, lum / 110)
+        return tuple(round(x + (y - x) * t) for x, y in zip(SEA[3], SEA[0]))
     if b > r + 20 and lum < 120:  # navy
         t = lum / 120
         return tuple(round(x + (y - x) * t) for x, y in zip((16, 56, 66), (52, 124, 136)))
     return c
 
 
-RECOLORED = {"008.pal": [0], "006.pal": [0, 1], "002.pal": list(range(8)), "001.pal": [5], "005.pal": [0]}
+RECOLORED = {"008.pal": [0], "006.pal": [0, 1], "002.pal": list(range(8)), "001.pal": [5], "005.pal": [0],
+             # the search (pokedex_search_main.c): its backgrounds, buttons and lists
+             "075.pal": list(range(6)), "076.pal": list(range(5))}
 
 
 def recolor():
@@ -361,12 +366,45 @@ def recolor():
         pal.save()
 
 
+# ------------------------------------------------------------------------------------------------ search
+SEARCH_SEA = [CARD, CARD_LINE] + SEA + [WHITE]
+
+
+def search():
+    """The search's backgrounds: 097 (touch screen, BG 2, characters 081) and 098 (top screen, BG 6, characters
+    082 after the header's 23 tiles) become the calm sea in row 0 of 075.pal and 076.pal (only these screens use
+    it), instead of Black 2's grid."""
+    import io
+    from ui_screen import git_bytes
+    sea = calm_sea()
+    for chars, screen, pal, keep in (("081", "097", "075", 1), ("082", "098", "076", 23)):
+        original = Image.open(io.BytesIO(git_bytes(f"res/graphics/pokedex_gra/{chars}.png")))
+        base = Image.new("P", original.size, 0)
+        if keep > 1:
+            base.paste(original.crop((0, 0, 256, 8)), (0, 0))
+        sheet = Sheet(original.size, reserved=keep, base=base)
+        _, _, w, h, _ = read_map(f"res/graphics/pokedex_gra/{screen}.nscr")
+        write_screen(D / f"{screen}.nscr", encode_rows(sheet, sea.crop((0, 0, w, h)), {0: SEARCH_SEA}), f"{screen}.nscr")
+        sheet.save(D / f"{chars}.png", SEARCH_SEA)
+        palette = Palette(f"res/graphics/pokedex_gra/{pal}.pal")
+        palette.colors = [tuple(int(v) for v in line.split()) for line in
+                          (D / f"{pal}.pal").read_text().splitlines()[3:259]]
+        palette.set_row(0, SEARCH_SEA)
+        if pal == "075":
+            # the lists' rows (rows 1-3) print their items in color 15 over a shadow in 14: dark ink on the cream
+            for r in (1, 2, 3):
+                row = palette.row(r)[1:]
+                palette.set_row(r, row[:13] + [CREAM_LINE, (52, 56, 64)])
+        palette.save()
+
+
 def main():
     preview_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else None
     backgrounds(preview_dir)
     info(preview_dir)
     headbar(preview_dir)
     recolor()
+    search()
     print("ui pokedex detail: done")
 
 
