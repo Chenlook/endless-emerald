@@ -176,6 +176,10 @@ côté, examiner chaque objet en gros plan, textures douces sans cassure, aucun 
    avec plus de nuances DS, puis ceux de Brice/Flora.
 3. **Suite de l'interface** (menu X, sac, équipe faits en v0.10) : résumé du Pokémon (`p_status`), Pokédex, combat,
    puis la forme du sac (poches de Noir 2 recolorées en vert, à redessiner d'après le sac d'Émeraude).
+   Faits en première passe : résumé (`ui_summary.py`, gris teintés en bleus de mer), combat (`ui_battle.py`, Poké
+   Ball blanche en bas). **Pokédex** : il se fige si le Pokédex régional (Unys) est vide, ce qui sera toujours le cas
+   avec les Pokémon de Hoenn ; quand le script de Seko le donnera, appeler aussi `PokemonDex_SetNationalObtained` et
+   `PokemonDex_SetMode(DEX_NATIONAL)` (comme le raccourci R+Y dans `event_map_change.c`).
 4. Camion de déménagement et son intérieur ; puis Route 102, Pétalia, Route 103.
 
 Tests en émulateur : `emu_run.py` ; la position du joueur (`PLAYER_X`) est fausse dans certaines pièces, se fier aux

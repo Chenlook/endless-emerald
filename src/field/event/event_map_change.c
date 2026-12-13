@@ -318,6 +318,9 @@ GameEventReturnCode EventFieldFirst_Callback(GameEvent *event, u32 *state, void 
                 EventWork_FlagSet(GameData_GetEventWork(gameData), EVENT_FLAG_FIELD_MENU_HAS_POKEMON);
                 EventWork_FlagSet(GameData_GetEventWork(gameData), EVENT_FLAG_FIELD_MENU_HAS_POKEDEX);
                 givePlayerPokedex(GameData_GetPokedex(gameData));
+                // Hoenn's Pokémon are not in Unova's Pokédex: the national one lists them
+                PokemonDex_SetNationalObtained(GameData_GetPokedex(gameData));
+                PokemonDex_SetMode(GameData_GetPokedex(gameData), DEX_NATIONAL);
             }
             work->devFillBag = FALSE;
         }
