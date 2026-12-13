@@ -174,13 +174,13 @@ côté, examiner chaque objet en gros plan, textures douces sans cassure, aucun 
 
 À faire, dans l'ordre (après v0.15) :
 
-0. Suite de l'UI selon les maquettes validées (`captures/maquettes_ui`) : combat fini en v0.18 ; restent le résumé
-   du Pokémon (`p_status`, maquette `resume_haut.png` : encore la mise en page de Noir 2 teintée en bleu, texte blanc,
-   60 `PRINT_COLOR` dans `src/app/pokemon_status/`), le Pokédex, l'équipe du terrain (à aligner sur celle du combat),
-   la jauge PV commune (objet « PV » de Noir 2), polices (majuscules accentuées, types qui rentrent) ; puis PNJ
-   d'Émeraude et intro (camion, choix du personnage). Bug connu (déjà en v0.16) : l'effet d'herbe sous les pas
-   (`effect_grass.c`, textures `field_effect/001-018`) s'affiche en barres blanches sur la Route 101 ; piste : mémoire
-   de textures pleine (jeu `hoenn_out` ~200 Ko, dont `o_atlas` 256x512 en 8 bits), à vérifier.
+0. Suite de l'UI selon les maquettes validées (`captures/maquettes_ui`) : combat (v0.18), résumé, liste du
+   Pokédex et équipe du terrain (v0.20) faits ; restent les pages de détail du Pokédex (`pokedex_detail_*.c` : infos,
+   zone, cri, forme, encore la grille rouge de Noir 2), la recherche du Pokédex, la jauge PV commune (objet « PV » de
+   Noir 2), polices (majuscules accentuées, types qui rentrent) ; puis PNJ d'Émeraude et intro (camion, choix du
+   personnage). Bug de l'effet d'herbe en barres blanches (signalé en v0.16) : plus reproduit en v0.20 sur la Route
+   101 (effet vert normal, captures image par image) ; le gros atlas `o_atlas` a disparu du jeu `hoenn_out` (~100 Ko
+   en 8 bits aujourd'hui), ce qui confirme la piste de la mémoire de textures. À revérifier si Shaïn le revoit.
 
 1. Retours de Shaïn sur les extérieurs (captures `v0.08_exterieurs_v1.png`), puis finitions : ombres des arbres,
    intérieurs de Rosyères (aujourd'hui ceux de Floccesy). Maison de Flora faite (v0.12) : `room3d.py may_house_1f
@@ -270,12 +270,29 @@ grande enseigne « P.C » (`pc_sign`, 40x20 texels pour 28 unités, un texel par
 (`stripe_roof_tile`). Le tracé de `emu_run.py goto`/`pos` lit une adresse périmée (0 0) : utiliser `hold`.
 Comparaison : `captures/v019_arbres_centre.png`.
 
+Fait en v0.20 (interface d'après les maquettes) : `ui_tiles.py` découpe des images en couleurs (dégradés, ombres,
+mer) en tuiles 4 bits qui partagent N lignes de palette (k-means des tuiles, puis 15 couleurs par ligne) : chaque page
+est dessinée entière avec `ui_kit` puis découpée. Résumé (`ui_summary.py`) : écran tactile = faits du Pokémon à
+gauche (panneau crème à bord orange), plaque du nom, Pokémon sur son ombre et objet à droite (bord vert) ; écran du
+haut = onglets INFOS / STATS / CAPAC. / RUBANS (BG 5, 67/77/78/71) et la page (mémo, stats et talent, détail d'une
+attaque, rubans) ; pages opaques (fondu alpha retiré, gardé pour l'ombre du sprite 3D), encre sombre et étiquettes
+brunes réglées dans `PokemonStatus_InitText` (ligne 14 de la police sur les deux écrans), cartes d'attaques crème
+(`007.pal`, texte `004.pal`), objet un peu remonté (`pokemon_status_sub.c`). Liste du Pokédex (`ui_pokedex.py`) :
+ressources propres, nouveaux membres 131 à 142 de `pokedex_gra` (un membre s'ajoute avec le numéro suivant), les
+autres écrans du Pokédex gardent ceux de Noir 2 ; lignes en pilules dessinées en indices (ligne 1, curseur ligne 3 qui
+clignote entre les lignes 12 et 13), en-tête en ligne 4 (ses fenêtres de texte copient ses tuiles), fond fixe (plus
+de `PokedexCommon_ScrollBGs`), boutons de mode cachés sans liste d'habitats. Équipe du terrain (`ui_party.py`) :
+mer du combat, cartes crème à bord sarcelle (états : rouge K.O., vert marqué, corail sélectionné), lueur du curseur
+en corail (`PokemonList_UpdateGlow`, couleurs 2-4 des palettes 6-8), texte sombre (`00.pal`). Captures :
+`captures/v019_resume.png`, `v019_pokedex.png`. Accès rapide en émulateur : nouvelle partie R+Bas+Y (Rosyères),
+X, Pokémon, Arcko, Résumé ; Pokédex : X puis toucher (190, 42).
+
 Tests en émulateur : `emu_run.py` ; la position du joueur (`PLAYER_X`) est fausse dans certaines pièces, se fier aux
 captures. Un savestate ne survit pas à un nouveau build (même de données seules) : repartir de zéro avec le
 raccourci R.
 
 Convention de version de la ROM : `EndlessEmerald_vX.XX` (v0.01 = Rosyères, premier test de Shaïn ; v0.02 = correctif du
-plantage dans la maison ; dernière : v0.19). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
+plantage dans la maison ; dernière : v0.20). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
 le numéro suivant.
 
 ## Démarrer une session (espace de travail vierge)
