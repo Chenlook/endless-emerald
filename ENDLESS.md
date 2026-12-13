@@ -147,6 +147,20 @@ technique et la qualité de Noir 2 (modèles 3D low-poly, textures DS détaillé
 et à sa disposition exacte. Plaquer les graphismes GBA en 3D (le prototype du labo) est refusé aussi. Les sprites de
 Pokémon de Noir 2 et de Boundless restent acceptés.
 
+Retours de Shaïn encore ouverts (13/12, sur v0.07), à corriger aussi :
+
+- **Textures de sol toujours buguées** en extérieur (chemins, jointures) : à vérifier écran par écran avec captures,
+  en comparant à Émeraude.
+- **Menu de choix du starter** (sac du Prof. Seko, Route 101) : l'interface n'est pas cohérente avec le jeu, et le
+  sous-menu de choix recouvre la boîte de dialogue, qui est coupée. Refaire un écran de choix propre (comme celui
+  d'Émeraude, en mieux) sans chevauchement.
+- **Aucun bâtiment ni sprite de Noir 2** : joueur, PNJ (Maman, assistant...), objets, bâtiments. Le Zigzaton de la
+  Route 101 est le sprite de Noir 2 : à remplacer aussi (Boundless n'en a pas : le recréer au style DS).
+
+Méthode : travailler le plus longtemps possible sans s'arrêter, en **comparant vraiment le vrai Émeraude** (captures
+rendues depuis pokeemerald avec `gba_map.py`, sprites et textes de pokeemerald) **avec le remake** (captures de
+l'émulateur), pour une version améliorée qui garde toute la cohérence visuelle d'Émeraude.
+
 Plan, dans l'ordre :
 
 1. **Chaîne d'assets** : un script qui produit des modèles 3D (GLB) et leurs textures PNG, packés comme ceux du jeu.
