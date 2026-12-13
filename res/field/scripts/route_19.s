@@ -741,6 +741,9 @@ Route19_NeedPokemon_Grass:
     SystemMessageClose
     VMReturn
 
+    // Movements are read as words: they must start 4-aligned
+    .balign 4, 0
+
 Route19_Movement_NeedPokemon_Right:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
