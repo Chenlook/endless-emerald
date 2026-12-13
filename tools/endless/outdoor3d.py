@@ -261,7 +261,7 @@ PATH_Y = GROUND_Y + 1.0
 SHADOW_Y = GROUND_Y + 1.6
 MATERIAL_ALPHA["o_shadow"] = 0.38
 MATERIAL_ALPHA["o_shade"] = 0.13  # under the trees' shadows, which now darken it too (polygon IDs)
-MATERIAL_ALPHA["o_tshadow"] = 0.38
+MATERIAL_ALPHA["o_tshadow"] = 0.3  # 0.39 over the shade, as dark as one layer was
 # Each translucent ground layer its own polygon ID (kit3d.MATERIAL_POLYGON_ID): with one ID, the forest's shade and the
 # trees' shadows hid each other in an order that changed with the camera, and the forest floor flickered
 MATERIAL_POLYGON_ID.update({"o_shade": 60, "o_tshadow": 61, "o_shadow": 62})
