@@ -3,6 +3,7 @@
 #include "communication/union/union_main.h"
 #include "constants/arc.h"
 #include "constants/flags.h"
+#include "constants/items.h"
 #include "constants/npc_caches.h"
 #include "constants/sound.h"
 #include "constants/vars.h"
@@ -39,6 +40,7 @@
 #include "struct_decls.h"
 #include "system/game/game_data.h"
 #include "system/game/game_event.h"
+#include "system/save_data/save_data_bag.h"
 #include "system/game/game_event_work.h"
 #include "system/game/game_field_event.h"
 #include "system/game/game_playtime_control.h"
@@ -73,6 +75,7 @@ struct EventFieldFirst {
     GameSystem *gsys;
     GameData *gameData;
     ZoneSpawnInfo spawn;
+    BOOL devFillBag; // Endless Emerald: the dev shortcut R+Y fills the bag once the field runs
 };
 
 struct EventFieldContinue {
@@ -287,6 +290,16 @@ GameEventReturnCode EventFieldFirst_Callback(GameEvent *event, u32 *state, void 
         (*state)++;
         break;
     case FIRST_DONE:
+        if (work->devFillBag) {
+            BagSave *bag = GameData_GetBag(gameData);
+
+            BagSave_AddItem(bag, ITEM_POTION, 5, HEAPID_USER);
+            BagSave_AddItem(bag, ITEM_ANTIDOTE, 2, HEAPID_USER);
+            BagSave_AddItem(bag, ITEM_POKE_BALL, 10, HEAPID_USER);
+            BagSave_AddItem(bag, ITEM_ORAN_BERRY, 3, HEAPID_USER);
+            BagSave_AddItem(bag, ITEM_TM01, 1, HEAPID_USER);
+            work->devFillBag = FALSE;
+        }
         return GAMEEVENT_DONE;
     }
     return GAMEEVENT_CONTINUE;
@@ -305,6 +318,9 @@ GameEvent *EventFieldFirst_Create(GameSystem *gsys, GameSystemProcData *procData
     work->spawn.pos.vec.z = FX32_CONST(721 * 16 + 8);
     // Endless Emerald: dev shortcuts, holding with R at the new game L starts in Professor Birch's lab, L and SELECT
     // in the player's house and SELECT in the player's bedroom; UP on Route 101 (past Birch's scene) and DOWN in Oldale
+    // Y also fills the bag with a few items of each pocket, to test the bag's screens
+    // (once the field runs, see FIRST_DONE)
+    work->devFillBag = (GCTX_HIDGetHeldKeys() & PAD_BUTTON_Y) != 0;
     if (GCTX_HIDGetHeldKeys() & (PAD_KEY_UP | PAD_KEY_DOWN)) {
         u32 keys = GCTX_HIDGetHeldKeys();
         work->spawn.pos.vec.x = FX32_CONST(48 * 16 + 8);
