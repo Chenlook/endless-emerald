@@ -258,12 +258,24 @@ quadrillé clair. Test de combat sans savestate : nouvelle partie R+Bas+Y (Rosy�
 Route 101 et parler au sac de Seko (voir `/tmp/s/tobattle.txt` du fil : suite de commandes `emu_run.py`).
 Capture : `captures/v018_combat_ui.png`.
 
+Fait en v0.19 (retour de Shaïn sur la v0.17 : « ce ne sont pas les mêmes types d'arbres », Centre Pokémon pas
+assez fidèle, logo bugué, « P.C » minuscule) : `tree_paint.py` rend maintenant l'arbre d'Émeraude et non un feuillu :
+houppier en œuf (profil de révolution `profile`, lancer de rayons), couvert de feuilles en losange en rangées
+décalées et cintrées (`leaf_cells`), chaque feuille d'un seul ton (pas de bruit) avec une facette claire en haut à
+gauche et un V sombre en bas, dégradé vert-jaune en haut vers olive en bas (selon la hauteur à l'écran, comme la
+GBA), tronc court gris. Le pied est au milieu des 2x2 cases, le panneau avancé de `LIFT` vers la caméra pour que le
+bas du houppier ne passe pas sous le sol. Sol de forêt moins sombre (`o_shade` à 0,24). Centre Pokémon : emblème
+dessiné comme celui d'Émeraude (`emblem` : disque pâle, anneau rouge coupé par une bande blanche, centre rouge),
+grande enseigne « P.C » (`pc_sign`, 40x20 texels pour 28 unités, un texel par pixel d'écran), toit à rayures orange
+(`stripe_roof_tile`). Le tracé de `emu_run.py goto`/`pos` lit une adresse périmée (0 0) : utiliser `hold`.
+Comparaison : `captures/v019_arbres_centre.png`.
+
 Tests en émulateur : `emu_run.py` ; la position du joueur (`PLAYER_X`) est fausse dans certaines pièces, se fier aux
 captures. Un savestate ne survit pas à un nouveau build (même de données seules) : repartir de zéro avec le
 raccourci R.
 
 Convention de version de la ROM : `EndlessEmerald_vX.XX` (v0.01 = Rosyères, premier test de Shaïn ; v0.02 = correctif du
-plantage dans la maison ; dernière : v0.18). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
+plantage dans la maison ; dernière : v0.19). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
 le numéro suivant.
 
 ## Démarrer une session (espace de travail vierge)

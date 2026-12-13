@@ -24,7 +24,7 @@ from kit3d import Canvas, hexc  # noqa: E402
 
 SIZE = 64          # texels of one tree, square
 PANEL = 46.0       # panel units for SIZE texels (one texel ~ one screen pixel: 1.3 to 1.45 pixels a unit on screen)
-BASE_ROW = 61      # the texel row of the trunk's foot
+BASE_ROW = 57      # the texel row of the trunk's foot
 VARIANTS = 4
 SCALE = SIZE / PANEL  # texels per unit
 MODEL = 0.85       # the model (CLUMPS, trunk) is drawn at this scale: its crown is then ~36 units wide, a little more than
@@ -92,81 +92,131 @@ def leaves(points, normals, seed, cell=3.6):
     return bump, edge, best_off
 
 
+PITCH = 9688 / 65536 * 2 * math.pi  # the field camera's angle below the horizon (CAMERA_SETUP_DEFAULT)
+# Emerald's tree, in world units: a crown shaped as a rounded ogive (narrow at its foot, widest a third of the way
+# up, a blunt point on top), covered with tiers of pointed leaves that hang down over the tier below, on a short trunk
+CROWN_R, CROWN_Y0, CROWN_H = 13.8, 13.0, 27.0
+TIERS = 7.5          # leaf tiers from the top to the foot of the crown
+LEAF_W = 4.6         # a leaf's width along its tier, in units (each tier has as many as fit around it)
+LIFT = 4.0           # the panel stands this far toward the camera from the trunk's foot (the crown's front stays
+                     # above the ground)
+EMERALD_LEAF = [hexc(c) for c in ("2a4c08", "386412", "468018", "589a26", "6eb236", "88ca48", "a2de5a", "bcee72",
+                                  "d8fc9c")]
+TRUNK = [hexc(c) for c in ("40393a", "5a5052", "6a5a5a", "86787a")]
+
+
+def profile(t):
+    """The crown's radius at height t (0 at its foot, 1 at its top)."""
+    t = np.clip(t, 0, 1)
+    low = np.sqrt(np.clip(1 - ((0.4 - t) / 0.44) ** 2, 0, 1))
+    high = np.clip(1 - np.clip((t - 0.4) / 0.6, 0, 1) ** 1.7, 0, 1) ** (1 / 1.7)
+    return CROWN_R * np.where(t < 0.4, 0.3 + 0.7 * low, high)
+
+
+LEAF_PX = (7.0, 5.0)  # Emerald's leaves: diamonds 6 texels wide, rows 4 texels apart, staggered, pointing down
+
+
+def leaf_cells(variant):
+    """Each texel's leaf: the staggered lattice of diamonds, its rows arched over the crown's dome (rows bend down
+    toward the sides, as Emerald's leaves fan out from the top); returns the leaf's center (col, row) and the texel's
+    place in it (du, dv in -1..1, dv down)."""
+    rows, cols = np.mgrid[0:SIZE, 0:SIZE] + 0.5
+    lw, lh = LEAF_PX
+    cx = SIZE / 2
+    bend = 0.012 * (cols - cx) ** 2  # rows lower toward the sides
+    best = np.full((SIZE, SIZE), 9.0)
+    center_c = np.zeros((SIZE, SIZE))
+    center_r = np.zeros((SIZE, SIZE))
+    du_best = np.zeros((SIZE, SIZE))
+    dv_best = np.zeros((SIZE, SIZE))
+    r_lat = rows - bend
+    j0 = np.floor(r_lat / lh)
+    for dj in (-1, 0, 1, 2):
+        j = j0 + dj
+        offset = (j % 2) * lw / 2 + variant * 1.5
+        i = np.round((cols - offset) / lw)
+        for di in (-1, 0, 1):
+            cc = (i + di) * lw + offset
+            rr = j * lh + 0.012 * (cc - cx) ** 2
+            du = (cols - cc) / (lw / 2)
+            dv = (rows - rr) / lh
+            # pointed downward: the leaf reaches further below its center than above
+            metric = np.abs(du) + np.where(dv > 0, dv * 0.72, -dv * 1.3)
+            closer = metric < best
+            best = np.where(closer, metric, best)
+            center_c = np.where(closer, cc, center_c)
+            center_r = np.where(closer, rr, center_r)
+            du_best = np.where(closer, du, du_best)
+            dv_best = np.where(closer, dv, dv_best)
+    return center_c, center_r, du_best, dv_best, best
+
+
 def render_tree(variant):
-    """One tree, SIZE x SIZE RGBA, in the panel's frame."""
+    """One of Emerald's trees, SIZE x SIZE RGBA: the crown's shape ray cast in 3D in the panel's frame (u right,
+    w up the panel, d toward the camera, the trunk's foot at (0, 0, 0)), then covered with Emerald's diamond leaves,
+    each shaded flat by the crown's light at its center (clean bands, no noise) with a lit upper left facet and a dark
+    lower edge where it lies over the leaf below."""
     c = Canvas(SIZE, SIZE, (0, 0, 0), 0)
     rows, cols = np.mgrid[0:SIZE, 0:SIZE]
-    u = (cols + 0.5 - SIZE / 2) / SCALE / MODEL
-    w = (BASE_ROW + 0.5 - rows - 0.5) / SCALE / MODEL
-    depth = np.full((SIZE, SIZE), -1e9)
-    clump_id = np.full((SIZE, SIZE), -1)
-    normal = np.zeros((SIZE, SIZE, 3))
-    # The crown sits low (DROP units below the model's numbers): a row's crowns hide the trunks of the row behind
-    clumps = [(cu, cw - DROP, cd, r) for cu, cw, cd, r in CLUMPS[variant % len(CLUMPS)]]
-    for i, (cu, cw, cd, r) in enumerate(clumps):
-        # Scalloped edge: the clump's outline follows its leaves' tips
-        angle = np.arctan2(w - cw, u - cu)
-        lobes = max(5, round(2 * math.pi * r / 4.2))
-        r_eff = r * (1 + 0.055 * np.abs(np.cos(angle * lobes / 2 + i * 1.7)) - 0.03)
-        q = r_eff * r_eff - (u - cu) ** 2 - (w - cw) ** 2
-        hit = q > 0
-        d = cd + np.sqrt(np.clip(q, 0, None))
-        front = hit & (d > depth)
-        depth[front] = d[front]
-        clump_id[front] = i
-        n = np.stack([(u - cu) / r_eff, (w - cw) / r_eff, (d - cd) / r_eff], -1)
-        normal[front] = n[front]
-    crown = clump_id >= 0
+    u = (cols + 0.5 - SIZE / 2) / SCALE
+    w = (BASE_ROW + 0.5 - rows - 0.5) / SCALE
+    ce, se = math.cos(PITCH), math.sin(PITCH)
+    hit = np.zeros((SIZE, SIZE), bool)
+    pos = np.zeros((SIZE, SIZE, 3))
+    for d in np.arange(30, -30, -0.2):
+        y = w * ce + d * se
+        z = -w * se + d * ce
+        t = (y - CROWN_Y0) / CROWN_H
+        inside = (t >= 0) & (t <= 1) & (np.hypot(u, z) <= profile(t)) & ~hit
+        pos[inside] = np.stack([u, y, z], -1)[inside]
+        hit |= inside
+    x, y, z = pos[..., 0], pos[..., 1], pos[..., 2]
+    t = np.clip((y - CROWN_Y0) / CROWN_H, 0, 1)
+    theta = np.arctan2(z, x)
+    eps = 0.01
+    slope = (profile(t + eps) - profile(t - eps)) / (2 * eps * CROWN_H)
+    normal = np.stack([np.cos(theta), -slope, np.sin(theta)], -1)
+    normal /= np.linalg.norm(normal, axis=-1, keepdims=True)
+    light = np.array([-0.3, 0.85, 0.45])
+    light /= np.linalg.norm(light)
+    # Emerald's crown goes from yellow-green on top to deep olive at its foot, on screen: the height on the picture
+    # counts more than the light
+    top, bottom = w[hit].max(), w[hit].min()
+    sv = np.clip((w - bottom) / (top - bottom), 0, 1)
+    base = -0.12 + 0.42 * np.clip(normal @ light, 0, 1) + 0.9 * sv
 
-    # The trunk: a cylinder from the ground into the crown, flaring into roots at its foot
-    radius = 2.6 + 2.6 * np.clip(1 - w / 4.5, 0, 1) ** 2
-    trunk = (np.abs(u) < radius) & (w >= -0.2) & (w < 20 - DROP) & ~crown
-    # Leaves: shading from the clump's normal (bumped by the leaves), the crown's envelope and its depth
-    pts = np.stack([u, w, depth], -1)[crown]
-    bump, edge, off = leaves(pts, normal[crown], variant * 7 + 1)
-    lit = np.clip(bump @ LIGHT, 0, 1)
-    # Ambient occlusion: lower and inner points darker (the crown's underside, the creases between clumps)
-    height = np.clip((w[crown] - 14 + DROP) / 26, 0, 1)
-    rim = np.clip(depth[crown] - 4, -6, 14) / 20
-    ao = 0.55 + 0.35 * height + 0.2 * rim
-    clump_lit = np.clip(normal[crown] @ LIGHT, 0, 1)
-    level = (0.13 + 0.55 * clump_lit * ao + 0.4 * lit * ao + 0.3 * height - 0.3 * edge ** 2)
-    # The underside of the crown, over the trunk, in the crown's own shade
-    level -= 0.35 * np.clip((20 - DROP - w[crown]) / 6, 0, 1)
-    # Each leaf: its upper left catches the light, its lower rim is in the next leaf's shade
-    leaf_top = (off[:, 1] > 0.12) & (off[:, 0] < 0.15) & (lit > 0.45)
-    leaf_low = off[:, 1] < -0.3
-    level += 0.11 * leaf_top - 0.09 * leaf_low
+    # The leaves: each takes the light at its center (a leaf whose center is off the crown is an edge leaf, darker)
+    cc, rr, du, dv, metric = leaf_cells(variant)
+    ci = np.clip(cc.astype(int), 0, SIZE - 1)
+    ri = np.clip(rr.astype(int), 0, SIZE - 1)
+    center_in = hit[ri, ci]
+    leaf_level = np.where(center_in, base[ri, ci], -9)
+    # The crown's outline follows its leaves: a texel is foliage if its leaf's center is on the crown
+    crown = center_in & (metric <= 1.0) | hit & ~center_in
+    leaf_level = np.where(center_in, leaf_level, base - 0.25)
+    # Whole bands: the leaf's own, one lighter on its upper left, two darker along its lower edges (the V where it
+    # lies over the leaf below)
+    rim = np.abs(du) + np.where(dv > 0, dv * 0.72, -dv * 1.3)
+    facet = np.where((du < 0.1) & (dv < 0.1) & (rim < 0.62), 1, 0) - np.where((dv > -0.1) & (rim > 0.74), 2, 0)
+    bands = np.round(leaf_level * (len(EMERALD_LEAF) - 1)).astype(int) + facet
+    bands = np.clip(bands, 0, len(EMERALD_LEAF) - 1)
+    bands = np.where((dv > -0.1) & (rim > 0.8), np.minimum(bands, 1), bands)
     shift = HUE[variant % len(HUE)]
-    bands = np.clip(np.round(level * (len(LEAF) - 1)), 0, len(LEAF) - 1).astype(int)
-    colors = np.array(LEAF)[bands]
-    colors[:, 0] += shift * 255 * (bands / len(LEAF))
-    colors[:, 2] -= shift * 160
-    rgb = np.zeros((SIZE, SIZE, 3))
-    rgb[crown] = np.clip(colors, 0, 255)
+    colors = np.array(EMERALD_LEAF)[bands]
+    colors[..., 0] += shift * 255 * (bands / len(EMERALD_LEAF))
+    rgb = np.where(crown[..., None], np.clip(colors, 0, 255), 0)
 
-    # Trunk shading: lit on the left, bark lines, roots darker
-    tu = np.clip((u + radius) / (2 * radius), 0, 1)
-    t_level = np.where(tu < 0.3, 4, np.where(tu < 0.55, 3, np.where(tu < 0.8, 2, 1)))
-    t_level = t_level - (w < 1.2) - (((cols * 7 + rows // 3 * 3) % 11) == 0)
-    t_level = np.where(w > 13 - DROP, np.minimum(t_level, 1), t_level)  # in the crown's shade
-    rgb[trunk] = np.array(BARK)[np.clip(t_level, 0, 4)][trunk]
+    # The trunk: a short stub under the crown, lit on the left
+    trunk = ~crown & (np.abs(u) < 3.0 + 1.0 * (w < 1.5)) & (w > -1.6) & (w < 5)
+    tu = (u + 3.0) / 6.0
+    t_level = np.where(tu < 0.3, 3, np.where(tu < 0.6, 2, 1)) - (w < 0.8)
+    rgb[trunk] = np.array(TRUNK)[np.clip(t_level, 0, 3)][trunk]
     solid = crown | trunk
-
-    # Outline: dark below and on the right, lighter green on the lit top left (a selective outline, as DS sprites)
     pad = np.pad(solid, 1)
     out = solid & ~(pad[:-2, 1:-1] & pad[2:, 1:-1] & pad[1:-1, :-2] & pad[1:-1, 2:])
-    lit_side = (u - 0) * -0.6 + (w - 26 + DROP) * 0.8 > 6
-    rgb[out & crown] = np.where(lit_side[out & crown][:, None], OUTLINE_LIGHT, OUTLINE_DARK)
-    rgb[out & trunk] = BARK[0]
-    # Clump boundaries: a crease where a front clump overlaps one behind it (a depth step)
-    step = np.zeros_like(solid)
-    for dr, dc in ((1, 0), (0, 1), (-1, 0), (0, -1)):
-        other_d = np.roll(depth, (dr, dc), (0, 1))
-        other_id = np.roll(clump_id, (dr, dc), (0, 1))
-        step |= crown & (other_id >= 0) & (other_id != clump_id) & (depth + 1.6 < other_d)
-    crease = step & ~out
-    rgb[crease] = np.minimum(rgb[crease], np.array(LEAF[1]) + 0) * 0.5 + np.array(LEAF[2]) * 0.5
+    lit_side = (w > 22) & (u < 3)
+    rgb[out & crown] = np.where(lit_side[out & crown][:, None], EMERALD_LEAF[3], EMERALD_LEAF[0])
+    rgb[out & trunk] = TRUNK[0]
     c.a[..., :3] = rgb
     c.a[..., 3] = np.where(solid, 255, 0)
     return c
