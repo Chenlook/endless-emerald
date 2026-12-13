@@ -175,9 +175,9 @@ côté, examiner chaque objet en gros plan, textures douces sans cassure, aucun 
 À faire, dans l'ordre (après v0.15) :
 
 0. Suite de l'UI selon les maquettes validées (`captures/maquettes_ui`) : combat (v0.18), résumé, liste du
-   Pokédex et équipe du terrain (v0.20) faits ; restent les pages de détail du Pokédex (`pokedex_detail_*.c` : infos,
-   zone, cri, forme, encore la grille rouge de Noir 2), la recherche du Pokédex, la jauge PV commune (objet « PV » de
-   Noir 2), polices (majuscules accentuées, types qui rentrent) ; puis PNJ d'Émeraude et intro (camion, choix du
+   Pokédex et équipe du terrain (v0.20), pages de détail et recherche du Pokédex (v0.23) faits ; restent la carte de
+   la page Zone (encore Unys, à remplacer par Hoenn avec ses zones), les bandeaux de titre sombres de la recherche
+   (`096.nscr`, palette 076 ligne 4), la jauge PV commune (objet « PV » de Noir 2), polices (majuscules accentuées, types qui rentrent) ; puis PNJ d'Émeraude et intro (camion, choix du
    personnage). Bug de l'effet d'herbe en barres blanches (signalé en v0.16) : plus reproduit en v0.20 sur la Route
    101 (effet vert normal, captures image par image) ; le gros atlas `o_atlas` a disparu du jeu `hoenn_out` (~100 Ko
    en 8 bits aujourd'hui), ce qui confirme la piste de la mémoire de textures. À revérifier si Shaïn le revoit.
@@ -316,12 +316,27 @@ Mesure (Rosyères, 30 images en marchant, seuil 40) : 1003 pixels qui clignotent
 rien sur le sol ; le reste est le léger fourmillement des feuilles, propre à l'échantillonnage de la DS. Comparaison :
 `captures/v022_artefacts_avant_apres.png` (v0.21 à gauche). Outil : `python3 tools/endless/flicker.py PREFIX [OUT.png] [SEUIL]` sur un `film PREFIX 60 1 down` d'`emu_run.py`.
 
+Fait en v0.23 (Pokédex, `tools/endless/ui_pokedex_detail.py`, à relancer après toute retouche) : pages de détail
+dans le style de la liste. Fond de chaque page = la mer de la liste en une ligne de 15 couleurs (membres 143-146 de
+`pokedex_gra`, `sBackgroundFiles` de `pokedex_detail_common.c`, immobile ; 145 = la mer avec un banc de sable où se
+tient le Pokémon de la page Forme). Fiche d'infos (`026.png`, `041.nscr`, `032.nscr`, `009.pal`, partagée avec
+l'enregistrement après une capture) : carte du Pokémon bleu pâle à bord rouge, panneau crème du nom, du type et de la
+taille, boîte de l'empreinte (ligne 1, sa lueur va vers la ligne 2), panneau de la description à bord sarcelle, texte en
+encre sombre. Attention : `PokedexInfo` ne charge que 128 tuiles de `026.png` (taille 0x1000) et les pastilles
+capturé/vu sont copiées depuis des tuiles fixes des trois premières rangées ; les cadres sont donc calés sur les
+tuiles. Barre de titre de chaque page (`014.png`, `004.pal` lignes 0-3) : pilule crème avec Poké Ball, corail (Infos),
+vert (Zone), sarcelle (Cri), bleu (Forme). Pastilles et panneaux gris de Noir 2 (palettes 001 ligne 5, 002, 005, 006,
+008) passés en crème par `creamify`, écran du cri opaque, textes en `PRINT_COLOR(1, 2, 0)`. Recherche : la grille
+devient la mer calme (`097`/`098`, caractères `081`/`082`), boutons et listes crème (075, 076), lettres en encre sombre
+(lignes 1-3 de 075, couleurs 14-15). Accès en émulateur : le Pokédex ouvert au toucher ignore la première touche,
+appuyer trois fois sur A (60 images d'écart) pour ouvrir la fiche ; B puis START pour la recherche.
+
 Tests en émulateur : `emu_run.py` ; la position du joueur (`PLAYER_X`) est fausse dans certaines pièces, se fier aux
 captures. Un savestate ne survit pas à un nouveau build (même de données seules) : repartir de zéro avec le
 raccourci R.
 
 Convention de version de la ROM : `EndlessEmerald_vX.XX` (v0.01 = Rosyères, premier test de Shaïn ; v0.02 = correctif du
-plantage dans la maison ; dernière : v0.22). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
+plantage dans la maison ; dernière : v0.23). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
 le numéro suivant.
 
 ## Démarrer une session (espace de travail vierge)
