@@ -195,10 +195,11 @@ static const u16 FIELD_MENU_NAME_MESSAGES[FIELD_MENU_ITEM_COUNT] = { FieldMenu_T
 // The screen of each kind of menu
 static const u32 FIELD_MENU_SCREEN_FILES[FIELD_MENU_TYPE_COUNT] = { 0x12, 0x14, 0x14, 0x13, 0x14, 0x14, 0x12 };
 
-// The cursor's colors 0 and 1, each pulsing between a start and an end endpoint
+// The cursor's colors 0 and 1, each pulsing between a start and an end endpoint. Endless Emerald: a warm coral ring
+// on the new cream cards (tools/endless/ui_menu.py) instead of Black 2's green.
 static const FieldMenuCursorColor sCursorColorEndpoints[2][2] = {
-    { { 9, 31, 18 }, { 17, 31, 23 } },
-    { { 0, 25, 18 }, { 31, 31, 31 } },
+    { { 30, 12, 8 }, { 31, 20, 12 } },
+    { { 31, 24, 16 }, { 31, 31, 28 } },
 };
 
 // Where the cursor moves from each slot, by DIR_ direction, for menus of four, five and six items: the slot it moves

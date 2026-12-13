@@ -1,0 +1,85 @@
+{
+ "kind": "cells",
+ "mapping": "1d_32k",
+ "bounds": false,
+ "cells": [
+  {
+   "radius": 8,
+   "oams": [
+    {
+     "x": -28,
+     "y": -16,
+     "width": 32,
+     "height": 32,
+     "character": 0,
+     "priority": 0,
+     "palette": 4
+    }
+   ]
+  },
+  {
+   "radius": 8,
+   "oams": [
+    {
+     "x": -28,
+     "y": -15,
+     "width": 32,
+     "height": 32,
+     "character": 16,
+     "priority": 0,
+     "palette": 4
+    }
+   ]
+  },
+  {
+   "radius": 8,
+   "oams": [
+    {
+     "x": -28,
+     "y": -16,
+     "width": 32,
+     "height": 32,
+     "character": 16,
+     "priority": 0,
+     "palette": 4
+    }
+   ]
+  },
+  {
+   "radius": 8,
+   "oams": [
+    {
+     "x": -28,
+     "y": -17,
+     "width": 32,
+     "height": 32,
+     "character": 16,
+     "priority": 0,
+     "palette": 4
+    }
+   ]
+  },
+  {
+   "radius": 9,
+   "oams": [
+    {
+     "x": -28,
+     "y": -18,
+     "width": 32,
+     "height": 32,
+     "character": 16,
+     "priority": 0,
+     "palette": 4
+    }
+   ]
+  }
+ ],
+ "labels": [
+  "CellAnime0",
+  "CellAnime1",
+  "CellAnime01"
+ ],
+ "extension": [
+  0
+ ]
+}
