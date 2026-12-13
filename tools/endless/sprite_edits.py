@@ -7,7 +7,7 @@ Boundless's people follow Omega Ruby and Alpha Sapphire's designs; Emerald's dif
 sprite (palette index -> Emerald's color, read from Emerald's own sprite) and redraws rows of pixels: every row of a
 frame equal to an `old` pattern (one character per pixel: '.' transparent, 'o' outline, hex digits the palette) becomes
 the `new` one, and the same for its mirror image in the frames that face the other way. Professor Birch: Emerald's
-reddish-brown hair, no glasses, a beard, a green tie and brown shorts.
+see birch_sprite.py for Professor Birch, redrawn after Emerald's artwork.
 """
 from pathlib import Path
 
@@ -17,24 +17,13 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 
 EDITS = {
-    "birch": {
-        "colors": {5: (82, 24, 8), 8: (138, 52, 36), 11: (186, 84, 58), 3: (65, 123, 0), 4: (115, 189, 0),
-                   6: (112, 66, 40), 9: (156, 100, 60), 2: (62, 30, 14)},
-        "rows": [
-            # Facing down: the glasses go, the eyes stay, a beard around the mouth
-            ("o5cc55ceec55cc5o", "o8ceeoeeeeoeec8o"),
-            ("o55ao5885oa55o", "o8eeoecceoee8o"),
-            ("ocfoceecofco", "o8coceecoc8o"),
-            ("o8ceeeeeec8o", "o58ceeeec85o"),
-            ("o8ceccec8o", "o58c55c85o"),
-            # Facing left (and, mirrored, right)
-            ("8ec55c588888888", "8eceeec88888888"),
-            ("885oa555558888o", "8ceoeec8888888o"),
-            ("8ecofcc5ce8888o", "8ecoecc8ce8888o"),
-            ("ceeeeec8ce888o", "ceeee558ce888o"),
-            ("8ceeccc885oo", "85eecc5885oo"),
-        ],
-    },
+    # The player: Emerald's green band on the white hat (Boundless has Omega Ruby's red one); the red and black
+    # clothes and the green bag already match
+    "hero": {"colors": {10: (206, 62, 56), 6: (130, 30, 24)}, "rows": [], "head": {10: 8, 6: 5}},
+    # Emerald's May wears a green bandana (Boundless: Omega Ruby's red one)
+    "heroine": {"colors": {13: (150, 222, 96)}, "rows": [], "head": {9: 5, 12: 13}},
+    "may": {"colors": {13: (150, 222, 96)}, "rows": [], "head": {9: 5, 12: 13}},
+    "brendan": {"colors": {10: (206, 62, 56), 6: (130, 30, 24)}, "rows": [], "head": {10: 8, 6: 5}},
 }
 
 
@@ -49,6 +38,10 @@ def apply(name, edit):
     for index, color in edit["colors"].items():
         palette[index * 3:index * 3 + 3] = color
     pixels = np.array(image)
+    # Recolors in each frame's head (its top 16 rows): palette index -> another index of the same sprite
+    for old, new in edit.get("head", {}).items():
+        head = pixels[:16]
+        head[head == old] = new
     rows = ["".join(code(v) for v in row) for row in pixels]
     changed = 0
     for old, new in edit["rows"]:
