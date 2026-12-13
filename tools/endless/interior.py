@@ -77,6 +77,31 @@ INTERIORS = {
         # Hilbert's bedroom of Nuvema Town takes the 1F's music and place
         "like_zone": "aspertia_city_2",
     },
+    # May's house (Emerald's mirror image of the player's), in the zones of Hugh's house of Aspertia City
+    "may_house_1f": {
+        "layout": "LittlerootTown_MaysHouse_1F_Layout",
+        "model": "aspertia_city_3_m_buill08_00_00",
+        "set": "hoenn_may_1f",
+        "zone": "aspertia_city_5",
+        # May's mother by the door, as Emerald has her for Brendan; the other actor hidden
+        "npcs": {1: (8, 7)},
+        "warps": [((1, 8), 2, "ZONE_ASPERTIA_CITY", 2, "WARP_TRANSITION_MAT"),
+                  ((2, 2), 1, "ZONE_ASPERTIA_CITY_6", 0, "WARP_TRANSITION_WALK_IN_2")],
+        "signs": {},
+        "arrivals": [],
+        "like_zone": "aspertia_city_2",
+    },
+    "may_house_2f": {
+        "layout": "LittlerootTown_MaysHouse_2F_Layout",
+        "model": "aspertia_city_6_m_buill07_00_00",
+        "set": "hoenn_may_2f",
+        "zone": "aspertia_city_6",
+        "npcs": {},
+        "warps": [((1, 1), 1, "ZONE_ASPERTIA_CITY_5", 1, "WARP_TRANSITION_WALK_IN_2")],
+        "signs": {},
+        "arrivals": [],
+        "like_zone": "aspertia_city_2",
+    },
 }
 
 

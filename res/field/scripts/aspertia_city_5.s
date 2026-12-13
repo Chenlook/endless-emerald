@@ -46,7 +46,7 @@ AspertiaCity5_Npc_TakeGoodCare:
     VMJumpIf CMP_STACK, L_0094
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    // "Take good care of your Pokémon![f000]븁\u0000\nI'm sure that little one will show\nyou a whole new world!"
+    // May's mother greets the new neighbor (Emerald's RivalsHouse_1F_EventScript_RivalMom)
     ParentActorMessage MSGFILE_SCRIPT, AspertiaCity5_Text_TakeGoodCarePokemon, 0, 0
     LastKeyWait
     ActorMessageClose

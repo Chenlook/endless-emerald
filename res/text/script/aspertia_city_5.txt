@@ -1,4 +1,4 @@
 AspertiaCity5_Text_HeyThereGoingHave = Ah! {0100:0}!{be01}\nDis-moi, {0100:1} est encore à\nt'exhiber son Pokémon?
 AspertiaCity5_Text_HeyThereWhyLook = Ah! {0100:0}!{be01}\nMais dis-moi, tu as enfin du Pokémon\navec toi? C'est très bien, ça!
-AspertiaCity5_Text_IfHavePokemonCan = Ah, si tu avais un Pokémon, tu aurais le\ndroit de sortir de la ville...
-AspertiaCity5_Text_TakeGoodCarePokemon = Il faut bien prendre soin de ses Pokémon!{be01}\nIls font découvrir un nouveau monde!
+AspertiaCity5_Text_IfHavePokemonCan = Oh, bonjour! Tu dois être notre\nnouveau voisin!{be01}\nNotre fille est en haut, dans sa chambre.\nElle avait hâte de te rencontrer!
+AspertiaCity5_Text_TakeGoodCarePokemon = Oh! Tu as un Pokémon avec toi!{be01}\nPrends-en bien soin, d'accord?

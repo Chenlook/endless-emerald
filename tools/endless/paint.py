@@ -494,9 +494,9 @@ def console(w=16, h=16, base="7060c8"):
     return c
 
 
-def clock(size=24):
+def clock(size=24, rim="5878b8"):
     c = Canvas(size, size, (0, 0, 0), 0)
-    c.ellipse(size / 2, size / 2, size / 2 - 0.5, size / 2 - 0.5, hexc("5878b8"))
+    c.ellipse(size / 2, size / 2, size / 2 - 0.5, size / 2 - 0.5, hexc(rim))
     c.ellipse(size / 2, size / 2, size / 2 - 3, size / 2 - 3, hexc("fcfcf4"))
     m = size // 2
     c.vline(m, 5, m - 5, hexc("303040"))
@@ -708,14 +708,16 @@ def bed_sheet(w=32, h=16):
     return c
 
 
-def blanket(w=32, h=48):
-    """The duvet from above: white with Emerald's orange stripe across its top, soft folds."""
+def blanket(w=32, h=48, stripe="f09838"):
+    """The duvet from above: white with Emerald's stripe across its top (orange in Brendan's bed, lilac in May's),
+    soft folds."""
     c = Canvas(w, h, hexc("fafafc"))
     c.vgradient(0, 0, w, h, hexc("ffffff"), hexc("e4e4f0"))
-    c.rect(0, 4, w, 6, hexc("f09838"))
-    c.hline(0, 4, w, hexc("f8c070"))
-    c.hline(0, 9, w, hexc("c87020"))
-    c.rect(0, 12, w, 2, hexc("f8b860"))
+    base = hexc(stripe)
+    c.rect(0, 4, w, 6, base)
+    c.hline(0, 4, w, shade(base, 1.15))
+    c.hline(0, 9, w, shade(base, 0.8))
+    c.rect(0, 12, w, 2, shade(base, 1.1))
     for y in (22, 33, 42):
         c.hline(2, y, w - 4, hexc("dcdcea"))
         c.hline(2, y + 1, w - 4, hexc("ffffff"))
@@ -723,10 +725,10 @@ def blanket(w=32, h=48):
     return c
 
 
-def blanket_side(w=32, h=8):
+def blanket_side(w=32, h=8, stripe="f09838"):
     c = Canvas(w, h, hexc("ececf4"))
     c.vgradient(0, 0, w, h, hexc("ffffff"), hexc("d0d0e0"))
-    c.rect(0, 0, 6, h, hexc("f09838"))
+    c.rect(0, 0, 6, h, hexc(stripe))
     return c
 
 

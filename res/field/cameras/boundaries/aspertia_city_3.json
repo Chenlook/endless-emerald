@@ -4,10 +4,10 @@
         {
             "shape": "inside_rect",
             "apply_to": "target",
-            "min_x": 54,
-            "max_x": 138,
-            "min_z": 31,
-            "max_z": 152
+            "min_x": 88,
+            "max_x": 88,
+            "min_z": 72,
+            "max_z": 72
         }
     ]
 }

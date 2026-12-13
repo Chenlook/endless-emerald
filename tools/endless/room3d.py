@@ -244,6 +244,10 @@ class Room:
                 corners = [corners[3], corners[2], corners[1], corners[0]]
             self.b.face(corners, "shadow", 0.55, 0.6)
         self.b.face([(X0, WALL_HEIGHT, za), (X0, -24, za), (X1, -24, za), (X1, WALL_HEIGHT, za)], "shadow", 0.4, 0.5)
+        # Its ceiling, level with the wall's top and the same dark band, so that the camera doesn't look down into it
+        self.mesh.quad("wall", [(X0, WALL_HEIGHT, za), (X0, WALL_HEIGHT, zb), (X1, WALL_HEIGHT, zb),
+                                (X1, WALL_HEIGHT, za)],
+                       [(0, 0.01), (0, 0.05), (0.5, 0.05), (0.5, 0.01)], [gray(0.45)] * 4)
         # The doorway's frame on the wall
         top = 30
         self.b.box(X0 - 2, X0, zb, zb + 1.5, 0, top + 2, front="frame", left="frame", right="frame", ao=0.9)
@@ -419,7 +423,9 @@ def build_lab(room, cells, width, height):
     room.side_wall(width, 1, height, outward=1)
 
 
-def house_atlas(extra):
+def house_atlas(extra, flip=()):
+    """The houses' atlas; `extra` adds pieces or replaces some by name (May's house has its own colors). A mirrored
+    room (see mirror) has the pieces of `flip` painted flipped, so that they read the right way once mirrored."""
     atlas = Atlas(256, 256)
     pieces = [
         ("fridge", paint.fridge(32, 64)),
@@ -449,10 +455,55 @@ def house_atlas(extra):
         ("keys", paint.panel(16, 8, "d0ccc0", lines=1)),
         ("steel", paint.panel(16, 16, "8890a0")),
         ("cab_top", paint.wood(32, 16, "e8c050")),
-    ] + extra
-    for name, piece in sorted(pieces, key=lambda item: (-item[1].h, -item[1].w)):
+    ]
+    pieces = dict(pieces)
+    pieces.update(dict(extra))
+    for name in (name for name in flip if name in pieces):
+        pieces[name].a = pieces[name].a[:, ::-1].copy()
+    for name, piece in sorted(pieces.items(), key=lambda item: (-item[1].h, -item[1].w)):
         atlas.add(name, piece)
     return atlas
+
+
+# The bedroom's own pieces, Brendan's colors by default and May's by `may`
+def bedroom_pieces(may=False):
+    return [("bed", paint.bed_top(32, 64)),
+            ("switch2_top", paint.switch2_top(64, 28)),
+            ("sheet", paint.bed_sheet(32, 16)),
+            ("blanket", paint.blanket(32, 48, MAY["stripe"] if may else "f09838")),
+            ("blanket_side", paint.blanket_side(32, 8, MAY["stripe"] if may else "f09838")),
+            ("pillow", paint.pillow(32, 16)),
+            ("dock_top", paint.panel(16, 16, "383840")),
+            ("clock", paint.clock(24, MAY["clock"] if may else "5878b8")),
+            ("picture", paint.picture(32, 24))]
+
+
+# May's house (LittlerootTown_MaysHouse_1F/2F) is Brendan's mirrored, in its own colors: a pink rug with white
+# studs, a yellow tablecloth, a lilac duvet, a pink-rimmed clock, a lilac desk stool
+MAY = {"stripe": "b090e0", "clock": "e07098", "rug": ("d87aa8", "f4c8dc", "fcf0f6"), "cloth": "f4e888",
+       "cloth_side": "e0cc60", "stool": "a890e0"}
+MAY_FLIP = ("picture", "clock", "switch2_top", "tv", "mon_front", "keys", "fridge", "glass_cab", "cupboard",
+            "counter_top", "window", "mat", "step")
+
+
+def may_pieces(bedroom):
+    pieces = [("rug", paint.rug(48, 48, *MAY["rug"])),
+              ("cloth", paint.tablecloth(32, 32, MAY["cloth"])),
+              ("cloth_side", paint.panel(32, 8, MAY["cloth_side"])),
+              ("fabric_orange", paint.fabric(32, 32, MAY["stool"]))]
+    return (bedroom_pieces(True) if bedroom else []) + pieces
+
+
+def mirror(build):
+    """A room built as `build` builds its mirror image across x (the layout's columns reversed), then mirrored back:
+    May's house is Brendan's mirrored, tile for tile."""
+    def build_mirrored(room, cells, width, height):
+        build(room, {(width - 1 - x, z): cell for (x, z), cell in cells.items()}, width, height)
+        axis = T(0) + T(width)
+        for name, group in room.mesh.groups.items():
+            room.mesh.groups[name] = [tuple((((axis - p[0]), p[1], p[2]), uv, color) for p, uv, color in tri[::-1])
+                                      for tri in group]
+    return build_mirrored
 
 
 def build_home_1f(room, cells, width, height):
@@ -532,17 +583,15 @@ ROOMS = {
     "player_house_1f": {"atlas": lambda: house_atlas([]), "build": build_home_1f,
                         "floor": lambda: paint.wood_floor("d8c060"),
                         "wall": lambda: paint.wall("ece8cc", "e2dcbc", "c8b890", "a08858")},
-    "player_house_2f": {"atlas": lambda: house_atlas([("bed", paint.bed_top(32, 64)),
-                                                      ("switch2_top", paint.switch2_top(64, 28)),
-                                                      ("sheet", paint.bed_sheet(32, 16)),
-                                                      ("blanket", paint.blanket(32, 48)),
-                                                      ("blanket_side", paint.blanket_side(32, 8)),
-                                                      ("pillow", paint.pillow(32, 16)),
-                                                      ("dock_top", paint.panel(16, 16, "383840")),
-                                                      ("clock", paint.clock(24)),
-                                                      ("picture", paint.picture(32, 24))]),
+    "player_house_2f": {"atlas": lambda: house_atlas(bedroom_pieces()),
                         "build": build_home_2f, "floor": lambda: paint.wood_floor("d8c060"),
                         "wall": lambda: paint.wall("ece8cc", "e2dcbc", "c8b890", "a08858")},
+    "may_house_1f": {"atlas": lambda: house_atlas(may_pieces(False), MAY_FLIP), "build": mirror(build_home_1f),
+                     "floor": lambda: paint.wood_floor("d8c060"),
+                     "wall": lambda: paint.wall("ece8cc", "e2dcbc", "c8b890", "a08858")},
+    "may_house_2f": {"atlas": lambda: house_atlas(may_pieces(True), MAY_FLIP), "build": mirror(build_home_2f),
+                     "floor": lambda: paint.wood_floor("d8c060"),
+                     "wall": lambda: paint.wall("ece8cc", "e2dcbc", "c8b890", "a08858")},
 }
 
 

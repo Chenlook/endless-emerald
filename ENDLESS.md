@@ -171,7 +171,11 @@ côté, examiner chaque objet en gros plan, textures douces sans cassure, aucun 
 À faire, dans l'ordre :
 
 1. Retours de Shaïn sur les extérieurs (captures `v0.08_exterieurs_v1.png`), puis finitions : ombres des arbres,
-   maison de Flora (intérieur, réutiliser le catalogue), intérieurs de Rosyères (aujourd'hui ceux de Floccesy).
+   intérieurs de Rosyères (aujourd'hui ceux de Floccesy). Maison de Flora faite (v0.12) : `room3d.py may_house_1f
+   may_house_2f`, la maison du joueur construite en miroir (`mirror`, comme Émeraude) avec les couleurs de Flora
+   (tapis rose, nappe jaune, couette lilas), dans les zones de la maison de Matis (`ASPERTIA_CITY_5`/`_6`) ; mère
+   de Flora `OBJ_CODE_RIVAL_MOM` (Boundless 8644, haut bleu), Flora dans sa chambre encore à placer (scène de la
+   rencontre).
 2. Grand sprite de Seko pour l'intro : v0.09 a une première version (Émeraude agrandie et affinée) ; la redessiner
    avec plus de nuances DS, puis ceux de Brice/Flora.
 3. **Suite de l'interface** (menu X, sac, équipe faits en v0.10) : résumé du Pokémon (`p_status`), Pokédex, combat,
@@ -187,7 +191,7 @@ captures. Un savestate ne survit pas à un nouveau build (même de données seul
 raccourci R.
 
 Convention de version de la ROM : `EndlessEmerald_vX.XX` (v0.01 = Rosyères, premier test de Shaïn ; v0.02 = correctif du
-plantage dans la maison ; dernière : v0.11). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
+plantage dans la maison ; dernière : v0.12). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
 le numéro suivant.
 
 ## Démarrer une session (espace de travail vierge)

@@ -36,7 +36,10 @@ SPRITES = {
     "OBJ_CODE_MAY": 8360,  # May (Flora)
     "OBJ_CODE_BIRCH": 8404,  # Professor Birch (Seko), redrawn after Emerald's artwork by birch_sprite.py
     "OBJ_CODE_LAB_AIDE": 8404,  # Birch's aide: Omega Ruby's Birch (glasses, lab coat), recolored by sprite_edits.py
-    "OBJ_CODE_MOM": 8409,  # Mom (Black 2's is replaced): a woman with long brown hair, recolored by sprite_edits.py
+    "OBJ_CODE_MOM": 8409,
+    # The rival's mother (Emerald's WOMAN_4 in the rival's house): a woman with curly brown hair, recolored by
+    # sprite_edits.py
+    "OBJ_CODE_RIVAL_MOM": 8644,  # Mom (Black 2's is replaced): a woman with long brown hair, recolored by sprite_edits.py
 }
 # The player's walking sprites (OBJ_CODE_HERO, OBJ_CODE_HEROINE: 12 walking frames, then 12 running ones), from the
 # same sprites: Boundless's have only the walking frames, which stand for the running ones too. The other sprites of

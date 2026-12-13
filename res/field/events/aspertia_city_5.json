@@ -3,40 +3,25 @@
     "bg_events": [],
     "npcs": [
         {
-            "id": 0,
-            "model": "OBJ_CODE_ARTIST",
-            "movement": "MOVE_CODE_NONE",
-            "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": 0,
-            "script": "AspertiaCity5_Npc_Artist",
-            "direction": "DIR_LEFT",
-            "params": [ 0, 0, 0 ],
-            "area": {
-                "width": 0,
-                "height": 0
-            },
-            "grid": {
-                "x": 4,
-                "z": 3,
-                "y": 0
-            }
-        },
-        {
             "id": 1,
-            "model": "OBJ_CODE_29",
+            "model": "OBJ_CODE_RIVAL_MOM",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
             "script": "AspertiaCity5_Npc_TakeGoodCare",
-            "direction": "DIR_RIGHT",
-            "params": [ 0, 0, 0 ],
+            "direction": "DIR_DOWN",
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
             },
             "grid": {
-                "x": 2,
-                "z": 3,
+                "x": 8,
+                "z": 7,
                 "y": 0
             }
         }
@@ -48,10 +33,10 @@
             "unk4": 1,
             "transition": "WARP_TRANSITION_MAT",
             "grid": {
-                "x": 88,
+                "x": 24,
                 "y": 0,
-                "z": 184,
-                "width": 3,
+                "z": 136,
+                "width": 2,
                 "height": 1,
                 "unk0a": 0
             }
@@ -59,12 +44,12 @@
         {
             "zone": "ZONE_ASPERTIA_CITY_6",
             "warp": 0,
-            "unk4": 3,
+            "unk4": 2,
             "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
-                "x": 120,
+                "x": 40,
                 "y": 0,
-                "z": 24,
+                "z": 40,
                 "width": 1,
                 "height": 1,
                 "unk0a": 0
