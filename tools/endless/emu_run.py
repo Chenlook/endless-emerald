@@ -10,6 +10,7 @@ Commands, separated by ';':
     hold KEY N         hold KEY for N frames
     keydown KEY        keep KEY held until keyup KEY (to press another key meanwhile)
     peek ADDR          print the u16 at ADDR (hex)
+    bgs                print the scroll of the 8 BGs (sBGSystem, from build/b2_us/arm9.o.xMAP)
     pos                print the player's tile
     touch X Y          tap the touch screen at (X, Y)
     goto X Z           walk toward tile (X, Z), x first then z, until there or blocked
@@ -109,6 +110,21 @@ def main():
             base = int(args[0], 16)
             values = [emu.memory.unsigned.read_short(base + 2 * i) for i in range(16)]
             print(" ".join(f"{(v & 31) * 8},{(v >> 5 & 31) * 8},{(v >> 10 & 31) * 8}" for v in values))
+        elif word == "bgs":
+            # The BG system's scroll of each BG (sBGSystem in graphics_bg_system.c, 44-byte BGs from offset 8)
+            base = emu.memory.unsigned.read_long(0x0214190C)
+            def signed(v):
+                return v - (1 << 32) if v >= 1 << 31 else v
+            print("bgs", [(signed(emu.memory.unsigned.read_long(base + 8 + 44 * i + 12)),
+                           signed(emu.memory.unsigned.read_long(base + 8 + 44 * i + 16))) for i in range(8)])
+        elif word == "dumpbg":
+            # Writes BG N's screen buffer (sBGSystem's copy) to FILE
+            base = emu.memory.unsigned.read_long(0x0214190C)
+            bg = base + 8 + 44 * int(args[0])
+            screen, size = emu.memory.unsigned.read_long(bg), emu.memory.unsigned.read_long(bg + 4)
+            with open(args[1], "wb") as f:
+                f.write(bytes(emu.memory.unsigned.read_byte(screen + i) for i in range(size)))
+            print("dumpbg", args[0], hex(screen), size)
         elif word == "peek":
             print(args[0], hex(emu.memory.unsigned.read_short(int(args[0], 16))))
         else:

@@ -169,8 +169,9 @@ def other_screens():
 def main():
     # The gauges (431.pal) are redrawn whole by ui_battle_gauge.py.
     message_box()
-    touch_screen()
-    other_screens()
+    # The touch screen (360.pal, the move buttons' palettes) is redrawn whole by ui_battle_touch.py.
+    edit_palette("res/graphics/b_bag/02.pal", (0, 1, 2, 3), ball_rows=(0,))
+    edit_palette("res/graphics/b_plist/20.pal", range(5), ball_rows=(3, 4))
     print("ui battle: done")
 
 
