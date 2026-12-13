@@ -34,8 +34,24 @@ def gauges():
     (ROOT / path).write_text("\n".join(lines) + "\n")
 
 
+# The message box at the bottom of the top screen (characters 356.png, palette 357.pal, palette 0): a band of index
+# 12 (black, drawn translucent over the battle) between two lines (10, 11). It becomes Emerald's battle box, a deep
+# sea teal under a light aqua rim; the white letters stay.
+MESSAGE = {10: (132, 206, 212), 11: (44, 108, 126), 12: (18, 54, 70)}
+
+
+def message_box():
+    path = "res/graphics/btlv/357.pal"
+    lines = subprocess.run(["git", "show", f"{ORIGINAL}:{path}"], cwd=ROOT, check=True, capture_output=True,
+                           text=True).stdout.splitlines()
+    for index, rgb in MESSAGE.items():
+        lines[3 + index] = "{} {} {}".format(*rgb)
+    (ROOT / path).write_text("\n".join(lines) + "\n")
+
+
 def main():
     gauges()
+    message_box()
     path = "res/graphics/btlv/360.pal"
     lines = subprocess.run(["git", "show", f"{ORIGINAL}:{path}"], cwd=ROOT, check=True, capture_output=True,
                            text=True).stdout.splitlines()
