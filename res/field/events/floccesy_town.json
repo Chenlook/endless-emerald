@@ -450,7 +450,7 @@
             "unk4": 2,
             "transition": "WARP_TRANSITION_DOOR",
             "grid": {
-                "x": 856,
+                "x": 840,
                 "y": 16,
                 "z": 10536,
                 "width": 1,

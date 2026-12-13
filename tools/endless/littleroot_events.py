@@ -20,7 +20,7 @@ BASE_X, BASE_Z = 32, 704
 
 # littleroot.py's grid tiles
 PLAYER_DOOR, RIVAL_DOOR, LAB_DOOR = (11, 16), (20, 16), (13, 24)
-TOWN_SIGN, LAB_SIGN, PLAYER_MAILBOX, RIVAL_MAILBOX = (21, 21), (12, 25), (14, 16), (17, 16)
+TOWN_SIGN, LAB_SIGN, PLAYER_MAILBOX, RIVAL_MAILBOX = (21, 21), (12, 25), (13, 16), (18, 16)
 # Emerald's NPCs: the twin (16, 10), the fat man (12, 13), the boy (14, 17), plus the town's offset (6, 8)
 TWIN, FAT_MAN, BOY = (22, 18), (18, 21), (20, 25)
 

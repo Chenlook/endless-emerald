@@ -304,8 +304,13 @@ GameEvent *EventFieldFirst_Create(GameSystem *gsys, GameSystemProcData *procData
     work->spawn.pos.vec.x = FX32_CONST(41 * 16 + 8);
     work->spawn.pos.vec.z = FX32_CONST(721 * 16 + 8);
     // Endless Emerald: dev shortcuts, holding with R at the new game L starts in Professor Birch's lab, L and SELECT
-    // in the player's house and SELECT in the player's bedroom
-    if (GCTX_HIDGetHeldKeys() & (PAD_BUTTON_L | PAD_BUTTON_SELECT)) {
+    // in the player's house and SELECT in the player's bedroom; UP on Route 101 (past Birch's scene) and DOWN in Oldale
+    if (GCTX_HIDGetHeldKeys() & (PAD_KEY_UP | PAD_KEY_DOWN)) {
+        u32 keys = GCTX_HIDGetHeldKeys();
+        work->spawn.pos.vec.x = FX32_CONST(48 * 16 + 8);
+        work->spawn.pos.vec.z = FX32_CONST(((keys & PAD_KEY_UP) ? 694 : 662) * 16 + 8);
+        work->spawn.zoneId = (keys & PAD_KEY_UP) ? ZONE_ROUTE_19 : ZONE_FLOCCESY_TOWN;
+    } else if (GCTX_HIDGetHeldKeys() & (PAD_BUTTON_L | PAD_BUTTON_SELECT)) {
         u32 keys = GCTX_HIDGetHeldKeys();
         work->spawn.pos.vec.y = 0;
         if ((keys & PAD_BUTTON_L) && !(keys & PAD_BUTTON_SELECT)) {

@@ -50,7 +50,7 @@ HOUSES = {"ZONE_FLOCCESY_TOWN_3": 305, "ZONE_FLOCCESY_TOWN_2": 306, "ZONE_FLOCCE
 # Oldale's doors (town tiles) and the Floccesy interiors behind them. The Mart's door moves one tile east, to the
 # middle of Emerald's 4-tile building, since Black 2's house is 5 tiles wide
 DOORS = {"ZONE_FLOCCESY_TOWN_POKEMON_CENTER": (6, 16), "ZONE_FLOCCESY_TOWN_3": (5, 7),
-         "ZONE_FLOCCESY_TOWN_2": (15, 6), "ZONE_FLOCCESY_TOWN_4": (15, 16)}
+         "ZONE_FLOCCESY_TOWN_2": (14, 6), "ZONE_FLOCCESY_TOWN_4": (15, 16)}
 TOWN_SIGN = (11, 9)
 # Floccesy's townsfolk at Emerald's NPC places: the girl (16, 11), the Mart employee (13, 7), the footprints man (8, 9)
 NPCS = {2: (16, 11), 3: (13, 8), 5: (8, 9)}
