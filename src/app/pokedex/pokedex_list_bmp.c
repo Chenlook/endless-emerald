@@ -120,9 +120,10 @@ static void PokedexListBmp_LoadWindowBG(PokedexListWork *work, u32 window) {
     posY = BmpWindow_GetPositionY(work->windows[window].window);
     pixels = GFL_BitmapGetPixelData(BmpWindow_GetBitmap(work->windows[window].window));
     arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_LIST);
-    screenFile = GFL_G2DIOReadNSCRArc(arc, 71, FALSE, &screenData, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
+    // Endless Emerald: the header and characters of ui_pokedex.py
+    screenFile = GFL_G2DIOReadNSCRArc(arc, 139, FALSE, &screenData, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
     screen = (u16 *)screenData->rawData;
-    charFile = GFL_G2DIOReadBGNCGRArc(arc, 59, FALSE, &charData, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
+    charFile = GFL_G2DIOReadBGNCGRArc(arc, 134, FALSE, &charData, HEAPID_POKEDEX_LIST | HEAPID_TAIL_BIT);
     chars = charData->pRawData;
     GFL_ArcToolFree(arc);
     for (y = 0; y < height; y++) {

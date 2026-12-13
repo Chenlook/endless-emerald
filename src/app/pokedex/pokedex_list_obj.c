@@ -319,7 +319,9 @@ static void PokedexListObj_CreateActors(PokedexListWork *work) {
         PokedexListObj_SetPosition(work, POKEDEX_LIST_OBJ_START, x - 32, y, CELL_ACTOR_SURFACE_MAIN);
     }
     // The button of the Pokédex that the list is of stays pressed
-    if (national == FALSE && habitat == FALSE) {
+    // Endless Emerald: Hoenn has no habitat list, so with the National Pokédex alone there is no other list to switch
+    // to either (Black 2 left the three buttons empty)
+    if (habitat == FALSE) {
         PokedexListObj_SetVisible(work, POKEDEX_LIST_OBJ_UNOVA, FALSE);
         PokedexListObj_SetVisible(work, POKEDEX_LIST_OBJ_NATIONAL, FALSE);
         PokedexListObj_SetVisible(work, POKEDEX_LIST_OBJ_HABITAT, FALSE);

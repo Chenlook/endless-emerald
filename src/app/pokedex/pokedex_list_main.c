@@ -320,15 +320,18 @@ void PokedexListMain_LoadGraphics(void) {
     ArcTool *arc;
 
     arc = GFL_ArcSystemCreateFileHandle(ARCID_POKEDEX_GRA, HEAPID_POKEDEX_LIST);
-    GFL_G2DIOLoadArcNCLRDefault(arc, 49, PALTYPE_MAIN_BG, 0, 0x80, HEAPID_POKEDEX_LIST);
-    GFL_G2DIOLoadArcNCLRDefault(arc, 51, PALTYPE_SUB_BG, 0, 0xa0, HEAPID_POKEDEX_LIST);
-    GFL_BGSystemLoadArcNCGRStatic(arc, 60, 2, 0, 0, FALSE, HEAPID_POKEDEX_LIST);
-    GFL_BGSystemLoadArcNCGRStatic(arc, 58, 3, 0, 0, FALSE, HEAPID_POKEDEX_LIST);
-    GFL_BGSystemLoadArcNCGRStatic(arc, 61, 6, 0, 0, FALSE, HEAPID_POKEDEX_LIST);
-    GFL_BGSystemLoadArcNCGRStatic(arc, 59, 7, 0, 0, FALSE, HEAPID_POKEDEX_LIST);
-    loadBGScreenToVramByFileNoReserveNegAlign(arc, 64, 3, 0, 0, FALSE, HEAPID_POKEDEX_LIST);
-    loadBGScreenToVramByFileNoReserveNegAlign(arc, 71, 5, 0, 0, FALSE, HEAPID_POKEDEX_LIST);
-    loadBGScreenToVramByFileNoReserveNegAlign(arc, 65, 7, 0, 0, FALSE, HEAPID_POKEDEX_LIST);
+    // Endless Emerald: the list's own resources, redrawn after the mockup (tools/endless/ui_pokedex.py), members
+    // 131-142; the Pokédex's other screens keep Black 2's. 14 rows of each palette: 14 and 15 are the bar's and the
+    // font's
+    GFL_G2DIOLoadArcNCLRDefault(arc, 131, PALTYPE_MAIN_BG, 0, 0x1c0, HEAPID_POKEDEX_LIST);
+    GFL_G2DIOLoadArcNCLRDefault(arc, 132, PALTYPE_SUB_BG, 0, 0x1c0, HEAPID_POKEDEX_LIST);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 135, 2, 0, 0, FALSE, HEAPID_POKEDEX_LIST);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 133, 3, 0, 0, FALSE, HEAPID_POKEDEX_LIST);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 136, 6, 0, 0, FALSE, HEAPID_POKEDEX_LIST);
+    GFL_BGSystemLoadArcNCGRStatic(arc, 134, 7, 0, 0, FALSE, HEAPID_POKEDEX_LIST);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 137, 3, 0, 0, FALSE, HEAPID_POKEDEX_LIST);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 139, 5, 0, 0, FALSE, HEAPID_POKEDEX_LIST);
+    loadBGScreenToVramByFileNoReserveNegAlign(arc, 138, 7, 0, 0, FALSE, HEAPID_POKEDEX_LIST);
     GFL_ArcToolFree(arc);
 
     // The touch bar, at the bottom of BG 1
@@ -480,10 +483,11 @@ void PokedexListMain_InitList(PokedexListWork *work) {
     } else {
         work->listRows = POKEDEX_LIST_ROW_COUNT;
     }
-    FrameList_LoadScreen(work->frameList, arc, 68, FALSE, 0);
-    FrameList_LoadScreen(work->frameList, arc, 69, FALSE, 1);
-    FrameList_LoadScreen(work->frameList, arc, 70, FALSE, 2);
-    FrameList_LoadCursorPalette(work->frameList, arc, 49, 2, 3);
+    // Endless Emerald: the rows' frames of ui_pokedex.py; the cursor's row blinks between rows 12 and 13 of its palette
+    FrameList_LoadScreen(work->frameList, arc, 140, FALSE, 0);
+    FrameList_LoadScreen(work->frameList, arc, 141, FALSE, 1);
+    FrameList_LoadScreen(work->frameList, arc, 142, FALSE, 2);
+    FrameList_LoadCursorPalette(work->frameList, arc, 131, 12, 13);
     GFL_ArcToolFree(arc);
 
     for (i = 0; i < work->param->count; i++) {

@@ -94,7 +94,7 @@ BOOL PokedexListSequence_Main(PokedexListWork *work) {
     }
     PokedexListObj_Update(work);
     PokedexListBmp_Update(work);
-    PokedexCommon_ScrollBGs(3, 7, &work->scrollTimer);
+    // Endless Emerald: the list's backgrounds are pictures (ui_pokedex.py), no longer a scrolling grid
     return TRUE;
 }
 
