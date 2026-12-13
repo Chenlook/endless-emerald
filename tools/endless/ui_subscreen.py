@@ -23,7 +23,8 @@ FOLDER = ROOT / "res/graphics/c_gear"
 COLORS = [(0, 0, 0),
           (232, 248, 240), (204, 238, 226), (176, 226, 214), (148, 212, 204), (120, 196, 194),  # sky, light to deep
           (92, 178, 184), (66, 156, 172), (46, 132, 156), (32, 108, 136), (22, 86, 114),     # sea, light to deep
-          (250, 252, 250), (188, 232, 220), (110, 190, 190), (14, 66, 92)]                   # foam, ball, lines
+          (250, 252, 250), (188, 232, 220), (250, 252, 250), (250, 252, 250),                # foam, crests, sparkles
+          (250, 252, 250)]                                                                    # crests (second set)
 
 
 def paint():
@@ -38,7 +39,11 @@ def paint():
         top = 112 + band * 16 + 3 * np.sin(xs / 24 + band * 1.7)
         image[ys >= top] = 6 + band
         crest = (ys >= top) & (ys < top + 1.2)
-        image[crest & (band < 3)] = 11 if band == 0 else 12
+        # The crests alternate in runs of 6 pixels between two colors (11 and 15), which the game swaps back and
+        # forth (c_gear_no_c_gear.c), so that light seems to run along the waves
+        alternate = ((xs + band * 3) // 6) % 2 == 1
+        image[crest & (band < 3) & ~alternate] = 11 if band == 0 else 12
+        image[crest & (band < 3) & alternate] = 15
     # A large faint Poké Ball on the sky, its lines a shade off the sky's
     cx, cy, r = 128, 70, 46
     d = np.hypot(xs - cx, ys - cy)
@@ -48,9 +53,11 @@ def paint():
     for mask in (ring, band, button):
         image[mask] = np.clip(image[mask] + 1, 1, 5)
     # Sparkles on the sea
-    for x, y in ((40, 134), (88, 150), (172, 128), (214, 146), (130, 172), (24, 170), (236, 178)):
+    # Sparkles on the sea, in two sets (colors 13 and 14) that the game makes twinkle in turn
+    for i, (x, y) in enumerate(((40, 134), (88, 150), (172, 128), (214, 146), (130, 172), (24, 170), (236, 178),
+                                (64, 120), (196, 162), (110, 140))):
         for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
-            image[y + dy, x + dx] = 11
+            image[y + dy, x + dx] = 13 if i % 2 else 14
     return image
 
 

@@ -189,12 +189,26 @@ côté, examiner chaque objet en gros plan, textures douces sans cassure, aucun 
    (`french_graphics.py US_ROM FR_ROM`, à relancer si un outil réécrit un de ces membres).
 4. Camion de déménagement et son intérieur ; puis Route 102, Pétalia, Route 103.
 
+Fait en v0.14 (retours de Shaïn du 13/12 matin, « rendu GBA fade ») : `outdoor3d.py`/`outdoor_paint.py` refaits au
+niveau DS. Sol : herbe en touffes (64 px pour 2 cases), chemins en terre posés par-dessus (`o_sand`, bords `o_trans`
+transparents côté herbe avec une frange de brins). Arbres construits comme les forêts de Noir 2 (relevé dans
+`overworld_2_map02_08` : `ki03ax` plans verticaux croisés 32x53, `ki03bx` anneau de feuillage à y 23, `ki03dx`
+cime à y 46,3, `ki02c` ombre au sol) mais avec des textures recréées d'après Émeraude (feuilles en losange, souche
+large) ; sol de forêt assombri (`o_shade`, translucide via `MATERIAL_ALPHA` de `kit3d.py`, opacité du matériau).
+Bâtiments modélisés : `house_v2`, `lab_v2` (cheminée = socle carré + conduit rond, toit en tuiles plates, terrasse),
+`service_v2`. Panneaux : plaque inclinée, textes d'Émeraude. Scène de Seko déplacée 4 cases au nord (rien ne doit
+apparaître dans le champ : les PNJ d'une zone ne se chargent qu'en y entrant, les garder à 7 cases au moins de la
+limite de zone). Écran du bas animé par la palette (`c_gear_no_c_gear.c`, `ui_subscreen.py`). Aperçu du starter en
+fenêtre blanche (`script_command_pokemon_display.c`, palette 14/13). Reste à faire : interface de combat et carte
+dresseur (sprite du joueur), reste de l'UI, portes qui s'ouvrent, PNJ d'Émeraude, intro (camion, Machopeur, Poké
+Ball de Seko, choix du personnage).
+
 Tests en émulateur : `emu_run.py` ; la position du joueur (`PLAYER_X`) est fausse dans certaines pièces, se fier aux
 captures. Un savestate ne survit pas à un nouveau build (même de données seules) : repartir de zéro avec le
 raccourci R.
 
 Convention de version de la ROM : `EndlessEmerald_vX.XX` (v0.01 = Rosyères, premier test de Shaïn ; v0.02 = correctif du
-plantage dans la maison ; dernière : v0.13). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
+plantage dans la maison ; dernière : v0.14). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
 le numéro suivant.
 
 ## Démarrer une session (espace de travail vierge)

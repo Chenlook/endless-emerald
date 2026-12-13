@@ -103,11 +103,14 @@ BOOL ScriptCommand_PokemonDisplay_CallPokemonPreview(VM *vm, FieldScriptEnv *env
 }
 
 static void EventFieldPokemonDisplay_InitBmpWindow(EventFieldPokemonDisplay *data) {
-    data->window = BmpWindow_CreateDynamic(1, 10, 3, 12, 12, 10, 1);
-    GFL_BitmapFill(BmpWindow_GetBitmap(data->window), 0x11);
+    // Endless Emerald: in the message windows' colors (palette 14, its color 15 white since ui_colors.py) inside the
+    // talk windows' frame (palette 13), where Black 2 used palette 10, which is black unless a system window was
+    // opened before
+    data->window = BmpWindow_CreateDynamic(1, 10, 3, 12, 12, 14, 1);
+    GFL_BitmapFill(BmpWindow_GetBitmap(data->window), 0xff);
     BmpWindow_FlushChar(data->window);
     BmpWindow_FlushMap(data->window);
-    BmpWindow_DrawFrame(data->window, 1, 1, 10);
+    BmpWindow_DrawFrame(data->window, 1, 1, 13);
 }
 
 static void EventFieldPokemonDisplay_UpdateBmpWindow(EventFieldPokemonDisplay *data) {

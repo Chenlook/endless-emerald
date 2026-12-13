@@ -1129,8 +1129,10 @@ def leaf_fill(c, mask, cx, cy, rx, ry, bias=0.0, r=6.0, step=(8.0, 5.0), shift=0
             if not (0 <= ix < w and 0 <= iy < h) or not mask[iy, ix]:
                 continue
             dx, dy = (xs - px) / r, (ys - py) / (r * 0.9)
-            d2 = dx * dx + dy * dy
-            m = (d2 < 1) & mask
+            # A pointed leaf (a diamond, a little rounded), as Emerald's leaves are drawn
+            d1 = np.abs(dx) * 0.95 + np.abs(dy) * 0.85 + 0.25 * (dx * dx + dy * dy)
+            d2 = d1 * d1
+            m = (d1 < 1) & mask
             nz = np.sqrt(np.clip(1 - d2, 0, 1))
             local = dx * L[0] + dy * L[1] + nz * L[2]
             gx, gy = (px - cx) / rx, (py - cy) / ry
@@ -1164,14 +1166,15 @@ def tree_side(w=64, h=128, variant=0):
     """The side view: a short trunk flaring into roots, under a tall round crown (the upper two thirds)."""
     c = Canvas(w, h, (0, 0, 0), 0)
     base = h - 1
-    for y in range(base - 34, base):
-        spread = 0 if y < base - 6 else (y - (base - 6)) * 1.4
-        x0, x1 = 27 - spread, 37 + spread
+    for y in range(base - 30, base):
+        spread = 0 if y < base - 9 else (y - (base - 9)) * 1.1
+        x0, x1 = 24 - spread, 40 + spread
         for x in range(int(x0), int(math.ceil(x1))):
             f = (x - x0) / max(1, x1 - x0)
-            c.px(x, y, BARK[3 if f < 0.2 else 2 if f < 0.55 else 1 if f < 0.85 else 0])
-    c.rect(31, base - 26, 1, 9, BARK[0])
-    cy, ry = 48, 44
+            c.px(x, y, BARK[3 if f < 0.18 else 2 if f < 0.5 else 1 if f < 0.82 else 0])
+    for x, y0, n in ((29, base - 24, 8), (35, base - 17, 7), (31, base - 9, 5)):
+        c.rect(x, y0, 1, n, BARK[0])
+    cy, ry = 50, 44
     mask = lumpy(w, h, 32, cy, 31, ry, 9, 0.08, 0.7 * variant)
     leaf_fill(c, mask, 32, cy, 31, ry, bias=-0.3, shift=2.5 * variant)
     # The underside of the crown in shade, over the trunk

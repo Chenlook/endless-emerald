@@ -73,6 +73,7 @@ def main():
         elif word == "goto":
             # Walks step by step toward the tile (x, z), the x axis first, then z; stops when blocked
             target = int(args[0]), int(args[1])
+            stuck = 0
             for _ in range(200):
                 x, z = position()
                 if (x, z) == target:
@@ -88,10 +89,20 @@ def main():
                 if position() == (x, z):
                     run(12)
                     if position() == (x, z):
-                        break
+                        # The first press may only turn the player: give up after two presses in vain
+                        stuck += 1
+                        if stuck >= 2:
+                            break
+                        continue
+                stuck = 0
             print("at", *position())
         elif word == "pos":
             print("at", *position())
+        elif word == "dumppal":
+            # dumppal ADDR: 16 colors (RGB555) at ADDR, as r g b
+            base = int(args[0], 16)
+            values = [emu.memory.unsigned.read_short(base + 2 * i) for i in range(16)]
+            print(" ".join(f"{(v & 31) * 8},{(v >> 5 & 31) * 8},{(v >> 10 & 31) * 8}" for v in values))
         elif word == "peek":
             print(args[0], hex(emu.memory.unsigned.read_short(int(args[0], 16))))
         else:
