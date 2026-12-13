@@ -479,8 +479,9 @@ static void PokemonStatusSub_PrintInfo(PokemonStatusWork *work, PokemonStatusSub
     }
 
     str = GFL_MessageDataLoadStringBufferNew(work->messageData, 4);
-    PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(sub->itemWindow), 10, 1, str, work->font,
-                          PRINT_COLOR(1, 2, 0));
+    // Endless Emerald: the item's label in the labels' brown and both lines higher, inside the item's panel
+    PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(sub->itemWindow), 10, 0, str, work->font,
+                          PRINT_COLOR(15, 2, 0));
     GFL_StringBufFree(str);
 
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
@@ -488,7 +489,7 @@ static void PokemonStatusSub_PrintInfo(PokemonStatusWork *work, PokemonStatusSub
     loadItemNameToStringBuffer(wordSet, 0, PML_PkmGetParam(pkm, PKM_PARAM_ITEM, NULL));
     format = GFL_MessageDataLoadStringBufferNew(work->messageData, 5);
     GFL_WordSetFormatStringBuffer(wordSet, str, format);
-    PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(sub->itemWindow), 6, 17, str, work->font,
+    PrintQueue_PrintColor(work->printQueue, BmpWindow_GetBitmap(sub->itemWindow), 6, 15, str, work->font,
                           PRINT_COLOR(1, 2, 0));
     GFL_StringBufFree(format);
     GFL_StringBufFree(str);

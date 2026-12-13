@@ -319,9 +319,10 @@ static void PokemonStatus_InitGraphics(PokemonStatusWork *work) {
     PokemonStatus_CreateBG(&sPokemonStatusBG5Setup, 5, 0);
     PokemonStatus_CreateBG(&sPokemonStatusBG6Setup, 6, 0);
     PokemonStatus_CreateBG(&sPokemonStatusBG7Setup, 7, 0);
+    // Endless Emerald: the pages are opaque pictures (ui_summary.py), no longer glass blended over the background; the
+    // touch screen keeps its second targets for the 3D sprite's translucent shadow
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2,
-                       GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ, 13, 16);
-    G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_PLANEMASK_BG2, GX_PLANEMASK_BG3, 13, 16);
+                       GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ, 16, 0);
     cellActorSetup = gCellActorSystemSetupSplitScreens;
     cellActorSetup.charCount = 110;
     CellActorSystem_Create(&cellActorSetup, &sPokemonStatusVRAMConfig, work->heapId);
@@ -553,9 +554,26 @@ static void PokemonStatus_InitText(PokemonStatusWork *work) {
     work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_POKEMON_SUMMARY, work->heapId);
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 0, 0x1c0, 0x20, work->heapId);
     GFL_BGSystemLoadNCLRDefault(ARCID_FONT, 5, 4, 0x1c0, 0x20, work->heapId);
-    pltt = (GXRgb *)(HW_DB_BG_PLTT + 0x1c0);
-    pltt[9] = GX_RGB(25, 18, 19);
-    pltt[10] = GX_RGB(18, 18, 26);
+    // Endless Emerald: dark ink on the cream panels of the mockup (ui_summary.py) on both screens: 1-2 the text and its
+    // shadow, 15 the labels in brown, 5-6 the blue of the experience bar and of a male trainer, 9-10 the shadows of a
+    // stat that the nature raises or lowers
+    {
+        int i;
+        GXRgb *pltts[2];
+
+        pltts[0] = (GXRgb *)(HW_BG_PLTT + 0x1c0);
+        pltts[1] = (GXRgb *)(HW_DB_BG_PLTT + 0x1c0);
+        for (i = 0; i < 2; i++) {
+            pltt = pltts[i];
+            pltt[1] = GX_RGB(6, 7, 8);
+            pltt[2] = GX_RGB(26, 25, 22);
+            pltt[5] = GX_RGB(5, 15, 29);
+            pltt[6] = GX_RGB(19, 23, 30);
+            pltt[9] = GX_RGB(31, 20, 19);
+            pltt[10] = GX_RGB(20, 23, 31);
+            pltt[15] = GX_RGB(19, 10, 3);
+        }
+    }
     work->printQueue = PrintQueue_Create(0x1000, work->heapId);
 }
 
