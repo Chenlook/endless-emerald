@@ -19,6 +19,7 @@
     ScriptEntry AspertiaCity2_Trigger_HallOfFameReturn
     ScriptEntry AspertiaCity2_Event_ComeHome
     ScriptEntry AspertiaCity2_Init_Enter
+    ScriptEntry AspertiaCity2_Event_MomWelcome
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
@@ -60,6 +61,19 @@ L_00AE:
 
 L_00CB:
     VMReturn
+
+// Endless Emerald: reserved by Littleroot's arrival (AspertiaCity_Event_AureaSeasons), Emerald's welcome indoors
+AspertiaCity2_Event_MomWelcome:
+    ActorsPauseAll
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_2_HIDE_MOM_WELCOME
+    ActorAdd 0
+    ActorSetGPosition 0, 5, 0, 6, 1
+    WordSetPlayerName 0
+    ActorMessage MSGFILE_SCRIPT, AspertiaCity2_Text_MomNiceInHere, 0, 0, 0
+    MessageWindowCloseAll
+    FinishAllEvents
+    ActorsUnpauseAll
+    VMHalt
 
 AspertiaCity2_Event_ComeHome:
     ActorsPauseAll
@@ -304,6 +318,19 @@ AspertiaCity2_Trigger_HallOfFameReturn:
     VMHalt
 
 AspertiaCity2_Npc_MomWelcome:
+    // Endless Emerald: Mom of Emerald's start, who sends the player to Professor Birch's house next door
+    ActorsPauseAll
+    SEPlay SEQ_SE_MESSAGE
+    ActorSetEyeToEye
+    ParentActorMessage MSGFILE_SCRIPT, AspertiaCity2_Text_MomGoSeeBirch, 0, 0
+    LastKeyWait
+    ActorMessageClose
+    FinishAllEvents
+    ActorsUnpauseAll
+    VMHalt
+
+// Black 2's Mom, which nothing calls anymore
+AspertiaCity2_Npc_MomBlack2:
     ActorsPauseAll
     VMStackPushFlag EVENT_FLAG_GAME_CLEARED
     VMStackPushConst 1

@@ -81,7 +81,7 @@
             "model": "OBJ_CODE_CEDRIC_JUNIPER",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": 0,
+            "flag": "EVENT_FLAG_NUVEMA_TOWN_LAB_RECEIVED_JUNIPER_PERMIT",
             "script": "NuvemaTownLab_Npc_JuniperPermit",
             "direction": "DIR_DOWN",
             "params": [

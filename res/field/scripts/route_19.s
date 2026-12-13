@@ -507,12 +507,11 @@ Route19_BirchsBag_Take:
     ActorMessage MSGFILE_SCRIPT, Route19_Text_BirchYouSavedMe, 1, 0, 0
     MessageWindowCloseAll
     FlagSet EVENT_FLAG_ROUTE_19_HIDE_ALDER_PASSERBY
+    FlagReset EVENT_FLAG_NUVEMA_TOWN_LAB_RECEIVED_JUNIPER_PERMIT
     WorkSetConst EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE, 11
     WorkSetConst EVENT_WORK_LOCAL_10, 1
-    FadeOutBlack
     RTReserveScript SCRIPT_ID(NuvemaTownLab_Event_BirchThanks)
-    FadeWait
-    MapChangeCore ZONE_NUVEMA_TOWN_LAB, 4, 0, 7, 0
+    MapChangeWarp ZONE_NUVEMA_TOWN_LAB, 4, 7, 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

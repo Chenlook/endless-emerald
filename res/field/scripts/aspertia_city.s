@@ -1823,13 +1823,30 @@ AspertiaCity_Event_NewActor:
     VMHalt
 
 AspertiaCity_Event_AureaSeasons:
-    // Endless Emerald: the opening scene (Aurea's call, the walk to the house) uses Aspertia's coordinates and actors;
-    // the new game starts inside the player's house in Littleroot, by the door, with the
-    // player free until the story is rewritten for Hoenn. The game hides the player for the new game's fade in, and
-    // Aspertia's opening ended with this map change into the house, which shows them again; a map change back into
-    // the town itself left talking and triggers off until the next door
+    // Endless Emerald: Emerald's arrival. The player steps out of the moving truck, two steps left of the house; Mom
+    // comes out to welcome them and they go in, where AspertiaCity2_Event_MomWelcome goes on. Birch is out on Route 101
+    // until the rescue: his lab actor hides with EVENT_FLAG_NUVEMA_TOWN_LAB_RECEIVED_JUNIPER_PERMIT (Juniper's, unused)
     ActorsPauseAll
-    MapChangeCore ZONE_ASPERTIA_CITY_2, 5, 0, 8, 0
+    FlagSet EVENT_FLAG_NUVEMA_TOWN_LAB_RECEIVED_JUNIPER_PERMIT
+    ActorCommandExec 255, AspertiaCity_Movement_Arrival_PlayerFaceRight
+    ActorCommandWait
+    SEPlay SEQ_SE_DANSA
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_HIDE_MOM_BON_VOYAGE
+    ActorAdd 1
+    ActorSetGPosition 1, 43, 1, 720, 1
+    ActorCommandExec 1, AspertiaCity_Movement_Arrival_MomOut
+    ActorCommandWait
+    WordSetPlayerName 0
+    ActorMessageGendered 1024, AspertiaCity_Text_MomWereHereBoy, AspertiaCity_Text_MomWereHereGirl, 1, 0, 0
+    MessageWindowCloseAll
+    ActorCommandExec 1, AspertiaCity_Movement_Arrival_MomIn
+    ActorCommandWait
+    ActorDelete 1
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_HIDE_MOM_BON_VOYAGE
+    ActorCommandExec 255, AspertiaCity_Movement_Arrival_PlayerIn
+    ActorCommandWait
+    RTReserveScript SCRIPT_ID(AspertiaCity2_Event_MomWelcome)
+    MapChangeWarp ZONE_ASPERTIA_CITY_2, 5, 8, 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2089,4 +2106,26 @@ AspertiaCity_Movement_BiancaCherenReunion_Npc2_4:
 
 AspertiaCity_Movement_BiancaBattle_Npc0:
     Move MOVEMENT_STAY_WALK_32F_40F, 1
+    MoveEnd
+
+    .balign 4, 0
+
+AspertiaCity_Movement_Arrival_PlayerFaceRight:
+    Move MOVEMENT_FACE_RIGHT, 1
+    MoveEnd
+
+AspertiaCity_Movement_Arrival_MomOut:
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    MoveEnd
+
+AspertiaCity_Movement_Arrival_MomIn:
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    MoveEnd
+
+AspertiaCity_Movement_Arrival_PlayerIn:
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd

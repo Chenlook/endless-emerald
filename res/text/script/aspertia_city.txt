@@ -129,4 +129,6 @@ AspertiaCity_Text_AspertiaCityOutlookAhead = Vers: belvédère de Pavonnay\nVue 
 AspertiaCity_Text_TrainersSchoolUnderConstruction = École de Dresseurs\nEn construction
 AspertiaCity_Text_AspertiaCityPokemonGym = Arène de Pavonnay\nChampion: Tcheren{be00}\nLe Champion en quête de Réalité
 AspertiaCity_Text_LetsGo = Allez!
+AspertiaCity_Text_MomWereHereBoy = Maman: {0100:0}, on est arrivés, mon chéri!{be01}\nTu as dû trouver le temps long,\nà l'arrière du camion avec nos affaires.{be01}\nVoici Bourg-en-Vol.\nAlors, qu'en penses-tu?{be01}\nC'est notre nouvelle maison!{be01}\nC'est un endroit paisible, mais on va\ny être très bien, tu ne crois pas?{be01}\nEt tu vas avoir ta propre chambre,\n{0100:0}! Allez, entrons!{be01}
+AspertiaCity_Text_MomWereHereGirl = Maman: {0100:0}, on est arrivés, ma chérie!{be01}\nTu as dû trouver le temps long,\nà l'arrière du camion avec nos affaires.{be01}\nVoici Bourg-en-Vol.\nAlors, qu'en penses-tu?{be01}\nC'est notre nouvelle maison!{be01}\nC'est un endroit paisible, mais on va\ny être très bien, tu ne crois pas?{be01}\nEt tu vas avoir ta propre chambre,\n{0100:0}! Allez, entrons!{be01}
 \pad{1c}

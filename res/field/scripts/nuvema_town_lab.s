@@ -87,8 +87,6 @@ NuvemaTownLab_Npc_JuniperPermit:
 // Endless Emerald: reserved by Route 101's rescue (Route19_Npc_BirchsBag) for the arrival in the lab
 NuvemaTownLab_Event_BirchThanks:
     ActorsPauseAll
-    FadeInBlackQ
-    FadeWait
     WordSetPlayerName 0
     ActorMessage MSGFILE_SCRIPT, NuvemaTownLab_Text_BirchYoureNormansChild, 1, 0, 0
     MessageWindowCloseAll

@@ -273,8 +273,7 @@ GameEventReturnCode EventFieldFirst_Callback(GameEvent *event, u32 *state, void 
         (*state)++;
         break;
     case FIRST_RUN_OPEN_SCRIPT:
-        // Endless Emerald: Aspertia's opening scripts (its zone scripts 29 and 30, which hid the player and walked them
-        // home) don't run; the game starts in the house
+        // Endless Emerald: Aspertia's zone script 29 hid the player for a stand-in that walked home; the player stays
         (*state)++;
         break;
     case FIRST_FADE_IN:
@@ -283,6 +282,7 @@ GameEventReturnCode EventFieldFirst_Callback(GameEvent *event, u32 *state, void 
         (*state)++;
         break;
     case FIRST_RUN_POST_FADE_SCRIPT:
+        EventScriptCall_Start(event, 0x1e, NULL, 0, HEAPID_USER);
         (*state)++;
         break;
     case FIRST_DONE:
@@ -298,10 +298,10 @@ GameEvent *EventFieldFirst_Create(GameSystem *gsys, GameSystemProcData *procData
     work->gsys = gsys;
     work->gameData = GSYS_GetGameData(gsys);
     LoadAspertiaCitySpawnInfo(&work->spawn);
-    // Endless Emerald: the new game starts inside the player's house in Littleroot, facing down, a step above the door.
-    // Entering it through a script's map change after the fade in left its talks and triggers off until the next door
-    CreateZoneChangeData(&work->spawn, ZONE_ASPERTIA_CITY_2, WARP_DIRECTION_DOWN, FX32_CONST(5 * 16 + 8), 0,
-                         FX32_CONST(8 * 16 + 8));
+    // Endless Emerald: the new game starts in Littleroot, out of the moving truck, two steps left of the player's
+    // house; Littleroot's zone script 30 (AspertiaCity_Event_AureaSeasons) plays Mom's welcome after the fade in
+    work->spawn.pos.vec.x = FX32_CONST(41 * 16 + 8);
+    work->spawn.pos.vec.z = FX32_CONST(721 * 16 + 8);
 
     GFL_OvlLoad(OVERLAY_NEW_GAME);
     InitDreamRadarFlagSave(GSYS_GetGameData(gsys), HEAPID_USER);

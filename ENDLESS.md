@@ -88,6 +88,14 @@ termine en mettant à jour « État actuel » et « Prochaine étape ».
   `res/field/actors/npc_caches/route_19.json`, sinon il est invisible).
 - [x] Le labo de Bourg-en-Vol est maintenant le vrai labo de Keteleeria (`ZONE_NUVEMA_TOWN_LAB`) : Seko (modèle de
   Cédric), son assistant, les Pokémon d'Unys cachés ; sa sortie ramène à la porte du labo de Bourg-en-Vol.
+- [x] Arrivée d'Émeraude (v0.05) : la partie démarre dehors, deux cases à gauche de la maison (la place du camion,
+  `EventFieldFirst_Create`), le script de zone 30 de Bourg-en-Vol (`AspertiaCity_Event_AureaSeasons`) fait sortir
+  Maman, qui accueille le joueur, puis tous deux entrent et Maman parle dans la maison
+  (`AspertiaCity2_Event_MomWelcome`) ; ensuite elle envoie chez le Prof. Seko. Seko n'est pas au labo tant qu'il
+  n'est pas sauvé (drapeau `EVENT_FLAG_NUVEMA_TOWN_LAB_RECEIVED_JUNIPER_PERMIT`, mis à l'arrivée, retiré au sauvetage).
+- [x] **Changer de carte dans un script : `MapChangeWarp ZONE, x, z, dir`** (après `RTReserveScript` pour enchaîner
+  un script à l'arrivée ; il gère le fondu). `MapChangeCore` laisse la carte d'arrivée sans portes ni objets actifs
+  jusqu'à la porte suivante (cause des plantages de v0.02).
 - [ ] Non vérifié : sauts de rebords, aspect de jour, intérieurs de Rosyères (ceux de Floccesy en attendant).
 
 Astuce de script : `VMJumpIf CMP_STACK, X` saute quand la comparaison est **fausse** (voir le choix du starter).
