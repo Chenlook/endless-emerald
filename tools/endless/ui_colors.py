@@ -48,15 +48,22 @@ def balloon():
     out.save(FOLDER / "05.png")
 
 
+# The field's system windows (signs' "It's Professor Birch's bag!", yes/no, lists: BG2, blended over the field at
+# 16/4) are filled with the font's palette 07.pal, index 15, black in Black 2: a deep sea teal instead, its letters'
+# shadow (2) a muted teal
+FONT_EDITS = {"07.pal": {15: (14, 44, 58), 2: (70, 112, 124)}}
+
+
 def main():
     balloon()
-    for name, colors in EDITS.items():
-        text = subprocess.run(["git", "show", f"{ORIGINAL}:res/graphics/winframe/{name}"], cwd=ROOT, check=True,
-                              capture_output=True, text=True).stdout
-        lines = text.splitlines()
-        for index, (r, g, b) in colors.items():
-            lines[3 + index] = f"{r} {g} {b}"
-        (FOLDER / name).write_text("\n".join(lines) + "\n")
+    for folder, edits in (("res/graphics/winframe", EDITS), ("res/fonts/font", FONT_EDITS)):
+        for name, colors in edits.items():
+            text = subprocess.run(["git", "show", f"{ORIGINAL}:{folder}/{name}"], cwd=ROOT, check=True,
+                                  capture_output=True, text=True).stdout
+            lines = text.splitlines()
+            for index, (r, g, b) in colors.items():
+                lines[3 + index] = f"{r} {g} {b}"
+            (ROOT / folder / name).write_text("\n".join(lines) + "\n")
     print("ui colors: done")
 
 
