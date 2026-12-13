@@ -174,10 +174,13 @@ côté, examiner chaque objet en gros plan, textures douces sans cassure, aucun 
 
 À faire, dans l'ordre (après v0.15) :
 
-0. Suite de l'UI selon les maquettes validées (`captures/maquettes_ui`) : reste du combat (boule BG7 381/382, oui/non
-   375, curseurs OBJ, sac et équipe du combat), puis menus du terrain (menu X, sac, équipe, résumé, Pokédex, carte
-   dresseur), polices (majuscules accentuées, types qui rentrent) ; puis PNJ d'Émeraude et intro (camion, choix du
-   personnage). Scripts de l'UI de combat déjà faits : `ui_battle_touch.py`, `ui_kit.py`, `ui_battle_gauge.py`.
+0. Suite de l'UI selon les maquettes validées (`captures/maquettes_ui`) : combat fini en v0.18 ; restent le résumé
+   du Pokémon (`p_status`, maquette `resume_haut.png` : encore la mise en page de Noir 2 teintée en bleu, texte blanc,
+   60 `PRINT_COLOR` dans `src/app/pokemon_status/`), le Pokédex, l'équipe du terrain (à aligner sur celle du combat),
+   la jauge PV commune (objet « PV » de Noir 2), polices (majuscules accentuées, types qui rentrent) ; puis PNJ
+   d'Émeraude et intro (camion, choix du personnage). Bug connu (déjà en v0.16) : l'effet d'herbe sous les pas
+   (`effect_grass.c`, textures `field_effect/001-018`) s'affiche en barres blanches sur la Route 101 ; piste : mémoire
+   de textures pleine (jeu `hoenn_out` ~200 Ko, dont `o_atlas` 256x512 en 8 bits), à vérifier.
 
 1. Retours de Shaïn sur les extérieurs (captures `v0.08_exterieurs_v1.png`), puis finitions : ombres des arbres,
    intérieurs de Rosyères (aujourd'hui ceux de Floccesy). Maison de Flora faite (v0.12) : `room3d.py may_house_1f
@@ -239,12 +242,28 @@ cache les troncs de la suivante. `outdoor3d.py trees()` les pose (léger décala
 pour que les houppiers ne se battent pas). Aperçu hors jeu : `python3 tools/endless/tree_paint.py OUT.png`.
 Comparaison : `captures/v017_arbres.png`.
 
+Fait en v0.18 : écran tactile du combat d'après les maquettes. `ui_battle_touch.py` ajoute l'écran oui/non (carte 375,
+fenêtre 256,192 : deux boutons crème, Oui ligne 2, Non ligne 3, celles que l'appui fait clignoter), la boule d'attente
+(BG 7, 381.png en 256 couleurs, carte 382 : Poké Ball corail et crème cerclée de mer, couleurs prises dans les lignes
+fixes de 360.pal) et le curseur corail (421.pal) ; il réutilise les 115 caractères de 358.png que les cartes gardées de
+Noir 2 ne lisent pas. `ui_screen.py` : outils pour redessiner un écran 2D entier en couleurs exactes de palette
+(feuille de caractères neuve, cartes, `flat_panel`). `ui_battle_bag.py` : sac du combat (`b_bag`, quatre poches
+crème à bord rose, bleu, corail, orange avec pastille et icône, emplacements, page Utiliser ; texte sombre
+`PRINT_COLOR(1, 2, 0)` et fenêtres des poches déplacées dans `select_bag_bmp.c`, « OBJETS / DE COMBAT » sur deux
+lignes). `ui_battle_party.py` : équipe du combat (`b_plist` : plaques crème à bord vert au combat ou sarcelle en
+réserve, boutons redessinés là où étaient ceux de Noir 2, pages recolorées slate → crème, la boule devient la mer ;
+la ligne 9 de 20.pal donne l'encre sombre aux textes). `trainer_card_sprite.py POKEEMERALD` : carte dresseur avec
+Brice et Flora (images de face d'Émeraude, à redessiner façon DS), carte claire à bord marine, texte marine, fond
+quadrillé clair. Test de combat sans savestate : nouvelle partie R+Bas+Y (Rosyères, équipe de test), descendre sur la
+Route 101 et parler au sac de Seko (voir `/tmp/s/tobattle.txt` du fil : suite de commandes `emu_run.py`).
+Capture : `captures/v018_combat_ui.png`.
+
 Tests en émulateur : `emu_run.py` ; la position du joueur (`PLAYER_X`) est fausse dans certaines pièces, se fier aux
 captures. Un savestate ne survit pas à un nouveau build (même de données seules) : repartir de zéro avec le
 raccourci R.
 
 Convention de version de la ROM : `EndlessEmerald_vX.XX` (v0.01 = Rosyères, premier test de Shaïn ; v0.02 = correctif du
-plantage dans la maison ; dernière : v0.17). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
+plantage dans la maison ; dernière : v0.18). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
 le numéro suivant.
 
 ## Démarrer une session (espace de travail vierge)
