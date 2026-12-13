@@ -525,8 +525,10 @@ static void PokemonList_InitGraphics(PokemonListWork *work) {
     PokemonList_CreateBG(&sBG5Setup, 5, 0);
     PokemonList_CreateBG(&sBG4Setup, 4, 0);
     PokemonList_CreateBG0(work);
-    G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, GX_PLANEMASK_BG3, 16, 10);
-    G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_PLANEMASK_BG2, GX_PLANEMASK_BG3, 16, 10);
+    // Endless Emerald: the plates are opaque, in Emerald's solid colors (tools/endless/ui_party.py), instead of
+    // Black 2's glassy plates added onto the background (16, 10)
+    G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, GX_PLANEMASK_BG3, 16, 0);
+    G2x_SetBlendAlpha_(REG_DB_BLDCNT_ADDR, GX_PLANEMASK_BG2, GX_PLANEMASK_BG3, 16, 0);
     GFL_BGSystemMoveBG(2, BG_MOVE_SET_X, 128);
     GFL_BGSystemMoveBG(1, BG_MOVE_SET_X, 128);
     cellActorSetup = gCellActorSystemSetupSplitScreens;
@@ -559,7 +561,7 @@ void PokemonList_Init3D(PokemonListWork *work) {
                                        &sCameraPosition, &sCameraUp, &sCameraTarget, work->heapId);
     GFL_G3DCameraFlush(work->camera);
     G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2,
-                       GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ, 16, 10);
+                       GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ, 16, 0);
     Particle_Init(work->heapId);
 }
 
@@ -587,7 +589,7 @@ void PokemonList_Exit3D(PokemonListWork *work) {
     GFL_G3DCameraFree(work->camera);
     GFL_G3DSystemFree();
     GFL_BGSystemReleaseBG(0);
-    G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, GX_PLANEMASK_BG3, 16, 10);
+    G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, GX_PLANEMASK_BG3, 16, 0);
 }
 
 static void PokemonList_CreateBG(const BGSetup *setup, u8 bg, u8 mode) {
@@ -2151,7 +2153,7 @@ static void PokemonList_EndMenu(PokemonListWork *work) {
         CellActor_SetVisible(work->backButton, TRUE);
     }
     if (work->menuItem != PARTY_LIST_MENU_ITEM && work->menuItem != PARTY_LIST_MENU_MAIL) {
-        G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, GX_PLANEMASK_BG3, 16, 10);
+        G2x_SetBlendAlpha_(REG_BLDCNT_ADDR, GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ, GX_PLANEMASK_BG3, 16, 0);
         work->glowPaused = FALSE;
     }
     GFL_BGSystemFillScriptAsync(0, 0);
