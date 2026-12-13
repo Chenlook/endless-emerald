@@ -20,7 +20,8 @@
 // The battle bag's windows and text (overlay 286). The ROM doesn't name this file: b_bag_bmp.c is a guess after the
 // ROM's b_bag_main.c and the b_bag_bmp.c of Diamond and Pearl. The names are ours.
 
-#define BATTLE_BAG_COLOR PRINT_COLOR(15, 2, 0)
+// Endless Emerald: dark text with a light shadow, on the cream cards of the new bag (ui_battle_bag.py)
+#define BATTLE_BAG_COLOR PRINT_COLOR(1, 2, 0)
 
 typedef struct {
     u8 bg;
@@ -76,8 +77,10 @@ static const u32 sBattleBagSlotMessages[6][2] = {
 };
 
 static const BattleBagWindowData sBattleBagWindowLayouts[BATTLE_BAG_WINDOW_MAX] = {
-    { 4, 2, 4, 12, 4, 12 },  { 4, 2, 13, 12, 4, 12 },  { 4, 18, 5, 12, 2, 12 }, { 4, 18, 14, 12, 2, 12 },
-    { 4, 6, 21, 18, 2, 12 }, { 5, 1, 1, 14, 3, 12 },   { 5, 8, 4, 5, 3, 12 },   { 5, 17, 1, 14, 3, 12 },
+    // Endless Emerald: the pocket names right of their badges (Black 2: x 2 and 18, 12 wide), the last item's
+    // label right of its icon's well (x 6)
+    { 4, 5, 4, 11, 4, 12 },  { 4, 5, 13, 11, 4, 12 },  { 4, 21, 5, 10, 2, 12 }, { 4, 21, 13, 10, 4, 12 },
+    { 4, 5, 21, 20, 2, 12 }, { 5, 1, 1, 14, 3, 12 },   { 5, 8, 4, 5, 3, 12 },   { 5, 17, 1, 14, 3, 12 },
     { 5, 24, 4, 5, 3, 12 },  { 5, 1, 7, 14, 3, 12 },   { 5, 8, 10, 5, 3, 12 },  { 5, 17, 7, 14, 3, 12 },
     { 5, 24, 10, 5, 3, 12 }, { 5, 1, 13, 14, 3, 12 },  { 5, 8, 16, 5, 3, 12 },  { 5, 17, 13, 14, 3, 12 },
     { 5, 24, 16, 5, 3, 12 }, { 5, 1, 1, 14, 3, 12 },   { 5, 8, 4, 5, 3, 12 },   { 5, 17, 1, 14, 3, 12 },
@@ -159,6 +162,9 @@ static void BattleBagBmp_DrawPocketPage(BattleBagWork *work) {
     BattleBagBmp_PrintCentered(work, BATTLE_BAG_WINDOW_POCKET_STATUS, BattleBag_Text_Restore_2, 16, BATTLE_BAG_COLOR);
     BattleBagBmp_PrintCentered(work, BATTLE_BAG_WINDOW_POCKET_BALLS, BattleBag_Text_PokeBalls, 0, BATTLE_BAG_COLOR);
     BattleBagBmp_PrintCentered(work, BATTLE_BAG_WINDOW_POCKET_BATTLE_ITEMS, BattleBag_Text_BattleItems, 0,
+                               BATTLE_BAG_COLOR);
+    // Endless Emerald: "OBJETS / DE COMBAT" on two lines, as the card is narrower than Black 2's
+    BattleBagBmp_PrintCentered(work, BATTLE_BAG_WINDOW_POCKET_BATTLE_ITEMS, BattleBag_Text_Empty_9, 16,
                                BATTLE_BAG_COLOR);
 
     if (work->lastItem != ITEM_NONE) {
