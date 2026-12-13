@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Endless Emerald: builds an Emerald interior in 3D from its pokeemerald map, drawn with Emerald's own graphics.
 
-    python3 tools/endless/interior.py POKEEMERALD_DIR NAME
+    python3 tools/endless/interior.py POKEEMERALD_DIR NAME...
 
 NAME is one of INTERIORS. The room is drawn as the GBA draws it (gba_map.py), into one texture of a new map texture set
 (res/field/maps/textures/<set>/, packed by map_texture_data.py's generated_set), and set up as a paper diorama seen
@@ -30,22 +30,52 @@ UNIT = 16
 WALK, WALL = 0x800000, 0x810001
 HEIGHT_FLOOR = 3  # the terrain's height offset of y = 0, as Black 2's rooms have it
 
+HIDDEN = (0, 0)  # a wall tile, where the events a room doesn't use go
+
+# Each room: its Emerald layout, the Black 2 zone (and its one map model) that it replaces, the new texture set and
+# area, the zone's actors (id -> tile, or HIDDEN), its warps in order (tile, width, zone, warp, transition), its signs
+# (script -> tile, the others HIDDEN) and where scripts that warp into it put the player
 INTERIORS = {
     "lab": {
         "layout": "LittlerootTown_ProfessorBirchsLab_Layout",
         "model": "nuvema_town_lab_m_labo01_00_00",
-        "material": "m_lab01_01",
         "set": "hoenn_lab",
         "zone": "nuvema_town_lab",
-        # Juniper's lab's events at Emerald's places: actor id -> tile (Birch, his aide; Juniper's Pokémon, hidden,
-        # into the wall), the exit mat, and the signs (Juniper's scripts until Emerald's texts are written)
+        # Birch, his aide (Cedric Juniper's actor), Juniper's Pokémon (hidden by their flags)
         "npcs": {1: (6, 4), 0: (9, 8), 2: (12, 0), 3: (11, 0)},
-        "exit": (6, 12, 2),
-        "signs": {"NuvemaTownLab_Bg_Books": (1, 1), "NuvemaTownLab_Bg_ResearchMaterials": (0, 7),
-                  "NuvemaTownLab_Bg_Photo": (10, 0), "NuvemaTownLab_Bg_AdventureRule1": (9, 0),
-                  "NuvemaTownLab_Bg_AdventureRule2": (8, 0)},
-        # Where Route 101's rescue scene leaves the player, in front of Birch (route_19.s)
-        "arrival": ("res/field/scripts/route_19.s", "MapChangeWarp ZONE_NUVEMA_TOWN_LAB", (6, 5, 0)),
+        "warps": [((6, 12), 2, "ZONE_ASPERTIA_CITY", 3, "WARP_TRANSITION_MAT")],
+        "signs": {"NuvemaTownLab_Bg_Books": (1, 1), "NuvemaTownLab_Bg_ResearchMaterials": (0, 7)},
+        # In front of Birch, after Route 101's rescue
+        "arrivals": [("res/field/scripts/route_19.s", "MapChangeWarp ZONE_NUVEMA_TOWN_LAB", (6, 5, 0))],
+    },
+    "player_house_1f": {
+        "layout": "LittlerootTown_BrendansHouse_1F_Layout",
+        "model": "aspertia_city_2_m_swanhh01_00_00",
+        "set": "hoenn_home_1f",
+        "zone": "aspertia_city_2",
+        # Mom, by the door where she welcomes the player; Bianca's visit and the trophies hidden
+        "npcs": {0: (8, 6)},
+        "warps": [((8, 8), 2, "ZONE_ASPERTIA_CITY", 1, "WARP_TRANSITION_MAT"),
+                  ((8, 2), 1, "ZONE_NUVEMA_TOWN_3", 0, "WARP_TRANSITION_WALK_IN_2")],
+        "signs": {},
+        "arrivals": [("res/field/scripts/aspertia_city.s", "MapChangeWarp ZONE_ASPERTIA_CITY_2", (8, 8, 0))],
+        "replace": [("res/field/scripts/aspertia_city_2.s", "ActorSetGPosition 0, 5, 0, 10, 0",
+                     "ActorSetGPosition 0, 8, 0, 7, 0"),
+                    # Mom's place once the player has a Pokémon: Emerald's, by the table
+                    ("res/field/scripts/aspertia_city_2.s", "ActorSetGPosition 0, 4, 0, 5, 3",
+                     "ActorSetGPosition 0, 2, 0, 6, 3")],
+    },
+    "player_house_2f": {
+        "layout": "LittlerootTown_BrendansHouse_2F_Layout",
+        "model": "nuvema_town_3_m_hh02_00_00",
+        "set": "hoenn_home_2f",
+        "zone": "nuvema_town_3",
+        "npcs": {},
+        "warps": [((7, 1), 1, "ZONE_ASPERTIA_CITY_2", 1, "WARP_TRANSITION_WALK_IN_2")],
+        "signs": {"NuvemaTown3_Bg_PC": (0, 1), "NuvemaTown3_Bg_GameConsole": (3, 1), "NuvemaTown3_Bg_Bed": (1, 4)},
+        "arrivals": [],
+        # Hilbert's bedroom of Nuvema Town takes the 1F's music and place
+        "like_zone": "aspertia_city_2",
     },
 }
 
@@ -79,6 +109,7 @@ def build(cells, width, height, side, material):
         mesh.quad(material, corners, uvs, normal)
 
     blocked = {key for key, cell in cells.items() if cell["collision"]}
+    stairs = {key for key, cell in cells.items() if cell.get("stairs")}
     # Under the standing panels, the room's most common floor tile, so that no gap between panels shows the void
     counts = {}
     for key, cell in cells.items():
@@ -109,7 +140,28 @@ def build(cells, width, height, side, material):
             add([(x0, top_y, top_z), (x0, 0, front), (x1, 0, front), (x1, top_y, top_z)],
                 [uv(x * 16, start * 16), uv(x * 16, z * 16), uv(x * 16 + 16, z * 16), uv(x * 16 + 16, start * 16)],
                 normal)
-    return mesh, blocked
+    return mesh, blocked | stairs
+
+
+def write_camera_boundary(constant, width, height):
+    """Keeps the camera on the room: centered on an axis where the room is smaller than the screen (about 16 tiles
+    across and 11 down), else following the player no farther than the room's edges, as the GBA's rooms show."""
+    def span(size, half):
+        if size * UNIT <= 2 * half:
+            return size * UNIT // 2, size * UNIT // 2
+        return half, size * UNIT - half
+    min_x, max_x = span(width, 8 * UNIT)
+    min_z, max_z = span(height, 11 * UNIT // 2)
+    path = ROOT / "res/field/cameras/boundaries" / (constant.removeprefix("CAMERA_BOUNDARY_").lower() + ".json")
+    path.write_text(json.dumps({"$schema": "../boundary.schema.json", "boundaries": [
+        {"shape": "inside_rect", "apply_to": "target", "min_x": min_x, "max_x": max_x, "min_z": min_z,
+         "max_z": max_z}]}, indent=4) + "\n")
+
+
+def read_glb_json(path):
+    data = path.read_bytes()
+    length = struct.unpack_from("<I", data, 12)[0]
+    return json.loads(data[20:20 + length])
 
 
 def write_terrain(path, cells, blocked):
@@ -132,38 +184,58 @@ def move_events(room):
     path = ROOT / "res/field/events" / f"{room['zone']}.json"
     events = json.loads(path.read_text())
     for npc in events["npcs"]:
-        if npc["id"] in room["npcs"]:
-            npc["grid"]["x"], npc["grid"]["z"] = room["npcs"][npc["id"]]
-    x, z, width = room["exit"]
-    for warp in events["warps"]:
-        warp["grid"].update({"x": x * 16 + 8, "z": z * 16 + 8, "width": width, "height": 1})
+        npc["grid"]["x"], npc["grid"]["z"] = room["npcs"].get(npc["id"], HIDDEN)
+    template = events["warps"][0]
+    warps = []
+    for (x, z), width, zone, index, transition in room["warps"]:
+        warp = json.loads(json.dumps(template))
+        warp.update({"zone": zone, "warp": index, "transition": transition})
+        warp["grid"].update({"x": x * 16 + 8, "z": z * 16 + 8, "y": 0, "width": width, "height": 1})
+        warps.append(warp)
+    events["warps"] = warps
     for event in events["bg_events"]:
-        if event["script"] in room["signs"]:
-            event["grid"]["x"], event["grid"]["y"] = room["signs"][event["script"]]
+        event["grid"]["x"], event["grid"]["y"] = room["signs"].get(event["script"], HIDDEN)
+    for trigger in events["triggers"]:
+        trigger["grid"].update({"x": HIDDEN[0], "z": HIDDEN[1]})
     path.write_text(json.dumps(events, indent=4, ensure_ascii=False) + "\n")
-    script, command, (ax, az, direction) = room["arrival"]
-    source = (ROOT / script).read_text().splitlines()
-    for number, line in enumerate(source):
-        if line.strip().startswith(command):
-            source[number] = line[:line.index(command)] + f"{command}, {ax}, {az}, {direction}"
-    (ROOT / script).write_text("\n".join(source) + "\n")
+    for script, command, (ax, az, direction) in room["arrivals"]:
+        source = (ROOT / script).read_text().splitlines()
+        for number, line in enumerate(source):
+            if line.strip().startswith(command):
+                source[number] = line[:line.index(command)] + f"{command}, {ax}, {az}, {direction}"
+        (ROOT / script).write_text("\n".join(source) + "\n")
+    for script, old, new in room.get("replace", []):
+        text = (ROOT / script).read_text()
+        (ROOT / script).write_text(text.replace(old, new))
 
 
 def main():
-    pokeemerald, name = Path(sys.argv[1]), sys.argv[2]
-    room = INTERIORS[name]
+    pokeemerald = Path(sys.argv[1])
+    for name in sys.argv[2:]:
+        build_room(pokeemerald, name, INTERIORS[name])
+
+
+def build_room(pokeemerald, name, room):
     image, cells, width, height = render(pokeemerald, room["layout"])
+    # Stairs are walked into, as Black 2's: their warp tile is a wall (walkable in Emerald)
+    for (x, z), _, _, _, transition in room["warps"]:
+        if transition != "WARP_TRANSITION_MAT":
+            cells[x, z]["stairs"] = True
     set_dir = ROOT / "res/field/maps/textures" / room["set"]
     side = texture(image, set_dir / f"{room['set']}.png")
     set_constant = "MAP_TEXTURE_SET_" + room["set"].upper()
     add_constant(ROOT / "generated/map_texture_sets.txt", set_constant)
     model_dir = ROOT / "res/field/maps/models" / room["model"]
-    mesh, blocked = build(cells, width, height, side, room["material"])
-    material = {"name": room["material"], "pbrMetallicRoughness": {"baseColorTexture": {"index": 0},
+    # One new material: the model writer's default record, whose white emission shows the texture's colors as they
+    # are (the GBA's), as the lab's m_lab01_01 does; most of the game's room materials have none and go dark
+    doc = read_glb_json(model_dir / "model.glb")
+    material_name = "hoenn_room"
+    node_name = next(node["name"] for node in doc["nodes"] if "mesh" in node)
+    mesh, blocked = build(cells, width, height, side, material_name)
+    material = {"name": material_name, "pbrMetallicRoughness": {"baseColorTexture": {"index": 0},
                                                                     "metallicFactor": 0},
                 "doubleSided": True, "extensions": {"KHR_materials_unlit": {}}}
-    model_name = model_dir.name.removeprefix("nuvema_town_lab_")
-    write_glb(model_dir / "model.glb", model_name, mesh, [], {room["material"]: (material, f"{room['set']}.png")},
+    write_glb(model_dir / "model.glb", node_name, mesh, [], {material_name: (material, f"{room['set']}.png")},
               f"../../textures/{room['set']}/")
     write_terrain(model_dir / "terrain_0.csv", cells, blocked)
     data = json.loads((model_dir / "data.json").read_text())
@@ -183,7 +255,12 @@ def main():
         (ROOT / "res/field/areas" / f"{room['set']}.json").write_text(json.dumps(area, indent=4) + "\n")
         add_constant(ROOT / "generated/areas.txt", area_constant)
         zone["area"] = area_constant
-        zone_path.write_text(json.dumps(zone, indent=4, ensure_ascii=False) + "\n")
+    if "like_zone" in room:
+        like = json.loads((ROOT / "res/field/zones" / f"{room['like_zone']}.json").read_text())
+        for key in ("bgm", "parent", "place", "place_display", "weather", "battle_bg"):
+            zone[key] = like[key]
+    zone_path.write_text(json.dumps(zone, indent=4, ensure_ascii=False) + "\n")
+    write_camera_boundary(zone["cam_bound"], width, height)
     move_events(room)
     print(f"{name}: {width}x{height} tiles, {len(blocked)} blocked, texture {side}x{side}")
 

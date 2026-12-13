@@ -118,7 +118,8 @@ termine en mettant à jour « État actuel » et « Prochaine étape ».
   `OBJ_CODE_POKEMON_ZIGZAGOON`. Un code doit être dans le cache PNJ de la zone (`npc_caches/`). La course du joueur
   reprend les images de marche (Boundless n'a pas de course) ; vélo, surf, etc. restent ceux de Matis/Mei.
   Sprites de Boundless Black 2 (hack de Noir 2) : crédit à son équipe.
-- [x] **Intérieurs d'Émeraude avec ses graphismes** (v0.08) : `tools/endless/interior.py POKEEMERALD_DIR lab` dessine la
+- [x] **Prototype refusé par Shaïn (13/12) : intérieurs en graphismes GBA plaqués** (labo seulement, sur main, jamais
+  livré en ROM). Le labo actuel est ce prototype ; à remplacer par des assets recréés (voir Prochaine étape). Détail : `tools/endless/interior.py POKEEMERALD_DIR lab` dessine la
   carte d'Émeraude comme la GBA (`gba_map.py` : tuiles, palettes, métatiles des tilesets de pokeemerald) dans une
   texture d'un nouveau jeu de textures (`res/field/maps/textures/hoenn_lab/`), et la monte en diorama : cases
   praticables au sol, chaque colonne de cases bloquées (murs, étagères, bureaux, machines) en panneau debout incliné
@@ -134,31 +135,42 @@ Astuce de script : `VMJumpIf CMP_STACK, X` saute quand la comparaison est **faus
 Position du joueur en RAM : voir `PLAYER_X`/`PLAYER_Z` dans `emu_run.py` (elle vaut 0 quelques images quand le
 bandeau du nom de lieu s'ouvre ; `goto` attend).
 
-## Prochaine étape : corriger Rosyères et les sols, puis les assets d'Émeraude
+## Prochaine étape : recréer les assets d'Émeraude dans la qualité de Noir 2
 
-Fait dans la conversation précédente (v0.03 à v0.05) : intro d'Émeraude, raccourci R, arrivée avec Maman, scène du
-Zigzaton, labo. Retours de Shaïn encore ouverts, dans cet ordre :
+Fait dans la conversation précédente (v0.06, v0.07) : une seule aire pour Hoenn (maisons en rochers et sols violets
+corrigés), éclairage de jour clair, collision du Centre Pokémon de Rosyères, Maman présente dès l'entrée, sprites de
+Boundless (Brice, Flora, Seko), vrai Zigzaton.
 
-1. **Rosyères** (signalé sur v0.04) : les maisons s'affichent comme des **rochers** (sans doute les ids de props 305/306
-   lus dans le jeu de props d'une autre aire depuis que `ZONE_FLOCCESY_TOWN` utilise `AREA_ASPERTIA_CITY`), la
-   **collision du Centre Pokémon** est fausse, et il reste d'**énormes bugs de texture au sol** (chemins, jointures
-   entre chunks). Vérifier chaque point en jeu avec une capture, ne rien annoncer sans l'avoir vu.
-2. **Sprites de Pokémon sur la carte** : les reprendre de **Boundless Black 2** (ROM patchée FR déposée par Shaïn :
-   `/mnt/project-files/Pokemon Boundless Black 2 PATCH FR.zip`), ne pas les recréer. D'abord le Zigzaton de la
-   Route 101 (aujourd'hui Ponchiot `OBJ_CODE_306`). Créditer Boundless Black 2 ici.
-3. **Labo du Prof. Seko exactement comme dans Émeraude** : Shaïn refuse le labo de Keteleeria réutilisé (v0.04). Le
-   générer depuis `LittlerootTown_ProfessorBirchsLab` de pokeemerald (disposition, meubles, PNJ), comme les villes ;
-   idem pour la maison du joueur et celle de Seko (étage, horloge, chambre de Flora/Brice). Règle générale : aucun
-   lieu de Noir 2 réutilisé tel quel.
-4. **Sprites recréés au style DS** depuis la GBA : Prof. Seko (sur la carte : modèle de Cédric Keteleeria en
-   attendant ; dans l'intro : sprite de Keteleeria), Brice/Flora (modèles de Matis/Mei dans l'intro et sur la carte),
-   Maman, PNJ. Chercher d'abord ce qui existe déjà (Boundless, décomps Gen 4) avant de dessiner.
-5. **Camion** : un modèle 3D de camion de déménagement (boîte texturée depuis le sprite GBA) à la place de départ
-   (x 41, z 721, à gauche de la maison), et si possible l'intérieur du camion d'Émeraude.
-6. Plus tard : Route 102, Pétalia, Route 103 (Flora/Brice), intérieurs de Rosyères.
+**Décision de Shaïn (13/12) : Endless Emerald est un remake amélioré d'Émeraude. Aucun asset de Noir 2** (ni modèles,
+ni props, ni textures de carte : maisons d'Aspertia, Centre Pokémon, arbres, sols...). Chaque asset est recréé avec la
+technique et la qualité de Noir 2 (modèles 3D low-poly, textures DS détaillées 32-64 px, ombrage), d'après Émeraude
+et à sa disposition exacte. Plaquer les graphismes GBA en 3D (le prototype du labo) est refusé aussi. Les sprites de
+Pokémon de Noir 2 et de Boundless restent acceptés.
+
+Plan, dans l'ordre :
+
+1. **Chaîne d'assets** : un script qui produit des modèles 3D (GLB) et leurs textures PNG, packés comme ceux du jeu.
+   Base disponible : `gba_map.py` (lit dispositions, métatiles, collisions et graphismes d'Émeraude), le packer de
+   nouveaux jeux de textures (`generated_set` dans `map_texture_data.py`, nouvelles aires possibles jusqu'à 0x200),
+   les nouveaux props (`res/field/props/.../models/<bundle>/<nom>/` avec `res_id`, à vérifier pour un ajout) et
+   `write_glb` (`littleroot.py`). Textures : redessiner au niveau DS à partir des tuiles GBA (2x, ombrage, détails),
+   pas un simple agrandissement. Faire valider un premier meuble/pièce par Shaïn avec une capture avant de tout faire.
+2. **Labo du Prof. Seko** (`interior.py` donne déjà la disposition, la collision, les événements, la caméra centrée et
+   l'escalier « on marche dedans » : garder cette partie, remplacer le rendu), puis maison du joueur (rez-de-chaussée
+   `ZONE_ASPERTIA_CITY_2`, chambre `ZONE_NUVEMA_TOWN_3`, escalier : la case d'arrivée d'un escalier est un mur avec un
+   warp `WARP_TRANSITION_WALK_IN_2`), maison de la rivale.
+3. **Extérieurs** : maisons, labo, Centre Pokémon, Boutique, arbres, sols, panneaux de Bourg-en-Vol, Route 101,
+   Rosyères recréés (aujourd'hui props et textures d'Aspertia).
+4. **Sprites recréés au style DS** : Maman, PNJ, sprites de l'intro (Seko, Brice/Flora).
+5. **Camion** de déménagement et son intérieur.
+6. Plus tard : Route 102, Pétalia, Route 103.
+
+Tests en émulateur : `emu_run.py` ; la position du joueur (`PLAYER_X`) est fausse dans certaines pièces, se fier aux
+captures. Un savestate ne survit pas à un nouveau build (même de données seules) : repartir de zéro avec le
+raccourci R.
 
 Convention de version de la ROM : `EndlessEmerald_vX.XX` (v0.01 = Rosyères, premier test de Shaïn ; v0.02 = correctif du
-plantage dans la maison). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
+plantage dans la maison ; dernière : v0.07). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
 le numéro suivant.
 
 ## Démarrer une session (espace de travail vierge)
