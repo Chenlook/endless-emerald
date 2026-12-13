@@ -42,6 +42,28 @@ class Room:
         self.foot(x0, x1, z0, z1)
         self.b.box(T(x0), T(x1), T(z0), T(z1), 0, h, top=top, front=front, left=side, right=side)
 
+    def table(self, x0, x1, z0, z1, h=14, top="hatch", legs="wood_dark"):
+        """A table on four legs: a slab and its edge, legs inset at the corners."""
+        self.foot(x0, x1, z0, z1)
+        X0, X1, Z0, Z1 = T(x0) + 0.5, T(x1) - 0.5, T(z0) + 0.5, T(z1) - 0.5
+        self.b.box(X0, X1, Z0, Z1, h - 2.5, h, top=top, front="edge", left="edge", right="edge", ao=0.9)
+        for lx, lz in ((X0 + 1, Z0 + 1), (X1 - 3, Z0 + 1), (X0 + 1, Z1 - 3), (X1 - 3, Z1 - 3)):
+            self.b.box(lx, lx + 2, lz, lz + 2, 0, h - 2.5, front=legs, left=legs, right=legs, ao=0.6)
+
+    def rack(self, cx, cz, facing="down"):
+        """A document rack holding a blue binder; it shows its binder toward `facing`."""
+        x, z = T(cx), T(cz)
+        if facing in ("down", "up"):
+            self.b.box(x - 5, x + 5, z - 2, z + 2, 0, 13, front="rack", top="white", left="white", right="white")
+        else:
+            self.b.box(x - 2, x + 2, z - 5, z + 5, 0, 13, top="white", front="white",
+                       left="rack" if facing == "left" else "white", right="rack" if facing == "right" else "white")
+
+    def taped(self, x0, x1, z0, z1, y=0, h=10):
+        """A yellow cardboard box, taped down the middle."""
+        self.b.box(T(x0), T(x1), T(z0), T(z1), y, y + h, top="tape_top", front="tape_side", left="box_plain",
+                   right="box_plain", ao=0.82)
+
     def shelf(self, x0, x1, z0, z1, h=40, front="shelf_front"):
         self.foot(x0, x1, z0, z1)
         self.b.box(T(x0), T(x1), T(z0), T(z1), 0, h, top="shelf_top", front=front, left="shelf_side",
@@ -171,6 +193,16 @@ def lab_atlas():
         ("desk_side", paint.panel(32, 24, "c89838")),
         ("box_side", paint.cardboard(32, 32)),
         ("box_top", paint.cardboard(32, 32, True)),
+        ("tape_side", paint.taped_box(32, 32)),
+        ("tape_top", paint.taped_box(32, 32, True)),
+        ("box_plain", paint.panel(16, 16, "e0b840")),
+        ("hatch", paint.hatched(64, 32)),
+        ("edge", paint.panel(32, 8, "d8a830")),
+        ("wood_dark", paint.panel(8, 16, "8a5a30")),
+        ("rack", paint.binder_rack(24, 32)),
+        ("white", paint.panel(16, 16, "f4f4f8")),
+        ("glass_shelf", paint.glass_shelf(64, 48)),
+        ("mug", paint.mug(16)),
         ("mon_front", paint.monitor_front(32, 28)),
         ("disk", paint.disk(32)),
         ("fabric_green", paint.fabric(32, 32, "58b048")),
@@ -187,19 +219,22 @@ def lab_atlas():
         ("book_red", paint.book(16, 8, "d84848")),
         ("book_blue", paint.book(16, 8, "4870c8")),
     ]
-    for name, piece in pieces:
+    for name, piece in sorted(pieces, key=lambda item: (-item[1].h, -item[1].w)):
         atlas.add(name, piece)
     return atlas
 
 
 def build_lab(room):
-    """Birch's lab, piece by piece at Emerald's places (LittlerootTown_ProfessorBirchsLab, 13x13 tiles)."""
-    # Back wall
-    room.desk(3, 5, 1, 2)                       # the computer desk, top middle-left
-    room.monitor(4, 1.45, 14)
-    room.keyboard(4, 1.85, 14)
-    room.desk(6, 8, 1, 2)                       # two research desks
-    room.desk(8, 10, 1, 2)
+    """Birch's lab, piece by piece at Emerald's places (LittlerootTown_ProfessorBirchsLab, 13x13 tiles), each object
+    as Emerald draws it: yellow hatched tables on legs, yellow taped boxes, document racks, glass bookcases."""
+    # Along the back wall: the computer table (a tower and a monitor), two research tables with papers and books
+    room.table(3, 5, 1, 2)
+    room.tower(3.15, 3.65, 1.15, 1.85, 14 + 13)
+    room.footprints.pop()
+    room.monitor(4.2, 1.45, 14)
+    room.keyboard(4.2, 1.85, 14)
+    room.table(6, 8, 1, 2)
+    room.table(8, 10, 1, 2)
     room.flat(6.8, 1.5, 14.1, 9, 7, "paper")
     room.flat(7.4, 1.4, 14.3, 10, 5, "book_red")
     room.flat(9.2, 1.5, 14.1, 10, 5, "book_blue")
@@ -208,38 +243,45 @@ def build_lab(room):
     room.on_wall(8.6, 26, 12, 10, "poster")
     room.shelf(0, 2, 1, 2, 42)                  # tall bookshelf, top left
     room.plant(2.5, 1.6)
-    room.chair(4.5, 3.3, "fabric_green", "up")  # in front of the computer desk
-    room.chair(11.3, 2.2, "fabric_blue", "down")  # the blue chairs, top right
-    room.chair(12.4, 2.4, "fabric_blue", "down")
-    room.chair(12.4, 3.4, "fabric_blue", "left")
+    room.chair(4.4, 3.3, "fabric_green", "up")  # in front of the computer table
+    # Top right: three document racks
+    room.rack(11.5, 2.3)
+    room.rack(12.5, 2.3)
+    room.rack(12.5, 3.4)
     room.foot(11, 13, 2, 4)
-    room.cabinet(0, 1, 3, 4, 20)               # yellow cabinet, left
-    room.cabinet(9, 10, 4, 5, 24)              # yellow cabinets, middle right
-    room.cabinet(10, 11, 4, 5, 24)
-    room.carton(9.1, 9.9, 3.3, 4.0, 24, 7)
-    # The two bookshelves with boxes on them, left
-    room.shelf(0, 2, 6, 8, 30)
-    room.shelf(2, 4, 6, 8, 30)
-    room.carton(0.3, 1.5, 6.3, 7.3, 30, 9)
-    room.carton(2.4, 3.4, 6.4, 7.2, 30, 7)
-    # Birch's machine and the computers beside it, right
+    # Yellow taped boxes, two high, at the left and in the middle; a yellow drawer cabinet beside them
+    room.taped(0.05, 0.95, 3.05, 3.95, 0, 11)
+    room.taped(0.1, 0.9, 3.1, 3.9, 11, 10)
+    room.foot(0, 1, 3, 4)
+    room.taped(9.05, 9.95, 4.05, 4.95, 0, 11)
+    room.taped(9.1, 9.9, 4.1, 4.9, 11, 10)
+    room.foot(9, 10, 4, 5)
+    room.cabinet(10, 11, 4, 5, 26)
+    # The two low glass bookcases, a yellow box on each
+    room.foot(0, 4, 6, 8)
+    for x0 in (0, 2):
+        room.b.box(T(x0) + 0.5, T(x0 + 2) - 0.5, T(6), T(8), 0, 24, top="white", front="glass_shelf",
+                   left="shelf_side", right="shelf_side")
+        room.taped(x0 + 0.6, x0 + 1.4, 6.3, 7.1, 24, 9)
+    # Birch's machine and the two computers beside it, right
     room.machine(11, 7)
     room.foot(10, 12, 6, 8)
-    room.tower(12, 13, 6, 8, 30)
-    # Lower left: a computer desk, its chairs
-    room.desk(1, 2, 9, 12, 14)
-    room.monitor(1.5, 9.6, 14)
-    room.flat(1.5, 10.8, 14.1, 9, 9, "paper")
-    room.chair(0.5, 10.4, "fabric_blue", "right")
-    room.chair(0.5, 11.4, "fabric_blue", "right")
-    room.chair(2.5, 10.4, "fabric_green", "left")
+    room.tower(12.05, 12.5, 6.2, 7.9, 28)
+    room.tower(12.5, 12.95, 6.2, 7.9, 28)
+    # Lower left: a long table with a computer and a mug, two document racks, a green chair
+    room.table(1, 2, 9, 12, 14)
+    room.monitor(1.5, 9.5, 14)
+    room.flat(1.5, 10.9, 14.2, 7, 7, "mug")
+    room.rack(0.5, 10.5, "right")
+    room.rack(0.5, 11.5, "right")
     room.foot(0, 1, 10, 12)
+    room.chair(2.5, 10.4, "fabric_green", "left")
     room.plant(3.5, 12.4)
-    # Lower right: the same, mirrored
-    room.desk(11, 12, 9, 12, 14)
-    room.monitor(11.5, 9.6, 14)
-    room.flat(11.5, 10.8, 14.1, 9, 9, "paper")
-    room.cabinet(12, 13, 10, 12, 22)
+    # Lower right: the same table, a drawer cabinet, a chair, a plant
+    room.table(11, 12, 9, 12, 14)
+    room.monitor(11.5, 9.5, 14)
+    room.flat(11.5, 10.9, 14.2, 7, 7, "mug")
+    room.cabinet(12, 13, 10, 12, 24)
     room.chair(10.5, 10.4, "fabric_green", "right")
     room.plant(12.5, 9.4)
     # The exit

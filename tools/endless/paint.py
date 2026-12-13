@@ -351,3 +351,259 @@ def book(w=16, h=8, base="d84848"):
     c.hline(1, 1, w - 2, shade(base, 1.3))
     c.rect(w - 4, 1, 3, h - 2, hexc("f8f4e8"))
     return c
+
+
+def fridge(w=32, h=64):
+    """Emerald's white fridge: two doors, chrome handles."""
+    c = Canvas(w, h, hexc("f4f4f0"))
+    body = hexc("f4f4f0")
+    c.vgradient(0, 0, w, h, shade(body, 1.02), shade(body, 0.88))
+    split = h * 2 // 5
+    c.hline(1, split, w - 2, shade(body, 0.62))
+    c.hline(1, split + 1, w - 2, shade(body, 1.05))
+    for y0, y1 in ((4, split - 4), (split + 5, h - 8)):
+        c.rect(w - 6, y0, 2, y1 - y0, hexc("a8b0c0"))
+        c.vline(w - 6, y0, y1 - y0, hexc("e8f0ff"))
+    c.rect(4, split + 6, 9, 6, hexc("f0d060"))  # a note on the door
+    c.frame(4, split + 6, 9, 6, hexc("c8a040"))
+    c.frame(0, 0, w, h, shade(body, 0.66))
+    c.rect(1, h - 4, w - 2, 3, hexc("70707c"))
+    return c
+
+
+def counter_top(w=64, h=32, sink=True):
+    c = Canvas(w, h, hexc("e8e4dc"))
+    top = hexc("e8e4dc")
+    c.noise(0, 0, w, h, 1.5, 1)
+    c.hline(0, 0, w, shade(top, 1.15))
+    c.hline(0, h - 1, w, shade(top, 0.7))
+    if sink:
+        c.rect(6, 6, 26, 18, hexc("a8b0bc"))
+        c.rect(8, 8, 22, 14, hexc("c8d0dc"))
+        c.vgradient(9, 9, 20, 12, hexc("8890a0"), hexc("b8c4d4"))
+        c.rect(17, 2, 4, 6, hexc("c0c8d8"))
+        c.px(18, 2, hexc("ffffff"))
+        # A cutting board and a pot
+        c.bevel(38, 7, 16, 11, hexc("d8a860"), 1.2, 0.7)
+        c.rect(40, 20, 10, 8, hexc("707884"))
+        c.hline(40, 20, 10, hexc("a0a8b8"))
+    return c
+
+
+def cupboard(w=64, h=28, base="c89050", glass=False):
+    """A counter's or cabinet's front: wooden doors with knobs (glass doors with plates behind)."""
+    c = Canvas(w, h, shade(hexc(base), 0.75))
+    base = hexc(base)
+    doors = max(1, w // 16)
+    dw = (w - 2) // doors
+    for i in range(doors):
+        x = 1 + i * dw
+        c.bevel(x + 1, 2, dw - 2, h - 4, base, 1.2, 0.68)
+        if glass:
+            c.vgradient(x + 3, 4, dw - 6, h - 8, hexc("c8e8f0"), hexc("88b8d0"))
+            for y in range(6, h - 6, 7):
+                c.hline(x + 4, y + 3, dw - 8, hexc("f8f8f0"))
+                c.ellipse(x + dw / 2, y + 1.5, dw / 2 - 4, 2, hexc("f8f8ff"))
+            c.px(x + 4, 5, hexc("ffffff"))
+        knob_x = x + dw - 5 if i % 2 == 0 else x + 3
+        c.rect(knob_x, h // 2 - 1, 2, 3, hexc("f0e0a0"))
+    c.hline(0, 0, w, shade(base, 1.25))
+    c.hline(0, h - 1, w, shade(base, 0.45))
+    return c
+
+
+def window(w=32, h=24, curtains="f8f0f0"):
+    """A window: frame, sky with a cloud, panes, side curtains."""
+    c = Canvas(w, h, hexc("f0ece0"))
+    c.vgradient(3, 3, w - 6, h - 6, hexc("88c8f0"), hexc("c8ecff"))
+    c.ellipse(w * 0.4, h * 0.45, 5, 2.2, hexc("ffffff"))
+    c.vline(w // 2, 3, h - 6, hexc("f0ece0"))
+    c.hline(3, h // 2, w - 6, hexc("f0ece0"))
+    c.frame(2, 2, w - 4, h - 4, hexc("b8b0a0"))
+    c.frame(0, 0, w, h, hexc("8a8070"))
+    cur = hexc(curtains)
+    for x in (3, w - 7):
+        c.rect(x, 3, 4, h - 6, cur)
+        c.vline(x + 1, 3, h - 6, shade(cur, 0.85))
+    c.rect(1, h - 3, w - 2, 2, hexc("d8d0c0"))
+    return c
+
+
+def tv_front(w=32, h=24):
+    c = Canvas(w, h, hexc("484858"))
+    case = hexc("484858")
+    c.bevel(0, 0, w, h, case, 1.3, 0.7)
+    c.vgradient(3, 3, w - 9, h - 6, hexc("405878"), hexc("182030"))
+    for i in range(4):
+        c.px(5 + i, 4 + i, hexc("8098c0"))
+    c.rect(w - 5, 4, 2, 2, hexc("e04040"))
+    for y in range(8, h - 4, 3):
+        c.hline(w - 5, y, 3, shade(case, 0.6))
+    return c
+
+
+def tablecloth(w=32, h=32, base="f8c0d8"):
+    c = Canvas(w, h, hexc(base))
+    base = hexc(base)
+    for y in range(0, h, 8):
+        for x in range(0, w, 8):
+            if (x // 8 + y // 8) % 2 == 0:
+                c.rect(x, y, 8, 8, shade(base, 1.12))
+    c.noise(0, 0, w, h, 1.5, 1)
+    c.frame(0, 0, w, h, shade(base, 0.75))
+    return c
+
+
+def rug(w=48, h=48, base="5890d8", border="a8c8f0", corner="f0f0f8"):
+    """A rug, drawn as nine parts (Room.rug stretches the middle): a light border, its corner studs."""
+    c = Canvas(w, h, hexc(base))
+    base = hexc(base)
+    c.noise(0, 0, w, h, 2, 1)
+    c.frame(0, 0, w, h, shade(base, 0.7))
+    c.frame(2, 2, w - 4, h - 4, hexc(border))
+    c.frame(3, 3, w - 6, h - 6, hexc(border))
+    c.frame(5, 5, w - 10, h - 10, shade(base, 0.85))
+    for x, y in ((0, 0), (w - 8, 0), (0, h - 8), (w - 8, h - 8)):
+        c.bevel(x + 1, y + 1, 6, 6, hexc(corner), 1.1, 0.75)
+    return c
+
+
+def bed_top(w=32, h=64):
+    """The bed seen from above: a pillow at the head, the blanket with an orange stripe."""
+    c = Canvas(w, h, hexc("f8f8f8"))
+    c.bevel(0, 0, w, h, hexc("c08850"), 1.2, 0.6)
+    c.bevel(3, 3, w - 6, 13, hexc("fcfcff"), 1.05, 0.78)
+    c.vgradient(2, 18, w - 4, h - 20, hexc("fcfcf8"), hexc("e8e8f0"))
+    c.rect(2, 26, w - 4, 6, hexc("f0a040"))
+    c.hline(2, 26, w - 4, hexc("f8c870"))
+    c.hline(2, 31, w - 4, hexc("c87828"))
+    for y in range(36, h - 4, 6):
+        c.hline(4, y, w - 8, hexc("e0e0e8"))
+    return c
+
+
+def console(w=16, h=16, base="7060c8"):
+    """A small purple game console's front (Emerald's bedroom has one)."""
+    c = Canvas(w, h, hexc(base))
+    base = hexc(base)
+    c.bevel(0, 0, w, h, base, 1.25, 0.65)
+    c.ellipse(w / 2, h / 2, 4, 4, shade(base, 0.7))
+    c.rect(2, h - 4, 3, 2, hexc("e8e8f0"))
+    c.rect(w - 5, h - 4, 3, 2, hexc("e8e8f0"))
+    return c
+
+
+def clock(size=24):
+    c = Canvas(size, size, (0, 0, 0), 0)
+    c.ellipse(size / 2, size / 2, size / 2 - 0.5, size / 2 - 0.5, hexc("5878b8"))
+    c.ellipse(size / 2, size / 2, size / 2 - 3, size / 2 - 3, hexc("fcfcf4"))
+    m = size // 2
+    c.vline(m, 5, m - 5, hexc("303040"))
+    c.hline(m, m, size // 3, hexc("303040"))
+    for x, y in ((m, 3), (m, size - 4), (3, m), (size - 4, m)):
+        c.px(x, y, hexc("303040"))
+    return c
+
+
+def picture(w=32, h=24, kind="map"):
+    """A framed picture: Hoenn's map in the bedroom."""
+    c = Canvas(w, h, hexc("c89858"))
+    c.frame(0, 0, w, h, hexc("805830"))
+    c.rect(3, 3, w - 6, h - 6, hexc("68b8e8"))
+    c.ellipse(w * 0.35, h * 0.5, w * 0.2, h * 0.25, hexc("70c060"))
+    c.ellipse(w * 0.68, h * 0.42, w * 0.13, h * 0.2, hexc("70c060"))
+    c.ellipse(w * 0.35, h * 0.52, w * 0.08, h * 0.1, hexc("b89858"))
+    c.px(int(w * 0.32), int(h * 0.6), hexc("e04040"))
+    return c
+
+
+def stairs_steps(w=32, h=32, base="b88850"):
+    """The treads of a staircase: lit edges, dark risers (Room.stairs gives each step its own band)."""
+    c = Canvas(w, h, hexc(base))
+    base = hexc(base)
+    c.noise(0, 0, w, h, 2.5, 1)
+    c.hline(0, 0, w, shade(base, 1.3))
+    c.hline(0, h - 1, w, shade(base, 0.6))
+    return c
+
+
+def dark(w=16, h=16, color="282028"):
+    c = Canvas(w, h, hexc(color))
+    return c
+
+
+def hatched(w, h, base="f0c840", line="d8a828"):
+    """Emerald's lab desks: a yellow top with diagonal hatching."""
+    c = Canvas(w, h, hexc(base))
+    base = hexc(base)
+    for y in range(h):
+        for x in range(w):
+            if (x + y) % 6 == 0:
+                c.px(x, y, hexc(line))
+    c.noise(0, 0, w, h, 1.2, 1)
+    c.hline(0, 0, w, shade(base, 1.25))
+    c.vline(0, 0, h, shade(base, 1.15))
+    c.hline(0, h - 1, w, shade(base, 0.62))
+    c.vline(w - 1, 0, h, shade(base, 0.7))
+    return c
+
+
+def taped_box(w=32, h=32, top=False, base="e8c048"):
+    """Emerald's yellow cardboard boxes, a brown tape down the middle."""
+    c = Canvas(w, h, hexc(base))
+    base = hexc(base)
+    c.vgradient(0, 0, w, h, shade(base, 1.08), shade(base, 0.92))
+    c.noise(0, 0, w, h, 2, 1)
+    tape = hexc("b88830")
+    if top:
+        c.rect(w // 2 - 3, 0, 6, h, tape)
+        c.vline(w // 2 - 3, 0, h, shade(tape, 1.2))
+        c.hline(1, h // 2, w - 2, shade(base, 0.8))
+    else:
+        c.rect(w // 2 - 3, 0, 6, h // 2, tape)
+        c.vline(w // 2 - 3, 0, h // 2, shade(tape, 1.2))
+    c.frame(0, 0, w, h, shade(base, 0.6))
+    c.hline(1, 1, w - 2, shade(base, 1.25))
+    return c
+
+
+def binder_rack(w=24, h=32):
+    """A document rack: a white wire frame on a red base, a blue binder in it (top right of Emerald's lab)."""
+    c = Canvas(w, h, (0, 0, 0), 0)
+    c.rect(2, 2, w - 6, h - 8, hexc("4058c0"))
+    c.vgradient(3, 3, w - 8, h - 10, hexc("6880e0"), hexc("3848a8"))
+    c.vline(4, 3, h - 10, hexc("98a8f0"))
+    c.rect(5, 8, w - 12, 4, hexc("f0f0f8"))
+    c.frame(1, 1, w - 4, h - 6, hexc("f4f4f8"))
+    c.frame(0, 0, w - 2, h - 4, hexc("a0a0b0"))
+    c.rect(0, h - 5, w - 2, 5, hexc("e04848"))
+    c.hline(0, h - 5, w - 2, hexc("f88080"))
+    c.hline(0, h - 1, w - 2, hexc("902828"))
+    c.rect(w - 2, 4, 2, 4, hexc("f0f0f8"))
+    return c
+
+
+def glass_shelf(w=64, h=48):
+    """The lab's low bookcases: a white frame, two glass-fronted shelves of books, gray drawers at the foot."""
+    c = Canvas(w, h, hexc("f4f4f0"))
+    frame = hexc("f4f4f0")
+    inner = Canvas(w - 6, 28)
+    books = shelf(w - 6, 28, "e8e8f0", rows=2)
+    c.paste(books, 3, 3)
+    for y in (3, 16):
+        for x in range(5, w - 5, 9):
+            c.px(x, y + 1, hexc("ffffff"))
+    c.rect(2, 33, w - 4, h - 35, hexc("8890a0"))
+    for x in range(3, w - 4, (w - 6) // 2):
+        c.bevel(x + 1, 35, (w - 6) // 2 - 3, h - 39, hexc("a0a8b8"), 1.2, 0.7)
+        c.hline(x + 6, 35 + (h - 39) // 2, 8, hexc("606878"))
+    c.frame(0, 0, w, h, shade(frame, 0.6))
+    return c
+
+
+def mug(size=16):
+    c = Canvas(size, size, (0, 0, 0), 0)
+    c.ellipse(size / 2, size / 2, size / 2 - 1, size / 2 - 1, hexc("f8f8f8"))
+    c.ellipse(size / 2, size / 2, size / 2 - 3, size / 2 - 3, hexc("8a5830"))
+    c.rect(size - 3, size // 2 - 1, 3, 3, hexc("f0f0f0"))
+    return c
