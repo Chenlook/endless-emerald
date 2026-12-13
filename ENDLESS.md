@@ -109,6 +109,15 @@ termine en mettant à jour « État actuel » et « Prochaine étape ».
 - [x] Maman est là dès l'entrée dans la maison (drapeau levé avant le changement de carte, place (5, 6) dans
   `aspertia_city_2.json`) au lieu d'apparaître après le fondu. Règle : un PNJ d'une scène d'arrivée doit être placé
   avant le changement de carte, jamais avec `ActorAdd` après.
+- [x] **Sprites de Boundless Black 2** (v0.07, `tools/endless/boundless_sprites.py BOUNDLESS_ROM`) : Boundless ajoute
+  643 codes d'objet après les modèles 3D (Pokémon des Gen 6 à 9, personnages de toutes les régions) et ne change pas
+  ceux de Noir 2. Repris : Brice (`OBJ_CODE_BRENDAN`, et le sprite de marche du joueur `hero`), Flora
+  (`OBJ_CODE_MAY`, `heroine`), Prof. Seko (`OBJ_CODE_BIRCH`), tenues de ROSA. Codes ajoutés à partir de `0x200b`,
+  lus par `GetIndexOfObjID` jusqu'à `0x2100` (`src/system/save_data/save_data_field_actor.c`). Les Pokémon des Gen 1
+  à 5 marchant sur la carte existent déjà dans Noir 2 (`OBJ_CODE_POKEMON_*`) : le Zigzaton de la Route 101 est
+  `OBJ_CODE_POKEMON_ZIGZAGOON`. Un code doit être dans le cache PNJ de la zone (`npc_caches/`). La course du joueur
+  reprend les images de marche (Boundless n'a pas de course) ; vélo, surf, etc. restent ceux de Matis/Mei.
+  Sprites de Boundless Black 2 (hack de Noir 2) : crédit à son équipe.
 - [ ] Non vérifié : sauts de rebords, aspect de jour, intérieurs de Rosyères (ceux de Floccesy en attendant).
 
 Astuce de script : `VMJumpIf CMP_STACK, X` saute quand la comparaison est **fausse** (voir le choix du starter).

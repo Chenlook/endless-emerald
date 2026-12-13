@@ -218,7 +218,7 @@
         },
         {
             "id": 1,
-            "model": "OBJ_CODE_CEDRIC_JUNIPER",
+            "model": "OBJ_CODE_BIRCH",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_19_HIDE_ALDER_PASSERBY",
@@ -310,7 +310,7 @@
         },
         {
             "id": 5,
-            "model": "OBJ_CODE_306",
+            "model": "OBJ_CODE_POKEMON_ZIGZAGOON",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_19_HIDE_BIANCA_CAPTURE_SCENE",

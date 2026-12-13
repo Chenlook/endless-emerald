@@ -182,7 +182,9 @@ u32 GetIndexOfObjID(u16 objCode) {
     if (objCode >= 0x1000 && objCode < 0x126c) {
         return (u16)(objCode - 0x1000 + 0x179);
     }
-    if (objCode >= 0x2000 && objCode < 0x200b) {
+    // Endless Emerald: the object codes after the 3D models (from 0x200b, Hoenn's people taken from Boundless Black 2)
+    // follow them in the table, up to 0x2100
+    if (objCode >= 0x2000 && objCode < 0x2100) {
         return (u16)(objCode - 0x2000 + 0x3e5);
     }
     return 10;

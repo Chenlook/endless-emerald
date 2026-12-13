@@ -254,13 +254,13 @@ def move_events(kinds):
             # Emerald's (9, 13) is on Route 101's ledge here; the chase runs on the ring (8-10, 14-16) of the grass
             # below it instead
             x, z = world((8, 14))
-            npc.update({"model": "OBJ_CODE_CEDRIC_JUNIPER", "movement": "MOVE_CODE_NONE", "direction": "DIR_DOWN",
+            npc.update({"model": "OBJ_CODE_BIRCH", "movement": "MOVE_CODE_NONE", "direction": "DIR_DOWN",
                         "script": "Route19_Npc_BirchRescue"})
         elif npc["id"] == 5:
-            # Bianca becomes the Zigzagoon, a step behind Birch on the ring they run around. Black 2 has no Zigzagoon
-            # walking sprite: Lillipup (OBJ_CODE_306) stands in until Hoenn sprites are drawn
+            # Bianca becomes the Zigzagoon, a step behind Birch on the ring they run around (Black 2's walking
+            # Zigzagoon; Birch is Boundless Black 2's sprite, boundless_sprites.py)
             x, z = world((8, 15))
-            npc.update({"model": "OBJ_CODE_306", "movement": "MOVE_CODE_NONE", "direction": "DIR_UP",
+            npc.update({"model": "OBJ_CODE_POKEMON_ZIGZAGOON", "movement": "MOVE_CODE_NONE", "direction": "DIR_UP",
                         "script": "Route19_Npc_BirchRescue"})
         elif mine(npc["grid"]["x"]):
             x, z = next(hidden)
