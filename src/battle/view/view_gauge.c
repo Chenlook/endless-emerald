@@ -42,6 +42,15 @@
 // Tiles of the gauges' characters, as byte offsets
 #define GAUGE_TILE_DIGITS 0x520
 #define GAUGE_TILE_BLANK 0x660
+// Endless Emerald: the gauges are cream boxes (tools/endless/ui_battle_gauge.py). The name and the level are written
+// on the box's cream under its top rim, in ink with a soft shadow, and a missing gender mark or caught mark leaves the
+// box's own tiles (rim then cream, all cream).
+#define GAUGE_TILE_BOX_TOP 0x7a0
+#define GAUGE_TILE_BOX 0x7c0
+#define GAUGE_COLOR_RIM 2
+#define GAUGE_COLOR_CREAM 3
+#define GAUGE_COLOR_INK 13
+#define GAUGE_COLOR_INK_SHADOW 14
 
 // Archive 11's palettes of the gauges and of the rotation's back mons, one apart in each version
 #ifdef BLACK2
@@ -1080,10 +1089,11 @@ static void BattleViewGauge_DrawName(BattleViewGauge *gauge, BattleViewGaugeEntr
     u8 *pixels;
     void *vram = G2_GetOBJCharPtr();
 
-    GFL_BitmapFill(bitmap, 0);
+    GFL_BitmapFill(bitmap, GAUGE_COLOR_CREAM);
+    GFL_BitmapFillArea(bitmap, 0, 0, 64, 1, GAUGE_COLOR_RIM);
     PokemonParty_GetParam(pkm, PKM_PARAM_NICKNAME, name);
     GFL_TextRndGetGlobalColors(&letter, &shadow, &background);
-    GFL_TextRndUpdateColorIndexLUT(1, 4, 0);
+    GFL_TextRndUpdateColorIndexLUT(GAUGE_COLOR_INK, GAUGE_COLOR_INK_SHADOW, GAUGE_COLOR_CREAM);
     if ((s32)GFL_FontGetBlockWidth(name, gauge->font, 0) > 48) {
         GFL_TextRendererDrawToBitmap(bitmap, 2, 5, name, gauge->font);
     } else {
@@ -1130,8 +1140,8 @@ static void BattleViewGauge_DrawSex(BattleViewGauge *gauge, BattleViewGaugeEntry
     u32 bottom = entry->mon.sex * 0x40 + 0x3a0;
 
     if (entry->mon.sex == GENDER_UNKNOWN) {
-        top = GAUGE_TILE_BLANK;
-        bottom = GAUGE_TILE_BLANK;
+        top = GAUGE_TILE_BOX_TOP;
+        bottom = GAUGE_TILE_BOX;
     }
     if (entry->nameActor != NULL) {
         CellActor_GetImageProxy(entry->nameActor, &proxy);
@@ -1277,11 +1287,12 @@ static void BattleViewGauge_DrawLevel(BattleViewGauge *gauge, BattleViewGaugeEnt
     u8 *pixels;
     void *vram = G2_GetOBJCharPtr();
 
-    GFL_BitmapFill(bitmap, 0);
+    GFL_BitmapFill(bitmap, GAUGE_COLOR_CREAM);
+    GFL_BitmapFillArea(bitmap, 0, 0, 24, 1, GAUGE_COLOR_RIM);
     if (entry->nameActor != NULL) {
         GFL_WordSetFormatNumber(str, entry->mon.level, 3, 0, FALSE);
         GFL_TextRndGetGlobalColors(&letter, &shadow, &background);
-        GFL_TextRndUpdateColorIndexLUT(1, 4, 0);
+        GFL_TextRndUpdateColorIndexLUT(GAUGE_COLOR_INK, GAUGE_COLOR_INK_SHADOW, GAUGE_COLOR_CREAM);
         GFL_TextRendererDrawToBitmap(bitmap, 0, 5, str, gauge->font);
         GFL_TextRndUpdateColorIndexLUT(letter, shadow, background);
         pixels = GFL_BitmapGetPixelData(bitmap);
@@ -1313,7 +1324,7 @@ static void BattleViewGauge_DrawCaughtMark(BattleViewGauge *gauge, BattleViewGau
 
     if (entry->nameActor != NULL) {
         if (!entry->mon.caught) {
-            tile = GAUGE_TILE_BLANK;
+            tile = GAUGE_TILE_BOX;
         }
         CellActor_GetImageProxy(entry->nameActor, &proxy);
         MI_CpuCopy16(gauge->chars + tile,

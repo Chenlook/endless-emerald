@@ -11,6 +11,7 @@ Commands, separated by ';':
     keydown KEY        keep KEY held until keyup KEY (to press another key meanwhile)
     peek ADDR          print the u16 at ADDR (hex)
     pos                print the player's tile
+    touch X Y          tap the touch screen at (X, Y)
     goto X Z           walk toward tile (X, Z), x first then z, until there or blocked
 KEY is one of a b x y l r start select up down left right.
 """
@@ -66,6 +67,11 @@ def main():
             emu.input.keypad_add_key(keymask(KEYS[args[0]]))
             run(int(args[1]))
             emu.input.keypad_rm_key(keymask(KEYS[args[0]]))
+        elif word == "touch":
+            emu.input.touch_set_pos(int(args[0]), int(args[1]))
+            run(8)
+            emu.input.touch_release()
+            run(4)
         elif word == "keydown":
             emu.input.keypad_add_key(keymask(KEYS[args[0]]))
         elif word == "keyup":
