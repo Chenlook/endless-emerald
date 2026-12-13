@@ -30,6 +30,7 @@
 #include "gfl/gfl_graphics.h"
 #include "gfl/gfl_rtc_cache.h"
 #include "gfl/heap/heap.h"
+#include "gfl/input/input_key.h"
 #include "gfl/net/net_gfl_net.h"
 #include "gfl/net/net_system.h"
 #include "gfl/task/task_gf_overlay.h"
@@ -302,6 +303,13 @@ GameEvent *EventFieldFirst_Create(GameSystem *gsys, GameSystemProcData *procData
     // house; Littleroot's zone script 30 (AspertiaCity_Event_AureaSeasons) plays Mom's welcome after the fade in
     work->spawn.pos.vec.x = FX32_CONST(41 * 16 + 8);
     work->spawn.pos.vec.z = FX32_CONST(721 * 16 + 8);
+    // Endless Emerald: dev shortcut, holding L as well as R at the new game starts in Professor Birch's lab
+    if (GCTX_HIDGetHeldKeys() & PAD_BUTTON_L) {
+        work->spawn.zoneId = ZONE_NUVEMA_TOWN_LAB;
+        work->spawn.pos.vec.x = FX32_CONST(6 * 16 + 8);
+        work->spawn.pos.vec.y = 0;
+        work->spawn.pos.vec.z = FX32_CONST(8 * 16 + 8);
+    }
 
     GFL_OvlLoad(OVERLAY_NEW_GAME);
     InitDreamRadarFlagSave(GSYS_GetGameData(gsys), HEAPID_USER);
