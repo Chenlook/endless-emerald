@@ -7,7 +7,7 @@ Black 2's command screen (res/graphics/btlv/, ARCID_BTLV: characters 358.png, th
 360.pal for Black 2) is a Poké Ball with a red top and a near-black bottom half. Its bottom half (palette 1, indices
 10 to 15, a gradient from the band down) becomes a real Poké Ball's white, softly shaded toward the bottom, as White
 2's own palette (359.pal) already makes it light: brighter, like Emerald's battles. The originals are read from git,
-so the script can be run again.
+so the script can be run again. The HP gauges' black body (431.pal) turns deep sea teal.
 """
 import subprocess
 from pathlib import Path
@@ -19,7 +19,23 @@ WHITE_HALF = {10: (246, 248, 250), 11: (236, 240, 244), 12: (224, 230, 236), 13:
               14: (196, 206, 216), 15: (182, 194, 206)}
 
 
+# The HP gauges (431.pal for Black 2, palettes 0-2 by HP color): their black body (3, 4, 13) and greys (14, 15)
+# become deep sea teals; the white text (1) and the HP, EXP colors stay.
+GAUGE = {3: (40, 86, 104), 4: (26, 60, 76), 13: (26, 60, 76), 14: (150, 198, 208), 15: (70, 122, 140)}
+
+
+def gauges():
+    path = "res/graphics/btlv/431.pal"
+    lines = subprocess.run(["git", "show", f"{ORIGINAL}:{path}"], cwd=ROOT, check=True, capture_output=True,
+                           text=True).stdout.splitlines()
+    for palette in range(3):
+        for index, rgb in GAUGE.items():
+            lines[3 + palette * 16 + index] = "{} {} {}".format(*rgb)
+    (ROOT / path).write_text("\n".join(lines) + "\n")
+
+
 def main():
+    gauges()
     path = "res/graphics/btlv/360.pal"
     lines = subprocess.run(["git", "show", f"{ORIGINAL}:{path}"], cwd=ROOT, check=True, capture_output=True,
                            text=True).stdout.splitlines()
