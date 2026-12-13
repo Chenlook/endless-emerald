@@ -1848,7 +1848,7 @@ AspertiaCity_Event_AureaSeasons:
     // Mom stands in the house (at her place, 5, 6) when it loads, instead of appearing after the fade
     FlagReset EVENT_FLAG_ASPERTIA_CITY_2_HIDE_MOM_WELCOME
     RTReserveScript SCRIPT_ID(AspertiaCity2_Event_MomWelcome)
-    MapChangeWarp ZONE_ASPERTIA_CITY_2, 5, 8, 0
+    MapChangeWarp ZONE_ASPERTIA_CITY_2, 8, 8, 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

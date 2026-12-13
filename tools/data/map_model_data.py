@@ -1155,6 +1155,13 @@ def written_model(original, doc, primitives, binary, texture_blob, name):
     old = nitro_model_writer.read_model(original)
     kept = dict(old.materials)
     scale = old.info[8] / 4096
+    # Endless Emerald: a GLB larger than the model it replaces gets a larger position scale (a power of two), so
+    # that its vertices fit the display list's 16-bit coordinates
+    extent = max((abs(value) for primitive in primitives
+                  for position in accessor_values(doc, binary, primitive["attributes"]["POSITION"])
+                  for value in position), default=0)
+    while extent * 4096 / scale > 32767:
+        scale *= 2
     materials = []
     slots = {}
     draws = []

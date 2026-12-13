@@ -1,0 +1,822 @@
+{
+  "box_stack_2": {
+    "category": "decor/boxes",
+    "emerald": "Two yellow cardboard boxes stacked, the top one taped (not a cabinet)",
+    "remake": "Room.box_stack([11, 11])",
+    "reference": {
+      "layout": "LittlerootTown_ProfessorBirchsLab_Layout",
+      "x": 0,
+      "y": 2,
+      "width": 1,
+      "height": 2
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_Lab",
+    "metatiles": [
+      [
+        544
+      ],
+      [
+        552
+      ]
+    ]
+  },
+  "box_stack_3": {
+    "category": "decor/boxes",
+    "emerald": "Three yellow cardboard boxes stacked: two flat ones under a taped one (not a drawer cabinet)",
+    "remake": "Room.box_stack([8, 8, 11])",
+    "reference": {
+      "layout": "LittlerootTown_ProfessorBirchsLab_Layout",
+      "x": 10,
+      "y": 3,
+      "width": 1,
+      "height": 2
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_Lab",
+    "metatiles": [
+      [
+        570
+      ],
+      [
+        578
+      ]
+    ]
+  },
+  "door_mat_orange": {
+    "category": "decor/floor",
+    "emerald": "Orange door mat",
+    "remake": "Room.mat(orange)",
+    "reference": {
+      "layout": "LittlerootTown_BrendansHouse_1F_Layout",
+      "x": 8,
+      "y": 8,
+      "width": 2,
+      "height": 1
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_BrendansMaysHouse",
+    "metatiles": [
+      [
+        514,
+        515
+      ]
+    ]
+  },
+  "exit_mat_red": {
+    "category": "decor/floor",
+    "emerald": "Red exit mat",
+    "remake": "Room.mat, paint.mat",
+    "reference": {
+      "layout": "LittlerootTown_ProfessorBirchsLab_Layout",
+      "x": 6,
+      "y": 12,
+      "width": 2,
+      "height": 1
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_Lab",
+    "metatiles": [
+      [
+        518,
+        519
+      ]
+    ]
+  },
+  "rug_blue": {
+    "category": "decor/floor",
+    "emerald": "Blue rug with a light border and corner studs",
+    "remake": "Room.rug, paint.rug",
+    "reference": {
+      "layout": "LittlerootTown_BrendansHouse_1F_Layout",
+      "x": 1,
+      "y": 5,
+      "width": 6,
+      "height": 4
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_BrendansMaysHouse",
+    "metatiles": [
+      [
+        565,
+        584,
+        585,
+        586,
+        558,
+        566
+      ],
+      [
+        536,
+        537,
+        538,
+        539,
+        540,
+        541
+      ],
+      [
+        544,
+        545,
+        546,
+        547,
+        548,
+        549
+      ],
+      [
+        552,
+        553,
+        554,
+        555,
+        556,
+        557
+      ]
+    ]
+  },
+  "game_console": {
+    "category": "decor/objects",
+    "emerald": "Purple game console and its controller",
+    "remake": "Room.b.box(console)",
+    "reference": {
+      "layout": "LittlerootTown_BrendansHouse_2F_Layout",
+      "x": 3,
+      "y": 1,
+      "width": 1,
+      "height": 1
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_BrendansMaysHouse",
+    "metatiles": [
+      [
+        613
+      ]
+    ]
+  },
+  "potted_plant": {
+    "category": "decor/plants",
+    "emerald": "Potted plant: broad green leaves in a red-brown pot",
+    "remake": "Room.plant, paint.leaves + paint.pot",
+    "reference": {
+      "layout": "LittlerootTown_ProfessorBirchsLab_Layout",
+      "x": 2,
+      "y": 1,
+      "width": 1,
+      "height": 2
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_Lab",
+    "metatiles": [
+      [
+        572
+      ],
+      [
+        580
+      ]
+    ]
+  },
+  "picture_hoenn_map": {
+    "category": "decor/wall",
+    "emerald": "Framed picture (a map) on the wall",
+    "remake": "Room.on_wall(picture)",
+    "reference": {
+      "layout": "LittlerootTown_BrendansHouse_2F_Layout",
+      "x": 2,
+      "y": 0,
+      "width": 1,
+      "height": 2
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_BrendansMaysHouse",
+    "metatiles": [
+      [
+        592
+      ],
+      [
+        597
+      ]
+    ]
+  },
+  "wall_chart": {
+    "category": "decor/wall",
+    "emerald": "Research charts pinned on the wall",
+    "remake": "Room.on_wall(poster)",
+    "reference": {
+      "layout": "LittlerootTown_ProfessorBirchsLab_Layout",
+      "x": 7,
+      "y": 0,
+      "width": 2,
+      "height": 1
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_Lab",
+    "metatiles": [
+      [
+        521,
+        521
+      ]
+    ]
+  },
+  "wall_clock": {
+    "category": "decor/wall",
+    "emerald": "Round blue wall clock",
+    "remake": "Room.on_wall(clock)",
+    "reference": {
+      "layout": "LittlerootTown_BrendansHouse_2F_Layout",
+      "x": 5,
+      "y": 0,
+      "width": 1,
+      "height": 2
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_BrendansMaysHouse",
+    "metatiles": [
+      [
+        647
+      ],
+      [
+        655
+      ]
+    ]
+  },
+  "window": {
+    "category": "decor/wall",
+    "emerald": "Window with blue sky panes",
+    "remake": "Room.on_wall(window)",
+    "reference": {
+      "layout": "LittlerootTown_BrendansHouse_1F_Layout",
+      "x": 2,
+      "y": 0,
+      "width": 1,
+      "height": 1
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_BrendansMaysHouse",
+    "metatiles": [
+      [
+        542
+      ]
+    ]
+  },
+  "bed": {
+    "category": "furniture/bedroom",
+    "emerald": "Bed: white sheets, an orange stripe, metal headboard",
+    "remake": "Room.b.box(bed)",
+    "reference": {
+      "layout": "LittlerootTown_BrendansHouse_2F_Layout",
+      "x": 0,
+      "y": 3,
+      "width": 3,
+      "height": 3
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_BrendansMaysHouse",
+    "metatiles": [
+      [
+        635,
+        636,
+        637
+      ],
+      [
+        643,
+        644,
+        645
+      ],
+      [
+        651,
+        652,
+        653
+      ]
+    ]
+  },
+  "dish_cabinet": {
+    "category": "furniture/kitchen",
+    "emerald": "Wooden dish cabinet, yellow top, two glass doors with plates, drawers",
+    "remake": "Room.b.box + paint.cupboard(glass)",
+    "reference": {
+      "layout": "LittlerootTown_BrendansHouse_1F_Layout",
+      "x": 3,
+      "y": 1,
+      "width": 2,
+      "height": 2
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_BrendansMaysHouse",
+    "metatiles": [
+      [
+        563,
+        564
+      ],
+      [
+        571,
+        572
+      ]
+    ]
+  },
+  "fridge": {
+    "category": "furniture/kitchen",
+    "emerald": "White two-door fridge",
+    "remake": "Room.b.box + paint.fridge",
+    "reference": {
+      "layout": "LittlerootTown_BrendansHouse_1F_Layout",
+      "x": 0,
+      "y": 1,
+      "width": 1,
+      "height": 2
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_BrendansMaysHouse",
+    "metatiles": [
+      [
+        560
+      ],
+      [
+        568
+      ]
+    ]
+  },
+  "kitchen_sink_counter": {
+    "category": "furniture/kitchen",
+    "emerald": "Kitchen counter: sink and tap, a plate, wooden cupboards below",
+    "remake": "Room.b.box + paint.counter_top + paint.cupboard",
+    "reference": {
+      "layout": "LittlerootTown_BrendansHouse_1F_Layout",
+      "x": 1,
+      "y": 1,
+      "width": 2,
+      "height": 2
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_BrendansMaysHouse",
+    "metatiles": [
+      [
+        561,
+        562
+      ],
+      [
+        569,
+        570
+      ]
+    ]
+  },
+  "sideboard_white": {
+    "category": "furniture/living",
+    "emerald": "Low white sideboard, gray doors",
+    "remake": "Room.b.box + paint.cupboard",
+    "reference": {
+      "layout": "LittlerootTown_BrendansHouse_1F_Layout",
+      "x": 2,
+      "y": 4,
+      "width": 2,
+      "height": 1
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_BrendansMaysHouse",
+    "metatiles": [
+      [
+        576,
+        577
+      ]
+    ]
+  },
+  "tv": {
+    "category": "furniture/living",
+    "emerald": "Gray TV on a light blue stand",
+    "remake": "Room.b.box + paint.tv_front",
+    "reference": {
+      "layout": "LittlerootTown_BrendansHouse_1F_Layout",
+      "x": 4,
+      "y": 3,
+      "width": 1,
+      "height": 2
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_BrendansMaysHouse",
+    "metatiles": [
+      [
+        578
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  "document_rack": {
+    "category": "furniture/office",
+    "emerald": "Document rack: white wire frame on a red base holding a blue binder (not a chair)",
+    "remake": "Room.rack, paint.binder_rack",
+    "reference": {
+      "layout": "LittlerootTown_ProfessorBirchsLab_Layout",
+      "x": 11,
+      "y": 2,
+      "width": 1,
+      "height": 1
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_Lab",
+    "metatiles": [
+      [
+        666
+      ]
+    ]
+  },
+  "dining_chair_green": {
+    "category": "furniture/seats",
+    "emerald": "Green padded wooden chair, seen from the side",
+    "remake": "Room.chair_wood",
+    "reference": {
+      "layout": "LittlerootTown_BrendansHouse_1F_Layout",
+      "x": 2,
+      "y": 6,
+      "width": 1,
+      "height": 1
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_BrendansMaysHouse",
+    "metatiles": [
+      [
+        537
+      ]
+    ]
+  },
+  "office_chair_green": {
+    "category": "furniture/seats",
+    "emerald": "Green office chair seen from above, its back on one side",
+    "remake": "Room.chair(fabric_green)",
+    "reference": {
+      "layout": "LittlerootTown_ProfessorBirchsLab_Layout",
+      "x": 4,
+      "y": 3,
+      "width": 1,
+      "height": 1
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_Lab",
+    "metatiles": [
+      [
+        577
+      ]
+    ]
+  },
+  "stool_orange": {
+    "category": "furniture/seats",
+    "emerald": "Orange stool",
+    "remake": "Room.b.box(fabric_orange)",
+    "reference": {
+      "layout": "LittlerootTown_BrendansHouse_2F_Layout",
+      "x": 0,
+      "y": 2,
+      "width": 1,
+      "height": 1
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_BrendansMaysHouse",
+    "metatiles": [
+      [
+        610
+      ]
+    ]
+  },
+  "lab_bookcase_glass_low": {
+    "category": "furniture/shelves",
+    "emerald": "Low white bookcase: two glass-fronted shelves of books, gray drawers at the foot, a yellow box on its white top",
+    "remake": "Room.b.box + paint.glass_shelf, Room.taped",
+    "reference": {
+      "layout": "LittlerootTown_ProfessorBirchsLab_Layout",
+      "x": 0,
+      "y": 5,
+      "width": 2,
+      "height": 3
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_Lab",
+    "metatiles": [
+      [
+        548,
+        549
+      ],
+      [
+        556,
+        557
+      ],
+      [
+        564,
+        565
+      ]
+    ]
+  },
+  "lab_bookshelf_tall": {
+    "category": "furniture/shelves",
+    "emerald": "Tall white bookshelf full of books, against the back wall",
+    "remake": "Room.shelf(h=42), paint.shelf",
+    "reference": {
+      "layout": "LittlerootTown_ProfessorBirchsLab_Layout",
+      "x": 0,
+      "y": 0,
+      "width": 2,
+      "height": 2
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_Lab",
+    "metatiles": [
+      [
+        528,
+        529
+      ],
+      [
+        536,
+        537
+      ]
+    ]
+  },
+  "dining_table": {
+    "category": "furniture/tables",
+    "emerald": "Table with a pink checkered tablecloth",
+    "remake": "Room.b.box(cloth)",
+    "reference": {
+      "layout": "LittlerootTown_BrendansHouse_1F_Layout",
+      "x": 3,
+      "y": 6,
+      "width": 2,
+      "height": 2
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_BrendansMaysHouse",
+    "metatiles": [
+      [
+        538,
+        539
+      ],
+      [
+        546,
+        547
+      ]
+    ]
+  },
+  "home_pc_desk": {
+    "category": "furniture/tables",
+    "emerald": "Yellow hatched desk: white PC and printer",
+    "remake": "Room.table + Room.monitor",
+    "reference": {
+      "layout": "LittlerootTown_BrendansHouse_2F_Layout",
+      "x": 0,
+      "y": 0,
+      "width": 2,
+      "height": 2
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_BrendansMaysHouse",
+    "metatiles": [
+      [
+        594,
+        596
+      ],
+      [
+        602,
+        603
+      ]
+    ]
+  },
+  "lab_table_computer": {
+    "category": "furniture/tables",
+    "emerald": "Yellow hatched table on brown legs, a beige tower and CRT monitor and keyboard on it",
+    "remake": "Room.table + Room.tower + Room.monitor",
+    "reference": {
+      "layout": "LittlerootTown_ProfessorBirchsLab_Layout",
+      "x": 3,
+      "y": 1,
+      "width": 2,
+      "height": 2
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_Lab",
+    "metatiles": [
+      [
+        538,
+        539
+      ],
+      [
+        546,
+        547
+      ]
+    ]
+  },
+  "lab_table_long": {
+    "category": "furniture/tables",
+    "emerald": "Long yellow hatched table: a white CRT monitor at one end, a cup of coffee on a saucer",
+    "remake": "Room.table + Room.monitor + Room.cup",
+    "reference": {
+      "layout": "LittlerootTown_ProfessorBirchsLab_Layout",
+      "x": 1,
+      "y": 9,
+      "width": 1,
+      "height": 3
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_Lab",
+    "metatiles": [
+      [
+        560
+      ],
+      [
+        568
+      ],
+      [
+        576
+      ]
+    ]
+  },
+  "lab_table_research": {
+    "category": "furniture/tables",
+    "emerald": "Yellow hatched table on brown legs with papers and a red or blue book",
+    "remake": "Room.table + Room.flat(paper, book_*)",
+    "reference": {
+      "layout": "LittlerootTown_ProfessorBirchsLab_Layout",
+      "x": 6,
+      "y": 1,
+      "width": 2,
+      "height": 2
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_Lab",
+    "metatiles": [
+      [
+        523,
+        524
+      ],
+      [
+        546,
+        563
+      ]
+    ]
+  },
+  "birch_machine": {
+    "category": "machines",
+    "emerald": "Birch's machine: octagonal gray metal base with vents, red glass dome",
+    "remake": "Room.machine, paint.metal + paint.gloss",
+    "reference": {
+      "layout": "LittlerootTown_ProfessorBirchsLab_Layout",
+      "x": 10,
+      "y": 6,
+      "width": 2,
+      "height": 2
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_Lab",
+    "metatiles": [
+      [
+        532,
+        533
+      ],
+      [
+        540,
+        541
+      ]
+    ]
+  },
+  "lab_server": {
+    "category": "machines",
+    "emerald": "Two white computer towers side by side",
+    "remake": "Room.tower x2",
+    "reference": {
+      "layout": "LittlerootTown_ProfessorBirchsLab_Layout",
+      "x": 12,
+      "y": 6,
+      "width": 1,
+      "height": 2
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_Lab",
+    "metatiles": [
+      [
+        534
+      ],
+      [
+        542
+      ]
+    ]
+  },
+  "stairs_down": {
+    "category": "structure",
+    "emerald": "Staircase going down in a wall recess",
+    "remake": "Room.stairs(up=False)",
+    "reference": {
+      "layout": "LittlerootTown_BrendansHouse_2F_Layout",
+      "x": 7,
+      "y": 0,
+      "width": 1,
+      "height": 2
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_BrendansMaysHouse",
+    "metatiles": [
+      [
+        524
+      ],
+      [
+        532
+      ]
+    ]
+  },
+  "stairs_up": {
+    "category": "structure",
+    "emerald": "Staircase going up in a wall recess, yellow wooden frame",
+    "remake": "Room.stairs(up=True)",
+    "reference": {
+      "layout": "LittlerootTown_BrendansHouse_1F_Layout",
+      "x": 8,
+      "y": 1,
+      "width": 1,
+      "height": 2
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_BrendansMaysHouse",
+    "metatiles": [
+      [
+        521
+      ],
+      [
+        529
+      ]
+    ]
+  },
+  "house_floor_wood": {
+    "category": "surfaces/floors",
+    "emerald": "Yellow wooden planks with nails",
+    "remake": "paint.wood_floor",
+    "reference": {
+      "layout": "LittlerootTown_BrendansHouse_1F_Layout",
+      "x": 8,
+      "y": 5,
+      "width": 1,
+      "height": 1
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_BrendansMaysHouse",
+    "metatiles": [
+      [
+        513
+      ]
+    ]
+  },
+  "lab_floor": {
+    "category": "surfaces/floors",
+    "emerald": "Light beige floor tiles in a grid",
+    "remake": "paint.floor_tiles",
+    "reference": {
+      "layout": "LittlerootTown_ProfessorBirchsLab_Layout",
+      "x": 5,
+      "y": 5,
+      "width": 1,
+      "height": 1
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_Lab",
+    "metatiles": [
+      [
+        514
+      ]
+    ]
+  },
+  "house_wall": {
+    "category": "surfaces/walls",
+    "emerald": "Cream house wall",
+    "remake": "paint.wall",
+    "reference": {
+      "layout": "LittlerootTown_BrendansHouse_1F_Layout",
+      "x": 5,
+      "y": 0,
+      "width": 1,
+      "height": 2
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_BrendansMaysHouse",
+    "metatiles": [
+      [
+        542
+      ],
+      [
+        550
+      ]
+    ]
+  },
+  "lab_wall": {
+    "category": "surfaces/walls",
+    "emerald": "Lab back wall: cream, a gray-green band",
+    "remake": "paint.wall",
+    "reference": {
+      "layout": "LittlerootTown_ProfessorBirchsLab_Layout",
+      "x": 5,
+      "y": 0,
+      "width": 1,
+      "height": 2
+    },
+    "primary": "gTileset_Building",
+    "secondary": "gTileset_Lab",
+    "metatiles": [
+      [
+        520
+      ],
+      [
+        522
+      ]
+    ]
+  }
+}

@@ -2,7 +2,7 @@
     "$schema": "zone.schema.json",
     "map_type": 16,
     "npc_cache": "NPC_CACHE_NONE",
-    "area": "AREA_ASPERTIA_CITY_2",
+    "area": "AREA_HOENN_HOME_1F",
     "matrix": "MAP_MATRIX_ASPERTIA_CITY_2",
     "scripts": "SCRIPTS_ASPERTIA_CITY_2",
     "text": "SCRIPT_TEXT_ASPERTIA_CITY_2",

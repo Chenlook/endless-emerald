@@ -1,4 +1,5 @@
 {
     "$schema": "../map_model.schema.json",
-    "texture_set": "MAP_TEXTURE_SET_NUVEMA_TOWN"
+    "texture_set": "MAP_TEXTURE_SET_HOENN_HOME_2F",
+    "written": true
 }

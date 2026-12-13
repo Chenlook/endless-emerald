@@ -303,12 +303,24 @@ GameEvent *EventFieldFirst_Create(GameSystem *gsys, GameSystemProcData *procData
     // house; Littleroot's zone script 30 (AspertiaCity_Event_AureaSeasons) plays Mom's welcome after the fade in
     work->spawn.pos.vec.x = FX32_CONST(41 * 16 + 8);
     work->spawn.pos.vec.z = FX32_CONST(721 * 16 + 8);
-    // Endless Emerald: dev shortcut, holding L as well as R at the new game starts in Professor Birch's lab
-    if (GCTX_HIDGetHeldKeys() & PAD_BUTTON_L) {
-        work->spawn.zoneId = ZONE_NUVEMA_TOWN_LAB;
-        work->spawn.pos.vec.x = FX32_CONST(6 * 16 + 8);
+    // Endless Emerald: dev shortcuts, holding with R at the new game L starts in Professor Birch's lab, L and SELECT
+    // in the player's house and SELECT in the player's bedroom
+    if (GCTX_HIDGetHeldKeys() & (PAD_BUTTON_L | PAD_BUTTON_SELECT)) {
+        u32 keys = GCTX_HIDGetHeldKeys();
         work->spawn.pos.vec.y = 0;
-        work->spawn.pos.vec.z = FX32_CONST(8 * 16 + 8);
+        if ((keys & PAD_BUTTON_L) && !(keys & PAD_BUTTON_SELECT)) {
+            work->spawn.zoneId = ZONE_NUVEMA_TOWN_LAB;
+            work->spawn.pos.vec.x = FX32_CONST(6 * 16 + 8);
+            work->spawn.pos.vec.z = FX32_CONST(8 * 16 + 8);
+        } else if (keys & PAD_BUTTON_L) {
+            work->spawn.zoneId = ZONE_ASPERTIA_CITY_2;
+            work->spawn.pos.vec.x = FX32_CONST(8 * 16 + 8);
+            work->spawn.pos.vec.z = FX32_CONST(7 * 16 + 8);
+        } else {
+            work->spawn.zoneId = ZONE_NUVEMA_TOWN_3;
+            work->spawn.pos.vec.x = FX32_CONST(6 * 16 + 8);
+            work->spawn.pos.vec.z = FX32_CONST(3 * 16 + 8);
+        }
     }
 
     GFL_OvlLoad(OVERLAY_NEW_GAME);

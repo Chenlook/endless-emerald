@@ -35,7 +35,7 @@ AspertiaCity2_Init_PlaceActors:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0081
-    ActorSetGPosition 0, 4, 0, 5, 3
+    ActorSetGPosition 0, 2, 0, 6, 3
 
 L_0081:
     VMCall L_0091
@@ -80,7 +80,7 @@ AspertiaCity2_Event_ComeHome:
     EvCameraWait
     FlagReset EVENT_FLAG_ASPERTIA_CITY_2_HIDE_MOM_WELCOME
     ActorAdd 0
-    ActorSetGPosition 0, 5, 0, 10, 0
+    ActorSetGPosition 0, 8, 0, 7, 0
     FadeInBlackQ
     FadeWait
     SEPlay SEQ_SE_KAIDAN

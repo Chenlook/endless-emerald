@@ -430,8 +430,8 @@ def window(w=32, h=24, curtains="f8f0f0"):
 
 
 def tv_front(w=32, h=24):
-    c = Canvas(w, h, hexc("484858"))
-    case = hexc("484858")
+    c = Canvas(w, h, hexc("9898a8"))
+    case = hexc("9898a8")
     c.bevel(0, 0, w, h, case, 1.3, 0.7)
     c.vgradient(3, 3, w - 9, h - 6, hexc("405878"), hexc("182030"))
     for i in range(4):
@@ -606,4 +606,41 @@ def mug(size=16):
     c.ellipse(size / 2, size / 2, size / 2 - 1, size / 2 - 1, hexc("f8f8f8"))
     c.ellipse(size / 2, size / 2, size / 2 - 3, size / 2 - 3, hexc("8a5830"))
     c.rect(size - 3, size // 2 - 1, 3, 3, hexc("f0f0f0"))
+    return c
+
+
+def box_front(w=32, h=16, base="e0b840"):
+    """The front of a flat yellow box in a stack: its tape's end hanging down the middle."""
+    c = Canvas(w, h, hexc(base))
+    base = hexc(base)
+    c.vgradient(0, 0, w, h, shade(base, 1.04), shade(base, 0.86))
+    c.noise(0, 0, w, h, 2, 1)
+    c.rect(w // 2 - 3, 0, 6, h // 2 + 1, hexc("b88830"))
+    c.vline(w // 2 - 3, 0, h // 2 + 1, hexc("d0a048"))
+    c.frame(0, 0, w, h, shade(base, 0.55))
+    c.hline(1, 1, w - 2, shade(base, 1.22))
+    return c
+
+
+def coffee(size=16):
+    """A cup seen from above: white rim around dark coffee, a lighter glint."""
+    c = Canvas(size, size, (0, 0, 0), 0)
+    c.ellipse(size / 2, size / 2, size / 2 - 0.5, size / 2 - 0.5, hexc("f4f4f8"))
+    c.ellipse(size / 2, size / 2, size / 2 - 2.5, size / 2 - 2.5, hexc("5a3418"))
+    c.ellipse(size / 2 - 1.5, size / 2 - 1.5, 1.5, 1, hexc("9a6a40"))
+    return c
+
+
+def saucer(size=16):
+    c = Canvas(size, size, (0, 0, 0), 0)
+    c.ellipse(size / 2, size / 2, size / 2 - 0.5, size / 2 - 0.5, hexc("d8d8e4"))
+    c.ellipse(size / 2, size / 2, size / 2 - 2, size / 2 - 2, hexc("f8f8fc"))
+    return c
+
+
+def porcelain(w=32, h=8):
+    c = Canvas(w, h, hexc("f4f4f8"))
+    c.vgradient(0, 0, w, h, hexc("ffffff"), hexc("d0d0dc"))
+    c.hline(0, 0, w, hexc("ffffff"))
+    c.hline(0, 2, w, hexc("4a5a90"))
     return c

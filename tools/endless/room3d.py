@@ -15,7 +15,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import paint  # noqa: E402
 from gba_map import render  # noqa: E402
-from interior import INTERIORS, ROOT, add_constant, read_glb_json, write_terrain  # noqa: E402
+from interior import (INTERIORS, ROOT, add_constant, move_events, read_glb_json, write_camera_boundary,  # noqa: E402
+                      write_terrain)
 from kit3d import Atlas, Builder, Mesh, UNIT, gray, hexc, write_glb  # noqa: E402
 
 HALF = 256
@@ -63,6 +64,26 @@ class Room:
         """A yellow cardboard box, taped down the middle."""
         self.b.box(T(x0), T(x1), T(z0), T(z1), y, y + h, top="tape_top", front="tape_side", left="box_plain",
                    right="box_plain", ao=0.82)
+
+    def box_stack(self, x0, x1, z0, z1, heights):
+        """Yellow cardboard boxes stacked (heights from the bottom): the top one taped shut across its lid and down
+        its front, each one under it showing its tape's end. Emerald's lab has stacks of two and three."""
+        self.foot(x0, x1, z0, z1)
+        y = 0
+        for number, h in enumerate(heights):
+            last = number == len(heights) - 1
+            inset = 0.05 + 0.03 * (number % 2)
+            self.b.box(T(x0 + inset), T(x1 - inset), T(z0 + inset), T(z1 - inset), y, y + h,
+                       top="tape_top" if last else None, front="tape_side" if last else "box_front",
+                       left="box_plain", right="box_plain", ao=0.82)
+            y += h
+
+    def cup(self, cx, cz, y):
+        """A cup of coffee on its saucer: a white cylinder, dark coffee inside the rim, a handle to the right."""
+        x, z = T(cx), T(cz)
+        self.flat(cx, cz, y + 0.2, 10, 10, "saucer")
+        self.b.prism(x, z, 3.2, y + 0.3, y + 4.8, 8, "porcelain", top="coffee")
+        self.b.box(x + 2.8, x + 4.6, z - 0.8, z + 0.8, y + 1.5, y + 4, top="white", front="white", right="white")
 
     def shelf(self, x0, x1, z0, z1, h=40, front="shelf_front"):
         self.foot(x0, x1, z0, z1)
@@ -116,6 +137,30 @@ class Room:
         self.b.prism(x, z, 15, 0, 13, 8, "metal", top="disk")
         self.b.dome(x, z, 10, 13, 9, 8, 3, "gloss")
 
+    def rug(self, x0, x1, z0, z1, piece="rug", border=0.35):
+        """A rug in nine parts, so that its border keeps its width however large it is."""
+        xs = [T(x0), T(x0 + border), T(x1 - border), T(x1)]
+        zs = [T(z0), T(z0 + border), T(z1 - border), T(z1)]
+        us = [0, 0.25, 0.75, 1]
+        for i in range(3):
+            for j in range(3):
+                corners = [(xs[i], 0.3, zs[j]), (xs[i], 0.3, zs[j + 1]), (xs[i + 1], 0.3, zs[j + 1]),
+                           (xs[i + 1], 0.3, zs[j])]
+                uvs = [self.atlas.uv(piece, us[i], us[j]), self.atlas.uv(piece, us[i], us[j + 1]),
+                       self.atlas.uv(piece, us[i + 1], us[j + 1]), self.atlas.uv(piece, us[i + 1], us[j])]
+                self.mesh.quad(self.b.material, corners, uvs, [gray(0.97)] * 4)
+
+    def chair_wood(self, cx, cz, fabric, facing):
+        """A dining chair: wooden legs, a padded seat, a backrest on the side away from the table."""
+        x, z = T(cx), T(cz)
+        for lx, lz in ((x - 4, z - 4), (x + 3, z - 4), (x - 4, z + 3), (x + 3, z + 3)):
+            self.b.box(lx, lx + 1.2, lz, lz + 1.2, 0, 6, front="wood_dark", left="wood_dark", right="wood_dark",
+                       ao=0.6)
+        self.b.box(x - 4.5, x + 4.5, z - 4.5, z + 4.5, 6, 8, top=fabric, front=fabric, left=fabric, right=fabric)
+        back = {"right": (x - 4.5, x - 3, z - 4.5, z + 4.5), "left": (x + 3, x + 4.5, z - 4.5, z + 4.5)}[facing]
+        self.b.box(back[0], back[1], back[2], back[3], 8, 17, top="wood_dark", front=fabric, left=fabric,
+                   right=fabric)
+
     def mat(self, x0, x1, z0, z1, piece="mat"):
         self.b.face([(T(x0), 0.4, T(z0)), (T(x0), 0.4, T(z1)), (T(x1), 0.4, T(z1)), (T(x1), 0.4, T(z0))],
                     piece, 0.98, 1.0)
@@ -132,32 +177,86 @@ class Room:
                     0.95, 0.95)
 
     # -------------------------------------------------- shell
-    def floor(self, cells, rows_from=1, wall_z=1):
-        """The floor, one quad per tile, darker at corners next to furniture and the back wall."""
+    def floor(self, cells, wall_z=lambda x: 1):
+        """The floor, one quad per tile in front of the back wall (wall_z(x) gives its row by column), darker at
+        corners next to furniture and the wall."""
         def occlusion(vx, vz):
             value = 1.0
             for x0, x1, z0, z1 in self.footprints:
                 if x0 - 0.01 <= vx <= x1 + 0.01 and z0 - 0.01 <= vz <= z1 + 0.01:
                     value -= 0.14
-            if vz <= wall_z + 0.01:
+            if any(vz <= wall_z(c) + 0.01 for c in (int(vx) - 1, int(vx)) if c >= 0):
                 value -= 0.12
             return max(0.62, value)
         for (x, z) in cells:
-            if z < rows_from:
+            if z < wall_z(x):
                 continue
             corners = [(x, z), (x, z + 1), (x + 1, z + 1), (x + 1, z)]
             self.mesh.quad("floor", [(T(a), 0, T(b)) for a, b in corners],
                            [(a / 2, b / 2) for a, b in corners], [gray(occlusion(a, b)) for a, b in corners])
 
-    def back_wall(self, x0, x1, wall_z=1, height=WALL_HEIGHT):
+    def stairs(self, x0, x1, z_front, up=True, steps=4, height=26):
+        """A staircase in a recess of the back wall, one tile deep, behind its doorway: the treads rise (or sink)
+        toward the back, between dark side walls, under a wooden frame."""
+        za, zb = T(z_front - 1), T(z_front)
+        X0, X1 = T(x0), T(x1)
+        depth = (zb - za) / steps
+        for i in range(steps):
+            y = (i + 1) * height / steps if up else -(i + 1) * 6
+            z1 = zb - i * depth
+            z0 = z1 - depth
+            light = 0.95 - 0.12 * i if up else 0.7 - 0.15 * i
+            self.b.face([(X0, y, z0), (X0, y, z1), (X1, y, z1), (X1, y, z0)], "step", light, 1.0)
+            if up:
+                self.b.face([(X0, y, z1), (X0, y - height / steps, z1), (X1, y - height / steps, z1), (X1, y, z1)],
+                            "step", light * 0.7, 0.9)
+        # The recess's sides and back, in shadow
+        for x, facing in ((X0, 1), (X1, -1)):
+            corners = [(x, WALL_HEIGHT, za), (x, -24, za), (x, -24, zb), (x, WALL_HEIGHT, zb)]
+            if facing < 0:
+                corners = [corners[3], corners[2], corners[1], corners[0]]
+            self.b.face(corners, "shadow", 0.55, 0.6)
+        self.b.face([(X0, WALL_HEIGHT, za), (X0, -24, za), (X1, -24, za), (X1, WALL_HEIGHT, za)], "shadow", 0.4, 0.5)
+        # The doorway's frame on the wall
+        top = 30
+        self.b.box(X0 - 2, X0, zb, zb + 1.5, 0, top + 2, front="frame", left="frame", right="frame", ao=0.9)
+        self.b.box(X1, X1 + 2, zb, zb + 1.5, 0, top + 2, front="frame", left="frame", right="frame", ao=0.9)
+        self.b.box(X0 - 2, X1 + 2, zb, zb + 1.5, top, top + 3, top="frame", front="frame", ao=1.0)
+
+    def back_wall(self, x0, x1, wall_z=1, height=WALL_HEIGHT, gaps=()):
+        """The back wall from column x0 to x1 at row wall_z; gaps are (xa, xb, top) doorways, open below top."""
         z = T(wall_z)
+        parts = []
+        start = x0
+        for xa, xb, top in sorted(gaps):
+            parts.append((start, xa, 0))
+            parts.append((xa, xb, top))
+            start = xb
+        parts.append((start, x1, 0))
+        for a, b, bottom in parts:
+            if b <= a:
+                continue
+            u0, u1 = (a - x0) / 2, (b - x0) / 2
+            v0 = 1 - (height - bottom) / height if bottom else 0
+            v0 = 0
+            v1 = (height - bottom) / height
+            self.mesh.quad("wall", [(T(a), height, z), (T(a), bottom, z), (T(b), bottom, z), (T(b), height, z)],
+                           [(u0, v0), (u0, v1), (u1, v1), (u1, v0)],
+                           [gray(1.0), gray(1.0 - 0.18 * v1), gray(1.0 - 0.18 * v1), gray(1.0)])
         span = (x1 - x0) / 2
-        self.mesh.quad("wall", [(T(x0), height, z), (T(x0), 0, z), (T(x1), 0, z), (T(x1), height, z)],
-                       [(0, 0), (0, 1), (span, 1), (span, 0)], [gray(1.0), gray(0.82), gray(0.82), gray(1.0)])
         # Its top, a dark band, as Black 2's rooms show the walls' thickness
         self.mesh.quad("wall", [(T(x0), height, z - 6), (T(x0), height, z), (T(x1), height, z),
                                 (T(x1), height, z - 6)],
                        [(0, 0.01), (0, 0.05), (span, 0.05), (span, 0.01)], [gray(0.45)] * 4)
+
+    def wall_step(self, x, z0, z1, height=WALL_HEIGHT):
+        """Where the back wall steps forward (from row z0 to row z1 at column x), its west-facing face."""
+        span = (z1 - z0) / 2
+        self.mesh.quad("wall", [(T(x), height, T(z0)), (T(x), 0, T(z0)), (T(x), 0, T(z1)), (T(x), height, T(z1))],
+                       [(0, 0), (0, 1), (span, 1), (span, 0)], [gray(0.72), gray(0.6), gray(0.6), gray(0.72)])
+        self.mesh.quad("wall", [(T(x) - 6, height, T(z0)), (T(x) - 6, height, T(z1)), (T(x), height, T(z1)),
+                                (T(x), height, T(z0))],
+                       [(0, 0.01), (0, 0.05), (0.2, 0.05), (0.2, 0.01)], [gray(0.45)] * 4)
 
     def side_wall(self, x, z0, z1, height=WALL_HEIGHT, outward=-1):
         """A side wall, its face toward the room (lit less than the back wall) and its dark top."""
@@ -203,6 +302,10 @@ def lab_atlas():
         ("white", paint.panel(16, 16, "f4f4f8")),
         ("glass_shelf", paint.glass_shelf(64, 48)),
         ("mug", paint.mug(16)),
+        ("box_front", paint.box_front(32, 16)),
+        ("coffee", paint.coffee(16)),
+        ("saucer", paint.saucer(16)),
+        ("porcelain", paint.porcelain(32, 8)),
         ("mon_front", paint.monitor_front(32, 28)),
         ("disk", paint.disk(32)),
         ("fabric_green", paint.fabric(32, 32, "58b048")),
@@ -224,7 +327,7 @@ def lab_atlas():
     return atlas
 
 
-def build_lab(room):
+def build_lab(room, cells, width, height):
     """Birch's lab, piece by piece at Emerald's places (LittlerootTown_ProfessorBirchsLab, 13x13 tiles), each object
     as Emerald draws it: yellow hatched tables on legs, yellow taped boxes, document racks, glass bookcases."""
     # Along the back wall: the computer table (a tower and a monitor), two research tables with papers and books
@@ -250,13 +353,10 @@ def build_lab(room):
     room.rack(12.5, 3.4)
     room.foot(11, 13, 2, 4)
     # Yellow taped boxes, two high, at the left and in the middle; a yellow drawer cabinet beside them
-    room.taped(0.05, 0.95, 3.05, 3.95, 0, 11)
-    room.taped(0.1, 0.9, 3.1, 3.9, 11, 10)
-    room.foot(0, 1, 3, 4)
-    room.taped(9.05, 9.95, 4.05, 4.95, 0, 11)
-    room.taped(9.1, 9.9, 4.1, 4.9, 11, 10)
-    room.foot(9, 10, 4, 5)
-    room.cabinet(10, 11, 4, 5, 26)
+    # Yellow cardboard boxes: stacks of two at the left and in the middle, a stack of three beside it
+    room.box_stack(0, 1, 3, 4, [11, 11])
+    room.box_stack(9, 10, 4, 5, [11, 11])
+    room.box_stack(10, 11, 4, 5, [8, 8, 11])
     # The two low glass bookcases, a yellow box on each
     room.foot(0, 4, 6, 8)
     for x0 in (0, 2):
@@ -271,7 +371,7 @@ def build_lab(room):
     # Lower left: a long table with a computer and a mug, two document racks, a green chair
     room.table(1, 2, 9, 12, 14)
     room.monitor(1.5, 9.5, 14)
-    room.flat(1.5, 10.9, 14.2, 7, 7, "mug")
+    room.cup(1.5, 10.9, 14)
     room.rack(0.5, 10.5, "right")
     room.rack(0.5, 11.5, "right")
     room.foot(0, 1, 10, 12)
@@ -280,17 +380,143 @@ def build_lab(room):
     # Lower right: the same table, a drawer cabinet, a chair, a plant
     room.table(11, 12, 9, 12, 14)
     room.monitor(11.5, 9.5, 14)
-    room.flat(11.5, 10.9, 14.2, 7, 7, "mug")
-    room.cabinet(12, 13, 10, 12, 24)
+    room.cup(11.5, 10.9, 14)
+    room.box_stack(12, 13, 10, 12, [8, 8, 11])
     room.chair(10.5, 10.4, "fabric_green", "right")
     room.plant(12.5, 9.4)
     # The exit
     room.mat(6, 8, 12, 13)
+    room.floor(cells)
+    room.back_wall(0, width)
+    room.side_wall(0, 1, height, outward=-1)
+    room.side_wall(width, 1, height, outward=1)
+
+
+def house_atlas(extra):
+    atlas = Atlas(256, 256)
+    pieces = [
+        ("fridge", paint.fridge(32, 64)),
+        ("counter_top", paint.counter_top(64, 32)),
+        ("cupboard", paint.cupboard(64, 28, "c89050")),
+        ("glass_cab", paint.cupboard(32, 40, "c89050", glass=True)),
+        ("window", paint.window(32, 24)),
+        ("tv", paint.tv_front(32, 24)),
+        ("tv_side", paint.panel(16, 16, "b8b8c0")),
+        ("tv_stand", paint.panel(16, 16, "a8d0f0")),
+        ("cloth", paint.tablecloth(32, 32)),
+        ("cloth_side", paint.panel(32, 8, "f0a8c8")),
+        ("rug", paint.rug(48, 48)),
+        ("fabric_green", paint.fabric(32, 32, "70c040")),
+        ("fabric_orange", paint.fabric(32, 32, "f09838")),
+        ("white", paint.panel(16, 16, "f8f8f8")),
+        ("sideboard", paint.cupboard(32, 16, "c8c8d0")),
+        ("wood_dark", paint.panel(8, 16, "8a5a30")),
+        ("edge", paint.panel(32, 8, "d8a830")),
+        ("hatch", paint.hatched(64, 32)),
+        ("step", paint.stairs_steps(32, 16)),
+        ("shadow", paint.dark(16, 16, "403830")),
+        ("frame", paint.panel(16, 16, "d8b048")),
+        ("mat", paint.mat(64, 32, "f09040")),
+        ("beige", paint.panel(16, 16, "e8e4d0")),
+        ("mon_front", paint.monitor_front(32, 28)),
+        ("keys", paint.panel(16, 8, "d0ccc0", lines=1)),
+        ("steel", paint.panel(16, 16, "8890a0")),
+        ("cab_top", paint.wood(32, 16, "e8c050")),
+    ] + extra
+    for name, piece in sorted(pieces, key=lambda item: (-item[1].h, -item[1].w)):
+        atlas.add(name, piece)
+    return atlas
+
+
+def build_home_1f(room, cells, width, height):
+    """The player's house, ground floor (LittlerootTown_BrendansHouse_1F, 11x9 tiles): the kitchen along the back wall
+    (fridge, sink counter, glass-doored dish cabinet), windows, the stairs up in the alcove to the right, a white
+    sideboard and the TV, the pink dining table with four green chairs on a blue rug, the orange door mat."""
+    wall_z = lambda x: 2 if x < 7 else 3  # noqa: E731
+    # Kitchen
+    room.foot(0, 5, 2, 3)
+    room.b.box(T(0) + 0.5, T(1) - 0.5, T(2), T(3) - 0.5, 0, 34, top="white", front="fridge", left="white",
+               right="white")
+    room.b.box(T(1), T(3), T(2), T(3) - 0.5, 0, 15, top="counter_top", front="cupboard", left="white",
+               right="white")
+    room.b.box(T(3) + 1, T(4) + 15, T(2), T(3) - 1, 0, 26, top="cab_top", front="glass_cab", left="edge",
+               right="edge")
+    room.on_wall(2.5, 24, 15, 12, "window", wall_z=2)
+    room.on_wall(5.5, 24, 15, 12, "window", wall_z=2)
+    room.on_wall(6.5, 24, 15, 12, "window", wall_z=2)
+    # Living room
+    room.foot(2, 5, 4, 5)
+    room.b.box(T(2) + 1, T(4) - 1, T(4) + 1, T(5) - 1, 0, 12, top="white", front="sideboard", left="white",
+               right="white")
+    room.b.box(T(4) + 1.5, T(5) - 1.5, T(4) + 2, T(5) - 2, 0, 5, top="tv_stand", front="tv_stand",
+               left="tv_stand", right="tv_stand")
+    room.b.box(T(4) + 1, T(5) - 1, T(4) + 2, T(5) - 3, 5, 17, top="tv_side", front="tv", left="tv_side",
+               right="tv_side")
+    room.rug(1.2, 6.8, 5.7, 8.8)
+    room.b.box(T(3), T(5), T(6), T(8), 10, 13, top="cloth", front="cloth_side", left="cloth_side",
+               right="cloth_side")
+    for lx, lz in ((3.2, 6.2), (4.7, 6.2), (3.2, 7.7), (4.7, 7.7)):
+        room.b.box(T(lx), T(lx) + 2, T(lz), T(lz) + 2, 0, 10, front="wood_dark", left="wood_dark",
+                   right="wood_dark", ao=0.6)
+    room.foot(3, 5, 6, 8)
+    for cz in (6.5, 7.5):
+        room.chair_wood(2.5, cz, "fabric_green", "right")
+        room.chair_wood(5.5, cz, "fabric_green", "left")
+    room.mat(8, 10, 8, 9)
+    # Shell
+    room.floor(cells, wall_z)
+    room.back_wall(0, 7, 2)
+    room.back_wall(7, width, 3, gaps=[(8, 9, 30)])
+    room.wall_step(7, 2, 3)
+    room.stairs(8, 9, 3, up=True)
+    room.side_wall(0, 2, height, outward=-1)
+    room.side_wall(width, 3, height, outward=1)
+
+
+def build_home_2f(room, cells, width, height):
+    """The player's bedroom (LittlerootTown_BrendansHouse_2F, 9x8 tiles): the computer desk and its orange stool,
+    Hoenn's map on the wall, the purple game console, the TV, the clock, the stairs down, the bed, the blue rug."""
+    room.table(0, 2, 1, 2, 14)
+    room.monitor(0.6, 1.45, 14)
+    room.keyboard(1.3, 1.75, 14)
+    room.b.box(T(0.25), T(0.95), T(2.1), T(2.8), 0, 8, top="fabric_orange", front="fabric_orange",
+               left="fabric_orange", right="fabric_orange")
+    room.on_wall(2.5, 22, 15, 11, "picture")
+    room.foot(3, 4, 1, 2)
+    room.b.box(T(3) + 3, T(4) - 4, T(1) + 3, T(2) - 4, 0, 9, top="console", front="console", left="console",
+               right="console")
+    room.flat(3.7, 1.85, 0.5, 5, 4, "pad")
+    room.foot(4, 5, 1, 2)
+    room.b.box(T(4) + 1.5, T(5) - 1.5, T(1) + 2, T(2) - 2, 0, 5, top="tv_stand", front="tv_stand",
+               left="tv_stand", right="tv_stand")
+    room.b.box(T(4) + 1, T(5) - 1, T(1) + 2, T(2) - 3, 5, 17, top="tv_side", front="tv", left="tv_side",
+               right="tv_side")
+    room.on_wall(5.45, 25, 12, 12, "clock")
+    # The bed: a white frame, the blanket
+    room.foot(0.9, 2.1, 3.9, 5.8)
+    room.b.box(T(0.9), T(2.1), T(3.9), T(5.8), 0, 8, top="bed", front="white", left="white", right="white")
+    room.b.box(T(0.9), T(2.1), T(3.9), T(3.9) + 2, 8, 15, top="steel", front="steel", left="steel", right="steel")
+    room.rug(4.2, 7.8, 3.2, 6.9)
+    room.floor(cells)
+    room.back_wall(0, width, 1, gaps=[(7, 8, 30)])
+    room.stairs(7, 8, 1, up=False)
+    room.side_wall(0, 1, height, outward=-1)
+    room.side_wall(width, 1, height, outward=1)
 
 
 ROOMS = {
     "lab": {"atlas": lab_atlas, "build": build_lab, "width": 13,
             "floor": lambda: paint.floor_tiles(), "wall": lambda: paint.wall()},
+    "player_house_1f": {"atlas": lambda: house_atlas([]), "build": build_home_1f,
+                        "floor": lambda: paint.wood_floor("d8c060"),
+                        "wall": lambda: paint.wall("ece8cc", "e2dcbc", "c8b890", "a08858")},
+    "player_house_2f": {"atlas": lambda: house_atlas([("bed", paint.bed_top(32, 64)),
+                                                      ("console", paint.console(16, 16)),
+                                                      ("pad", paint.console(16, 16, "9080d8")),
+                                                      ("clock", paint.clock(24)),
+                                                      ("picture", paint.picture(32, 24))]),
+                        "build": build_home_2f, "floor": lambda: paint.wood_floor("d8c060"),
+                        "wall": lambda: paint.wall("ece8cc", "e2dcbc", "c8b890", "a08858")},
 }
 
 
@@ -312,11 +538,7 @@ def build_room(pokeemerald, name):
     spec["floor"]().image().save(set_dir / images["floor"])
     spec["wall"]().image().save(set_dir / images["wall"])
     room = Room(atlas)
-    spec["build"](room)
-    room.floor(cells)
-    room.back_wall(0, width)
-    room.side_wall(0, 1, height, outward=-1)
-    room.side_wall(width, 1, height, outward=1)
+    spec["build"](room, cells, width, height)
     set_constant = "MAP_TEXTURE_SET_" + set_name.upper()
     add_constant(ROOT / "generated/map_texture_sets.txt", set_constant)
     model_dir = ROOT / "res/field/maps/models" / interior["model"]
@@ -328,8 +550,35 @@ def build_room(pokeemerald, name):
     data = json.loads((model_dir / "data.json").read_text())
     data.update({"texture_set": set_constant, "written": True})
     (model_dir / "data.json").write_text(json.dumps(data, indent=4) + "\n")
-    # Events, warps and the camera's bounds stay as interior.py set them (and as they were tuned since)
+    setup_zone(interior, width, height)
     print(f"{name}: {room.mesh.count()} triangles")
+
+
+def setup_zone(interior, width, height):
+    """The first time a room is built: its own area (the old one's, with the new texture set), the music and place of
+    another zone if it takes them, the camera's bounds and Emerald's places for its events. Once done (the zone has
+    the new area), these stay as they are, with any tuning made since."""
+    zone_path = ROOT / "res/field/zones" / f"{interior['zone']}.json"
+    zone = json.loads(zone_path.read_text())
+    area_constant = "AREA_" + interior["set"].upper()
+    if zone["area"] == area_constant:
+        return
+    old = ROOT / "res/field/areas" / (zone["area"].removeprefix("AREA_").lower() + ".json")
+    area = json.loads(old.read_text())
+    area["texture_set"] = "MAP_TEXTURE_SET_" + interior["set"].upper()
+    area["srt_animation"] = 0
+    area["pattern_animation"] = None
+    area["lights"] = "FIELD_LIGHTS_AREA_1"  # as the lab's: plain daylight
+    (ROOT / "res/field/areas" / f"{interior['set']}.json").write_text(json.dumps(area, indent=4) + "\n")
+    add_constant(ROOT / "generated/areas.txt", area_constant)
+    zone["area"] = area_constant
+    if "like_zone" in interior:
+        like = json.loads((ROOT / "res/field/zones" / f"{interior['like_zone']}.json").read_text())
+        for key in ("bgm", "parent", "place", "place_display", "weather", "battle_bg"):
+            zone[key] = like[key]
+    zone_path.write_text(json.dumps(zone, indent=4, ensure_ascii=False) + "\n")
+    write_camera_boundary(zone["cam_bound"], width, height)
+    move_events(interior)
 
 
 def main():

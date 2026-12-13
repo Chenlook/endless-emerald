@@ -6,8 +6,8 @@
             "condition": 0,
             "direction": 4,
             "grid": {
-                "x": 3,
-                "y": 2,
+                "x": 0,
+                "y": 0,
                 "z": 0
             }
         },
@@ -16,8 +16,8 @@
             "condition": 0,
             "direction": 4,
             "grid": {
-                "x": 2,
-                "y": 2,
+                "x": 0,
+                "y": 0,
                 "z": 0
             }
         },
@@ -26,8 +26,8 @@
             "condition": 0,
             "direction": 4,
             "grid": {
-                "x": 4,
-                "y": 2,
+                "x": 0,
+                "y": 0,
                 "z": 0
             }
         },
@@ -36,8 +36,18 @@
             "condition": 0,
             "direction": 4,
             "grid": {
+                "x": 0,
+                "y": 1,
+                "z": 0
+            }
+        },
+        {
+            "script": "NuvemaTown3_Bg_Bed",
+            "condition": 0,
+            "direction": 4,
+            "grid": {
                 "x": 1,
-                "y": 7,
+                "y": 4,
                 "z": 0
             }
         },
@@ -46,8 +56,8 @@
             "condition": 0,
             "direction": 4,
             "grid": {
-                "x": 9,
-                "y": 7,
+                "x": 1,
+                "y": 4,
                 "z": 0
             }
         },
@@ -56,18 +66,8 @@
             "condition": 0,
             "direction": 4,
             "grid": {
-                "x": 9,
-                "y": 8,
-                "z": 0
-            }
-        },
-        {
-            "script": "NuvemaTown3_Bg_Bed",
-            "condition": 0,
-            "direction": 4,
-            "grid": {
-                "x": 10,
-                "y": 7,
+                "x": 1,
+                "y": 4,
                 "z": 0
             }
         },
@@ -77,7 +77,7 @@
             "direction": 4,
             "grid": {
                 "x": 3,
-                "y": 3,
+                "y": 1,
                 "z": 0
             }
         }
@@ -91,14 +91,18 @@
             "flag": "EVENT_FLAG_NUVEMA_TOWN_3_HIDE_MULTI_TROPHY",
             "script": "NuvemaTown3_Npc_MultiTrophy",
             "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
             },
             "grid": {
-                "x": 6,
-                "z": 8,
+                "x": 0,
+                "z": 0,
                 "y": 32768
             }
         },
@@ -110,14 +114,18 @@
             "flag": "EVENT_FLAG_NUVEMA_TOWN_3_HIDE_TROPHY_2",
             "script": "NuvemaTown3_Npc_Trophy_2",
             "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
             },
             "grid": {
-                "x": 5,
-                "z": 8,
+                "x": 0,
+                "z": 0,
                 "y": 32768
             }
         },
@@ -129,14 +137,18 @@
             "flag": "EVENT_FLAG_NUVEMA_TOWN_3_HIDE_TROPHY_1",
             "script": "NuvemaTown3_Npc_Trophy",
             "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
             },
             "grid": {
-                "x": 4,
-                "z": 8,
+                "x": 0,
+                "z": 0,
                 "y": 32768
             }
         },
@@ -148,14 +160,18 @@
             "flag": "EVENT_FLAG_NUVEMA_TOWN_3_HIDE_NATIONAL_DEX_AWARD",
             "script": "NuvemaTown3_Npc_NationalDexAward",
             "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
             },
             "grid": {
-                "x": 6,
-                "z": 2,
+                "x": 0,
+                "z": 0,
                 "y": 32768
             }
         },
@@ -167,14 +183,18 @@
             "flag": "EVENT_FLAG_NUVEMA_TOWN_3_HIDE_UNOVA_DEX_AWARD",
             "script": "NuvemaTown3_Npc_UnovaDexAward",
             "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
             },
             "grid": {
-                "x": 5,
-                "z": 2,
+                "x": 0,
+                "z": 0,
                 "y": 32768
             }
         },
@@ -186,28 +206,32 @@
             "flag": "EVENT_FLAG_ITEM_BALL_NUVEMA_TOWN_3_KINGS_ROCK",
             "script": "ItemBall_NuvemaTown3_KingsRock",
             "direction": "DIR_DOWN",
-            "params": [ 0, 0, 0 ],
+            "params": [
+                0,
+                0,
+                0
+            ],
             "area": {
                 "width": 0,
                 "height": 0
             },
             "grid": {
-                "x": 8,
-                "z": 8,
+                "x": 0,
+                "z": 0,
                 "y": 0
             }
         }
     ],
     "warps": [
         {
-            "zone": "ZONE_NUVEMA_TOWN_2",
+            "zone": "ZONE_ASPERTIA_CITY_2",
             "warp": 1,
             "unk4": 3,
             "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
-                "x": 152,
+                "x": 120,
                 "y": 0,
-                "z": 40,
+                "z": 24,
                 "width": 1,
                 "height": 1,
                 "unk0a": 0
