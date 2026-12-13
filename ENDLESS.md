@@ -129,62 +129,51 @@ termine en mettant à jour « État actuel » et « Prochaine étape ».
   Ce qu'il a fallu ouvrir : `map_texture_data.py`/`map_model_data.py` construisent les jeux de textures ajoutés
   après ceux du jeu depuis leurs PNG (`generated_set`, 8 bits, une palette par texture), et `AREA_COUNT`
   (`src/system/zone/zone_area_data.c`) passe de 0x199 à 0x200 (au-delà, le jeu chargeait l'aire 0 : textures absentes).
+- [x] **Assets recréés (v0.08), aucun asset de Noir 2 dans le début du jeu.** Outils (`tools/endless/`) :
+  `kit3d.py` (toiles peintes en numpy, atlas, boîtes/prismes/dômes avec lumière cuite dans COLOR_0, GLB sans
+  normales), `paint.py` (textures d'intérieur), `room3d.py` (labo, rez-de-chaussée et chambre de la maison du
+  joueur, meubles d'après les métatiles d'Émeraude ; `python3 tools/endless/room3d.py POKEEMERALD lab
+  player_house_1f player_house_2f`), `asset_catalog.py` (bibliothèque d'assets triée avec leurs références GBA dans
+  `docs/endless/assets/`, `find LAYOUT` cherche les réutilisations), `outdoor_paint.py` + `outdoor3d.py`
+  (extérieurs : `python3 tools/endless/outdoor3d.py POKEEMERALD` construit d'un seul tenant les chunks map01_20 à 23,
+  Rosyères, Route 101, Bourg-en-Vol, forêt sud : sol et chemins en grille duale (16 transitions peintes), arbres,
+  hautes herbes, fleurs, rebords et panneaux en panneaux inclinés face à la caméra, maisons, labo, Centre Pokémon et
+  Boutique modélisés ; jeu de textures `hoenn_out`, aire `AREA_HOENN_OUT` pour les trois zones ; le chunk est de la
+  Route 19 sort de la matrice). Sprites : `sprite_edits.py` (Maman, assistant, héros, Flora), `birch_sprite.py`
+  (Seko trapu d'après l'artwork, raie au milieu), `zigzagoon_sprite.py` (Zigzaton d'après Émeraude). Ordre :
+  `boundless_sprites.py`, puis `sprite_edits.py`, puis `birch_sprite.py`.
+- [x] Choix du starter : message du sac fermé avant la liste, image du Pokémon, confirmation oui/non (`route_19.s`).
+- [x] Raccourcis de dev (tenir R au lancement d'une nouvelle partie, plus) : L labo, L+Select rez-de-chaussée,
+  Select chambre, Haut Route 101 (après la scène de Seko), Bas Rosyères.
+- [x] Escaliers de la maison : le warp d'un escalier a `unk4` = 2 (vers le bas) et sa case la pente 16/13.
 - [ ] Non vérifié : sauts de rebords, aspect de jour, intérieurs de Rosyères (ceux de Floccesy en attendant).
 
 Astuce de script : `VMJumpIf CMP_STACK, X` saute quand la comparaison est **fausse** (voir le choix du starter).
 Position du joueur en RAM : voir `PLAYER_X`/`PLAYER_Z` dans `emu_run.py` (elle vaut 0 quelques images quand le
 bandeau du nom de lieu s'ouvre ; `goto` attend).
 
-## Prochaine étape : recréer les assets d'Émeraude dans la qualité de Noir 2
+## Prochaine étape
 
-Fait dans la conversation précédente (v0.06, v0.07) : une seule aire pour Hoenn (maisons en rochers et sols violets
-corrigés), éclairage de jour clair, collision du Centre Pokémon de Rosyères, Maman présente dès l'entrée, sprites de
-Boundless (Brice, Flora, Seko), vrai Zigzaton.
+Fait (v0.08) : labo, maison du joueur, extérieurs de Bourg-en-Vol, Route 101 et Rosyères recréés, sprites, choix du
+starter, Zigzaton. Règles de Shaïn : voir la mémoire du projet (captures à chaque avancée avec la référence GBA à
+côté, examiner chaque objet en gros plan, textures douces sans cassure, aucun asset de Noir 2).
 
-**Décision de Shaïn (13/12) : Endless Emerald est un remake amélioré d'Émeraude. Aucun asset de Noir 2** (ni modèles,
-ni props, ni textures de carte : maisons d'Aspertia, Centre Pokémon, arbres, sols...). Chaque asset est recréé avec la
-technique et la qualité de Noir 2 (modèles 3D low-poly, textures DS détaillées 32-64 px, ombrage), d'après Émeraude
-et à sa disposition exacte. Plaquer les graphismes GBA en 3D (le prototype du labo) est refusé aussi. Les sprites de
-Pokémon de Noir 2 et de Boundless restent acceptés.
+À faire, dans l'ordre :
 
-Retours de Shaïn encore ouverts (13/12, sur v0.07), à corriger aussi :
-
-- **Textures de sol toujours buguées** en extérieur (chemins, jointures) : à vérifier écran par écran avec captures,
-  en comparant à Émeraude.
-- **Menu de choix du starter** (sac du Prof. Seko, Route 101) : l'interface n'est pas cohérente avec le jeu, et le
-  sous-menu de choix recouvre la boîte de dialogue, qui est coupée. Refaire un écran de choix propre (comme celui
-  d'Émeraude, en mieux) sans chevauchement.
-- **Aucun bâtiment ni sprite de Noir 2** : joueur, PNJ (Maman, assistant...), objets, bâtiments. Le Zigzaton de la
-  Route 101 est le sprite de Noir 2 : à remplacer aussi (Boundless n'en a pas : le recréer au style DS).
-
-Méthode : travailler le plus longtemps possible sans s'arrêter, en **comparant vraiment le vrai Émeraude** (captures
-rendues depuis pokeemerald avec `gba_map.py`, sprites et textes de pokeemerald) **avec le remake** (captures de
-l'émulateur), pour une version améliorée qui garde toute la cohérence visuelle d'Émeraude.
-
-Plan, dans l'ordre :
-
-1. **Chaîne d'assets** : un script qui produit des modèles 3D (GLB) et leurs textures PNG, packés comme ceux du jeu.
-   Base disponible : `gba_map.py` (lit dispositions, métatiles, collisions et graphismes d'Émeraude), le packer de
-   nouveaux jeux de textures (`generated_set` dans `map_texture_data.py`, nouvelles aires possibles jusqu'à 0x200),
-   les nouveaux props (`res/field/props/.../models/<bundle>/<nom>/` avec `res_id`, à vérifier pour un ajout) et
-   `write_glb` (`littleroot.py`). Textures : redessiner au niveau DS à partir des tuiles GBA (2x, ombrage, détails),
-   pas un simple agrandissement. Faire valider un premier meuble/pièce par Shaïn avec une capture avant de tout faire.
-2. **Labo du Prof. Seko** (`interior.py` donne déjà la disposition, la collision, les événements, la caméra centrée et
-   l'escalier « on marche dedans » : garder cette partie, remplacer le rendu), puis maison du joueur (rez-de-chaussée
-   `ZONE_ASPERTIA_CITY_2`, chambre `ZONE_NUVEMA_TOWN_3`, escalier : la case d'arrivée d'un escalier est un mur avec un
-   warp `WARP_TRANSITION_WALK_IN_2`), maison de la rivale.
-3. **Extérieurs** : maisons, labo, Centre Pokémon, Boutique, arbres, sols, panneaux de Bourg-en-Vol, Route 101,
-   Rosyères recréés (aujourd'hui props et textures d'Aspertia).
-4. **Sprites recréés au style DS** : Maman, PNJ, sprites de l'intro (Seko, Brice/Flora).
-5. **Camion** de déménagement et son intérieur.
-6. Plus tard : Route 102, Pétalia, Route 103.
+1. Retours de Shaïn sur les extérieurs (captures `v0.08_exterieurs_v1.png`), puis finitions : ombres des arbres,
+   maison de Flora (intérieur, réutiliser le catalogue), intérieurs de Rosyères (aujourd'hui ceux de Floccesy).
+2. **Grand sprite de Seko pour l'intro**, redessiné en version DS moderne (pas celui de la GBA), puis ceux de
+   Brice/Flora.
+3. **Refaire toute l'interface** dans l'esprit d'Émeraude mais en neuf (boîtes de dialogue, menu, Pokédex, sac...),
+   au lieu de l'UI de Noir 2 (garder les deux écrans).
+4. Camion de déménagement et son intérieur ; puis Route 102, Pétalia, Route 103.
 
 Tests en émulateur : `emu_run.py` ; la position du joueur (`PLAYER_X`) est fausse dans certaines pièces, se fier aux
 captures. Un savestate ne survit pas à un nouveau build (même de données seules) : repartir de zéro avec le
 raccourci R.
 
 Convention de version de la ROM : `EndlessEmerald_vX.XX` (v0.01 = Rosyères, premier test de Shaïn ; v0.02 = correctif du
-plantage dans la maison ; dernière : v0.07). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
+plantage dans la maison ; dernière : v0.08). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
 le numéro suivant.
 
 ## Démarrer une session (espace de travail vierge)
