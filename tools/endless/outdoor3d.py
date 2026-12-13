@@ -229,6 +229,10 @@ class Shifted:
         uvs = [(u - du, v - dv) for u, v in uvs]
         self.mesh.quad(material, [(x + self.dx, y, z + self.dz) for x, y, z in corners], uvs, colors)
 
+    def prop(self, prop_id, position, angle=0):
+        x, y, z = position
+        self.mesh.prop(prop_id, (x + self.dx, y, z + self.dz), angle)
+
 
 def panel(mesh, material, x0, x1, z, length, uv, light=1.0, y=GROUND_Y):
     """A panel standing on the ground line z, from x0 to x1, leaning back to face the camera, length units long."""
@@ -573,14 +577,31 @@ def front_wall(mesh, material, x0, x1, z, y0, y1, holes):
                       + [gray(light * (0.82 + 0.18 * t))])
 
 
+# The doors: field props of Aspertia's bundle (the area's), repainted and refitted by doors.py, with Black 2's opening
+# animations: the houses' swinging door (door01, hinged on its right edge) and the sliding glass doors (door_pc).
+# Offsets put the prop's origin where its geometry fills the opening
+DOOR_PROP, DOOR_PROP_X, DOOR_PROP_Y, DOOR_PROP_Z = 101, 10, 4, -2
+GLASS_PROP, GLASS_PROP_Y, GLASS_PROP_Z = 93, 6, -3.5
+
+
+def glass_doors(mesh, cx, z, half, bottom, top):
+    """Sliding glass doors in the wall at z, from bottom to top: the prop (GLASS_PROP), the dark hall behind."""
+    tquad(mesh, "o_wood", [(cx - half, GROUND_Y + top, z - 6), (cx - half, GROUND_Y + bottom, z - 6),
+                           (cx + half, GROUND_Y + bottom, z - 6), (cx + half, GROUND_Y + top, z - 6)],
+          2 * half, top - bottom, 0.18, 0.12)
+    mesh.prop(GLASS_PROP, (cx, GROUND_Y + GLASS_PROP_Y, z + GLASS_PROP_Z))
+
+
 def door_and_porch(mesh, atlas, cx, z, top=38, porch=True, roof_material="o_clay_or"):
     """A recessed front door at cx in the wall at z: its jambs and lintel in wood, the door 2 units in, a stone step,
     and a small tiled porch roof over it."""
     half = 10
     recess = 3
-    atlas_quad(mesh, atlas, "door", [(cx - half, GROUND_Y + top - 4, z - recess), (cx - half, GROUND_Y + 5, z - recess),
-                                     (cx + half, GROUND_Y + 5, z - recess), (cx + half, GROUND_Y + top - 4, z - recess)],
-               0.9, 0.85)
+    # The door is a field prop that opens when the player goes in or comes out (DOOR_PROP); behind it, the dark hall
+    tquad(mesh, "o_wood", [(cx - half, GROUND_Y + top - 4, z - recess - 4), (cx - half, GROUND_Y + 5, z - recess - 4),
+                             (cx + half, GROUND_Y + 5, z - recess - 4), (cx + half, GROUND_Y + top - 4, z - recess - 4)],
+          2 * half, top - 9, 0.18, 0.12)
+    mesh.prop(DOOR_PROP, (cx + DOOR_PROP_X, GROUND_Y + DOOR_PROP_Y, z - recess + DOOR_PROP_Z))
     # The recess's sides (shaded) and the jambs
     for xa, light in ((cx - half, 0.6), (cx + half, 0.5)):
         tquad(mesh, "o_wood", [(xa, GROUND_Y + top, z - recess), (xa, GROUND_Y + 5, z - recess),
@@ -687,8 +708,7 @@ def lab_v2(chunks, atlas, bx, bz, w, h, door):
     tbox(mesh, "o_green", x0 - 1, x1 + 1, z0 - 1, z1 + 1, height - 8, height, ("front", "left", "right"))
     for px in (x0 - 1.5, x1 - 4.5, cx - 17, cx + 12):
         tbox(mesh, "o_metal", px, px + 5, z1 - 1, z1 + 2, 5, height - 8, ("front", "left", "right"))
-    atlas_quad(mesh, atlas, "glass_door", [(cx - 12, GROUND_Y + 40, z1 - 2), (cx - 12, GROUND_Y + 5, z1 - 2),
-                                           (cx + 12, GROUND_Y + 5, z1 - 2), (cx + 12, GROUND_Y + 40, z1 - 2)], 1.0, 0.9)
+    glass_doors(mesh, cx, z1, 12, 5, 40)
     tbox(mesh, "o_metal", cx - 12, cx + 12, z1 - 2, z1 + 0.5, 40, 43, ("front", "top"))
     tbox(mesh, "o_stone", cx - 14, cx + 14, z1 - 2, z1 + 5, 0, 3, ("front", "left", "right", "top"))
     span = (cx - 17) - x0
@@ -726,8 +746,7 @@ def service_v2(chunks, atlas, kind, bx, bz, w, h, door):
     tbox(mesh, "o_white", x0, x1, z0, z1, 7, height - 9, ("left", "right"))
     front_wall(mesh, "o_white", x0, x1, z1, 7, height - 9, [(cx - 13, cx + 13, 7, 38)])
     tbox(mesh, color, x0 - 1, x1 + 1, z0 - 1, z1 + 1, height - 9, height, ("front", "left", "right"))
-    atlas_quad(mesh, atlas, "glass_door", [(cx - 13, GROUND_Y + 38, z1 - 2), (cx - 13, GROUND_Y + 7, z1 - 2),
-                                           (cx + 13, GROUND_Y + 7, z1 - 2), (cx + 13, GROUND_Y + 38, z1 - 2)], 1.0, 0.9)
+    glass_doors(mesh, cx, z1, 13, 7, 38)
     # The canopy over the doors, in the building's color
     tbox(mesh, color, cx - 17, cx + 17, z1, z1 + 8, 38, 41, ("front", "left", "right", "top"))
     tbox(mesh, "o_bluebase", cx - 15, cx + 15, z1 - 2, z1 + 5, 0, 3, ("front", "left", "right", "top"))

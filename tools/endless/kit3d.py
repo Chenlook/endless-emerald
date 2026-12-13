@@ -154,6 +154,10 @@ LIGHT = {"top": 1.0, "front": 0.86, "left": 0.74, "right": 0.7, "back": 0.6}
 class Mesh:
     def __init__(self):
         self.groups = {}
+        self.props = []  # (prop resource id, (x, y, z), angle in degrees about y): the area's field props
+
+    def prop(self, prop_id, position, angle=0):
+        self.props.append((prop_id, tuple(float(v) for v in position), angle))
 
     def quad(self, material, corners, uvs, colors):
         group = self.groups.setdefault(material, [])
@@ -330,6 +334,12 @@ def write_glb(path, name, mesh, materials, textures):
                            "COLOR_0": accessor(colors, "VEC3", 5121, True)},
             "indices": accessor(list(range(count)), "SCALAR", 5125, target=34963),
             "material": index, "mode": 4})
+    # Field props as nodes at the scene's root (map_model_data.py's bw2_prop_NNNN_id_RRRRR)
+    for index, (prop_id, position, angle) in enumerate(getattr(mesh, "props", [])):
+        half = math.radians(angle) / 2
+        doc["nodes"].append({"name": f"bw2_prop_{index:04d}_id_{prop_id:05d}", "translation": list(position),
+                             "rotation": [0, math.sin(half), 0, math.cos(half)]})
+        doc["scenes"][0]["nodes"].append(len(doc["nodes"]) - 1)
     doc["buffers"][0]["byteLength"] = len(binary)
     encoded = json.dumps(doc, indent=1).encode()
     encoded += b" " * (-len(encoded) % 4)
