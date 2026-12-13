@@ -287,12 +287,41 @@ en corail (`PokemonList_UpdateGlow`, couleurs 2-4 des palettes 6-8), texte sombr
 `captures/v019_resume.png`, `v019_pokedex.png`. Accès rapide en émulateur : nouvelle partie R+Bas+Y (Rosyères),
 X, Pokémon, Arcko, Résumé ; Pokédex : X puis toucher (190, 42).
 
+Fait en v0.21 (retour de Shaïn : ombres pas cohérentes avec la forme des arbres, feuillage qui va vers l'intérieur
+alors qu'Émeraude l'ouvre vers l'extérieur) : dans `tree_paint.py leaf_cells`, les rangées de feuilles s'arquent plus
+tôt (`bend` 0,022) et chaque feuille est tournée pour pointer à l'opposé d'un point un peu au-dessus du milieu du
+houppier (vers le haut au sommet, vers l'extérieur sur les côtés, vers le bas au pied) ; les feuilles du bord ne
+dépassent plus la silhouette de plus de deux texels. Ombre : `tree_paint.tree_shadow` dessine la silhouette du
+houppier vue d'en haut (disque festonné par les feuilles, rayon du houppier), posée sous l'arbre avec un léger
+décalage vers le sud-est (`SHADOW_SPAN`), au lieu de la tache bosselée commune. Comparaison :
+`captures/v021_arbres.png`.
+
+Fait en v0.22 (retour de Shaïn : « beaucoup d'artefacts, le sol clignote quand je me déplace ») : mesuré image par
+image en marchant (images consécutives recalées, pixels qui changent puis reviennent). Trois causes :
+1. **Densité des textures** : tout l'extérieur était peint à 2 texels par unité, Noir 2 en met 1 (16 par case). La DS
+   n'a pas de mipmaps : à ~1,5 texel par pixel, les fins détails (brins d'herbe, joints, tuiles des toits) apparaissent
+   et disparaissent quand la caméra bouge. `outdoor3d.py` peint toujours à 2 et réduit de moitié (`kit3d.halve` :
+   moyenne de 2x2 texels pondérée par l'opacité) toutes les textures sauf les arbres et l'ombre unie ; UV inchangés.
+   Le dessus des rebords lisait l'herbe à 4 texels par unité (corrigé). L'atlas des bâtiments (enseignes, emblèmes)
+   reste à 2. Intérieurs : mesurés stables, pas touchés.
+2. **Ombres translucides de même ID** : la DS ne mélange jamais un pixel translucide sur un autre de la même ID de
+   polygone et trie les polygones translucides par leur hauteur à l'écran ; l'ombre de la forêt (`o_shade`) et celles
+   des arbres (`o_tshadow`) se cachaient l'une l'autre dans un ordre qui changeait avec la caméra (sol de forêt qui
+   clignote). Chaque couche a maintenant son ID (`kit3d.MATERIAL_POLYGON_ID`, écrit dans les `extras` du GLB et
+   appliqué par `map_model_data.py`, bits 24-29 des attributs) : o_shade 60, o_tshadow 61, o_shadow 62. Opacités
+   revues pour garder la même teinte (0,13 et 0,3). Toute nouvelle couche translucide au sol doit prendre sa propre ID.
+3. **Arbres** : 1,39 texel par unité, un peu plus d'un texel par pixel au fond de l'écran, des marques de feuilles
+   sautaient. `tree_paint.PANEL` passe de 46 à 53,3 (1,2 texel par unité, toujours agrandi) : même taille d'arbre.
+Mesure (Rosyères, 30 images en marchant, seuil 40) : 1003 pixels qui clignotent par image en v0.21, ~750 en v0.22, et plus
+rien sur le sol ; le reste est le léger fourmillement des feuilles, propre à l'échantillonnage de la DS. Comparaison :
+`captures/v022_artefacts_avant_apres.png` (v0.21 à gauche). Outil : `python3 tools/endless/flicker.py PREFIX [OUT.png] [SEUIL]` sur un `film PREFIX 60 1 down` d'`emu_run.py`.
+
 Tests en émulateur : `emu_run.py` ; la position du joueur (`PLAYER_X`) est fausse dans certaines pièces, se fier aux
 captures. Un savestate ne survit pas à un nouveau build (même de données seules) : repartir de zéro avec le
 raccourci R.
 
 Convention de version de la ROM : `EndlessEmerald_vX.XX` (v0.01 = Rosyères, premier test de Shaïn ; v0.02 = correctif du
-plantage dans la maison ; dernière : v0.20). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
+plantage dans la maison ; dernière : v0.22). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
 le numéro suivant.
 
 ## Démarrer une session (espace de travail vierge)

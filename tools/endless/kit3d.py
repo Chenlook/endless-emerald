@@ -119,6 +119,24 @@ class Canvas:
         return image
 
 
+def halve(canvas):
+    """The canvas at half its size, each texel the average of four (weighted by their opacity), opaque where at least
+    half of them were. Endless Emerald paints its textures at 2 texels a unit; Black 2 maps 1 texel a unit (16 a
+    tile), since the DS samples textures without mipmaps: at 2, a texture shows about 1.5 texels a screen pixel and
+    its fine lines (grout, blades, joints) appear and vanish as the camera moves, which is the ground "flickering".
+    Halving keeps the painting's look and drops what the screen cannot show."""
+    a = canvas.a
+    h, w = a.shape[0] // 2, a.shape[1] // 2
+    blocks = a[:h * 2, :w * 2].reshape(h, 2, w, 2, 4)
+    weight = blocks[..., 3:4] / 255
+    total = weight.sum(axis=(1, 3))
+    color = (blocks[..., :3] * weight).sum(axis=(1, 3)) / np.maximum(total, 1e-6)
+    out = Canvas(w, h, (0, 0, 0), 0)
+    out.a[..., :3] = color
+    out.a[..., 3] = np.where(total[..., 0] >= 2, 255, 0)
+    return out
+
+
 class Atlas:
     """Pieces packed into one texture by rows; uv(name, u, v) maps a piece's own 0-1 coordinates to the atlas's."""
 
@@ -278,6 +296,11 @@ class Builder:
 # ---------------------------------------------------------------- GLB
 
 MATERIAL_ALPHA = {}  # material name -> opacity (0 to 1) for translucent materials, such as ground shadows
+# material name -> polygon ID (0 to 63). The GPU never blends a translucent pixel over one that a translucent polygon of
+# the same ID drew, and sorts translucent polygons by their height on the screen: two overlapping translucent layers of
+# one ID (the forest's shade and a tree's shadow) show whichever comes first, which changes as the camera moves, so
+# the ground flickers. Each layer takes its own ID; they then darken each other the same in any order.
+MATERIAL_POLYGON_ID = {}
 
 
 def write_glb(path, name, mesh, materials, textures):
@@ -319,6 +342,8 @@ def write_glb(path, name, mesh, materials, textures):
             pbr["baseColorFactor"] = [1, 1, 1, MATERIAL_ALPHA[material_name]]
         doc["materials"].append({"name": material_name, "pbrMetallicRoughness": pbr, "doubleSided": True,
                                  "extensions": {"KHR_materials_unlit": {}}})
+        if material_name in MATERIAL_POLYGON_ID:
+            doc["materials"][-1]["extras"] = {"polygon_id": MATERIAL_POLYGON_ID[material_name]}
         doc["textures"].append({"source": index, "sampler": 0})
         doc["images"].append({"uri": textures + materials[material_name]})
         positions, uvs, colors = [], [], []

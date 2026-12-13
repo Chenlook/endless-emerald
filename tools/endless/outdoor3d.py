@@ -36,7 +36,7 @@ import outdoor_paint as paint  # noqa: E402
 import tree_paint  # noqa: E402
 from gba_map import render  # noqa: E402
 from interior import ROOT, add_constant, read_glb_json  # noqa: E402
-from kit3d import Atlas, Builder, LIGHT, MATERIAL_ALPHA, Mesh, gray, write_glb  # noqa: E402
+from kit3d import Atlas, Builder, LIGHT, MATERIAL_ALPHA, MATERIAL_POLYGON_ID, Mesh, gray, halve, write_glb  # noqa: E402
 
 SET = "hoenn_out"
 B2_TEXTURES = ROOT / "res/field/maps/textures/shared_dansa01a_183"
@@ -164,7 +164,7 @@ def textures():
         old.unlink()
     plain = {"o_grass": paint.grass(), "o_sand": paint.sand(), "o_trans": paint.path_edges(),
              "o_trees": tree_paint.tree_strip(),
-             "o_tshadow": paint.tree_shadow(), "o_shadow": paint.shadow(), "o_shade": paint.shade_tile(),
+             "o_tshadow": tree_paint.tree_shadow(), "o_shadow": paint.shadow(), "o_shade": paint.shade_tile(),
              "o_plaster": paint.plaster_tile(), "o_planks": paint.wood_tile("d8b07c"),
              "o_wood": paint.wood_tile("a8743e"), "o_trim": paint.plaster_tile("fcfaf2"),
              "o_stone": paint.stone_tile(), "o_clay_or": paint.clay_tile("e8844a"),
@@ -182,6 +182,10 @@ def textures():
              "o_band_rd": paint.plaster_tile("e2584e"), "o_band_bl": paint.plaster_tile("3e78c8"),
              "o_stripe": paint.plaster_tile("b4cbea"), "o_wallsv": paint.plaster_tile("f4f6fb")}
     for name, canvas in plain.items():
+        # Painted at 2 texels a unit, mapped at Black 2's 1 (kit3d.halve), except the trees (a texel a screen pixel
+        # already) and the flat shade
+        if name not in ("o_trees", "o_shade"):
+            canvas = halve(canvas)
         canvas.image().save(folder / f"{name}.png")
     # Black 2's tall grass (three stacked planes) and ledge face, which Shaïn chose to keep (same use, same look),
     # lightened toward Emerald's brighter greens
@@ -256,8 +260,11 @@ def flat(mesh, material, x0, x1, z0, z1, uv, y=GROUND_Y, light=1.0):
 PATH_Y = GROUND_Y + 1.0
 SHADOW_Y = GROUND_Y + 1.6
 MATERIAL_ALPHA["o_shadow"] = 0.38
-MATERIAL_ALPHA["o_shade"] = 0.24
-MATERIAL_ALPHA["o_tshadow"] = 0.38
+MATERIAL_ALPHA["o_shade"] = 0.13  # under the trees' shadows, which now darken it too (polygon IDs)
+MATERIAL_ALPHA["o_tshadow"] = 0.3  # 0.39 over the shade, as dark as one layer was
+# Each translucent ground layer its own polygon ID (kit3d.MATERIAL_POLYGON_ID): with one ID, the forest's shade and the
+# trees' shadows hid each other in an order that changed with the camera, and the forest floor flickered
+MATERIAL_POLYGON_ID.update({"o_shade": 60, "o_tshadow": 61, "o_shadow": 62})
 
 
 def ground(chunks, kinds):
@@ -318,10 +325,12 @@ def trees(chunks, kinds):
         mesh = chunks.at(z + size - 1)
         cx = x * 16 + 8 * size
         foot = z * 16 + 8 * size  # the trunk stands in the middle of its tiles
-        # The shadow, a little wider than the tiles, toward the south east (the sun is at the north west)
-        half = 16 * s + 3
-        mesh.quad("o_tshadow", [(cx - half + 2, SHADOW_Y + 0.2, foot - half + 2), (cx - half + 2, SHADOW_Y + 0.2, foot + half + 2),
-                                (cx + half + 2, SHADOW_Y + 0.2, foot + half + 2), (cx + half + 2, SHADOW_Y + 0.2, foot - half + 2)],
+        # The shadow: the crown's outline seen from above, under it, a little toward the south east (the sun is at
+        # the north west)
+        half = tree_paint.SHADOW_SPAN / 2 * s
+        sx, sz = cx + 3.5 * s, foot + 3 * s
+        mesh.quad("o_tshadow", [(sx - half, SHADOW_Y + 0.2, sz - half), (sx - half, SHADOW_Y + 0.2, sz + half),
+                                (sx + half, SHADOW_Y + 0.2, sz + half), (sx + half, SHADOW_Y + 0.2, sz - half)],
                   [(0, 0), (0, 1), (1, 1), (1, 0)], [gray(1.0)] * 4)
         variant = (x // 2 + 2 * (z // 2) + (z // 2) // 2) % tree_paint.VARIANTS
         width, length = tree_paint.PANEL * s, tree_paint.PANEL * s
@@ -350,10 +359,10 @@ def small_things(chunks, kinds, atlas, doors):
             # where the player jumps down
             x0, x1, top = start * 16, end * 16 + 16, GROUND_Y + 9
             za, zb = z * 16 + 1, z * 16 + 11
-            flat(mesh, "o_grass", x0, x1, za, zb, ((x0 / 16, za / 16), (x1 / 16, zb / 16)), y=top)
+            flat(mesh, "o_grass", x0, x1, za, zb, ((x0 / 32, za / 32), (x1 / 32, zb / 32)), y=top)
             # The north side, a slope back down to the ground
             mesh.quad("o_grass", [(x0, GROUND_Y, za - 5), (x0, top, za), (x1, top, za), (x1, GROUND_Y, za - 5)],
-                      [(x0 / 16, 0), (x0 / 16, 0.5), (x1 / 16, 0.5), (x1 / 16, 0)], [gray(0.9)] * 4)
+                      [(x0 / 32, 0), (x0 / 32, 0.3), (x1 / 32, 0.3), (x1 / 32, 0)], [gray(0.9)] * 4)
             mesh.quad("o_dansa", [(x0, top + 2, zb), (x0, GROUND_Y, zb + 4), (x1, GROUND_Y, zb + 4),
                                   (x1, top + 2, zb)],
                       [(0, 0), (0, 1), (end - start + 1, 1), (end - start + 1, 0)], [gray(1.0)] * 4)
