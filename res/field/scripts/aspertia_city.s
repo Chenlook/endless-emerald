@@ -1834,11 +1834,20 @@ AspertiaCity_Event_AureaSeasons:
     FlagReset EVENT_FLAG_ASPERTIA_CITY_HIDE_MOM_BON_VOYAGE
     ActorAdd 1
     ActorSetGPosition 1, 43, 1, 720, 1
+    // Endless Emerald: the house's door (a field prop at 43, 720) opens for Mom and shuts behind her, as in Emerald
+    WorkSetConst 0x8028, 0
+    BMCreateHandleByGPosition 0x8028, 1, 43, 720
+    BMHndAudioVisualAnimPlay 0x8028, 0
+    BMHndAnimWait 0x8028
     ActorCommandExec 1, AspertiaCity_Movement_Arrival_MomOut
     ActorCommandWait
+    BMHndAudioVisualAnimPlay 0x8028, 1
+    BMHndAnimWait 0x8028
     WordSetPlayerName 0
     ActorMessageGendered 1024, AspertiaCity_Text_MomWereHereBoy, AspertiaCity_Text_MomWereHereGirl, 1, 0, 0
     MessageWindowCloseAll
+    BMHndAudioVisualAnimPlay 0x8028, 0
+    BMHndAnimWait 0x8028
     ActorCommandExec 1, AspertiaCity_Movement_Arrival_MomIn
     ActorCommandWait
     ActorDelete 1
@@ -1847,6 +1856,8 @@ AspertiaCity_Event_AureaSeasons:
     ActorCommandWait
     // Mom stands in the house (at her place, 5, 6) when it loads, instead of appearing after the fade
     FlagReset EVENT_FLAG_ASPERTIA_CITY_2_HIDE_MOM_WELCOME
+    BMReleaseHandle 0x8028
+    WorkSetConst 0x8028, 0
     RTReserveScript SCRIPT_ID(AspertiaCity2_Event_MomWelcome)
     MapChangeWarp ZONE_ASPERTIA_CITY_2, 8, 8, 0
     FinishAllEvents
