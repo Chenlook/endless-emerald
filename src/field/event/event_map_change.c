@@ -288,7 +288,11 @@ GameEventReturnCode EventFieldFirst_Callback(GameEvent *event, u32 *state, void 
         (*state)++;
         break;
     case FIRST_RUN_POST_FADE_SCRIPT:
-        EventScriptCall_Start(event, 0x1e, NULL, 0, HEAPID_USER);
+        // Endless Emerald: script 30 is Littleroot's arrival; a dev shortcut that starts in another zone would run
+        // that zone's script 30 instead, which froze the player in the lab, on Route 101 and in Oldale
+        if (work->spawn.zoneId == ZONE_ASPERTIA_CITY) {
+            EventScriptCall_Start(event, 0x1e, NULL, 0, HEAPID_USER);
+        }
         (*state)++;
         break;
     case FIRST_DONE:
@@ -347,8 +351,9 @@ GameEvent *EventFieldFirst_Create(GameSystem *gsys, GameSystemProcData *procData
     work->devFillBag = (GCTX_HIDGetHeldKeys() & PAD_BUTTON_Y) != 0;
     if (GCTX_HIDGetHeldKeys() & (PAD_KEY_UP | PAD_KEY_DOWN)) {
         u32 keys = GCTX_HIDGetHeldKeys();
-        work->spawn.pos.vec.x = FX32_CONST(48 * 16 + 8);
-        work->spawn.pos.vec.z = FX32_CONST(((keys & PAD_KEY_UP) ? 694 : 662) * 16 + 8);
+        // (DOWN: in Oldale, in front of the Pokémon Center's door)
+        work->spawn.pos.vec.x = FX32_CONST(((keys & PAD_KEY_UP) ? 48 : 44) * 16 + 8);
+        work->spawn.pos.vec.z = FX32_CONST(((keys & PAD_KEY_UP) ? 694 : 669) * 16 + 8);
         work->spawn.zoneId = (keys & PAD_KEY_UP) ? ZONE_ROUTE_19 : ZONE_FLOCCESY_TOWN;
     } else if (GCTX_HIDGetHeldKeys() & (PAD_BUTTON_L | PAD_BUTTON_SELECT)) {
         u32 keys = GCTX_HIDGetHeldKeys();

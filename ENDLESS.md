@@ -154,8 +154,12 @@ termine en mettant à jour « État actuel » et « Prochaine étape ».
   `party_list_system.c`). Raccourci R+Y : sac rempli et équipe de test (Arcko, Zigzaton, Chenipotte).
 - [x] Choix du starter : message du sac fermé avant la liste, image du Pokémon, confirmation oui/non (`route_19.s`).
 - [x] Raccourcis de dev (tenir R au lancement d'une nouvelle partie, plus) : L labo, L+Select rez-de-chaussée,
-  Select chambre, Haut Route 101 (après la scène de Seko), Bas Rosyères.
-- [x] Escaliers de la maison : le warp d'un escalier a `unk4` = 2 (vers le bas) et sa case la pente 16/13.
+  Select chambre, Haut Route 101 (après la scène de Seko), Bas Rosyères devant le Centre Pokémon. Haut et Bas se
+  tiennent après avoir appuyé sur A (sinon ils déplacent le curseur du menu). Le script 30 de l'arrivée ne se lance
+  qu'à Bourg-en-Vol (ailleurs, le script 30 de la zone figeait le héros).
+- [x] Escaliers de la maison : le warp d'un escalier a `unk4` = 2 (vers le bas) et sa case une pente, choisie par
+  `room3d.py` (`stairs_plane`) selon la place de la case : la hauteur d'une pente dépend de sa position dans le chunk
+  (`FieldChunkAccessor_GetTerrainCore`), la pente fixe 16/13 mettait le héros 270 unités trop haut dans la chambre.
 - [ ] Non vérifié : sauts de rebords, aspect de jour, intérieurs de Rosyères (ceux de Floccesy en attendant).
 
 Astuce de script : `VMJumpIf CMP_STACK, X` saute quand la comparaison est **fausse** (voir le choix du starter).
@@ -168,7 +172,12 @@ Fait (v0.08) : labo, maison du joueur, extérieurs de Bourg-en-Vol, Route 101 et
 starter, Zigzaton. Règles de Shaïn : voir la mémoire du projet (captures à chaque avancée avec la référence GBA à
 côté, examiner chaque objet en gros plan, textures douces sans cassure, aucun asset de Noir 2).
 
-À faire, dans l'ordre :
+À faire, dans l'ordre (après v0.15) :
+
+0. Suite de l'UI selon les maquettes validées (`captures/maquettes_ui`) : reste du combat (boule BG7 381/382, oui/non
+   375, curseurs OBJ, sac et équipe du combat), puis menus du terrain (menu X, sac, équipe, résumé, Pokédex, carte
+   dresseur), polices (majuscules accentuées, types qui rentrent) ; puis PNJ d'Émeraude et intro (camion, choix du
+   personnage). Scripts de l'UI de combat déjà faits : `ui_battle_touch.py`, `ui_kit.py`, `ui_battle_gauge.py`.
 
 1. Retours de Shaïn sur les extérieurs (captures `v0.08_exterieurs_v1.png`), puis finitions : ombres des arbres,
    intérieurs de Rosyères (aujourd'hui ceux de Floccesy). Maison de Flora faite (v0.12) : `room3d.py may_house_1f
@@ -203,12 +212,22 @@ fenêtre blanche (`script_command_pokemon_display.c`, palette 14/13). Reste à f
 dresseur (sprite du joueur), reste de l'UI, portes qui s'ouvrent, PNJ d'Émeraude, intro (camion, Machopeur, Poké
 Ball de Seko, choix du personnage).
 
+Fait en v0.15 (retours de Shaïn du 13/12 midi) : personnages du terrain en billboards verticaux (type
+`FACE_CAMERA_Y`, étirés de 1/cos de l'inclinaison dans `BillboardActorScene_Draw`) : ils ne basculent plus dans le
+mur ou le meuble derrière eux, et les pièces gardent leur profondeur d'Émeraude (le recul des murs `push_back_walls`
+est retiré). Portes : props de terrain animés du lot d'Aspertia, refaits par `tools/endless/doors.py` (door01 pour
+les maisons, door_pc aplati pour le labo, le Centre et la Boutique) et placés par `outdoor3d.py` (`DOOR_PROP`,
+`GLASS_PROP`, nœuds `bw2_prop_*` écrits par `kit3d.py`) ; la porte s'ouvre aussi pour Maman (`BMCreateHandleByGPosition`
+dans `aspertia_city.s`). Centre Pokémon et Boutique refaits (`service_v3` : coins coupés, bandeau avec l'emblème,
+toit à joints debout calme, haut plus clair, couronne du Centre). `emu_run.py` a `film` (image par image).
+Reste : les PNJ scriptés ailleurs traversent encore les portes s'ils n'ont pas de commande d'ouverture.
+
 Tests en émulateur : `emu_run.py` ; la position du joueur (`PLAYER_X`) est fausse dans certaines pièces, se fier aux
 captures. Un savestate ne survit pas à un nouveau build (même de données seules) : repartir de zéro avec le
 raccourci R.
 
 Convention de version de la ROM : `EndlessEmerald_vX.XX` (v0.01 = Rosyères, premier test de Shaïn ; v0.02 = correctif du
-plantage dans la maison ; dernière : v0.14). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
+plantage dans la maison ; dernière : v0.15). Chaque ROM de test est déposée en `.zip` dans `/mnt/project-files/builds/` sous ce nom, avec
 le numéro suivant.
 
 ## Démarrer une session (espace de travail vierge)

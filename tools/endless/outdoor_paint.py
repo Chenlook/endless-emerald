@@ -1217,3 +1217,20 @@ def pair(fn, w, h):
     for v in range(2):
         c.paste(fn(v), v * w, 0)
     return c
+
+
+# ---------------------------------------------------------------- Endless Emerald v0.15: the Pokémon Center and Mart
+
+def seam_roof_tile(base="f07c5c", size=32):
+    """A standing-seam metal roof (Emerald's Pokémon Center and Mart), calm enough not to shimmer as the camera
+    moves: a seam every 16 texels, a soft shadow on one side and a faint light on the other, the panels between
+    them plain with a gentle sheen."""
+    base = hexc(base)
+    c = Canvas(size, size, base)
+    ys, xs = np.mgrid[0:size, 0:size]
+    col = xs % 16
+    light = np.where(col == 0, 1.1, np.where(col == 1, 1.04, np.where(col == 15, 0.9, np.where(col == 14, 0.96,
+                                                                                                     1.0))))
+    sheen = 1 + 0.02 * np.sin(ys / size * 2 * math.pi)
+    c.a[..., :3] = np.clip(base * (light * sheen)[..., None], 0, 255)
+    return blur(c, 0.5)

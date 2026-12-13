@@ -175,7 +175,12 @@ def textures():
              "o_red": paint.plaster_tile("e05050"), "o_blue": paint.plaster_tile("4c88d8"),
              "o_bluebase": paint.stone_tile("a8c0e0"), "o_concrete": paint.plaster_tile("c4c8d0"),
              "o_roof_ol": paint.lab_roof_tile(), "o_deck": paint.lab_roof_tile("d8dca0"), "o_roof_rd": paint.ribs_tile("e05050"),
-             "o_roof_bl": paint.ribs_tile("4c88d8")}
+             "o_roof_bl": paint.ribs_tile("4c88d8"),
+             # v0.15: the Pokémon Center and Mart redone in Emerald's colors, softer (SERVICE)
+             "o_seam_rd": paint.seam_roof_tile("ee7a5a"), "o_seam_bl": paint.seam_roof_tile("5c98e0"),
+             "o_seam_rl": paint.seam_roof_tile("f8a070"), "o_seam_bll": paint.seam_roof_tile("88b8f0"),
+             "o_band_rd": paint.plaster_tile("e2584e"), "o_band_bl": paint.plaster_tile("3e78c8"),
+             "o_stripe": paint.plaster_tile("b4cbea"), "o_wallsv": paint.plaster_tile("f4f6fb")}
     for name, canvas in plain.items():
         canvas.image().save(folder / f"{name}.png")
     # Black 2's tall grass (three stacked planes) and ledge face, which Shaïn chose to keep (same use, same look),
@@ -192,10 +197,10 @@ def textures():
         "fascia": paint.fascia(), "vent_side": paint.concrete(), "vent_top": paint.stack_top(),
         "flower": paint.flowers(), "mat": paint.door_mat(), "door": paint.door_piece(),
         "window": paint.window_piece(), "window_green": paint.window_piece(frame="e8f4e0"),
-        "glass_door": paint.glass_door_piece(), "plate_pc": paint.name_plate("P.C", "e05050"),
-        "plate_mart": paint.name_plate("MART", "4c88d8"),
+        "glass_door": paint.glass_door_piece(), "plate_pc": paint.name_plate("P.C", "e2584e"),
+        "plate_mart": paint.name_plate("MART", "3e78c8"),
         "sign": paint.sign_board(), "metal": paint.metal(), "parapet": paint.fascia(64, 8),
-        "center_emblem": paint.emblem(color="e05050"), "mart_emblem": paint.emblem(color="4c88d8"),
+        "center_emblem": paint.emblem(color="e2584e"), "mart_emblem": paint.emblem(color="3e78c8"),
             }
     for name, piece in sorted(pieces.items(), key=lambda item: -item[1].h):
         atlas.add(name, piece)
@@ -441,7 +446,7 @@ def building(chunks, atlas, kind, bx, bz, w, h, door):
         return house_v2(chunks, atlas, kind, bx, bz, w, h, door)
     if kind == "lab":
         return lab_v2(chunks, atlas, bx, bz, w, h, door)
-    return service_v2(chunks, atlas, kind, bx, bz, w, h, door)
+    return service_v3(chunks, atlas, kind, bx, bz, w, h, door)
     mesh = chunks.at(bz + h - 1)
     b = Builder(mesh, "o_atlas", atlas)
     x0, x1 = bx * 16 + 1, (bx + w) * 16 - 1
@@ -778,6 +783,102 @@ def service_v2(chunks, atlas, kind, bx, bz, w, h, door):
         va, vb = v0 + (v1 - v0) * i / strips, v0 + (v1 - v0) * (i + 1) / strips
         mesh.quad("o_atlas", [front(ta, -11), front(tb, -11), front(tb, 11), front(ta, 11)],
                   [(u0, va), (u0, vb), (u1, vb), (u1, va)], [gray(1.0)] * 4)
+
+
+# The Pokémon Center and the Mart (v0.15), after Emerald's: a footprint with cut front corners, a pale blue stone
+# base, white walls with a pale blue stripe, a band of the building's color (red, blue) carrying the Poké Ball emblem,
+# a low standing-seam roof with a flat top, raised in the middle for the Pokémon Center; colors softened
+SERVICE = {"center": {"band": "o_band_rd", "roof": "o_seam_rd", "top": "o_seam_rl", "crown": True},
+           "mart": {"band": "o_band_bl", "roof": "o_seam_bl", "top": "o_seam_bll", "crown": False}}
+
+
+def octagon_ring(mesh, material, x0, x1, z0, z1, cut, y0, y1, holes=(), light=1.0):
+    """The walls of a box whose two front corners are cut by `cut`, from y0 to y1 above the ground: the front (with
+    holes), the two cut faces and the two sides."""
+    front_wall(mesh, material, x0 + cut, x1 - cut, z1, y0, y1, holes)
+    a, b = GROUND_Y + y0, GROUND_Y + y1
+    diagonal = math.hypot(cut, cut)
+    for (xa, za), (xb, zb), face in (((x0, z1 - cut), (x0 + cut, z1), 0.9), ((x1 - cut, z1), (x1, z1 - cut), 0.8)):
+        tquad(mesh, material, [(xa, b, za), (xa, a, za), (xb, a, zb), (xb, b, zb)], diagonal, y1 - y0,
+              face * light, 0.85, (xa + za) / 16 / 1.4142, -y1 / 16)
+    tquad(mesh, material, [(x0, b, z0), (x0, a, z0), (x0, a, z1 - cut), (x0, b, z1 - cut)], z1 - cut - z0, y1 - y0,
+          FACE_LIGHT["left"] * light, 0.85, z0 / 16, -y1 / 16)
+    tquad(mesh, material, [(x1, b, z1 - cut), (x1, a, z1 - cut), (x1, a, z0), (x1, b, z0)], z1 - cut - z0, y1 - y0,
+          FACE_LIGHT["right"] * light, 0.85, z0 / 16, -y1 / 16)
+
+
+def octagon_roof(mesh, material, x0, x1, z0, z1, cut, y0, y1, inset):
+    """A low roof over the cut footprint, its slopes rising `inset` inwards from the eaves at y0 to a flat top at y1;
+    its seams run down each slope."""
+    ix0, ix1, iz0, iz1 = x0 + inset, x1 - inset, z0 + inset, z1 - inset
+    a, b = GROUND_Y + y0, GROUND_Y + y1
+    slope = math.hypot(inset, y1 - y0) / 16
+    # Front, cut corners (each a triangle folded into a quad), sides; the back is out of sight
+    mesh.quad(material, [(ix0, b, iz1), (x0 + cut, a, z1), (x1 - cut, a, z1), (ix1, b, iz1)],
+              [(ix0 / 16, 0), ((x0 + cut) / 16, slope), ((x1 - cut) / 16, slope), (ix1 / 16, 0)],
+              [gray(1.0), gray(0.9), gray(0.9), gray(1.0)])
+    for (xa, za), (xb, zb), (px, pz), light in (((x0, z1 - cut), (x0 + cut, z1), (ix0, iz1), 0.9),
+                                                 ((x1 - cut, z1), (x1, z1 - cut), (ix1, iz1), 0.8)):
+        u = lambda x, z: (x + z) / 16 / 1.4142  # noqa: E731
+        mesh.quad(material, [(px, b, pz), (xa, a, za), (xb, a, zb), (px, b, pz)],
+                  [(u(px, pz), 0), (u(xa, za), slope), (u(xb, zb), slope), (u(px, pz), 0)], [gray(light)] * 4)
+    mesh.quad(material, [(ix0, b, iz0), (x0, a, z0), (x0, a, z1 - cut), (ix0, b, iz1)],
+              [(iz0 / 16, 0), (z0 / 16, slope), ((z1 - cut) / 16, slope), (iz1 / 16, 0)], [gray(0.84)] * 4)
+    mesh.quad(material, [(ix1, b, iz1), (x1, a, z1 - cut), (x1, a, z0), (ix1, b, iz0)],
+              [(iz1 / 16, 0), ((z1 - cut) / 16, slope), (z0 / 16, slope), (iz0 / 16, 0)], [gray(0.72)] * 4)
+    mesh.quad(material, [(ix0, b, iz0), (ix0, b, iz1), (ix1, b, iz1), (ix1, b, iz0)],
+              [(ix0 / 16, 0), (ix0 / 16, (iz1 - iz0) / 16), (ix1 / 16, (iz1 - iz0) / 16), (ix1 / 16, 0)],
+              [gray(1.02)] * 4)
+
+
+def service_v3(chunks, atlas, kind, bx, bz, w, h, door):
+    """The Pokémon Center and the Mart (SERVICE)."""
+    style = SERVICE[kind]
+    mesh = chunks.at(bz + h - 1)
+    x0, x1 = bx * 16 + 3, (bx + w) * 16 - 3
+    z1 = (bz + h) * 16 - 3
+    z0 = (bz + 1) * 16 + 6
+    cut = 7
+    cx = (door[0] + 0.5) * 16
+    wall_top, band_top, roof_top = 40, 54, 62
+    # The stone base, the walls (the doors' opening), the pale stripe along their foot
+    octagon_ring(mesh, "o_bluebase", x0 - 1.5, x1 + 1.5, z0 - 1.5, z1 + 1.5, cut + 0.6, 0, 6)
+    tbox(mesh, "o_bluebase", x0, x1, z0, z1, 5.9, 6, ("top",))
+    octagon_ring(mesh, "o_wallsv", x0, x1, z0, z1, cut, 15, wall_top, [(cx - 13, cx + 13, 15, 38)])
+    octagon_ring(mesh, "o_stripe", x0 + 0.3, x1 - 0.3, z0, z1 + 0.3, cut, 6, 15, [(cx - 13, cx + 13, 6, 15)])
+    glass_doors(mesh, cx, z1, 13, 7, 38)
+    # A grey frame around the doors and a step before them
+    for xa in (cx - 15, cx + 13):
+        tbox(mesh, "o_metal", xa, xa + 2, z1 - 0.5, z1 + 1, 6, 40, ("front", "left", "right"))
+    tbox(mesh, "o_metal", cx - 15, cx + 15, z1 - 0.5, z1 + 1, 38, 40, ("front",))
+    tbox(mesh, "o_bluebase", cx - 15, cx + 15, z1, z1 + 5, 0, 3, ("front", "left", "right", "top"))
+    # The band of the building's color, standing out a little, its top edge light
+    octagon_ring(mesh, style["band"], x0 - 2, x1 + 2, z0 - 2, z1 + 2, cut + 0.8, wall_top, band_top)
+    octagon_ring(mesh, "o_trim", x0 - 2.5, x1 + 2.5, z0 - 2.5, z1 + 2.5, cut + 1, band_top - 1.2, band_top)
+    # The roof: low slopes to a flat top; the Pokémon Center's middle stands higher, as Emerald draws it
+    octagon_roof(mesh, style["roof"], x0 - 2.5, x1 + 2.5, z0 - 2.5, z1 + 2.5, cut + 1, band_top, roof_top, 12)
+    if style["crown"]:
+        mx = (x0 + x1) / 2
+        octagon_ring(mesh, style["top"], mx - 13, mx + 13, z0 + 12, z1 - 14, 4, roof_top, roof_top + 7, light=1.05)
+        octagon_roof(mesh, style["top"], mx - 14, mx + 14, z0 + 11, z1 - 13, 5, roof_top + 7, roof_top + 11, 6)
+    else:
+        octagon_roof(mesh, style["top"], x0 + 9.5, x1 - 9.5, z0 + 9.5, z1 - 9.5, 2, roof_top, roof_top + 0.2, 0.1)
+    # The emblem on the band, in the middle of the front, standing out over the roof's edge
+    mx = (x0 + x1) / 2
+    size, middle = 22, (wall_top + band_top) / 2 + 1
+    atlas_quad(mesh, atlas, f"{kind}_emblem", [(mx - size / 2, GROUND_Y + middle + size / 2, z1 + 2.6),
+                                               (mx - size / 2, GROUND_Y + middle - size / 2, z1 + 2.6),
+                                               (mx + size / 2, GROUND_Y + middle - size / 2, z1 + 2.6),
+                                               (mx + size / 2, GROUND_Y + middle + size / 2, z1 + 2.6)], 1.0, 0.95)
+    # The name plate on the wall beside the doors, on the wider side
+    left_space, right_space = (cx - 15) - (x0 + cut), (x1 - cut) - (cx + 15)
+    plate_x = (cx + 15 + x1 - cut) / 2 if right_space >= left_space else (x0 + cut + cx - 15) / 2
+    plate_w = max(14, min(24, max(left_space, right_space) - 1))
+    atlas_quad(mesh, atlas, f"plate_{'pc' if kind == 'center' else 'mart'}",
+               [(plate_x - plate_w / 2, GROUND_Y + 32, z1 + 0.4),
+                (plate_x - plate_w / 2, GROUND_Y + 32 - plate_w / 4, z1 + 0.4),
+                (plate_x + plate_w / 2, GROUND_Y + 32 - plate_w / 4, z1 + 0.4),
+                (plate_x + plate_w / 2, GROUND_Y + 32, z1 + 0.4)], 1.0, 0.95)
 
 
 # ---------------------------------------------------------------- output
