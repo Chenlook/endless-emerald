@@ -287,15 +287,8 @@ def small_things(chunks, kinds, atlas, doors):
         for start, end in runs(row):
             panel(mesh, "o_tall", start * 16, end * 16 + 16, z * 16 + 15, 17, ((0, 0), (end - start + 1, 1)))
         for start, end in runs(x for x in X_RANGE if kinds[x, z] in ("ledge", "ledge_wall")):
-            x0, x1 = start * 16, end * 16 + 16
-            top, front = z * 16 + 5, z * 16 + 12
-            height = GROUND_Y + 7
-            count = end - start + 1
-            mesh.quad("o_ledge", [(x0, height, top), (x0, height, front), (x1, height, front), (x1, height, top)],
-                      [(0, 0), (0, 0.48), (count, 0.48), (count, 0)], [gray(1.0)] * 4)
-            mesh.quad("o_ledge", [(x0, height, front), (x0, GROUND_Y, front + 1), (x1, GROUND_Y, front + 1),
-                                  (x1, height, front)],
-                      [(0, 0.52), (0, 1), (count, 1), (count, 0.52)], [gray(0.86), gray(0.7), gray(0.7), gray(0.86)])
+            # A ridge of rocks facing the camera, at the tile's south part, as Emerald draws it
+            panel(mesh, "o_ledge", start * 16, end * 16 + 16, z * 16 + 13, 16, ((0, 0), (end - start + 1, 1)))
         for x in X_RANGE:
             kind = kinds[x, z]
             if kind == "flower":
@@ -314,12 +307,12 @@ def face(mesh, atlas, piece, draw):
 
 
 def sign(builder, cx, cz):
-    """A board on two posts, facing south."""
+    """A board on two short posts, leaning back a little to face the camera as Emerald's signs face the player."""
     y = GROUND_Y
-    for px in (cx - 5, cx + 4):
-        builder.box(px, px + 1.5, cz - 1, cz + 0.5, y, y + 8, front="metal", left="metal", right="metal")
-    builder.box(cx - 8, cx + 8, cz - 1.5, cz, y + 6, y + 18, top="metal", front="sign", left="metal",
-                right="metal")
+    for px in (cx - 6, cx + 4.5):
+        builder.box(px, px + 1.5, cz - 1, cz + 0.5, y, y + 7, front="metal", left="metal", right="metal")
+    (u0, v0), (u1, v1) = builder.atlas.uv("sign", 0, 0), builder.atlas.uv("sign", 1, 1)
+    panel(builder.mesh, "o_atlas", cx - 8, cx + 8, cz, 12, ((u0, v0), (u1, v1)), y=y + 4)
 
 
 # ---------------------------------------------------------------- buildings
@@ -376,9 +369,9 @@ def building(chunks, atlas, kind, bx, bz, w, h, door):
         y = GROUND_Y + 28
         roof(mesh, "o_roof_br", x0 - 5, x1 + 5, z0 - 6, z1 + 6, y, y + 22, 12, (z1 - z0 + 12) / 2)
     elif kind == "lab":
-        z0 = (bz + 2) * 16
-        walls(b, x0, x1, z0, z1, 34, "lab_front", "lab_side")
-        y = GROUND_Y + 34
+        z0 = (bz + 2) * 16 + 4
+        walls(b, x0, x1, z0, z1, 40, "lab_front", "lab_side")
+        y = GROUND_Y + 40
         roof(mesh, "o_roof_ol", x0 - 4, x1 + 4, z0 - 10, z1 + 5, y, y + 10, 6, 14)
         # The light coping along the back of the roof and the round vent
         b.box(x0 - 4, x1 + 4, z0 - 14, z0 - 6, y, y + 4, top="parapet", front="parapet", left="parapet",
@@ -390,15 +383,48 @@ def building(chunks, atlas, kind, bx, bz, w, h, door):
         z0 = (bz + 1) * 16 + 8
         walls(b, x0, x1, z0, z1, 30, f"{kind}_front", "service_side")
         y = GROUND_Y + 30
-        ex0, ex1, ez0, ez1, rise, inset = x0 - 4, x1 + 4, z0 - 4, z1 + 5, 18, 12
-        roof(mesh, "o_roof_rd" if kind == "center" else "o_roof_bl", ex0, ex1, ez0, ez1, y, y + rise, 10, inset)
-        # The emblem lies on the front slope, a little above it, over the door
+        material = "o_roof_rd" if kind == "center" else "o_roof_bl"
+        ex0, ex1, ez0, ez1, rise = x0 - 4, x1 + 4, z0 - 4, z1 + 5, 20
+        vault(mesh, material, ex0, ex1, ez0, ez1, y, rise)
+        # The emblem stands on the vault's front, over the door, leaning like the roof there
         cx = (door[0] + 0.5) * 16
-        def on_slope(t, dx):
-            return (cx + dx, y + rise * t + 0.6, ez1 - inset * t + 0.4)
         (u0, v0), (u1, v1) = atlas.uv(f"{kind}_emblem", 0, 0), atlas.uv(f"{kind}_emblem", 1, 1)
-        mesh.quad("o_atlas", [on_slope(0.95, -11), on_slope(0.1, -11), on_slope(0.1, 11), on_slope(0.95, 11)],
-                  [(u0, v0), (u0, v1), (u1, v1), (u1, v0)], [gray(1.0)] * 4)
+        depth = ez1 - ez0
+        def front(t, dx):
+            a = math.pi / 2 * t  # t 0: the eave, 1: the top
+            return (cx + dx, y + rise * math.sin(a) + 1.0 * math.cos(a), ez1 - depth / 2 * (1 - math.cos(a)) + 1.0)
+        # In strips that follow the curve (a single quad would sink under the roof)
+        strips = 4
+        for i in range(strips):
+            ta, tb = 0.85 - 0.7 * i / strips, 0.85 - 0.7 * (i + 1) / strips
+            va, vb = v0 + (v1 - v0) * i / strips, v0 + (v1 - v0) * (i + 1) / strips
+            mesh.quad("o_atlas", [front(ta, -11), front(tb, -11), front(tb, 11), front(ta, 11)],
+                      [(u0, va), (u0, vb), (u1, vb), (u1, va)], [gray(1.0)] * 4)
+
+
+def vault(mesh, material, x0, x1, z0, z1, y, rise, steps=6):
+    """A rounded roof (a half ellipse across z, its ribs running down it), with its two ends closed."""
+    depth = z1 - z0
+    points = []
+    for i in range(steps + 1):
+        a = math.pi * i / steps
+        points.append((z1 - depth / 2 * (1 - math.cos(a)), y + rise * math.sin(a)))
+    length = 0.0
+    for i in range(steps):
+        (za, ya), (zb, yb) = points[i], points[i + 1]
+        step = math.hypot(zb - za, yb - ya) / 16
+        light = 0.75 + 0.27 * (1 - i / steps)
+        mesh.quad(material, [(x0, yb, zb), (x0, ya, za), (x1, ya, za), (x1, yb, zb)],
+                  [(x0 / 16, length + step), (x0 / 16, length), (x1 / 16, length), (x1 / 16, length + step)],
+                  [gray(light)] * 4)
+        length += step
+    for x, light in ((x0, 0.86), (x1, 0.7)):
+        zc = (z0 + z1) / 2
+        for i in range(steps):
+            (za, ya), (zb, yb) = points[i], points[i + 1]
+            mesh.quad(material, [(x, y, zc), (x, ya, za), (x, yb, zb), (x, y, zc)],
+                      [(zc / 16, 0), (za / 16, (ya - y) / 16), (zb / 16, (yb - y) / 16), (zc / 16, 0)],
+                      [gray(light)] * 4)
 
 
 # ---------------------------------------------------------------- output

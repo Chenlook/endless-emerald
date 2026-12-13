@@ -195,21 +195,20 @@ def flowers(size=32):
 
 
 def ledge(w=32, h=32):
-    """Emerald's ledge: a ridge of rounded brown rocks; the top half is the ridge's top, the bottom half its face."""
-    c = Canvas(w, h, hexc("8a5e5c"))
-    rock, dark, light = hexc("8a5e5c"), hexc("5e3e44"), hexc("c09a90")
-    for i in range(4):
-        x = i * 8
-        c.ellipse(x + 4, 8, 5, 6, dark)
-        c.ellipse(x + 4, 7, 4, 5, rock)
-        c.ellipse(x + 3, 5, 2.2, 2, light)
-    c.rect(0, 15, w, 1, dark)
-    for i in range(4):
-        x = i * 8 + 4
-        c.ellipse(x + 4, 22, 5, 7, dark)
-        c.ellipse(x + 4, 21, 4, 6, shade(rock, 0.88))
-        c.ellipse(x + 3, 18, 2, 2, shade(light, 0.9))
-    c.rect(0, 30, w, 2, dark)
+    """Emerald's ledge: a ridge of rounded brown rocks, seen from the front and above, transparent above it (one tile,
+    repeating along the ridge). The rocks are lit on top, shaded under, with dark gaps between them."""
+    c = Canvas(w, h, (0, 0, 0), 0)
+    rock, dark, light = hexc("8e6260"), hexc("553840"), hexc("c49c92")
+    for row, (y0, size, shift) in enumerate(((14, 7, 0), (22, 8, 4))):
+        for i in range(-1, w // 8 + 1):
+            cx = (i * 8 + shift + 4)
+            for dx in (0, w, -w):
+                x = cx + dx
+                c.ellipse(x, y0 + 2, size * 0.75, size * 0.7, dark)
+                c.ellipse(x, y0 + 1, size * 0.66, size * 0.6, shade(rock, 0.94 if row else 1.0))
+                c.ellipse(x - 1, y0 - 1, size * 0.4, size * 0.3, shade(rock, 1.15))
+                c.ellipse(x - 2, y0 - 2, size * 0.16, size * 0.12, light)
+    c.rect(0, h - 2, w, 2, dark)
     return c
 
 
