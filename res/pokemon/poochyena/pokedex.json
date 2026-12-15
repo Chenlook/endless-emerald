@@ -4,6 +4,8 @@
     "shapes": [ 4 ],
     "area": {
         "all_year": true,
-        "places": {}
+        "places": {
+            "ZONE_ROUTE_19": [ "grass" ]
+        }
     }
 }

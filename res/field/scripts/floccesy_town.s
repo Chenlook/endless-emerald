@@ -361,8 +361,7 @@ FloccesyTown_Npc_Villager:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    // "People always think the past\nor the future would be so wonderful.[f000]븁\u0000\nBut the great time we're\nspending with Pokémon[f000]븀\u0000\nis right now!"
-    ParentActorMessage MSGFILE_SCRIPT, FloccesyTown_Text_PeopleAlwaysThinkPast, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OldaleTown_Text_SavingMyProgress, 0, 0
     LastKeyWait
     ActorMessageClose
     FinishAllEvents
@@ -373,8 +372,7 @@ FloccesyTown_Npc_SaveAdvice:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    // "I always save a record of my adventure,\nso I don't forget what I've done so far![f000]븀\u0000\nIt's a good idea for any Trainer!"
-    ParentActorMessage MSGFILE_SCRIPT, FloccesyTown_Text_AlwaysSaveRecordAdventure, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, OldaleTown_Text_Footprints, 0, 0
     LastKeyWait
     ActorMessageClose
     FinishAllEvents
@@ -395,12 +393,28 @@ FloccesyTown_Npc_Artist:
 
 FloccesyTown_Npc_Pokefan:
     ActorsPauseAll
-    SEPlay SEQ_SE_MESSAGE
-    ActorSetEyeToEye
-    // "In the morning, my Pokémon come\nto wake me up when they're hungry.[f000]븁\u0000\nAt night, my Pokémon get tired\nfrom playing and take up the whole bed![f000]븁\u0000\nOh! It fills me with so much joy!"
-    ParentActorMessage MSGFILE_SCRIPT, FloccesyTown_Text_MorningPokemonComeWake, 0, 0
-    LastKeyWait
-    ActorMessageClose
+    VMStackPush 0x8000
+    VMStackPush 0x8001
+    VMStackPush 0x8002
+    VMStackPush 0x8003
+    VMStackPush 0x8004
+    VMStackPush 0x8005
+    VMStackPush 0x8006
+    WorkSet 0x8000, ITEM_POTION
+    WorkSet 0x8001, 1
+    WorkSet 0x8002, EVENT_FLAG_ITEM_BALL_FLOCCESY_TOWN_X_SPEED
+    WorkSet 0x8003, OldaleTown_Text_MartPromo
+    WorkSet 0x8004, OldaleTown_Text_PotionExplanation
+    WorkSet 0x8005, OldaleTown_Text_PotionExplanation
+    RTGetTextFile 0x8006
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpaceFlag)
+    VMStackPop 0x8006
+    VMStackPop 0x8005
+    VMStackPop 0x8004
+    VMStackPop 0x8003
+    VMStackPop 0x8002
+    VMStackPop 0x8001
+    VMStackPop 0x8000
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

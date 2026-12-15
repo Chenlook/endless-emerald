@@ -28,4 +28,8 @@ FloccesyTown_Text_HabitatListCanCheck = La liste des habitats permet de voir\nqu
 FloccesyTown_Text_UseOpenUpPokedex = C'est super simple à utiliser:\ntu ouvres le Pokédex, et tu touches{be00}\nle bouton “HABITATS".{be01}\nEnsuite, tu choisis l'endroit que tu\nveux voir.{be01}\nComme ça, tu peux voir tous les Pokémon\nqui y habitent, et vérifier si tu les as{be00}\nattrapés ou pas! Dingue, non?{be01}\nTu veux que je répète?
 FloccesyTown_Text_HaveTipWhenYoure = Alors, conseil de pro:\nquand tu marches sur le chemin, parfois,{be00}\nles hautes herbes remuent!{be01}\nC'est parce que dedans... Hi hi hi!\nJe te laisse le plaisir de la découverte!{be01}
 FloccesyTown_Text_FillingUpPokedexWill = En remplissant le Pokédex, il y a plein\nde choses qui deviennent possibles!{be01}\nAlors, explore partout partout pour\nattraper les petites bêtes!{be01}\nÀ plus!{be01}
+OldaleTown_Text_SavingMyProgress = J'ai envie de faire une pause, alors\nje sauvegarde ma progression.
+OldaleTown_Text_Footprints = Je viens de découvrir les empreintes\nd'un Pokémon rare!{be01}\nAttends que j'aie fini de les dessiner,\nd'accord?
+OldaleTown_Text_MartPromo = Bonjour! Je travaille dans une\nBoutique Pokémon.{be01}\nUne Boutique Pokémon, c'est facile:\nil suffit de chercher le toit bleu.{be01}\nOn vend plein d'articles, dont des\nPoké Balls pour attraper des Pokémon.{be01}\nTiens, c'est un cadeau promotionnel.\nJe te l'offre!{be01}
+OldaleTown_Text_PotionExplanation = Une Potion peut s'utiliser n'importe\nquand. Dans certains cas, c'est{be00}\nmême plus pratique qu'un Centre\nPokémon!
 \pad{70}

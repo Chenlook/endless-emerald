@@ -4,21 +4,21 @@
     "type": 1,
     "radius": 12,
     "position": {
-        "x": 12,
-        "y": 135
+        "x": 47,
+        "y": 104
     },
     "cursor": {
-        "x": 12,
-        "y": 135
+        "x": 47,
+        "y": 104
     },
     "hit": {
         "start": {
-            "x": 12,
-            "y": 131
+            "x": 47,
+            "y": 100
         },
         "end": {
-            "x": 12,
-            "y": 139
+            "x": 47,
+            "y": 108
         },
         "radius": 8
     },
@@ -30,8 +30,8 @@
     "description": "TownMap_Text_PathFormedFootMountains",
     "landmarks": [],
     "area": {
-        "animation": 16,
-        "x": 11,
-        "y": 124
+        "animation": 0,
+        "x": 39,
+        "y": 96
     }
 }

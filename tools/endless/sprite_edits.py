@@ -39,6 +39,9 @@ EDITS = {
     "hoenn_girl": {"colors": {11: (248, 200, 48), 6: (192, 136, 24)}, "rows": []},
     # Maniac: dark clothes
     "hoenn_maniac": {"colors": {3: (52, 52, 70), 5: (86, 86, 112)}, "rows": []},
+    # Mart employee: the Mart's blue shirt, dark trousers (Boundless 8706: purple shirt, khaki trousers)
+    "hoenn_mart_employee": {"colors": {5: (48, 96, 192), 8: (104, 160, 240), 6: (48, 56, 88), 9: (80, 92, 132)},
+                            "rows": []},
     # Birch's aide (Emerald's scientist): red-brown hair, glasses, lab coat, a green shirt
     "lab_aide": {"colors": {5: (82, 30, 16), 8: (136, 60, 40), 11: (176, 92, 62), 3: (65, 123, 0),
                             4: (115, 189, 0)}, "rows": []},

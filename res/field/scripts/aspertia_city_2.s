@@ -68,6 +68,9 @@ AspertiaCity2_Event_MomWelcome:
     WordSetPlayerName 0
     ActorMessage MSGFILE_SCRIPT, AspertiaCity2_Text_MomNiceInHere, 0, 0, 0
     MessageWindowCloseAll
+    // Endless Emerald: the movers' Vigoroth (Emerald's) are gone the next time the room loads
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_2_HIDE_TROPHY_1
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_2_HIDE_TROPHY_2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -642,10 +645,10 @@ AspertiaCity2_Bg_DiplomaNational:
 AspertiaCity2_Npc_TrophyOne:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    // "It's a trophy proving you defeated\nthe Single Master in the Battle Subway!"
-    InfoMessage AspertiaCity2_Text_ItsTrophyProvingDefeated, 2
+    ActorSetEyeToEye
+    ParentActorMessage MSGFILE_SCRIPT, PlayersHouse_Text_Vigoroth, 0, 0
     LastKeyWait
-    MessageWindowCloseAll
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -653,10 +656,10 @@ AspertiaCity2_Npc_TrophyOne:
 AspertiaCity2_Npc_TrophyTwo:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    // "It's a trophy proving you defeated\nthe Double Master in the Battle Subway!"
-    InfoMessage AspertiaCity2_Text_ItsTrophyProvingDefeated_2, 2
+    ActorSetEyeToEye
+    ParentActorMessage MSGFILE_SCRIPT, PlayersHouse_Text_Vigoroth, 0, 0
     LastKeyWait
-    MessageWindowCloseAll
+    ActorMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

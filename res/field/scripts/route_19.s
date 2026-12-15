@@ -377,35 +377,12 @@ Route19_Npc_YoungsterLedge:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_LOCAL_10
-    VMStackPushConst 0
-    VMStackCmp CMP_EQ
-    VMJumpIf CMP_STACK, L_069F
-    // "Hey, you know about ledge jumping?"
-    ActorMessage MSGFILE_SCRIPT, Route19_Text_HeyKnowAboutLedge, 0, 4, 0
-    YesNoWindow 0x8010
-    VMStackPush 0x8010
-    VMStackPushConst 1
-    VMStackCmp CMP_EQ
-    VMJumpIf CMP_STACK, L_0689
-    FlagSet EVENT_FLAG_LOCAL_10
-    // "That so...\nWell then, watch me carefully![f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Route19_Text_WellThenWatchCarefully, 0, 4, 0
-    MessageWindowCloseAll
-    ActorCommandExec 0, Route19_Movement_BiancaCapture_Npc5_4
-    ActorCommandWait
-    // "From the top of the ledge![f000]븁\u0000\nBoing![f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Route19_Text_FromTopLedgeBoing, 0, 4, 0
-    VMSleep 4
-    MessageWindowCloseAll
-    ActorCommandExec 0, Route19_Movement_YoungsterLedge_Youngster
-    VMSleep 4
-    PlayerGetDirection 0x8020
-    VMStackPush 0x8020
-    VMStackPushConst 2
-    VMStackCmp CMP_NE
-    VMJumpIf CMP_STACK, L_0667
-    ActorCommandExec 255, Route19_Movement_BiancaCapture_Npc5_4
+    ParentActorMessage MSGFILE_SCRIPT, Route101_Text_TiredPokemon, 0, 0
+    LastKeyWait
+    ActorMessageClose
+    FinishAllEvents
+    ActorsUnpauseAll
+    VMHalt
 
 L_0667:
     ActorCommandWait

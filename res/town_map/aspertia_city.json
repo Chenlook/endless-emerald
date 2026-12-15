@@ -4,21 +4,21 @@
     "type": 0,
     "radius": 12,
     "position": {
-        "x": 14,
-        "y": 153
+        "x": 47,
+        "y": 112
     },
     "cursor": {
-        "x": 14,
-        "y": 153
+        "x": 47,
+        "y": 112
     },
     "hit": {
         "start": {
-            "x": 14,
-            "y": 149
+            "x": 47,
+            "y": 108
         },
         "end": {
-            "x": 14,
-            "y": 157
+            "x": 47,
+            "y": 116
         },
         "radius": 8
     },
@@ -28,10 +28,14 @@
     "arrival_flag": "EVENT_FLAG_ARRIVED_ASPERTIA_CITY",
     "shown_by": null,
     "description": "TownMap_Text_CityFootHighMountains",
-    "landmarks": [ "TownMap_Text_AspertiaCityGym", "TownMap_Text_TrainersSchool_2", "TownMap_Text_PokemonCenter_15" ],
+    "landmarks": [
+        "TownMap_Text_AspertiaCityGym",
+        "TownMap_Text_TrainersSchool_2",
+        "TownMap_Text_PokemonCenter_15"
+    ],
     "area": {
         "animation": 0,
-        "x": 6,
-        "y": 145
+        "x": 39,
+        "y": 104
     }
 }

@@ -1,62 +1,48 @@
 {
     "$schema": "habitat.schema.json",
-    "kinds": [ "land", "water", "fishing" ],
+    "kinds": [
+        "land"
+    ],
     "by_season": [],
     "land": "tall_grass",
     "species": [
         {
-            "species": "SPECIES_POLIWAG",
+            "species": "SPECIES_WURMPLE",
             "present": {
-                "land": [],
-                "water": [],
-                "fishing": [ "spring", "summer", "autumn", "winter" ]
-            }
-        },
-        {
-            "species": "SPECIES_BASCULIN",
-            "present": {
-                "land": [],
-                "water": [ "spring", "summer", "autumn", "winter" ],
-                "fishing": [ "spring", "summer", "autumn", "winter" ]
-            },
-            "forms": {
-                "black2": {},
-                "white2": {
-                    "water": [ 1, 1, 1, 1 ],
-                    "fishing": [ 1, 1, 1, 1 ]
-                }
-            }
-        },
-        {
-            "species": "SPECIES_POLIWHIRL",
-            "present": {
-                "land": [],
-                "water": [],
-                "fishing": [ "spring", "summer", "autumn", "winter" ]
-            }
-        },
-        {
-            "species": "SPECIES_PURRLOIN",
-            "present": {
-                "land": [ "spring", "summer", "autumn", "winter" ],
+                "land": [
+                    "spring",
+                    "summer",
+                    "autumn",
+                    "winter"
+                ],
                 "water": [],
                 "fishing": []
             }
         },
         {
-            "species": "SPECIES_PATRAT",
+            "species": "SPECIES_POOCHYENA",
             "present": {
-                "land": [ "spring", "summer", "autumn", "winter" ],
+                "land": [
+                    "spring",
+                    "summer",
+                    "autumn",
+                    "winter"
+                ],
                 "water": [],
                 "fishing": []
             }
         },
         {
-            "species": "SPECIES_POLITOED",
+            "species": "SPECIES_ZIGZAGOON",
             "present": {
-                "land": [],
+                "land": [
+                    "spring",
+                    "summer",
+                    "autumn",
+                    "winter"
+                ],
                 "water": [],
-                "fishing": [ "spring", "summer", "autumn", "winter" ]
+                "fishing": []
             }
         }
     ]

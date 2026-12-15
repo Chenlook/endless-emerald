@@ -1618,17 +1618,14 @@ L_18C4:
 
 AspertiaCity_Npc_LassGymLeaderCheren:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_CHEREN_REUNION_STATE
-    VMStackPushConst 1
-    VMStackCmp CMP_LT
-    VMJumpIf CMP_STACK, L_18F9
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    // "Trainers are the ones who\nhave their Pokémon partners battle.[f000]븁\u0000\nI hear Gym Leaders are\nreally strong Trainers!"
-    ParentActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_TrainersOnesWhoHave, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, LittlerootTown_Text_BirchSpendsDaysInLab, 0, 0
     LastKeyWait
     ActorMessageClose
-    VMJump L_190D
+    FinishAllEvents
+    ActorsUnpauseAll
+    VMHalt
 
 L_18F9:
     SEPlay SEQ_SE_MESSAGE
@@ -1671,8 +1668,7 @@ AspertiaCity_Npc_PokefanMJourneys:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    // "People go on journeys and become adults.\nMaybe I should leave this city, too..."
-    ParentActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_PeopleGoJourneysBecome, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, LittlerootTown_Text_CanUsePC, 0, 0
     LastKeyWait
     ActorMessageClose
     FinishAllEvents
@@ -1683,8 +1679,17 @@ AspertiaCity_Npc_PersonWildPokemon:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    // "Sometimes wild Pokémon attack people![f000]븁\u0000\nBut the ones you befriend, the ones that\nstay by your side, are Pokémon, too!"
-    ParentActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_SometimesWildPokemonAttack, 0, 0
+    VMStackPush EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE
+    VMStackPushConst 11
+    VMStackCmp CMP_LT
+    VMJumpIf CMP_STACK, L_TwinSaved
+    ParentActorMessage MSGFILE_SCRIPT, LittlerootTown_Text_GrassPokemonJumpOut, 0, 0
+    VMJump L_TwinEnd
+
+L_TwinSaved:
+    ParentActorMessage MSGFILE_SCRIPT, LittlerootTown_Text_YouSavedBirch, 0, 0
+
+L_TwinEnd:
     LastKeyWait
     ActorMessageClose
     FinishAllEvents
@@ -1856,6 +1861,9 @@ AspertiaCity_Event_AureaSeasons:
     ActorCommandWait
     // Mom stands in the house (at her place, 5, 6) when it loads, instead of appearing after the fade
     FlagReset EVENT_FLAG_ASPERTIA_CITY_2_HIDE_MOM_WELCOME
+    // and the movers' two Vigoroth, carrying the last boxes (Emerald's)
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_2_HIDE_TROPHY_1
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_2_HIDE_TROPHY_2
     BMReleaseHandle 0x8028
     WorkSetConst 0x8028, 0
     RTReserveScript SCRIPT_ID(AspertiaCity2_Event_MomWelcome)

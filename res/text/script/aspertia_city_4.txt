@@ -7,4 +7,5 @@ AspertiaCity4_Text_LookLiepardLooksHappy = {0100:0}!{be01}\nRegarde Léopardus!{
 AspertiaCity4_Text_Preoooww = Parrr! ♪
 AspertiaCity4_Text_Empty =          \x{ffff}
 AspertiaCity4_Text_ItsMapUnovaRegion = C'est une carte d'Unys.
+AspertiaCity4_Text_TruckBox = Le carton porte le logo Pokémon.{be01}\nC'est une entreprise de déménagement\net de livraison pour Pokémon.
 \pad{22}

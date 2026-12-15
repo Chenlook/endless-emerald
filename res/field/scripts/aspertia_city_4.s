@@ -5,6 +5,8 @@
     ScriptEntry AspertiaCity4_Npc_TwinsLiepard
     ScriptEntry AspertiaCity4_Npc_PokemonCryPreoooww
     ScriptEntry AspertiaCity4_Bg_RegionMap
+    ScriptEntry AspertiaCity4_Event_TruckRide
+    ScriptEntry AspertiaCity4_Trigger_LeaveTruck
     ScriptEntriesEnd
     WorkSetConst 0x8020, 0
 
@@ -167,11 +169,33 @@ AspertiaCity4_Npc_PokemonCryPreoooww:
 AspertiaCity4_Bg_RegionMap:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    // "It's a map of the Unova region."
-    InfoMessage AspertiaCity4_Text_ItsMapUnovaRegion, 2
+    InfoMessage AspertiaCity4_Text_TruckBox, 2
     LastKeyWait
     InfoMessageClose
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
+
+// Endless Emerald: the moving truck where the game starts (Emerald's InsideOfTruck). After the fade in, it rocks on
+// the road for a few seconds, brakes and stops; then the player is free to walk out by the open back door
+AspertiaCity4_Event_TruckRide:
+    ActorsPauseAll
+    EvCameraShake 0, 1, 8, 24, 0, 0, 0, 0
+    EvCameraShake 0, 2, 5, 2, 0, 0, 0, 0
+    SEPlay SEQ_SE_DANSA
+    EvCameraShake 1, 1, 4, 2, 0, 0, 0, 0
+    VMSleep 20
+    FinishAllEvents
+    ActorsUnpauseAll
+    VMHalt
+
+// Stepping out of the back door: Littleroot, by the truck, where Mom comes out to welcome the player
+// (AspertiaCity_Event_AureaSeasons)
+AspertiaCity4_Trigger_LeaveTruck:
+    ActorsPauseAll
+    RTReserveScript SCRIPT_ID(AspertiaCity_Event_AureaSeasons)
+    MapChangeWarp ZONE_ASPERTIA_CITY, 41, 721, 0
+    FinishAllEvents
+    ActorsUnpauseAll
+    VMHalt

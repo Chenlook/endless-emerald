@@ -47,7 +47,9 @@ SPRITES = {
     "OBJ_CODE_HOENN_BOY": 8686,
     "OBJ_CODE_HOENN_YOUNGSTER": 8646,
     "OBJ_CODE_HOENN_GIRL": 8720,
-    "OBJ_CODE_HOENN_MANIAC": 8694,  # Mom (Black 2's is replaced): a woman with long brown hair, recolored by sprite_edits.py
+    "OBJ_CODE_HOENN_MANIAC": 8694,
+    # Oldale's Mart employee: a young man with brown hair (Boundless 8706), in the Mart's blue by sprite_edits.py
+    "OBJ_CODE_HOENN_MART_EMPLOYEE": 8706,  # Mom (Black 2's is replaced): a woman with long brown hair, recolored by sprite_edits.py
 }
 # The player's walking sprites (OBJ_CODE_HERO, OBJ_CODE_HEROINE: 12 walking frames, then 12 running ones), from the
 # same sprites: Boundless's have only the walking frames, which stand for the running ones too. The other sprites of

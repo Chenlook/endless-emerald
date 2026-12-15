@@ -562,6 +562,24 @@ def emblem(size=32, color="e05050"):
     return c
 
 
+def truck_logo(size=32):
+    """The logo on the side of the moving truck (Emerald's: a Poké Ball drawn in lighter blue lines on the cargo
+    box): a ring, the band across it and the button, pale indigo with a soft shadow line under each stroke."""
+    c = Canvas(size, size, (0, 0, 0), 0)
+    light, dark = hexc("a8b4f0"), hexc("3a427e")
+    ys, xs = np.mgrid[0:size, 0:size] + 0.5
+    r = np.hypot(xs - size / 2, ys - size / 2)
+    band = (np.abs(ys - size / 2) < 1.4) & (r < 14.5)
+
+    def paint_where(mask, value):
+        c.a[mask, :3] = value
+        c.a[mask, 3] = 255
+
+    paint_where(((r <= 15) & (r > 12.6)) | band | ((r <= 5.4) & (r > 3.4)), dark)
+    paint_where(((r <= 14.4) & (r > 13.0)) | (band & (ys < size / 2 + 0.6)) | ((r <= 4.8) & (r > 3.8)), light)
+    return c
+
+
 def pc_sign(word="P.C", color="e2584e", w=40, h=20):
     """Emerald's big sign beside the Pokémon Center's doors (v0.18): a white panel with a grey frame, the word in
     large bold letters of the building's color, a row of small dashes under it."""

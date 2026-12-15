@@ -162,6 +162,26 @@ termine en mettant à jour « État actuel » et « Prochaine étape ».
   (`FieldChunkAccessor_GetTerrainCore`), la pente fixe 16/13 mettait le héros 270 unités trop haut dans la chambre.
 - [ ] Non vérifié : sauts de rebords, aspect de jour, intérieurs de Rosyères (ceux de Floccesy en attendant).
 
+- [x] v0.24 : PNJ d'Émeraude et intro.
+  - PNJ : Bourg-en-Vol (gros monsieur « PC », garçon « Seko au labo », jumelle : herbe puis « tu as sauvé Seko »
+    selon `EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE`), Route 101 (gamin « Pokémon fatigué »), Rosyères (vendeur de la
+    Boutique `OBJ_CODE_HOENN_MART_EMPLOYEE` = 8706 dans `boundless_sprites.py`, couleurs dans `sprite_edits.py`,
+    qui donne une Potion par `ItemGet_Global_CheckSpaceFlag` ; textes du garçon, de la fille). Cache PNJ de la Route
+    101 limité à 26 codes (POKEFAN_M retiré). `sprite_edits.py` n'est pas idempotent pour `mom` : ne pas le relancer
+    sans vérifier le diff de `mom/sprite.png`.
+  - Nom d'objet invisible dans « Brice reçoit : ! » : `res/text/overrides/items.name_with_article.txt` était vide
+    (banque FR vide) ; remplie avec les noms. À revérifier si le texte FR est régénéré.
+  - Intro : choix du personnage avec Brice/Flora d'Émeraude agrandis (`intro_gender.py POKEEMERALD_DIR`, écrit les
+    textures `int_swan_m/f` des modèles `intro/22` et `23`). Sans R, la partie commence dans le camion
+    (`ZONE_ASPERTIA_CITY_4`, salle `room3d.py truck`, `interior.py` « truck ») qui secoue
+    (`AspertiaCity4_Event_TruckRide`) ; en sortant à droite (déclencheur `LeaveTruck`), arrivée à Bourg-en-Vol et
+    accueil de Maman. Camion dehors : `outdoor3d.py` (`truck()`, logo `outdoor_paint.truck_logo`).
+    Deux Monaflèmit déménageurs dans la maison (Émeraude a des Monaflèmit, pas des Machopeur), cachés après Maman.
+  - Pokédex : carte de Hoenn sur la page Zone (`hoenn_townmap.py POKEEMERALD_DIR`, d'après la carte d'Émeraude
+    repeinte : relief, rivages, routes ; lieux dans `res/town_map/*.json`), zones de Zigzaton, Chenipotte et
+    Medhyèna sur la Route 101 (`pokedex.json` « area », `habitats/route_19.json`). Bandeau de titre de la recherche
+    en sarcelle (076.pal ligne 4 couleur 11, `ui_pokedex_detail.py`).
+
 Astuce de script : `VMJumpIf CMP_STACK, X` saute quand la comparaison est **fausse** (voir le choix du starter).
 Position du joueur en RAM : voir `PLAYER_X`/`PLAYER_Z` dans `emu_run.py` (elle vaut 0 quelques images quand le
 bandeau du nom de lieu s'ouvre ; `goto` attend).
@@ -175,10 +195,12 @@ côté, examiner chaque objet en gros plan, textures douces sans cassure, aucun 
 À faire, dans l'ordre (après v0.15) :
 
 0. Suite de l'UI selon les maquettes validées (`captures/maquettes_ui`) : combat (v0.18), résumé, liste du
-   Pokédex et équipe du terrain (v0.20), pages de détail et recherche du Pokédex (v0.23) faits ; restent la carte de
-   la page Zone (encore Unys, à remplacer par Hoenn avec ses zones), les bandeaux de titre sombres de la recherche
-   (`096.nscr`, palette 076 ligne 4), la jauge PV commune (objet « PV » de Noir 2), polices (majuscules accentuées, types qui rentrent) ; puis PNJ d'Émeraude et intro (camion, choix du
-   personnage). Bug de l'effet d'herbe en barres blanches (signalé en v0.16) : plus reproduit en v0.20 sur la Route
+   Pokédex et équipe du terrain (v0.20), pages de détail et recherche du Pokédex (v0.23), carte Hoenn de la page Zone
+   et bandeau de la recherche (v0.24) faits ; restent la jauge PV commune (objet « PV » de Noir 2), les polices
+   (majuscules accentuées, types qui rentrent), le cadre noir de l'écran du choix du personnage (encore celui de
+   Noir 2), les grands sprites Brice/Flora redessinés en DS (v0.24 : Émeraude agrandie), la Poké Ball de Seko pour
+   Nénupiot, Flora dans sa chambre. Les arbres au sud de la porte du Centre de Rosyères cachent le héros en
+   perspective (à alléger). PNJ et intro faits en v0.24 (voir État actuel). Bug de l'effet d'herbe en barres blanches (signalé en v0.16) : plus reproduit en v0.20 sur la Route
    101 (effet vert normal, captures image par image) ; le gros atlas `o_atlas` a disparu du jeu `hoenn_out` (~100 Ko
    en 8 bits aujourd'hui), ce qui confirme la piste de la mémoire de textures. À revérifier si Shaïn le revoit.
 

@@ -8,7 +8,6 @@
         "OBJ_CODE_BIANCA",
         "OBJ_CODE_MR_MEDAL",
         "OBJ_CODE_10",
-        "OBJ_CODE_POKEFAN_M",
         "OBJ_CODE_ARTIST",
         "OBJ_CODE_14",
         "OBJ_CODE_BACKERS_F",
@@ -26,6 +25,7 @@
         "OBJ_CODE_POKEMON_ZIGZAGOON",
         "OBJ_CODE_HOENN_YOUNGSTER",
         "OBJ_CODE_HOENN_GIRL",
-        "OBJ_CODE_HOENN_MANIAC"
+        "OBJ_CODE_HOENN_MANIAC",
+        "OBJ_CODE_HOENN_MART_EMPLOYEE"
     ]
 }

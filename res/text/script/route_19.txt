@@ -46,4 +46,5 @@ Route19_Text_BirchHelpMe = À-à l'aide!
 Route19_Text_BirchPleaseHelp = Hé! Toi, là-bas!\nAide-moi, s'il te plaît!{be01}\nDans mon sac!\nIl y a des Poké Balls!
 Route19_Text_BirchDontLeaveMe = Ne... Ne me laisse pas comme ça!
 Route19_Text_BirchYouSavedMe = Prof. Seko: Ouf...{be01}\nJ'étais dans les hautes herbes, en train\nd'étudier les Pokémon sauvages,{be00}\nquand je me suis fait attaquer.{be01}\nTu m'as sauvé la mise.\nMerci beaucoup!{be01}
+Route101_Text_TiredPokemon = Si tes Pokémon sont fatigués,\nemmène-les dans un Centre Pokémon.{be01}\nIl y a un Centre Pokémon tout près,\nà Rosyères.
 \pad{f6}

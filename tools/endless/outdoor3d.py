@@ -180,7 +180,11 @@ def textures():
              "o_seam_rl": paint.seam_roof_tile("f8a070"), "o_seam_bll": paint.seam_roof_tile("88b8f0"),
              "o_stripes": paint.stripe_roof_tile(), "o_stripes_lo": paint.stripe_roof_tile("f09060", "d85840"),
              "o_band_rd": paint.plaster_tile("e2584e"), "o_band_bl": paint.plaster_tile("3e78c8"),
-             "o_stripe": paint.plaster_tile("b4cbea"), "o_wallsv": paint.plaster_tile("f4f6fb")}
+             "o_stripe": paint.plaster_tile("b4cbea"), "o_wallsv": paint.plaster_tile("f4f6fb"),
+             # The moving truck (v0.24): Emerald's indigo cargo box, white cab, dark glass and tyres
+             "o_truck": paint.plaster_tile("4e58ae"), "o_trucktop": paint.plaster_tile("7c88d8"),
+             "o_cab": paint.plaster_tile("e8ecf4"), "o_glass": paint.plaster_tile("38486e"),
+             "o_tire": paint.plaster_tile("3c3e48")}
     for name, canvas in plain.items():
         # Painted at 2 texels a unit, mapped at Black 2's 1 (kit3d.halve), except the trees (a texel a screen pixel
         # already) and the flat shade
@@ -204,6 +208,7 @@ def textures():
         "glass_door": paint.glass_door_piece(), "plate_pc": paint.pc_sign("P.C", "e2584e"),
         "plate_mart": paint.name_plate("MART", "3e78c8"),
         "sign": paint.sign_board(), "metal": paint.metal(), "parapet": paint.fascia(64, 8),
+        "truck_logo": paint.truck_logo(),
         "center_emblem": paint.emblem(color="e2584e"), "mart_emblem": paint.emblem(color="3e78c8"),
             }
     for name, piece in sorted(pieces.items(), key=lambda item: -item[1].h):
@@ -890,6 +895,43 @@ def service_v3(chunks, atlas, kind, bx, bz, w, h, door):
 
 # ---------------------------------------------------------------- output
 
+# The moving truck by the player's house (Emerald's OBJ_EVENT_GFX_TRUCK at (2, 10), its cab to the west and its open
+# back door to the east, where the player steps out at (3, 9)): Littleroot's tiles it covers
+TRUCK_TILES = [(x, z) for x in range(0, 3) for z in (9, 10)]
+
+
+def truck(chunks, atlas):
+    """The moving truck: a long indigo cargo box with a lighter roof and the Poké Ball logo, a white cab with its
+    windscreen and side window, a dark chassis and four tyres, a shadow under it."""
+    ox, oz = MAPS["LittlerootTown"]
+    x0, x1 = (ox + 0.3) * 16, (ox + 2.95) * 16
+    z0, z1 = (oz + 9) * 16 + 3, (oz + 11) * 16 - 3
+    mesh = chunks.at(oz + 10)
+    ground_shadow(mesh, (x0 + x1) / 2 + 2, (z0 + z1) / 2 + 2, x1 - x0 + 8, z1 - z0 + 6)
+    for wx in (x0 + 9, x1 - 11):
+        for wz in (z0 + 1, z1 - 4):
+            tbox(mesh, "o_tire", wx - 5, wx + 5, wz, wz + 3, 0, 9, ao=0.7)
+    tbox(mesh, "o_tire", x0 + 3, x1 - 2, z0 + 4, z1 - 4, 4, 8, ao=0.8)
+    cab = x0 + 14
+    # The cab: a lower box with a sloped windscreen toward the west
+    tbox(mesh, "o_cab", x0, cab, z0 + 1, z1 - 1, 6, 18, ("front", "left", "top"))
+    tbox(mesh, "o_cab", x0 + 4, cab, z0 + 1, z1 - 1, 18, 28, ("front", "top"))
+    y0, y1 = GROUND_Y + 18, GROUND_Y + 28
+    tquad(mesh, "o_glass", [(x0 + 4, y1, z0 + 1), (x0, y0, z0 + 1), (x0, y0, z1 - 1), (x0 + 4, y1, z1 - 1)],
+          z1 - z0 - 2, 11, 1.0, 0.85)
+    tquad(mesh, "o_glass", [(x0 + 6, y1 - 2, z1 - 0.8), (x0 + 6, y0 + 1, z1 - 0.8), (cab - 2, y0 + 1, z1 - 0.8),
+                            (cab - 2, y1 - 2, z1 - 0.8)], cab - x0 - 8, 7, 1.0, 0.85)
+    # The cargo box, its roof a lighter band, the logo on its side, the back door's seams on the east
+    tbox(mesh, "o_truck", cab + 1, x1, z0, z1, 6, 40, ("front", "left", "right"))
+    tbox(mesh, "o_trucktop", cab + 1, x1, z0, z1, 40, 42, ("front", "left", "right", "top"), ao=1.0)
+    cx, cy, size = (cab + 1 + x1) / 2 + 4, GROUND_Y + 23, 24
+    atlas_quad(mesh, atlas, "truck_logo", [(cx - size / 2, cy + size / 2, z1 + 0.3), (cx - size / 2, cy - size / 2, z1 + 0.3),
+                                           (cx + size / 2, cy - size / 2, z1 + 0.3), (cx + size / 2, cy + size / 2, z1 + 0.3)])
+    for seam in (z0 + 2, (z0 + z1) / 2, z1 - 2):
+        tquad(mesh, "o_tire", [(x1 + 0.2, GROUND_Y + 39, seam + 0.6), (x1 + 0.2, GROUND_Y + 7, seam + 0.6),
+                               (x1 + 0.2, GROUND_Y + 7, seam - 0.6), (x1 + 0.2, GROUND_Y + 39, seam - 0.6)], 1.2, 32, 0.8)
+
+
 def write_terrain(path, kinds, blocked, z_base):
     with path.open("w", newline="") as output:
         writer = csv.writer(output, lineterminator="\n")
@@ -935,6 +977,9 @@ def main():
     small_things(chunks, kinds, atlas, doors)
     for kind, bx, bz, w, h, door in buildings:
         building(chunks, atlas, kind, bx, bz, w, h, door)
+    truck(chunks, atlas)
+    ox, oz = MAPS["LittlerootTown"]
+    blocked |= {(ox + x, oz + z) for x, z in TRUCK_TILES}
     set_constant = setup_area()
     for index, chunk in enumerate(CHUNKS):
         model_dir = ROOT / "res/field/maps/models" / chunk

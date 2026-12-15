@@ -6,7 +6,6 @@
         "all_year": true,
         "places": {
             "ZONE_ROUTE_3": [ "grass", "dark_grass" ],
-            "ZONE_ROUTE_19": [ "grass" ],
             "ZONE_ROUTE_20": [ "grass", "dark_grass" ]
         }
     }

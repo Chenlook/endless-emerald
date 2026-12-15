@@ -36,6 +36,18 @@ HIDDEN = (0, 0)  # a wall tile, where the events a room doesn't use go
 # area, the zone's actors (id -> tile, or HIDDEN), its warps in order (tile, width, zone, warp, transition), its signs
 # (script -> tile, the others HIDDEN) and where scripts that warp into it put the player
 INTERIORS = {
+    # The moving truck where the game starts (Emerald's InsideOfTruck), in Aspertia's unused upstairs room
+    "truck": {
+        "layout": "InsideOfTruck_Layout",
+        "model": "aspertia_city_4_m_swanrh01_00_00",
+        "set": "hoenn_truck",
+        "zone": "aspertia_city_4",
+        "npcs": {},
+        "warps": [],
+        "signs": {"AspertiaCity4_Bg_RegionMap": (0, 2)},
+        "arrivals": [],
+        "like_zone": "aspertia_city_2",
+    },
     "lab": {
         "layout": "LittlerootTown_ProfessorBirchsLab_Layout",
         "model": "nuvema_town_lab_m_labo01_00_00",
@@ -53,8 +65,9 @@ INTERIORS = {
         "model": "aspertia_city_2_m_swanhh01_00_00",
         "set": "hoenn_home_1f",
         "zone": "aspertia_city_2",
-        # Mom, by the door where she welcomes the player; Bianca's visit and the trophies hidden
-        "npcs": {0: (8, 6)},
+        # Mom, by the door where she welcomes the player; the movers' two Vigoroth at Emerald's places (the first two
+        # trophies' actors); Bianca's visit and the third trophy hidden
+        "npcs": {0: (8, 6), 2: (1, 3), 3: (4, 5)},
         "warps": [((8, 8), 2, "ZONE_ASPERTIA_CITY", 1, "WARP_TRANSITION_MAT"),
                   ((8, 2), 1, "ZONE_NUVEMA_TOWN_3", 0, "WARP_TRANSITION_WALK_IN_2")],
         "signs": {},

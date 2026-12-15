@@ -242,19 +242,19 @@
         {
             "id": 2,
             "model": "OBJ_CODE_HOENN_GIRL",
-            "movement": "MOVE_CODE_WALK_RANDOM",
+            "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
             "script": "FloccesyTown_Npc_Villager",
-            "direction": "DIR_DOWN",
+            "direction": "DIR_LEFT",
             "params": [
                 0,
                 0,
                 0
             ],
             "area": {
-                "width": 2,
-                "height": 2
+                "width": 0,
+                "height": 0
             },
             "grid": {
                 "x": 54,
@@ -264,8 +264,8 @@
         },
         {
             "id": 3,
-            "model": "OBJ_CODE_POKEFAN_M",
-            "movement": "MOVE_CODE_WALK_RANDOM",
+            "model": "OBJ_CODE_HOENN_MART_EMPLOYEE",
+            "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
             "script": "FloccesyTown_Npc_Pokefan",
@@ -276,8 +276,8 @@
                 0
             ],
             "area": {
-                "width": 2,
-                "height": 2
+                "width": 0,
+                "height": 0
             },
             "grid": {
                 "x": 51,
@@ -311,18 +311,18 @@
         {
             "id": 5,
             "model": "OBJ_CODE_HOENN_MANIAC",
-            "movement": "MOVE_CODE_WALK_RANDOM",
+            "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
             "script": "FloccesyTown_Npc_SaveAdvice",
-            "direction": "DIR_LEFT",
+            "direction": "DIR_RIGHT",
             "params": [
                 0,
                 0,
                 0
             ],
             "area": {
-                "width": 2,
+                "width": 0,
                 "height": 0
             },
             "grid": {

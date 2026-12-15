@@ -292,6 +292,9 @@ GameEventReturnCode EventFieldFirst_Callback(GameEvent *event, u32 *state, void 
         // that zone's script 30 instead, which froze the player in the lab, on Route 101 and in Oldale
         if (work->spawn.zoneId == ZONE_ASPERTIA_CITY) {
             EventScriptCall_Start(event, 0x1e, NULL, 0, HEAPID_USER);
+        } else if (work->spawn.zoneId == ZONE_ASPERTIA_CITY_4) {
+            // the truck's ride (AspertiaCity4_Event_TruckRide)
+            EventScriptCall_Start(event, 5, NULL, 0, HEAPID_USER);
         }
         (*state)++;
         break;
@@ -344,6 +347,15 @@ GameEvent *EventFieldFirst_Create(GameSystem *gsys, GameSystemProcData *procData
     // house; Littleroot's zone script 30 (AspertiaCity_Event_AureaSeasons) plays Mom's welcome after the fade in
     work->spawn.pos.vec.x = FX32_CONST(41 * 16 + 8);
     work->spawn.pos.vec.z = FX32_CONST(721 * 16 + 8);
+    // Endless Emerald: without the dev shortcut (R), the game starts in the moving truck (Emerald's InsideOfTruck, in
+    // Aspertia's unused upstairs room ZONE_ASPERTIA_CITY_4); its zone script 5 rocks it to a stop, and leaving it by the
+    // open back door brings the player out here (AspertiaCity4_Trigger_LeaveTruck)
+    if (!(GCTX_HIDGetHeldKeys() & PAD_BUTTON_R)) {
+        work->spawn.zoneId = ZONE_ASPERTIA_CITY_4;
+        work->spawn.pos.vec.x = FX32_CONST(2 * 16 + 8);
+        work->spawn.pos.vec.y = 0;
+        work->spawn.pos.vec.z = FX32_CONST(2 * 16 + 8);
+    }
     // Endless Emerald: dev shortcuts, holding with R at the new game L starts in Professor Birch's lab, L and SELECT
     // in the player's house and SELECT in the player's bedroom; UP on Route 101 (past Birch's scene) and DOWN in Oldale
     // Y also fills the bag with a few items of each pocket, to test the bag's screens

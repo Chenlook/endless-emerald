@@ -609,7 +609,62 @@ def build_home_2f(room, cells, width, height):
     room.side_wall(width, 1, height, outward=1)
 
 
+def truck_atlas():
+    atlas = Atlas(256, 256)
+    pieces = [
+        ("box_side", paint.cardboard(32, 32)),
+        ("box_top", paint.cardboard(32, 32, True)),
+        ("tape_side", paint.taped_box(32, 32)),
+        ("tape_top", paint.taped_box(32, 32, True)),
+        ("box_plain", paint.panel(16, 16, "e0b840")),
+        ("box_front", paint.box_front(32, 16)),
+        ("cab_front", paint.drawers(32, 48, "b8bcc8", 3)),
+        ("cab_side", paint.panel(32, 48, "a8acb8")),
+        ("cab_top", paint.wood(32, 16, "b07850")),
+        ("light", paint.panel(16, 16, "fffbe8")),
+        ("glow", paint.panel(16, 16, "fff4c8")),
+        ("strap", paint.panel(16, 16, "48508a")),
+        ("shadow", paint.dark(16, 16, "28304c")),
+    ]
+    for name, piece in sorted(pieces, key=lambda item: (-item[1].h, -item[1].w)):
+        atlas.add(name, piece)
+    return atlas
+
+
+def build_truck(room, cells, width, height):
+    """The inside of the moving truck (Emerald's InsideOfTruck, 5x5 tiles): the family's moving boxes stacked along
+    the left side and the back, Mom's chest of drawers against the back wall, and the open back door on the right,
+    where the daylight comes in (rows 1 to 3). Its walls are the truck's blue."""
+    # Left side: a column of boxes, two high
+    room.box_stack(0, 1, 0, 1, [12, 12])
+    room.box_stack(0, 1, 1, 2, [12, 12])
+    room.box_stack(0, 1, 2, 3, [12, 10])
+    room.box_stack(0, 1, 3, 4, [12, 12])
+    room.box_stack(0, 1, 4, 5, [12])
+    # Back: a box, the chest of drawers, a box with a strap
+    room.box_stack(1, 2, 0, 1, [12, 11])
+    room.cabinet(2, 4, 0.1, 0.95, 24)
+    room.box_stack(4, 5, 0, 1, [12, 12, 10])
+    # Front: the boxes that close the way, the lower one with its lid open (Emerald's darker top)
+    room.box_stack(1, 2, 3, 4, [12, 10])
+    room.box_stack(2, 3, 3, 4, [12])
+    room.box_stack(1, 2, 4, 5, [12])
+    room.box_stack(2, 3, 4, 5, [12, 12])
+    room.box_stack(3, 4, 4, 5, [12])
+    # The open back door: daylight on the floor and a bright opening in the right wall
+    room.mat(4, 5, 1, 4, "light")
+    room.floor(cells, wall_z=lambda x: 0)
+    room.back_wall(0, width, wall_z=0)
+    room.side_wall(0, 0, height, outward=-1)
+    room.side_wall(width, 0, 1, outward=1)
+    room.side_wall(width, 4, height, outward=1)
+    x = T(width) + 0.2
+    room.b.face([(x, WALL_HEIGHT - 6, T(4)), (x, 0, T(4)), (x, 0, T(1)), (x, WALL_HEIGHT - 6, T(1))], "glow", 1.0, 1.0)
+
+
 ROOMS = {
+    "truck": {"atlas": truck_atlas, "build": build_truck, "floor": lambda: paint.wood_floor("a4a8b4", plank=8),
+              "wall": lambda: paint.wall("5c66a8", "4c5694", "3c4478", "2c3258")},
     "lab": {"atlas": lab_atlas, "build": build_lab, "width": 13,
             "floor": lambda: paint.floor_tiles(), "wall": lambda: paint.wall()},
     "player_house_1f": {"atlas": lambda: house_atlas([]), "build": build_home_1f,

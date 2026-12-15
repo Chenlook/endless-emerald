@@ -395,6 +395,11 @@ def search():
             for r in (1, 2, 3):
                 row = palette.row(r)[1:]
                 palette.set_row(r, row[:13] + [CREAM_LINE, (52, 56, 64)])
+        else:
+            # the title band of 096 (rows 0-2, and the line under the message in row 6) is color 11 of row 4:
+            # Black 2's near-black becomes the mockups' teal, under the white title
+            row = palette.row(4)[1:]
+            palette.set_row(4, row[:10] + [TEAL] + row[11:])
         palette.save()
 
 

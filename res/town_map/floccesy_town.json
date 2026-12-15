@@ -4,21 +4,21 @@
     "type": 0,
     "radius": 12,
     "position": {
-        "x": 33,
-        "y": 127
+        "x": 47,
+        "y": 96
     },
     "cursor": {
-        "x": 33,
-        "y": 127
+        "x": 47,
+        "y": 96
     },
     "hit": {
         "start": {
-            "x": 33,
-            "y": 123
+            "x": 47,
+            "y": 92
         },
         "end": {
-            "x": 33,
-            "y": 131
+            "x": 47,
+            "y": 100
         },
         "radius": 8
     },
@@ -28,10 +28,12 @@
     "arrival_flag": "EVENT_FLAG_ARRIVED_FLOCCESY_TOWN",
     "shown_by": null,
     "description": "TownMap_Text_TownFamousClockTower",
-    "landmarks": [ "TownMap_Text_PokemonCenter_18" ],
+    "landmarks": [
+        "TownMap_Text_PokemonCenter_18"
+    ],
     "area": {
         "animation": 0,
-        "x": 25,
-        "y": 119
+        "x": 39,
+        "y": 88
     }
 }
